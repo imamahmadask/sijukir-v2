@@ -18,8 +18,12 @@
     }
 
     html {
-        color-scheme: light dark;
+        color-scheme: light;
         scroll-behavior: smooth;
+    }
+
+    html.dark {
+        color-scheme: dark;
     }
 
     body {
@@ -79,6 +83,29 @@
         width: 1rem;
         height: 1rem;
         cursor: pointer;
+    }
+
+    /* Date Input & Native Calendar Indicator */
+    input[type="date"].form-input {
+        color-scheme: light;
+        cursor: pointer;
+    }
+
+    .dark input[type="date"].form-input {
+        color-scheme: dark;
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator {
+        display: block;
+        cursor: pointer;
+        opacity: 0.85;
+        font-size: 1rem;
+        transition: transform 0.15s ease-in-out, opacity 0.15s ease-in-out;
+    }
+
+    input[type="date"]::-webkit-calendar-picker-indicator:hover {
+        opacity: 1;
+        transform: scale(1.1);
     }
 }
 

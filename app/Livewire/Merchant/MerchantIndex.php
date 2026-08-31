@@ -3,17 +3,14 @@
 namespace App\Livewire\Merchant;
 
 use App\Imports\importMerchant;
-use App\Models\Jukir;
 use App\Models\Merchant;
-use App\Models\TransaksiTunai;
-use App\Models\TransNonTunai;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 use Livewire\WithPagination;
 use Maatwebsite\Excel\Facades\Excel;
 
-#[Title('Merchant Non-Tunai')]
+#[Title('Merchant')]
 class MerchantIndex extends Component
 {
     use WithFileUploads;
@@ -125,38 +122,4 @@ class MerchantIndex extends Component
 
         return $totalJumlah;
     }
-
-    // public function mount(){
-    //     $this->updateArea();
-    // }
-
-    // public function updateArea(){
-    //     $jukirs = Jukir::where('status', 'Non-Tunai')->get();
-
-    //     foreach($jukirs as $jukir){
-    //         if($jukir->merchant_id > 1000){
-
-    //             $area_id = $jukir->lokasi->area_id;
-
-    //             if($jukir->lokasi->area_id != $jukir->area_id){
-    //                 $jukir->update([
-    //                     'area_id' => $area_id
-    //                 ]);
-
-    //                 $jukir->merchant->update([
-    //                     'area_id' => $area_id
-    //                 ]);
-
-    //                 //update on trans tunai
-    //                 TransaksiTunai::where('jukir_id', $jukir->id)->update([
-    //                     'area_id' => $this->kecamatan
-    //                 ]);
-
-    //                 TransNonTunai::where('merchant_id', $jukir->merchant_id)->update([
-    //                     'area_id' => $area_id
-    //                 ]);
-    //             }
-    //         }
-    //     }
-    // }
 }

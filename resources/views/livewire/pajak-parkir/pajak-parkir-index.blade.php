@@ -180,8 +180,8 @@
                                     class="font-bold text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400">
                                     {{ $data->nama_objek }}
                                 </a>
-                                <p class="text-[10px] text-slate-400 dark:text-slate-500 mt-0.5 max-w-xs truncate">
-                                    {{ $data->alamat_objek }}
+                                <p class="text-[10px] text-slate-400 dark:text-slate-500 mt-0.5" title="{{ $data->alamat_objek }}">
+                                    {{ Str::limit($data->alamat_objek, 40) }}
                                 </p>
                             </td>
                             <td class="px-4 py-3 font-medium text-slate-800 dark:text-slate-200">

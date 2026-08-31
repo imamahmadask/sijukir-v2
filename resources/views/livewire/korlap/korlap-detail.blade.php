@@ -378,7 +378,7 @@
                     <div class="p-1">
                         <h4 class="font-bold text-sm text-slate-900">${escapeHtml(location.titik_parkir ?? '-')}</h4>
                         <p class="text-xs text-slate-600 mb-2">${escapeHtml(location.lokasi_parkir ?? '-')}</p>
-                        <a href="/admin/lokasi/${location.id}" class="inline-block px-2.5 py-1 text-[11px] font-semibold text-white bg-blue-600 rounded-lg hover:bg-blue-700">Lihat Detail Titik</a>
+                        <a href="/admin/lokasi/${location.id}" class="inline-block px-2.5 py-1 text-[11px] font-semibold text-blue-600 dark:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/60 rounded-lg transition-colors">Lihat Detail Titik</a>
                     </div>
                 `;
 

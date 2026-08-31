@@ -171,7 +171,7 @@
                             </td>
                             <td class="py-3.5 px-4">
                                 <div class="font-semibold text-slate-900 dark:text-white">{{ $row->korlap }}</div>
-                                <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-medium">
+                                <span class="text-[10px] px-1.5 py-0.5 mt-1 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 font-medium">
                                     {{ $row->status }}
                                 </span>
                             </td>
@@ -182,21 +182,21 @@
                                 {{ $row->jml_jukir }}
                             </td>
                             <td class="py-3.5 px-4 text-center whitespace-nowrap">
-                                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold font-mono-num bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+                                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-bold font-mono-num bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
                                     {{ $row->hijau }}
-                                    <span class="text-[10px] font-normal opacity-80">({{ number_format($row->ach_hijau, 1) }}%)</span>
+                                    <span class="font-normal opacity-80">({{ number_format($row->ach_hijau, 1) }}%)</span>
                                 </span>
                             </td>
                             <td class="py-3.5 px-4 text-center whitespace-nowrap">
-                                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold font-mono-num bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300">
+                                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-bold font-mono-num bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300">
                                     {{ $row->kuning }}
-                                    <span class="text-[10px] font-normal opacity-80">({{ number_format($row->ach_kuning, 1) }}%)</span>
+                                    <span class="font-normal opacity-80">({{ number_format($row->ach_kuning, 1) }}%)</span>
                                 </span>
                             </td>
                             <td class="py-3.5 px-4 text-center whitespace-nowrap">
-                                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold font-mono-num bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">
+                                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-bold font-mono-num bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">
                                     {{ $row->merah }}
-                                    <span class="text-[10px] font-normal opacity-80">({{ number_format($row->ach_merah, 1) }}%)</span>
+                                    <span class="font-normal opacity-80">({{ number_format($row->ach_merah, 1) }}%)</span>
                                 </span>
                             </td>
                             <td class="py-3.5 px-4 text-center whitespace-nowrap">

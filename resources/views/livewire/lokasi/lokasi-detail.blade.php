@@ -184,9 +184,6 @@
                         Pemetaan Spasial (Peta Lokasi)
                     </h3>
                 </div>
-                <div class="text-[11px] font-mono text-slate-400">
-                    {{ $lokasi->kord_lat ?? '-' }}, {{ $lokasi->kord_long ?? '-' }}
-                </div>
             </div>
             <div class="p-4 flex-1">
                 <div id="map-detail" class="w-full h-[400px] rounded-xl border border-slate-200/80 dark:border-slate-800 z-10"></div>

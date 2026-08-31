@@ -4,13 +4,13 @@
         <div>
             <div class="flex items-center gap-2 text-xs font-semibold text-blue-600 dark:text-blue-400 mb-1">
                 <span class="inline-block w-2 h-2 rounded-full bg-blue-600 dark:bg-blue-400"></span>
-                <span>Gateway QRIS / QREN Non-Tunai</span>
+                <span>QRIS Non-Tunai</span>
             </div>
             <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
                 Notifikasi Transaksi
             </h2>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                Monitoring notifikasi webhook transaksi parkir masuk secara real-time dari bank/issuer.
+                Monitoring notifikasi transaksi parkir masuk secara real-time.
             </p>
         </div>
 
@@ -120,12 +120,12 @@
 
             <!-- Tanggal Dari -->
             <div class="lg:col-span-2">
-                <input wire:model.live="start_date" type="date" class="form-input text-xs" title="Tanggal Mulai" />
+                <input wire:model.live="start_date" type="date" class="form-input text-xs cursor-pointer" title="Tanggal Mulai" />
             </div>
 
             <!-- Tanggal Sampai -->
             <div class="lg:col-span-2">
-                <input wire:model.live="finish_date" type="date" class="form-input text-xs" title="Tanggal Sampai" />
+                <input wire:model.live="finish_date" type="date" class="form-input text-xs cursor-pointer" title="Tanggal Sampai" />
             </div>
 
             <!-- Filter Nominal Tarif Statis -->

@@ -173,11 +173,11 @@
             <table class="w-full text-left text-xs">
                 <thead>
                     <tr class="border-b border-slate-100 dark:border-slate-800 text-slate-400 dark:text-slate-500 font-semibold uppercase tracking-wider bg-slate-50/50 dark:bg-slate-900/50">
-                        <th class="py-3 px-4">Titik & Alamat Lokasi</th>
-                        <th class="py-3 px-4">Wilayah Kecamatan</th>
+                        <th class="py-3 px-4">Titik Lokasi</th>
+                        <th class="py-3 px-4">Wilayah</th>
                         <th class="py-3 px-3">Jenis</th>
                         <th class="py-3 px-3">Kategori</th>
-                        <th class="py-3 px-4">Koordinator (Korlap)</th>
+                        <th class="py-3 px-4">Korlap</th>
                         <th class="py-3 px-3 text-center">Jukir</th>
                         <th class="py-3 px-3 text-center">Status</th>
                         @if (Auth::user()->role == 'admin' || Auth::user()->role == 'user')

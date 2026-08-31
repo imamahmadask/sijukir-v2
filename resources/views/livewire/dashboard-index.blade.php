@@ -3,7 +3,7 @@
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
             <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-                Dashboard Penerimaan & Potensi
+                Dashboard Utama
             </h2>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5 flex flex-wrap items-center gap-2">
                 <span>Update data terakhir:</span>
@@ -42,9 +42,9 @@
     </div>
 
     <!-- 1. HERO EXECUTIVE SUMMARY: Target vs Realisasi -->
-    <div class="relative overflow-hidden bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 shadow-xs">
+    <div class="relative bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 shadow-xs">
         <!-- Top accent line -->
-        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 via-blue-500 to-sky-400"></div>
+        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 via-blue-500 to-sky-400 rounded-t-2xl"></div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
             <!-- Left: Capaian & Target Utama -->
@@ -73,28 +73,74 @@
 
                 <!-- Tooltip Penangguhan Pendapatan -->
                 @if ($this->tahun > 2022)
-                    <div x-data="{ isOpen: false }" class="relative inline-block">
-                        <button @click="isOpen = !isOpen" class="text-[11px] text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1">
-                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                    <div x-data="{ isOpen: false }" class="relative inline-block" @keydown.escape.window="isOpen = false">
+                        <button type="button" @click="isOpen = !isOpen"
+                            class="inline-flex items-center gap-1.5 text-xs text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-medium py-1 px-2 -ml-2 rounded-lg hover:bg-blue-50/60 dark:hover:bg-blue-950/40 transition-colors focus:outline-none">
+                            <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z" />
                             </svg>
                             <span>Termasuk rincian pendapatan ditangguhkan</span>
+                            <svg class="w-3 h-3 text-slate-400 transition-transform duration-200" :class="isOpen ? 'rotate-180 text-blue-600 dark:text-blue-400' : ''" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
+                            </svg>
                         </button>
-                        <div x-show="isOpen" @click.away="isOpen = false" x-cloak
-                            class="absolute z-30 left-0 mt-2 w-72 p-3 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-xl text-xs space-y-1.5">
-                            <div class="font-semibold text-slate-900 dark:text-white border-b border-slate-100 dark:border-slate-700 pb-1">
-                                Koreksi Penangguhan
-                            </div>
-                            <div class="text-slate-600 dark:text-slate-300">
-                                + Ditangguhkan tahun sebelumnya:
-                                <span class="font-semibold text-emerald-600 font-mono-num">
-                                    Rp. {{ number_format($this->dashboard['ditangguhkan_sebelum'] ?? 0) }}
+
+                        <div x-show="isOpen"
+                            @click.away="isOpen = false"
+                            x-transition:enter="transition ease-out duration-150"
+                            x-transition:enter-start="opacity-0 translate-y-1 scale-95"
+                            x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+                            x-transition:leave="transition ease-in duration-100"
+                            x-transition:leave-start="opacity-100 translate-y-0 scale-100"
+                            x-transition:leave-end="opacity-0 translate-y-1 scale-95"
+                            x-cloak
+                            class="absolute z-40 left-0 mt-2 w-80 max-w-[calc(100vw-3rem)] p-3.5 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-xl shadow-slate-900/10 dark:shadow-black/40 text-xs space-y-2.5">
+                            
+                            <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-700 pb-2">
+                                <span class="font-semibold text-slate-900 dark:text-white flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                                    Rincian Koreksi Penangguhan
                                 </span>
+                                <button type="button" @click="isOpen = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 p-0.5 rounded focus:outline-none">
+                                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                                    </svg>
+                                </button>
                             </div>
-                            <div class="text-slate-600 dark:text-slate-300">
-                                - Ditangguhkan ke tahun setelahnya:
-                                <span class="font-semibold text-rose-500 font-mono-num">
-                                    Rp. {{ number_format($this->dashboard['ditangguhkan_setelah'] ?? 0) }}
+
+                            <div class="space-y-2">
+                                <div class="flex items-start justify-between gap-2 p-2 rounded-lg bg-emerald-50/50 dark:bg-emerald-950/30 border border-emerald-100 dark:border-emerald-900/40">
+                                    <div>
+                                        <span class="text-[11px] font-medium text-slate-600 dark:text-slate-300 block">
+                                            + Ditangguhkan thn sebelumnya
+                                        </span>
+                                        <span class="text-[10px] text-slate-400">Masuk realisasi tahun ini</span>
+                                    </div>
+                                    <span class="font-bold text-emerald-600 dark:text-emerald-400 font-mono-num shrink-0 text-right">
+                                        Rp. {{ number_format($this->dashboard['ditangguhkan_sebelum'] ?? 0) }}
+                                    </span>
+                                </div>
+
+                                <div class="flex items-start justify-between gap-2 p-2 rounded-lg bg-rose-50/50 dark:bg-rose-950/30 border border-rose-100 dark:border-rose-900/40">
+                                    <div>
+                                        <span class="text-[11px] font-medium text-slate-600 dark:text-slate-300 block">
+                                            - Ditangguhkan ke thn setelahnya
+                                        </span>
+                                        <span class="text-[10px] text-slate-400">Dialihkan ke tahun depan</span>
+                                    </div>
+                                    <span class="font-bold text-rose-600 dark:text-rose-400 font-mono-num shrink-0 text-right">
+                                        Rp. {{ number_format($this->dashboard['ditangguhkan_setelah'] ?? 0) }}
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="pt-1 border-t border-slate-100 dark:border-slate-700/60 flex items-center justify-between text-[11px]">
+                                <span class="text-slate-500 dark:text-slate-400">Total Penyesuaian</span>
+                                @php
+                                    $nettoKoreksi = ($this->dashboard['ditangguhkan_sebelum'] ?? 0) - ($this->dashboard['ditangguhkan_setelah'] ?? 0);
+                                @endphp
+                                <span class="font-bold font-mono-num {{ $nettoKoreksi >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400' }}">
+                                    {{ $nettoKoreksi >= 0 ? '+' : '' }}Rp. {{ number_format($nettoKoreksi) }}
                                 </span>
                             </div>
                         </div>
@@ -190,7 +236,7 @@
             <!-- Non-Tunai (QRIS) -->
             <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs transition-all hover:border-blue-500/30">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Non-Tunai (QRIS)</span>
+                    <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Non-Tunai</span>
                     <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">
                         {{ number_format($pctNonTunai, 1) }}%
                     </span>
@@ -213,7 +259,7 @@
             <!-- Setoran Tunai -->
             <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs transition-all hover:border-emerald-500/30">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Setoran Tunai</span>
+                    <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Tunai</span>
                     <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
                         {{ number_format($pctTunai, 1) }}%
                     </span>
@@ -223,7 +269,7 @@
                         Rp. {{ number_format($this->dashboard['tunai']) }}
                     </div>
                     <p class="text-xs text-slate-400 dark:text-slate-500 mt-1">
-                        Karcis & manual terverifikasi
+                        Transaksi Migrasi Jukir Baru
                     </p>
                 </div>
                 <div class="mt-3 w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
@@ -244,7 +290,7 @@
                         Rp. {{ number_format($this->dashboard['berlangganan']) }}
                     </div>
                     <p class="text-xs text-slate-400 dark:text-slate-500 mt-1">
-                        Stiker & member terbit
+                        Stiker & Kartu Berlangganan
                     </p>
                 </div>
                 <div class="mt-3 w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
@@ -265,7 +311,7 @@
                         Rp. 0
                     </div>
                     <p class="text-xs text-slate-400 dark:text-slate-500 mt-1">
-                        Event musiman / bazar
+                        Event Insidentil
                     </p>
                 </div>
                 <div class="mt-3 w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
