@@ -5,6 +5,7 @@ namespace App\Livewire\Analisa;
 use App\Models\Area;
 use App\Models\Jukir;
 use App\Models\SummaryKorlap;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Livewire\Attributes\Title;
 use Livewire\Component;
@@ -47,40 +48,6 @@ class AnalisaRekapKorlapBulan extends Component
         $this->is_locked = $status_lock ? $status_lock->is_locked : false;
         $this->version = $status_lock ? $status_lock->version : 1;
         $this->revision_reason = $status_lock ? $status_lock->revision_reason : '';
-
-        // $data = SummaryKorlap::select(
-        //     'korlaps.nama as korlap',
-        //     'korlaps.status as status',
-        //     'areas.Kecamatan as wilayah',
-        //     'summary_korlaps.jml_jukir',
-        //     'summary_korlaps.hijau',
-        //     'summary_korlaps.kuning',
-        //     'summary_korlaps.merah',
-        //     'summary_korlaps.ach_hijau',
-        //     'summary_korlaps.ach_kuning',
-        //     'summary_korlaps.ach_merah'
-        // )
-        // ->join('korlaps', 'korlaps.id', '=', 'summary_korlaps.korlap_id')
-        // ->join('lokasis', 'korlaps.id', '=', 'lokasis.korlap_id')
-        // ->join('areas', 'areas.id', '=', 'lokasis.area_id')
-        // ->where('summary_korlaps.tahun', $this->pecah_bulan[0])
-        // ->where('summary_korlaps.bulan', $this->pecah_bulan[1])
-        // ->where(function ($query) {
-        //     $query->where('korlaps.nama', 'like', '%'.$this->search.'%');
-        // })
-        // ->where(function ($query) {
-        //     $query->orWhere('areas.kode', 'like', '%'.$this->filterKecamatan.'%');
-        // })
-        // ->where(function ($query) {
-        //     if ($this->filterStatus) {
-        //         $query->where('korlaps.status', $this->filterStatus);
-        //     }
-        // })
-        // ->orderBy('ach_hijau', 'Desc')
-        // ->orderBy('ach_kuning', 'Desc')
-        // ->orderBy('ach_merah', 'Desc')
-        // ->distinct()
-        // ->get();
 
         $data = SummaryKorlap::select(
             'korlaps.nama as korlap',

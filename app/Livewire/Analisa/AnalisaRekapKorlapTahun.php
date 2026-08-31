@@ -22,6 +22,55 @@ class AnalisaRekapKorlapTahun extends Component
 
     public $currentMonth;
 
+    public string $selectedPeriod = 'all';
+
+    public array $selectedMonths = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+
+    public function setPeriod(string $period): void
+    {
+        $this->selectedPeriod = $period;
+
+        $this->selectedMonths = match ($period) {
+            'q1' => [1, 2, 3],
+            'q2' => [4, 5, 6],
+            'q3' => [7, 8, 9],
+            'q4' => [10, 11, 12],
+            's1' => [1, 2, 3, 4, 5, 6],
+            's2' => [7, 8, 9, 10, 11, 12],
+            default => [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+        };
+    }
+
+    public function selectSingleMonth(int $month): void
+    {
+        $this->selectedPeriod = 'single';
+        $this->selectedMonths = [$month];
+    }
+
+    public function toggleMonth(int $month): void
+    {
+        $this->selectedPeriod = 'custom';
+
+        if (in_array($month, $this->selectedMonths)) {
+            // Hindari mengosongkan seluruh bulan
+            if (count($this->selectedMonths) > 1) {
+                $this->selectedMonths = array_values(array_diff($this->selectedMonths, [$month]));
+            }
+        } else {
+            $this->selectedMonths[] = $month;
+            sort($this->selectedMonths);
+        }
+
+        if (count($this->selectedMonths) === 12) {
+            $this->selectedPeriod = 'all';
+        }
+    }
+
+    public function resetToAll(): void
+    {
+        $this->setPeriod('all');
+    }
+
     public function render()
     {
 
