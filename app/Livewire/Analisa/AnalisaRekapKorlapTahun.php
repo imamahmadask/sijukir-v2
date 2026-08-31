@@ -58,10 +58,7 @@ class AnalisaRekapKorlapTahun extends Component
         $this->selectedPeriod = 'custom';
 
         if (in_array($month, $this->selectedMonths)) {
-            // Hindari mengosongkan seluruh bulan
-            if (count($this->selectedMonths) > 1) {
-                $this->selectedMonths = array_values(array_diff($this->selectedMonths, [$month]));
-            }
+            $this->selectedMonths = array_values(array_diff($this->selectedMonths, [$month]));
         } else {
             $this->selectedMonths[] = $month;
             sort($this->selectedMonths);
@@ -69,9 +66,17 @@ class AnalisaRekapKorlapTahun extends Component
 
         if (count($this->selectedMonths) === 12) {
             $this->selectedPeriod = 'all';
+        } elseif (count($this->selectedMonths) === 0) {
+            $this->selectedPeriod = 'none';
         } elseif (count($this->selectedMonths) === 2 && in_array(1, $this->selectedMonths) && in_array(12, $this->selectedMonths)) {
             $this->selectedPeriod = 'jan_des';
         }
+    }
+
+    public function clearMonths(): void
+    {
+        $this->selectedPeriod = 'none';
+        $this->selectedMonths = [];
     }
 
     public function resetToAll(): void

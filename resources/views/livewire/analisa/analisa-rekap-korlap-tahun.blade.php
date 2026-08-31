@@ -113,20 +113,46 @@
                         </svg>
                         <span>Jan vs Des</span>
                     </button>
+                    <!-- Tombol Hanya Skor Akhir (Tanpa Kolom Bulan) -->
+                    <button type="button" wire:click="clearMonths"
+                        class="px-3 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer flex items-center gap-1.5 {{ count($selectedMonths) === 0 ? 'bg-rose-600 text-white shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/40 dark:hover:text-rose-300' }}"
+                        title="Sembunyikan seluruh kolom bulan dan hanya tampilkan rangkuman skor akhir tahunan">
+                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+                        </svg>
+                        <span>Hanya Skor Akhir</span>
+                    </button>
                 </div>
 
                 <!-- Info Bulan Terpilih & Reset -->
                 <div class="flex items-center gap-2 text-xs">
                     <span class="text-slate-500 dark:text-slate-400">
-                        Menampilkan <strong class="text-slate-900 dark:text-white font-mono-num">{{ count($selectedMonths) }}</strong> dari 12 Bulan
+                        @if(count($selectedMonths) === 0)
+                            <span class="inline-flex items-center gap-1 text-rose-600 dark:text-rose-400 font-semibold">
+                                <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
+                                Mode Ringkas: Hanya Skor Akhir (0 Bulan)
+                            </span>
+                        @else
+                            Menampilkan <strong class="text-slate-900 dark:text-white font-mono-num">{{ count($selectedMonths) }}</strong> dari 12 Bulan
+                        @endif
                     </span>
+                    @if(count($selectedMonths) > 0)
+                        <button type="button" wire:click="clearMonths"
+                            class="text-slate-500 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-400 font-semibold flex items-center gap-1 cursor-pointer"
+                            title="Hapus semua pilihan bulan">
+                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                            </svg>
+                            <span>Clear Pilihan</span>
+                        </button>
+                    @endif
                     @if(count($selectedMonths) < 12)
                         <button type="button" wire:click="resetToAll"
                             class="text-blue-600 dark:text-blue-400 hover:underline font-semibold flex items-center gap-1 cursor-pointer">
                             <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" />
                             </svg>
-                            <span>Tampilkan Semua (12)</span>
+                            <span>Semua (12)</span>
                         </button>
                     @endif
                 </div>
