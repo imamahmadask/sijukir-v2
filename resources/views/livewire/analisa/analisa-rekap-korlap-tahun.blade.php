@@ -104,6 +104,15 @@
                         class="px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $selectedPeriod === 's2' ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white' }}">
                         S2
                     </button>
+                    <!-- Tombol Cepat Jan vs Des -->
+                    <button type="button" wire:click="compareJanDes"
+                        class="px-3 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer flex items-center gap-1.5 {{ $selectedPeriod === 'jan_des' ? 'bg-indigo-600 text-white shadow-xs' : 'text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/60' }}"
+                        title="Bandingkan langsung awal tahun (Januari) vs akhir tahun (Desember)">
+                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21 3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" />
+                        </svg>
+                        <span>Jan vs Des</span>
+                    </button>
                 </div>
 
                 <!-- Info Bulan Terpilih & Reset -->
@@ -117,16 +126,16 @@
                             <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" />
                             </svg>
-                            <span>Tampilkan Semua</span>
+                            <span>Tampilkan Semua (12)</span>
                         </button>
                     @endif
                 </div>
             </div>
 
-            <!-- Barisan Pills 12 Bulan (Akses Cepat 1-Klik) -->
+            <!-- Barisan Pills 12 Bulan (Akses & Toggle Multi-Pilih Bebas) -->
             <div class="flex flex-wrap items-center gap-1.5 pt-1">
                 <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mr-1 shrink-0">
-                    Akses Cepat:
+                    Pilih Bulan:
                 </span>
                 @php
                     $monthNames = [
@@ -138,17 +147,25 @@
                 @foreach ($monthNames as $mNum => $mLabel)
                     @php
                         $isSelected = in_array($mNum, $selectedMonths);
-                        $isSingle = $selectedPeriod === 'single' && $isSelected;
                     @endphp
                     <div class="inline-flex items-center">
                         <button type="button"
-                            wire:click="selectSingleMonth({{ $mNum }})"
-                            class="px-2.5 py-1 text-[11px] font-semibold rounded-lg transition-all cursor-pointer border {{ $isSelected ? ($isSingle ? 'bg-blue-600 text-white border-blue-600 shadow-xs' : 'bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800') : 'bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 border-slate-200/80 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600' }}"
-                            title="Klik untuk melihat hanya bulan {{ $mLabel }}">
-                            {{ $mLabel }}
+                            wire:click="toggleMonth({{ $mNum }})"
+                            class="px-2.5 py-1 text-[11px] font-semibold rounded-lg transition-all cursor-pointer border flex items-center gap-1 {{ $isSelected ? 'bg-blue-600 text-white border-blue-600 shadow-xs' : 'bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 border-slate-200/80 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600' }}"
+                            title="{{ $isSelected ? 'Klik untuk melepas bulan ' . $mLabel : 'Klik untuk menambahkan bulan ' . $mLabel . ' ke tabel perbandingan' }}">
+                            @if($isSelected)
+                                <svg class="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
+                                </svg>
+                            @endif
+                            <span>{{ $mLabel }}</span>
                         </button>
                     </div>
                 @endforeach
+
+                <span class="text-[10px] text-slate-400 dark:text-slate-500 ml-1 italic">
+                    (Klik tombol bulan untuk menambah / mengurangi bulan pembanding)
+                </span>
             </div>
         </div>
 
