@@ -33,6 +33,8 @@ class KorlapDetail extends Component
 
     public $korlap;
 
+    public $korlapUpdate = false;
+
     public function mount(?Korlap $korlap = null)
     {
         if ($korlap && $korlap->exists) {
@@ -40,14 +42,30 @@ class KorlapDetail extends Component
         }
     }
 
-    public function render()
+    public function getKorlap($id)
     {
-        return view('livewire.korlap.korlap-detail');
+        $this->korlapUpdate = true;
+        $korlap = Korlap::find($id);
+        $this->dispatch('getKorlap', $korlap);
     }
 
     protected $listeners = [
         'detailKorlap' => 'showKorlap',
+        'korlapEdited' => 'refreshKorlap',
     ];
+
+    public function refreshKorlap()
+    {
+        $this->korlapUpdate = false;
+        if ($this->korlap) {
+            $this->korlap->refresh();
+        }
+    }
+
+    public function render()
+    {
+        return view('livewire.korlap.korlap-detail');
+    }
 
     public function detailKorlap(Korlap $korlap)
     {
