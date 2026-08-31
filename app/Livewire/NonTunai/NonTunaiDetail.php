@@ -26,9 +26,9 @@ class NonTunaiDetail extends Component
 
     public function render()
     {
-        $merchant = Merchant::find($this->merchant_id);
+        $merchant = Merchant::where('id', $this->merchant_id)->first();
 
-        $this->merchant_name = $merchant->merchant_name;
+        $this->merchant_name = $merchant ? $merchant->merchant_name : 'Merchant '.$this->merchant_id;
 
         return view('livewire.non-tunai.non-tunai-detail', [
             'merchant_name' => $this->merchant_name,

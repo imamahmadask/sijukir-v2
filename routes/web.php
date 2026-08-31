@@ -80,7 +80,7 @@ Route::group(['middleware' => ['auth', 'role:admin,user,korlap']], function () {
 
     Route::get('admin/tunai', TunaiIndex::class)->name('tunai');
     Route::get('admin/non_tunai', NonTunaiIndex::class)->name('non_tunai.index');
-    Route::get('admin/non_tunai/{non_tunai}', NonTunaiDetail::class)->name('non_tunai.detail');
+    Route::get('admin/non_tunai/{merchant_id}', NonTunaiDetail::class)->name('non_tunai.detail');
 
     Route::get('admin/panduan', PanduanTeknis::class)->name('panduan');
     Route::get('admin/pengaduan', PengaduanIndex::class)->name('pengaduan');
