@@ -1,0 +1,131 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Jukir;
+use App\Models\Lokasi;
+use App\Models\PajakParkir;
+use App\Models\Pengaduan;
+use App\Models\SummaryMonth;
+use App\Models\Target;
+use App\Models\TransNonTunai;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+
+class WelcomeController extends Controller
+{
+    public function index()
+    {
+        $tahun = date('Y');
+        $loc = Lokasi::with(['kelurahan:id,kelurahan,area_id', 'area:id,Kecamatan'])
+            ->select('id', 'slug', 'titik_parkir', 'kord_lat', 'kord_long', 'lokasi_parkir', 'jenis_lokasi', 'waktu_pelayanan', 'status', 'kelurahan_id', 'area_id')
+            ->whereHas('jukir', function ($query) {
+                $query->where('ket_jukir', '!=', 'Non Active');
+            })->orderBy('titik_parkir')->get()->toArray();
+
+        $pajakParkir = PajakParkir::all()->toArray();
+
+        $dashboard = [
+            'non_tunai' => TransNonTunai::select('total_nilai')->where('tahun', '<=', date('Y'))->where('status', 'SUCCEED')->count('total_nilai'),
+            'jukir' => Jukir::select('id')->whereYear('tgl_perjanjian', '<=', date('Y'))->where('ket_jukir', '!=', 'Non Active')->count('id'),
+            'lokasi' => Lokasi::select('id')->whereHas('jukir', function ($query) {
+                $query->where('ket_jukir', '!=', 'Non Active');
+            })->whereYear('tgl_registrasi', '<=', date('Y'))->count('id'),
+            'potensi' => Jukir::select('uji_petik', 'potensi_harian')->whereYear('tgl_perjanjian', '<=', date('Y'))
+                ->where('ket_jukir', '!=', 'Non Active')
+                ->sum(DB::raw('IF(uji_petik > 0, uji_petik, potensi_harian)')),
+        ];
+
+        $targets = Target::where('tahun', $tahun)->first();
+        if ($targets) {
+            $ditangguhkan_sebelum = $targets->penangguhan_year_before ?? 0;
+            $ditangguhkan_setelah = $targets->penangguhan_year_after ?? 0;
+            $total = $targets->pencapaian + $ditangguhkan_sebelum - $ditangguhkan_setelah;
+            $targetVal = $targets->target ?: 1;
+            $persentase = ($total / $targetVal) * 100;
+        } else {
+            $ditangguhkan_sebelum = 0;
+            $ditangguhkan_setelah = 0;
+            $total = 0;
+            $persentase = 0;
+            $targets = (object) [
+                'target' => 0,
+                'pencapaian' => 0,
+                'penangguhan_year_before' => 0,
+                'penangguhan_year_after' => 0,
+                'potensi' => 0,
+                'selisih' => 0,
+                'persentase' => 0,
+            ];
+        }
+        $pendapatan = SummaryMonth::select('tahun', 'bulan', 'total', 'max_createdAt')->where('tahun', $tahun)->get();
+        $max_update = SummaryMonth::orderBy('max_createdAt', 'DESC')->value('max_createdAt');
+
+        return view('layouts.welcome', [
+            'loc' => $loc,
+            'pajakParkir' => $pajakParkir,
+            'dashboard' => $dashboard,
+            'pendapatan' => $pendapatan,
+            'targets' => $targets,
+            'ditangguhkan_sebelum' => $ditangguhkan_sebelum,
+            'ditangguhkan_setelah' => $ditangguhkan_setelah,
+            'total' => $total,
+            'persentase' => $persentase,
+            'max_update' => $max_update,
+        ]);
+
+    }
+
+    public function detail($slug)
+    {
+        $data = Lokasi::with(['jukir', 'kelurahan', 'area'])
+            ->whereHas('jukir', function ($query) {
+                $query->where('ket_jukir', '!=', 'Non Active');
+            })
+            ->where('slug', $slug)->first();
+
+        $kordinat = [
+            0 => $data->kord_lat,
+            1 => $data->kord_long,
+            2 => $data->titik_parkir,
+            3 => $data->lokasi_parkir,
+            4 => $data->google_maps,
+        ];
+
+        return view('guest.detail', ['data' => $data, 'kordinat' => $kordinat]);
+    }
+
+    public function addPengaduan(Request $request)
+    {
+        $request->validate([
+            'nama' => 'required|max:255',
+            'telepon' => 'required|numeric',
+            'titik' => 'required',
+            'lokasi' => 'required',
+            'jenis' => 'required',
+            'pesan' => 'required',
+            'foto' => 'mimetypes:image/jpeg,image/png,image/jpg|max:2048',
+        ]);
+
+        $fileName = null;
+
+        if ($request->foto) {
+            $fileName = $request->titik.'.'.$request->foto->extension();
+            $foto = $request->foto->storeAs('foto_pengaduan', $fileName, 'public');
+        } else {
+            $foto = '-';
+        }
+
+        Pengaduan::create([
+            'nama' => $request->nama,
+            'telepon' => $request->telepon,
+            'titik' => $request->titik,
+            'lokasi' => $request->lokasi,
+            'jenis' => $request->jenis,
+            'pesan' => $request->pesan,
+            // 'foto' => $foto
+        ]);
+
+        return redirect()->back()->with('success', 'Pengaduan anda berhasil dikirimkan!');
+    }
+}

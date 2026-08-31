@@ -1,0 +1,483 @@
+<div>
+    <div x-show="isModalOpen" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0"
+        x-transition:enter-end="opacity-100" x-transition:leave="transition ease-in duration-150"
+        x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
+        class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs">
+
+        <!-- Modal Dialog -->
+        <div wire:ignore:self x-show="isModalOpen" x-transition:enter="transition ease-out duration-200"
+            x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
+            x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 scale-100"
+            x-transition:leave-end="opacity-0 scale-95" @jukir-edited.window="closeModal"
+            role="dialog" id="editJukir" aria-modal="true" @keydown.escape.window="closeModal" @click.away="closeModal"
+            class="w-full max-w-3xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xl overflow-hidden flex flex-col max-h-[92vh]">
+
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 shrink-0">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Z" />
+                        </svg>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-bold text-slate-900 dark:text-white leading-tight">
+                            Edit Data Juru Parkir
+                        </h3>
+                        <p class="text-[11px] text-slate-400">Perbarui profil {{ $nama_jukir }} ({{ $kode_jukir }})</p>
+                    </div>
+                </div>
+                <button type="button" @click="closeModal"
+                    class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 dark:hover:text-slate-200 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Modal Body (Scrollable) -->
+            <form wire:submit.prevent="editJukir" class="flex flex-col flex-1 overflow-hidden">
+                <input type="hidden" name="" wire:model="jukirId">
+                <div class="p-5 sm:p-6 overflow-y-auto space-y-6 text-xs">
+
+                    <!-- Section: Penempatan, Status Transaksi & QRIS -->
+                    <div>
+                        <h4 class="text-[11px] font-bold tracking-wider uppercase text-blue-600 dark:text-blue-400 mb-3 flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-blue-400"></span>
+                            Penempatan & Metode Pembayaran
+                        </h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <div class="sm:col-span-2">
+                                <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                                    Lokasi Parkir <span class="text-rose-500">*</span>
+                                </label>
+                                <select name="lokasi_id" wire:model="lokasi_id" class="form-select text-xs">
+                                    <option value="">-- Pilih Lokasi Parkir --</option>
+                                    @foreach ($lokasis as $lokasi)
+                                        <option value="{{ $lokasi->id }}">
+                                            {{ $lokasi->titik_parkir }} - {{ $lokasi->lokasi_parkir }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                                @error('lokasi_id')
+                                    <span class="text-[11px] text-rose-500 mt-1 block"> {{ $message }} </span>
+                                @enderror
+                            </div>
+
+                            <div>
+                                <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                                    Metode Pembayaran <span class="text-rose-500">*</span>
+                                </label>
+                                <select wire:model="status" name="status" @if ($status == 'Non-Tunai') disabled @endif
+                                    class="form-select text-xs @if ($status == 'Non-Tunai') bg-slate-100 dark:bg-slate-800 text-slate-500 @endif">
+                                    <option value="">-- Pilih Status --</option>
+                                    <option value="Tunai">Tunai</option>
+                                    <option value="Non-Tunai">Non-Tunai (QRIS)</option>
+                                </select>
+                                @error('status')
+                                    <span class="text-[11px] text-rose-500 mt-1 block"> {{ $message }} </span>
+                                @enderror
+                            </div>
+
+                            <div>
+                                <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                                    Status Keaktifan Jukir
+                                </label>
+                                <select name="ket_jukir" wire:model="ket_jukir" class="form-select text-xs">
+                                    <option value="Active">Aktif</option>
+                                    <option value="Non Active">Non-Aktif</option>
+                                </select>
+                                @error('ket_jukir')
+                                    <span class="text-[11px] text-rose-500 mt-1 block"> {{ $message }} </span>
+                                @enderror
+                            </div>
+
+                            @if ($ket_jukir == 'Non Active')
+                                <div class="sm:col-span-2">
+                                    <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                                        Tanggal Mulai Non-Aktif
+                                    </label>
+                                    <input wire:model="tgl_nonactive" type="date" class="form-input text-xs" />
+                                    @error('tgl_nonactive')
+                                        <span class="text-[11px] text-rose-500 mt-1 block"> {{ $message }} </span>
+                                    @enderror
+                                </div>
+                            @endif
+
+                            @if ($status == 'Non-Tunai')
+                                <div class="sm:col-span-2 p-3 bg-blue-50/50 dark:bg-blue-950/30 rounded-xl border border-blue-100 dark:border-blue-900/40 space-y-3">
+                                    <div class="flex items-center gap-2">
+                                        <input type="checkbox" wire:model="migrasi_qr" id="migrasi_qr_edit"
+                                            class="rounded text-blue-600 focus:ring-blue-500" />
+                                        <label for="migrasi_qr_edit" class="font-semibold text-rose-600 dark:text-rose-400 cursor-pointer">
+                                            Migrasi QRIS (Dari Vendor Qren ke BNTBS)
+                                        </label>
+                                    </div>
+
+                                    @if (!$migrasi_qr)
+                                        <div>
+                                            <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                                                Merchant QRIS Tertaut
+                                            </label>
+                                            <select name="merchant_id" wire:model="merchant_id" class="form-select text-xs">
+                                                <option value="">-- Pilih Merchant --</option>
+                                                @foreach ($merchants as $merchant)
+                                                    <option value="{{ $merchant->id }}">
+                                                        {{ $merchant->merchant_name }}
+                                                    </option>
+                                                @endforeach
+                                            </select>
+                                            @error('merchant_id')
+                                                <span class="text-[11px] text-rose-500 mt-1 block"> {{ $message }} </span>
+                                            @enderror
+                                        </div>
+                                    @else
+                                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                            <div>
+                                                <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                                                    Merchant Lama
+                                                </label>
+                                                <select name="merchant_lama" wire:model="merchant_lama" class="form-select text-xs">
+                                                    <option value="">-- Pilih Merchant Lama --</option>
+                                                    @foreach ($merchants as $merchant)
+                                                        <option value="{{ $merchant->id }}">
+                                                            {{ $merchant->merchant_name }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
+                                                @error('merchant_lama')
+                                                    <span class="text-[11px] text-rose-500 mt-1 block"> {{ $message }} </span>
+                                                @enderror
+                                            </div>
+
+                                            <div>
+                                                <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                                                    Merchant Baru
+                                                </label>
+                                                <select name="merchant_baru" wire:model="merchant_baru" class="form-select text-xs">
+                                                    <option value="">-- Pilih Merchant Baru --</option>
+                                                    @foreach ($merchants as $merchant)
+                                                        <option value="{{ $merchant->id }}">
+                                                            {{ $merchant->merchant_name }}
+                                                        </option>
+                                                    @endforeach
+                                                </select>
+                                                @error('merchant_baru')
+                                                    <span class="text-[11px] text-rose-500 mt-1 block"> {{ $message }} </span>
+                                                @enderror
+                                            </div>
+
+                                            <div class="sm:col-span-2">
+                                                <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                                                    Tanggal & Waktu Migrasi
+                                                </label>
+                                                <input wire:model="tgl_migrasi_qr" type="datetime-local" class="form-input text-xs" />
+                                                @error('tgl_migrasi_qr')
+                                                    <span class="text-[11px] text-rose-500 mt-1 block"> {{ $message }} </span>
+                                                @enderror
+                                            </div>
+                                        </div>
+                                    @endif
+
+                                    <div>
+                                        <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                                            Tanggal Terbit QRIS
+                                        </label>
+                                        <input wire:model="tgl_terbit_qr" type="date" class="form-input text-xs" />
+                                        @error('tgl_terbit_qr')
+                                            <span class="text-[11px] text-rose-500 mt-1 block"> {{ $message }} </span>
+                                        @enderror
+                                    </div>
+                                </div>
+                            @endif
+                        </div>
+                    </div>
+
+                    <!-- Section: Identitas Jukir -->
+                    <div>
+                        <h4 class="text-[11px] font-bold tracking-wider uppercase text-blue-600 dark:text-blue-400 mb-3 flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-blue-400"></span>
+                            Identitas Personal Jukir
+                        </h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <div>
+                                <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                                    Kode Jukir <span class="text-rose-500">*</span>
+                                </label>
+                                <input wire:model="kode_jukir" type="text" placeholder="Kode Jukir"
+                                    class="form-input text-xs font-mono-num" />
+                                @error('kode_jukir')
+                                    <span class="text-[11px] text-rose-500 mt-1 block"> {{ $message }} </span>
+                                @enderror
+                            </div>
+
+                            <div>
+                                <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                                    NIK Jukir <span class="text-rose-500">*</span>
+                                </label>
+                                <input wire:model="nik_jukir" type="text" placeholder="16 digit NIK"
+                                    class="form-input text-xs font-mono-num" />
+                                @error('nik_jukir')
+                                    <span class="text-[11px] text-rose-500 mt-1 block"> {{ $message }} </span>
+                                @enderror
+                            </div>
+
+                            <div>
+                                <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                                    Nama Lengkap <span class="text-rose-500">*</span>
+                                </label>
+                                <input wire:model="nama_jukir" type="text" placeholder="Nama Lengkap" class="form-input text-xs" />
+                                @error('nama_jukir')
+                                    <span class="text-[11px] text-rose-500 mt-1 block"> {{ $message }} </span>
+                                @enderror
+                            </div>
+
+                            <div>
+                                <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                                    Jenis Kelamin <span class="text-rose-500">*</span>
+                                </label>
+                                <div class="flex items-center gap-4 mt-2">
+                                    <label class="inline-flex items-center text-slate-700 dark:text-slate-300">
+                                        <input wire:model="jenis_kelamin" type="radio" value="Laki-Laki" class="text-blue-600 focus:ring-blue-500" />
+                                        <span class="ml-2">Laki-Laki</span>
+                                    </label>
+                                    <label class="inline-flex items-center text-slate-700 dark:text-slate-300">
+                                        <input wire:model="jenis_kelamin" type="radio" value="Perempuan" class="text-blue-600 focus:ring-blue-500" />
+                                        <span class="ml-2">Perempuan</span>
+                                    </label>
+                                </div>
+                                @error('jenis_kelamin')
+                                    <span class="text-[11px] text-rose-500 mt-1 block"> {{ $message }} </span>
+                                @enderror
+                            </div>
+
+                            <div>
+                                <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                                    Tempat Lahir
+                                </label>
+                                <input wire:model="tempat_lahir" type="text" placeholder="Kota lahir" class="form-input text-xs" />
+                                @error('tempat_lahir')
+                                    <span class="text-[11px] text-rose-500 mt-1 block"> {{ $message }} </span>
+                                @enderror
+                            </div>
+
+                            <div>
+                                <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                                    Tanggal Lahir
+                                </label>
+                                <input wire:model="tgl_lahir" type="date" class="form-input text-xs" />
+                                @error('tgl_lahir')
+                                    <span class="text-[11px] text-rose-500 mt-1 block"> {{ $message }} </span>
+                                @enderror
+                            </div>
+
+                            <div>
+                                <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                                    Agama
+                                </label>
+                                <select name="agama" wire:model="agama" class="form-select text-xs">
+                                    <option value="">-- Pilih Agama --</option>
+                                    <option value="Islam">Islam</option>
+                                    <option value="Kristen">Kristen</option>
+                                    <option value="Katolik">Katolik</option>
+                                    <option value="Hindu">Hindu</option>
+                                    <option value="Budha">Budha</option>
+                                    <option value="Konghucu">Konghucu</option>
+                                </select>
+                                @error('agama')
+                                    <span class="text-[11px] text-rose-500 mt-1 block"> {{ $message }} </span>
+                                @enderror
+                            </div>
+
+                            <div>
+                                <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                                    Nomor Telepon / WA <span class="text-rose-500">*</span>
+                                </label>
+                                <input wire:model="telepon" type="text" placeholder="08xxxxxxxxxx"
+                                    class="form-input text-xs font-mono-num" />
+                                @error('telepon')
+                                    <span class="text-[11px] text-rose-500 mt-1 block"> {{ $message }} </span>
+                                @enderror
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <!-- Section: Alamat Domisili -->
+                    <div>
+                        <h4 class="text-[11px] font-bold tracking-wider uppercase text-blue-600 dark:text-blue-400 mb-3 flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-blue-400"></span>
+                            Alamat Domisili Jukir
+                        </h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <div class="sm:col-span-2">
+                                <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                                    Alamat Lengkap / Jalan
+                                </label>
+                                <input wire:model="alamat" type="text" placeholder="Nama jalan, RT/RW..." class="form-input text-xs" />
+                                @error('alamat')
+                                    <span class="text-[11px] text-rose-500 mt-1 block"> {{ $message }} </span>
+                                @enderror
+                            </div>
+
+                            <div>
+                                <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                                    Kelurahan
+                                </label>
+                                <input wire:model="kel_alamat" type="text" placeholder="Kelurahan" class="form-input text-xs" />
+                                @error('kel_alamat')
+                                    <span class="text-[11px] text-rose-500 mt-1 block"> {{ $message }} </span>
+                                @enderror
+                            </div>
+
+                            <div>
+                                <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                                    Kecamatan
+                                </label>
+                                <input wire:model="kec_alamat" type="text" placeholder="Kecamatan" class="form-input text-xs" />
+                                @error('kec_alamat')
+                                    <span class="text-[11px] text-rose-500 mt-1 block"> {{ $message }} </span>
+                                @enderror
+                            </div>
+
+                            <div class="sm:col-span-2">
+                                <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                                    Kabupaten / Kota
+                                </label>
+                                <input wire:model="kab_kota_alamat" type="text" placeholder="Kota Mataram" class="form-input text-xs" />
+                                @error('kab_kota_alamat')
+                                    <span class="text-[11px] text-rose-500 mt-1 block"> {{ $message }} </span>
+                                @enderror
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Section: Perjanjian Kerja & Waktu Operasional -->
+                    <div>
+                        <h4 class="text-[11px] font-bold tracking-wider uppercase text-blue-600 dark:text-blue-400 mb-3 flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-blue-400"></span>
+                            Perjanjian Kerja & Waktu Operasional
+                        </h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                            <div>
+                                <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                                    Nomor Perjanjian <span class="text-rose-500">*</span>
+                                </label>
+                                <input wire:model="no_perjanjian" type="text" placeholder="Nomor SK/Perjanjian" class="form-input text-xs" />
+                                @error('no_perjanjian')
+                                    <span class="text-[11px] text-rose-500 mt-1 block"> {{ $message }} </span>
+                                @enderror
+                            </div>
+
+                            <div>
+                                <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                                    Tanggal Perjanjian <span class="text-rose-500">*</span>
+                                </label>
+                                <input wire:model="tgl_perjanjian" type="date" class="form-input text-xs" />
+                                @error('tgl_perjanjian')
+                                    <span class="text-[11px] text-rose-500 mt-1 block"> {{ $message }} </span>
+                                @enderror
+                            </div>
+
+                            <div>
+                                <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                                    Waktu Kerja <span class="text-rose-500">*</span>
+                                </label>
+                                <select name="waktu_kerja" wire:model="waktu_kerja" class="form-select text-xs">
+                                    <option value="">-- Pilih Waktu Kerja --</option>
+                                    <option value="Pagi-Siang">Pagi - Siang</option>
+                                    <option value="Pagi-Sore">Pagi - Sore</option>
+                                    <option value="Pagi-Malam">Pagi - Malam</option>
+                                    <option value="Siang-Sore">Siang - Sore</option>
+                                    <option value="Siang-Malam">Siang - Malam</option>
+                                    <option value="Sore-Malam">Sore - Malam</option>
+                                </select>
+                                @error('waktu_kerja')
+                                    <span class="text-[11px] text-rose-500 mt-1 block"> {{ $message }} </span>
+                                @enderror
+                            </div>
+                        </div>
+
+                        <div class="mt-3 p-3 rounded-xl bg-blue-50/40 dark:bg-blue-950/20 border border-blue-100/60 dark:border-blue-900/40 text-[11px] text-blue-700 dark:text-blue-300 flex items-center gap-2">
+                            <svg class="w-4 h-4 shrink-0 text-blue-500" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z" />
+                            </svg>
+                            <span>Untuk memperbarui <b>Potensi Pendapatan, Jadwal Hari Kerja, dan Hari Libur</b>, gunakan menu <b>Edit Potensi</b> pada halaman detail jukir.</span>
+                        </div>
+                    </div>
+
+                    <!-- Section: Berkas & Foto -->
+                    <div>
+                        <h4 class="text-[11px] font-bold tracking-wider uppercase text-blue-600 dark:text-blue-400 mb-3 flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-blue-400"></span>
+                            Foto Profil & Berkas Pendukung
+                        </h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                            <div>
+                                <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1">
+                                    Foto Jukir <span class="text-[11px] font-normal text-slate-400">(Maks. 2MB)</span>
+                                </label>
+                                <input wire:model="foto" type="file"
+                                    class="form-input text-xs file:mr-4 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 dark:file:bg-blue-950/60 dark:file:text-blue-300 cursor-pointer" />
+                                <div wire:loading wire:target="foto" class="text-[11px] text-blue-600 dark:text-blue-400 mt-1">Mengunggah foto...</div>
+                                @if (isset($foto) && is_string($foto))
+                                    <div class="mt-2 flex items-center gap-3 p-2 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-100 dark:border-slate-800">
+                                        <img src="/storage/{{ $foto }}" class="w-14 h-14 rounded-lg object-cover border border-slate-200 dark:border-slate-700" alt="Foto Saat Ini">
+                                        <span class="text-[11px] text-slate-500 dark:text-slate-400">Foto profil saat ini</span>
+                                    </div>
+                                @elseif(isset($foto) && !is_string($foto) && $foto->extension() != 'pdf')
+                                    <div class="mt-2 flex items-center gap-3 p-2 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-100 dark:border-slate-800">
+                                        <img src="{{ $foto->temporaryUrl() }}" class="w-14 h-14 rounded-lg object-cover border border-slate-200 dark:border-slate-700" alt="Foto Baru">
+                                        <span class="text-[11px] text-slate-500 dark:text-slate-400">Foto baru terpilih</span>
+                                    </div>
+                                @endif
+                                @error('foto')
+                                    <span class="text-[11px] text-rose-500 mt-1 block"> {{ $message }} </span>
+                                @enderror
+                            </div>
+
+                            <div>
+                                <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1">
+                                    Dokumen Pendukung <span class="text-[11px] font-normal text-slate-400">(PDF / Gambar, Maks. 5MB)</span>
+                                </label>
+                                <input wire:model="document" type="file"
+                                    class="form-input text-xs file:mr-4 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 dark:file:bg-blue-950/60 dark:file:text-blue-300 cursor-pointer" />
+                                <div wire:loading wire:target="document" class="text-[11px] text-blue-600 dark:text-blue-400 mt-1">Mengunggah berkas...</div>
+                                @if (isset($document) && is_string($document))
+                                    <div class="mt-2 p-2 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-100 dark:border-slate-800">
+                                        <a href="/storage/{{ $document }}" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">
+                                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+                                            </svg>
+                                            <span>Lihat Berkas Dokumen Saat Ini</span>
+                                        </a>
+                                    </div>
+                                @endif
+                                @error('document')
+                                    <span class="text-[11px] text-rose-500 mt-1 block"> {{ $message }} </span>
+                                @enderror
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Modal Footer -->
+                <div class="flex items-center justify-end gap-2.5 px-5 sm:px-6 py-3.5 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 shrink-0">
+                    <button @click="closeModal" type="button"
+                        class="px-4 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors cursor-pointer">
+                        Batal
+                    </button>
+                    <button type="submit"
+                        class="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 rounded-xl shadow-xs shadow-blue-500/20 transition-all cursor-pointer">
+                        <svg wire:loading wire:target="editJukir" class="w-3.5 h-3.5 text-white animate-spin" fill="none" viewBox="0 0 24 24">
+                            <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                            <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        </svg>
+                        <span>Perbarui Data Jukir</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

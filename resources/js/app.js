@@ -1,0 +1,146 @@
+// SIJUKIR Modern Frontend Application Logic
+
+// Safe Focus Trap Implementation
+function safeFocusTrap(element) {
+    if (!element) return () => {};
+
+    const getFocusable = (el) => [
+        ...el.querySelectorAll('a, button, details, input, select, textarea, [tabindex]:not([tabindex="-1"])')
+    ].filter(e => !e.hasAttribute('disabled') && e.offsetParent !== null);
+
+    const focusables = getFocusable(element);
+    if (focusables.length > 0) {
+        setTimeout(() => focusables[0].focus(), 60);
+    }
+
+    function handleKey(e) {
+        if (e.key !== 'Tab' && e.keyCode !== 9) return;
+        const currentFocusables = getFocusable(element);
+        if (currentFocusables.length === 0) return;
+
+        const first = currentFocusables[0];
+        const last = currentFocusables[currentFocusables.length - 1];
+
+        if (e.shiftKey && document.activeElement === first) {
+            last.focus();
+            e.preventDefault();
+        } else if (!e.shiftKey && document.activeElement === last) {
+            first.focus();
+            e.preventDefault();
+        }
+    }
+
+    element.addEventListener('keydown', handleKey);
+    return () => element.removeEventListener('keydown', handleKey);
+}
+
+// Global Alpine Data Provider for Sijukir Layout
+window.data = function () {
+    const getInitialTheme = () => {
+        const saved = window.localStorage.getItem('dark');
+        if (saved !== null) {
+            try {
+                return JSON.parse(saved);
+            } catch (e) {
+                return false;
+            }
+        }
+        return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    };
+
+    const initialDark = getInitialTheme();
+    // Apply dark class immediately to documentElement
+    if (initialDark) {
+        document.documentElement.classList.add('dark', 'theme-dark');
+    } else {
+        document.documentElement.classList.remove('dark', 'theme-dark');
+    }
+
+    return {
+        dark: initialDark,
+        toggleTheme() {
+            this.dark = !this.dark;
+            window.localStorage.setItem('dark', JSON.stringify(this.dark));
+            if (this.dark) {
+                document.documentElement.classList.add('dark', 'theme-dark');
+            } else {
+                document.documentElement.classList.remove('dark', 'theme-dark');
+            }
+            window.dispatchEvent(new CustomEvent('theme-changed', { detail: { dark: this.dark } }));
+        },
+
+        // Sidebar state
+        isSideMenuOpen: false,
+        toggleSideMenu() {
+            this.isSideMenuOpen = !this.isSideMenuOpen;
+        },
+        closeSideMenu() {
+            this.isSideMenuOpen = false;
+        },
+
+        // Desktop Sidebar collapse/expand state
+        isDesktopSidebarOpen: (function() {
+            const saved = window.localStorage.getItem('desktopSidebar');
+            return saved !== null ? JSON.parse(saved) : true;
+        })(),
+        toggleDesktopSidebar() {
+            this.isDesktopSidebarOpen = !this.isDesktopSidebarOpen;
+            window.localStorage.setItem('desktopSidebar', JSON.stringify(this.isDesktopSidebarOpen));
+        },
+
+        // Profile menu state
+        isProfileMenuOpen: false,
+        toggleProfileMenu() {
+            this.isProfileMenuOpen = !this.isProfileMenuOpen;
+        },
+        closeProfileMenu() {
+            this.isProfileMenuOpen = false;
+        },
+
+        // Notifications menu state
+        isNotificationsMenuOpen: false,
+        toggleNotificationsMenu() {
+            this.isNotificationsMenuOpen = !this.isNotificationsMenuOpen;
+        },
+        closeNotificationsMenu() {
+            this.isNotificationsMenuOpen = false;
+        },
+
+        // Submenu state
+        isPagesMenuOpen: false,
+        togglePagesMenu() {
+            this.isPagesMenuOpen = !this.isPagesMenuOpen;
+        },
+
+        // Modal state & safe trap
+        isModalOpen: false,
+        trapCleanup: null,
+        openModal() {
+            this.isModalOpen = true;
+            this.$nextTick(() => {
+                const modalEl = document.querySelector('#modal') || document.querySelector('[role="dialog"]');
+                if (modalEl) {
+                    this.trapCleanup = safeFocusTrap(modalEl);
+                }
+            });
+        },
+        closeModal() {
+            this.isModalOpen = false;
+            if (typeof this.trapCleanup === 'function') {
+                this.trapCleanup();
+                this.trapCleanup = null;
+            }
+        }
+    };
+};
+
+// Make sure theme class stays in sync on initial page load
+document.addEventListener('DOMContentLoaded', () => {
+    const savedDark = window.localStorage.getItem('dark');
+    const isDark = savedDark !== null ? JSON.parse(savedDark) : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    if (isDark) {
+        document.documentElement.classList.add('dark', 'theme-dark');
+    } else {
+        document.documentElement.classList.remove('dark', 'theme-dark');
+    }
+});

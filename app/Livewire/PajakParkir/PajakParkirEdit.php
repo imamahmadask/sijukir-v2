@@ -1,0 +1,172 @@
+<?php
+
+namespace App\Livewire\PajakParkir;
+
+use App\Models\PajakParkir;
+use Livewire\Attributes\Title;
+use Livewire\Component;
+use Livewire\WithFileUploads;
+
+#[Title('Edit Objek Pajak Parkir')]
+class PajakParkirEdit extends Component
+{
+    use WithFileUploads;
+
+    public $pajakParkirId;
+
+    public $npwpd;
+
+    public $nama_objek;
+
+    public $kecamatan;
+
+    public $alamat_objek;
+
+    public $nama_pengelola;
+
+    public $status_pengelolaan;
+
+    public $coordinate;
+
+    public $keterangan;
+
+    public $link_google_maps;
+
+    public $jenis_tarif;
+
+    public $foto_lokasi;
+
+    public $file_rekomendasi;
+
+    public $tarif_roda2;
+
+    public $tarif_roda4;
+
+    public $srp_roda2;
+
+    public $srp_roda4;
+
+    public $is_rekomendasi;
+
+    public $no_rekomendasi;
+
+    public $tgl_rekomendasi;
+
+    public $file_document;
+
+    public $existing_file_document;
+
+    public $existing_file_rekomendasi;
+
+    public $existing_foto_lokasi;
+
+    protected $rules = [
+        'nama_objek' => 'required',
+        'kecamatan' => 'required',
+        'alamat_objek' => 'required',
+        'coordinate' => 'required|regex:/^\s*-?\d{1,3}(?:\.\d+)?\s*,\s*-?\d{1,3}(?:\.\d+)?\s*$/',
+        'jenis_tarif' => 'required|in:Flat,Progresif',
+        'file_document' => 'nullable|mimes:pdf,jpg,jpeg,png|max:5120',
+        'file_rekomendasi' => 'nullable|mimes:pdf,jpg,jpeg,png|max:5120',
+        'foto_lokasi' => 'nullable|image|max:10240',
+        'is_rekomendasi' => 'nullable|in:0,1',
+        'status_pengelolaan' => 'required',
+    ];
+
+    public function mount($id)
+    {
+        $pajakParkir = PajakParkir::findOrFail($id);
+        $this->pajakParkirId = $pajakParkir->id;
+        $this->npwpd = $pajakParkir->npwpd;
+        $this->nama_objek = $pajakParkir->nama_objek;
+        $this->alamat_objek = $pajakParkir->alamat_objek;
+        $this->kecamatan = $pajakParkir->kecamatan;
+        $this->nama_pengelola = $pajakParkir->nama_pengelola;
+        $this->status_pengelolaan = $pajakParkir->status_pengelolaan;
+        $this->coordinate = $pajakParkir->latitude.', '.$pajakParkir->longitude;
+        $this->link_google_maps = $pajakParkir->link_google_maps;
+        $this->keterangan = $pajakParkir->keterangan;
+        $this->tarif_roda2 = $pajakParkir->tarif['roda2'] ?? null;
+        $this->tarif_roda4 = $pajakParkir->tarif['roda4'] ?? null;
+        $this->jenis_tarif = $pajakParkir->jenis_tarif;
+        $this->srp_roda2 = $pajakParkir->srp['roda2'] ?? null;
+        $this->srp_roda4 = $pajakParkir->srp['roda4'] ?? null;
+        $this->is_rekomendasi = $pajakParkir->is_rekomendasi;
+        $this->no_rekomendasi = $pajakParkir->no_rekomendasi;
+        $this->tgl_rekomendasi = $pajakParkir->tgl_rekomendasi;
+        $this->existing_file_document = $pajakParkir->file_document;
+        $this->existing_file_rekomendasi = $pajakParkir->file_rekomendasi;
+        $this->existing_foto_lokasi = $pajakParkir->foto_lokasi;
+    }
+
+    public function update()
+    {
+        $this->validate();
+
+        $pecah = explode(',', str_replace(' ', '', $this->coordinate));
+        $latitude = $pecah[0];
+        $longitude = $pecah[1];
+
+        $filePath = $this->existing_file_document;
+        if ($this->file_document) {
+            $filePath = $this->file_document->store('pajak-parkir', 'public');
+        }
+
+        $fileRekomendasiPath = $this->existing_file_rekomendasi;
+        if ($this->file_rekomendasi) {
+            $fileRekomendasiPath = $this->file_rekomendasi->store('pajak-parkir', 'public');
+        }
+
+        $fotoLokasiPath = $this->existing_foto_lokasi;
+        if ($this->foto_lokasi) {
+            $fotoLokasiPath = $this->foto_lokasi->store('pajak-parkir/foto', 'public');
+        }
+
+        $pajakParkir = PajakParkir::findOrFail($this->pajakParkirId);
+        $pajakParkir->update([
+            'npwpd' => $this->npwpd,
+            'nama_objek' => $this->nama_objek,
+            'alamat_objek' => $this->alamat_objek,
+            'kecamatan' => $this->kecamatan,
+            'nama_pengelola' => $this->nama_pengelola,
+            'status_pengelolaan' => $this->status_pengelolaan,
+            'latitude' => $latitude,
+            'longitude' => $longitude,
+            'link_google_maps' => $this->link_google_maps,
+            'tarif' => [
+                'roda2' => $this->tarif_roda2,
+                'roda4' => $this->tarif_roda4,
+            ],
+            'jenis_tarif' => $this->jenis_tarif,
+            'foto_lokasi' => $fotoLokasiPath,
+            'srp' => [
+                'roda2' => $this->srp_roda2,
+                'roda4' => $this->srp_roda4,
+            ],
+            'is_rekomendasi' => $this->is_rekomendasi,
+            'no_rekomendasi' => $this->no_rekomendasi,
+            'tgl_rekomendasi' => $this->tgl_rekomendasi,
+            'file_document' => $filePath,
+            'file_rekomendasi' => $fileRekomendasiPath,
+            'keterangan' => $this->keterangan,
+        ]);
+
+        session()->flash('message', 'Pajak Parkir Updated Successfully.');
+
+        return redirect()->route('pajak-parkir.index');
+    }
+
+    public function render()
+    {
+        return view('livewire.pajak-parkir.pajak-parkir-edit');
+    }
+
+    public function updatedStatusPengelolaan($value)
+    {
+        if ($value == 'Pemilik Usaha') {
+            $this->is_rekomendasi = 0;
+        } elseif ($value == 'Pihak Ketiga' || $value == 'Perorangan') {
+            $this->is_rekomendasi = 1;
+        }
+    }
+}

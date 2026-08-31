@@ -1,0 +1,32 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class HistoriMerchant extends Model
+{
+    use HasFactory;
+
+    protected $table = 'merchant_histori';
+
+    protected $fillable = [
+        'jukir_id', 'old_merchant_id', 'new_merchant_id', 'tanggal_perubahan',
+    ];
+
+    public function jukir()
+    {
+        return $this->belongsTo(Jukir::class);
+    }
+
+    public function oldMerchant()
+    {
+        return $this->belongsTo(Merchant::class, 'old_merchant_id');
+    }
+
+    public function newMerchant()
+    {
+        return $this->belongsTo(Merchant::class, 'new_merchant_id');
+    }
+}
