@@ -104,15 +104,6 @@
                         class="px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $selectedPeriod === 's2' ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white' }}">
                         S2
                     </button>
-                    <!-- Tombol Cepat Jan vs Des -->
-                    <button type="button" wire:click="compareJanDes"
-                        class="px-3 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer flex items-center gap-1.5 {{ $selectedPeriod === 'jan_des' ? 'bg-indigo-600 text-white shadow-xs' : 'text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-950/60' }}"
-                        title="Bandingkan langsung awal tahun (Januari) vs akhir tahun (Desember)">
-                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21 3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5" />
-                        </svg>
-                        <span>Jan vs Des</span>
-                    </button>
                     <!-- Tombol Hanya Skor Akhir (Tanpa Kolom Bulan) -->
                     <button type="button" wire:click="clearMonths"
                         class="px-3 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer flex items-center gap-1.5 {{ count($selectedMonths) === 0 ? 'bg-rose-600 text-white shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/40 dark:hover:text-rose-300' }}"

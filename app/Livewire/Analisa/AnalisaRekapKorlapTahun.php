@@ -37,14 +37,8 @@ class AnalisaRekapKorlapTahun extends Component
             'q4' => [10, 11, 12],
             's1' => [1, 2, 3, 4, 5, 6],
             's2' => [7, 8, 9, 10, 11, 12],
-            'jan_des' => [1, 12],
             default => [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
         };
-    }
-
-    public function compareJanDes(): void
-    {
-        $this->setPeriod('jan_des');
     }
 
     public function selectSingleMonth(int $month): void
