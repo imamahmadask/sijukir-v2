@@ -3,6 +3,7 @@
 namespace App\Livewire\Jukir\Pembantu;
 
 use App\Models\Jukir_Pembantu;
+use Livewire\Attributes\On;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 
@@ -52,10 +53,6 @@ class EditJukirPembantu extends Component
         ]);
     }
 
-    protected $listeners = [
-        'getJukpem' => 'showJukpem',
-    ];
-
     public function updated($field)
     {
         $this->validateOnly($field);
@@ -76,6 +73,7 @@ class EditJukirPembantu extends Component
         'status' => 'required',
     ];
 
+    #[On('getJukpem')]
     public function showJukpem($jukpem)
     {
         $this->jukpemId = $jukpem['id'];

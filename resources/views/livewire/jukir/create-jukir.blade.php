@@ -52,7 +52,7 @@
                                 </label>
                                 <select name="lokasi_id" wire:model="lokasi_id" class="form-select text-xs">
                                     <option value="">-- Pilih Lokasi Parkir --</option>
-                                    @foreach ($lokasis as $lokasi)
+                                    @foreach ($this->lokasis as $lokasi)
                                         <option value="{{ $lokasi->id }}">
                                             {{ $lokasi->titik_parkir }} - {{ $lokasi->lokasi_parkir }}
                                         </option>
@@ -252,7 +252,7 @@
                                 <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
                                     Hari Kerja (Seminggu)
                                 </label>
-                                <input wire:model="jml_hari_kerja" type="number" placeholder="Contoh: 6"
+                                <input wire:model.live="jml_hari_kerja" type="number" min="1" max="7" placeholder="Contoh: 6"
                                     class="form-input text-xs font-mono-num" />
                                 @error('jml_hari_kerja')
                                     <span class="text-[11px] text-rose-500 mt-1 block"> {{ $message }} </span>
@@ -288,19 +288,27 @@
                                 @enderror
                             </div>
 
-                            @if ($jml_hari_kerja < 7 && $jml_hari_kerja > 0)
-                                <div class="sm:col-span-2">
-                                    <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
-                                        Hari Libur (Pilih yang berlaku)
-                                    </label>
-                                    <select name="hari_libur" wire:model="hari_libur" multiple="multiple"
-                                        class="form-select text-xs h-24">
+                            @if ((int) $jml_hari_kerja > 0 && (int) $jml_hari_kerja < 7)
+                                <div class="sm:col-span-2 p-3 bg-amber-50/60 dark:bg-amber-950/20 rounded-xl border border-amber-200/70 dark:border-amber-900/40 space-y-2">
+                                    <div class="flex items-center justify-between">
+                                        <label class="block font-semibold text-slate-700 dark:text-slate-200 text-xs">
+                                            Pilih Hari Libur Mingguan <span class="text-rose-500">*</span>
+                                        </label>
+                                        <span class="text-[11px] font-medium text-amber-700 dark:text-amber-400">
+                                            Wajib dipilih karena hari kerja < 7 hari
+                                        </span>
+                                    </div>
+                                    <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-2 pt-1">
                                         @foreach ($dayList as $data)
-                                            <option value="{{ $data }}">{{ $data }}</option>
+                                            <label class="relative flex items-center justify-center gap-2 p-2 rounded-lg border text-xs cursor-pointer transition-all {{ in_array($data, (array) $hari_libur) ? 'bg-blue-50 dark:bg-blue-950/50 border-blue-500 text-blue-700 dark:text-blue-300 font-semibold shadow-xs' : 'bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700/50' }}">
+                                                <input type="checkbox" wire:model.live="hari_libur" value="{{ $data }}"
+                                                    class="rounded border-slate-300 text-blue-600 focus:ring-blue-500 text-xs" />
+                                                <span>{{ $data }}</span>
+                                            </label>
                                         @endforeach
-                                    </select>
+                                    </div>
                                     @error('hari_libur')
-                                        <span class="text-[11px] text-rose-500 mt-1 block"> {{ $message }} </span>
+                                        <span class="text-[11px] text-rose-500 mt-1 block font-medium"> {{ $message }} </span>
                                     @enderror
                                 </div>
                             @endif

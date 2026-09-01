@@ -3,6 +3,7 @@
 namespace App\Livewire\Korlap;
 
 use App\Models\Korlap;
+use Livewire\Attributes\On;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
@@ -49,12 +50,8 @@ class KorlapDetail extends Component
         $this->dispatch('getKorlap', $korlap);
     }
 
-    protected $listeners = [
-        'detailKorlap' => 'showKorlap',
-        'korlapEdited' => 'refreshKorlap',
-    ];
-
-    public function refreshKorlap()
+    #[On('korlapEdited')]
+    public function refreshKorlap(): void
     {
         $this->korlapUpdate = false;
         if ($this->korlap) {
@@ -67,10 +64,9 @@ class KorlapDetail extends Component
         return view('livewire.korlap.korlap-detail');
     }
 
+    #[On('detailKorlap')]
     public function detailKorlap(Korlap $korlap)
     {
         $this->korlap = $korlap;
-
-        return view('korlap', ['korlap' => $this->korlap]);
     }
 }

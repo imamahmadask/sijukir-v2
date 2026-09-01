@@ -53,7 +53,7 @@
                                 </label>
                                 <select name="lokasi_id" wire:model="lokasi_id" class="form-select text-xs">
                                     <option value="">-- Pilih Lokasi Parkir --</option>
-                                    @foreach ($lokasis as $lokasi)
+                                    @foreach ($this->lokasis as $lokasi)
                                         <option value="{{ $lokasi->id }}">
                                             {{ $lokasi->titik_parkir }} - {{ $lokasi->lokasi_parkir }}
                                         </option>
@@ -121,7 +121,7 @@
                                             </label>
                                             <select name="merchant_id" wire:model="merchant_id" class="form-select text-xs">
                                                 <option value="">-- Pilih Merchant --</option>
-                                                @foreach ($merchants as $merchant)
+                                                @foreach ($this->merchants as $merchant)
                                                     <option value="{{ $merchant->id }}">
                                                         {{ $merchant->merchant_name }}
                                                     </option>
@@ -139,7 +139,7 @@
                                                 </label>
                                                 <select name="merchant_lama" wire:model="merchant_lama" class="form-select text-xs">
                                                     <option value="">-- Pilih Merchant Lama --</option>
-                                                    @foreach ($merchants as $merchant)
+                                                    @foreach ($this->merchants as $merchant)
                                                         <option value="{{ $merchant->id }}">
                                                             {{ $merchant->merchant_name }}
                                                         </option>
@@ -156,7 +156,7 @@
                                                 </label>
                                                 <select name="merchant_baru" wire:model="merchant_baru" class="form-select text-xs">
                                                     <option value="">-- Pilih Merchant Baru --</option>
-                                                    @foreach ($merchants as $merchant)
+                                                    @foreach ($this->merchants as $merchant)
                                                         <option value="{{ $merchant->id }}">
                                                             {{ $merchant->merchant_name }}
                                                         </option>

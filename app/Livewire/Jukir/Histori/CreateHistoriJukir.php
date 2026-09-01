@@ -66,13 +66,13 @@ class CreateHistoriJukir extends Component
         'jenis_histori' => 'required',
         'histori' => 'required',
         'no_surat' => 'required',
-        'jml_hari_libur' => 'required_if:jenis_histori, Jukir Libur, Kompensasi PKH',
-        'potensi_harian' => 'required_if:jenis_histori, Jukir Libur, Kompensasi PKH',
-        'kompensasi' => 'required_if:jenis_histori, Jukir Libur, Kompensasi PKH',
-        'tahun_libur' => 'required_if:jenis_histori, Jukir Libur, Kompensasi PKH',
-        'bulan_libur' => 'required_if:jenis_histori, Jukir Libur, Kompensasi PKH',
-        'tgl_awal_libur' => 'required_if:jenis_histori, Jukir Libur, Kompensasi PKH',
-        'tgl_akhir_libur' => 'required_if:jenis_histori, Jukir Libur, Kompensasi PKH',
+        'jml_hari_libur' => 'required_if:jenis_histori,Jukir Libur,Kompensasi PKH',
+        'potensi_harian' => 'required_if:jenis_histori,Jukir Libur,Kompensasi PKH',
+        'kompensasi' => 'required_if:jenis_histori,Jukir Libur,Kompensasi PKH',
+        'tahun_libur' => 'required_if:jenis_histori,Jukir Libur,Kompensasi PKH',
+        'bulan_libur' => 'required_if:jenis_histori,Jukir Libur,Kompensasi PKH',
+        'tgl_awal_libur' => 'required_if:jenis_histori,Jukir Libur,Kompensasi PKH',
+        'tgl_akhir_libur' => 'required_if:jenis_histori,Jukir Libur,Kompensasi PKH',
     ];
 
     // pesan error khusus
@@ -84,7 +84,6 @@ class CreateHistoriJukir extends Component
         'bulan_libur.required_if' => 'Bulan Libur harus diisi',
         'potensi_harian.required_if' => 'Potensi Harian harus diisi',
         'kompensasi.required_if' => 'Kompensasi harus diisi',
-
     ];
 
     public function addHistori()
@@ -211,14 +210,14 @@ class CreateHistoriJukir extends Component
             $this->jumlah = '';
         } elseif ($value == 'Jukir Libur' || $value == 'Kompensasi PKH') {
             $jukir = Jukir::find($this->jukir_id);
-
-            $this->potensi_harian = ($jukir->uji_petik != null) ? $jukir->uji_petik : $jukir->potensi_harian;
-
-            $this->kompensasi = $this->potensi_harian * $this->jml_hari_libur;
+            $this->real_potensi_harian = ($jukir->uji_petik != null) ? $jukir->uji_petik : $jukir->potensi_harian;
+            $this->potensi_harian = $this->real_potensi_harian;
+            $this->kompensasi_pkh = 0;
+            $this->recalculateKompensasi();
         } else {
             $this->jml_hari_libur = 0;
-            $this->tahun_libur = 0;
-            $this->bulan_libur = 0;
+            $this->tahun_libur = null;
+            $this->bulan_libur = null;
             $this->tgl_awal_libur = null;
             $this->tgl_akhir_libur = null;
             $this->potensi_harian = 0;
@@ -228,76 +227,65 @@ class CreateHistoriJukir extends Component
 
     public function updatedJmlHariLibur($value)
     {
-        if ($value) {
-            if ($this->jenis_histori == 'Jukir Libur') {
-                $this->kompensasi = $this->potensi_harian * $value;
-            } elseif ($this->jenis_histori == 'Kompensasi PKH') {
-                $this->kompensasi_pkh = $this->real_potensi_harian - $this->potensi_harian;
-                $this->kompensasi = $this->kompensasi_pkh * $value;
-            }
-        }
-
+        $this->recalculateKompensasi();
     }
 
     public function updatedPotensiHarian($value)
     {
-        if ($value) {
-            if ($this->jenis_histori == 'Jukir Libur') {
-                $this->kompensasi = $this->jml_hari_libur * $value;
-            } elseif ($this->jenis_histori == 'Kompensasi PKH') {
-                if ($value != $this->real_potensi_harian) {
-                    $this->kompensasi_pkh = $this->real_potensi_harian - $value;
-                    $this->kompensasi = $this->jml_hari_libur * $this->kompensasi_pkh;
-                } else {
-                    $this->kompensasi = $this->jml_hari_libur * $value;
-                }
-            }
-        }
+        $this->recalculateKompensasi();
     }
 
     public function updatedTglAkhirLibur($value)
     {
-        if ($value) {
-            $tgl_akhir = Carbon::parse($value);
-            $this->jml_hari_libur = $tgl_akhir->diffInDays($this->tgl_awal_libur) + 1;
-            $this->tahun_libur = $tgl_akhir->format('Y');
-
-            if ($this->tahun_libur >= '2025') {
-                $this->bulan_libur = (int) $tgl_akhir->format('m');
-            }
-
-            if ($this->jenis_histori == 'Jukir Libur') {
-                $this->kompensasi = $this->jml_hari_libur * $this->potensi_harian;
-            } elseif ($this->jenis_histori == 'Kompensasi PKH') {
-                if ($this->potensi_harian != $this->real_potensi_harian) {
-                    $this->kompensasi_pkh = $this->real_potensi_harian - $this->potensi_harian;
-                    $this->kompensasi = $this->jml_hari_libur * $this->kompensasi_pkh;
-                } else {
-                    $this->kompensasi = $this->jml_hari_libur * $this->potensi_harian;
-                }
-            }
-        }
+        $this->syncLiburDates();
     }
 
     public function updatedTglAwalLibur($value)
     {
-        if ($value) {
-            $tgl_awal = Carbon::parse($value);
-            $this->jml_hari_libur = $tgl_awal->diffInDays($this->tgl_akhir_libur) + 1;
-            $this->tahun_libur = $tgl_awal->format('Y');
-            if ($this->tahun_libur >= '2025') {
-                $this->bulan_libur = (int) $tgl_awal->format('m');
-            }
+        $this->syncLiburDates();
+    }
 
-            if ($this->jenis_histori == 'Jukir Libur') {
-                $this->kompensasi = $this->jml_hari_libur * $this->potensi_harian;
-            } elseif ($this->jenis_histori == 'Kompensasi PKH') {
-                if ($this->potensi_harian != $this->real_potensi_harian) {
-                    $this->kompensasi_pkh = $this->real_potensi_harian - $this->potensi_harian;
-                    $this->kompensasi = $this->jml_hari_libur * $this->kompensasi_pkh;
-                } else {
-                    $this->kompensasi = $this->jml_hari_libur * $this->potensi_harian;
-                }
+    private function syncLiburDates(): void
+    {
+        if ($this->tgl_awal_libur) {
+            $awal = Carbon::parse($this->tgl_awal_libur);
+            $this->tahun_libur = (int) $awal->format('Y');
+            $this->bulan_libur = (int) $awal->format('m');
+        } elseif ($this->tgl_akhir_libur) {
+            $akhir = Carbon::parse($this->tgl_akhir_libur);
+            $this->tahun_libur = (int) $akhir->format('Y');
+            $this->bulan_libur = (int) $akhir->format('m');
+        }
+
+        if ($this->tgl_awal_libur && $this->tgl_akhir_libur) {
+            $awal = Carbon::parse($this->tgl_awal_libur);
+            $akhir = Carbon::parse($this->tgl_akhir_libur);
+
+            if ($akhir->greaterThanOrEqualTo($awal)) {
+                $this->jml_hari_libur = $awal->diffInDays($akhir) + 1;
+            } else {
+                $this->jml_hari_libur = 1;
+            }
+        }
+
+        $this->recalculateKompensasi();
+    }
+
+    private function recalculateKompensasi(): void
+    {
+        $hari = (int) ($this->jml_hari_libur ?? 0);
+        $potensi = (float) ($this->potensi_harian ?? 0);
+
+        if ($this->jenis_histori === 'Jukir Libur') {
+            $this->kompensasi = $hari * $potensi;
+        } elseif ($this->jenis_histori === 'Kompensasi PKH') {
+            $real = (float) ($this->real_potensi_harian ?? 0);
+            if ($potensi != $real) {
+                $this->kompensasi_pkh = $real - $potensi;
+                $this->kompensasi = $hari * $this->kompensasi_pkh;
+            } else {
+                $this->kompensasi_pkh = 0;
+                $this->kompensasi = $hari * $potensi;
             }
         }
     }

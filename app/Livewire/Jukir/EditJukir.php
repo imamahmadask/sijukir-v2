@@ -10,7 +10,11 @@ use App\Models\SummaryArea;
 use App\Models\SummaryJukir;
 use App\Models\SummaryJukirMonth;
 use Carbon\Carbon;
+use Illuminate\Contracts\View\View;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
+use Livewire\Attributes\Computed;
+use Livewire\Attributes\On;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 
@@ -20,100 +24,108 @@ class EditJukir extends Component
 
     public $areas = null;
 
-    public $kode_jukir;
+    public ?string $kode_jukir = null;
 
-    public $nik_jukir;
+    public ?string $nik_jukir = null;
 
-    public $nama_jukir;
+    public ?string $nama_jukir = null;
 
-    public $tempat_lahir;
+    public ?string $tempat_lahir = null;
 
-    public $tgl_lahir;
+    public ?string $tgl_lahir = null;
 
-    public $alamat;
+    public ?string $alamat = null;
 
-    public $kel_alamat;
+    public ?string $kel_alamat = null;
 
-    public $kec_alamat;
+    public ?string $kec_alamat = null;
 
-    public $kab_kota_alamat;
+    public ?string $kab_kota_alamat = null;
 
-    public $telepon;
+    public ?string $telepon = null;
 
-    public $agama;
+    public ?string $agama = null;
 
-    public $jenis_jukir;
+    public ?string $jenis_jukir = null;
 
     public $foto;
 
-    public $lokasi_id;
+    public ?int $lokasi_id = null;
 
-    public $status;
+    public ?string $status = null;
 
-    public $merchant_id;
+    public ?int $merchant_id = null;
 
-    public $jenis_kelamin;
+    public ?string $jenis_kelamin = null;
 
-    public $no_perjanjian;
+    public ?string $no_perjanjian = null;
 
-    public $tgl_perjanjian;
+    public ?string $tgl_perjanjian = null;
 
-    public $tgl_akhir_perjanjian;
+    public ?string $tgl_akhir_perjanjian = null;
 
-    public $tgl_terbit_qr;
+    public ?string $tgl_terbit_qr = null;
 
-    public $ket_jukir;
+    public ?string $ket_jukir = 'Active';
 
     public $document;
 
-    public $waktu_kerja;
+    public ?string $waktu_kerja = null;
 
     public $jukir;
 
-    public $jukirId;
+    public ?int $jukirId = null;
 
-    public $lokasi_id_lama;
+    public ?int $lokasi_id_lama = null;
 
-    public $area_id;
+    public ?int $area_id = null;
 
-    public $foto_asli;
+    public ?string $foto_asli = null;
 
-    public $tgl_nonactive;
+    public ?string $tgl_nonactive = null;
 
     public $year;
 
     public $bulan;
 
-    public $lokasis = [];
-
-    public $merchants = [];
-
-    public $migrasi_qr;
+    public bool $migrasi_qr = false;
 
     public $merchants_baru;
 
-    public $merchant_baru;
+    public ?int $merchant_baru = null;
 
-    public $tgl_migrasi_qr;
+    public ?string $tgl_migrasi_qr = null;
 
-    public $merchant_lama = null;
+    public ?int $merchant_lama = null;
 
-    public $is_migration;
+    public bool $is_migration = false;
 
-    public $old_merchant_id;
+    public ?int $old_merchant_id = null;
 
-    public $to_active;
+    public bool $to_active = false;
 
-    public $old_ket_jukir;
+    public ?string $old_ket_jukir = null;
 
-    public function render()
+    #[Computed]
+    public function lokasis(): Collection
+    {
+        return Lokasi::select('id', 'titik_parkir', 'lokasi_parkir')
+            ->orderBy('titik_parkir', 'asc')
+            ->get();
+    }
+
+    #[Computed]
+    public function merchants(): Collection
+    {
+        return Merchant::select('id', 'merchant_name')
+            ->orderBy('merchant_name', 'asc')
+            ->get();
+    }
+
+    public function render(): View
     {
         return view('livewire.jukir.edit-jukir');
     }
-
-    protected $listeners = [
-        'getJukir' => 'showJukir',
-    ];
 
     public function updated($field)
     {
@@ -153,6 +165,7 @@ class EditJukir extends Component
         'merchant_id.unique' => 'Merchant sudah dipakai oleh jukir lain',
     ];
 
+    #[On('getJukir')]
     public function showJukir($jukir)
     {
         if ($jukir['merchant_id'] <= 1000) {
@@ -188,14 +201,14 @@ class EditJukir extends Component
         $this->old_ket_jukir = $jukir['ket_jukir'];
         $this->tgl_nonactive = $jukir['tgl_nonactive'];
 
-        $this->is_migration = $jukir['is_migration'];
-        $this->migrasi_qr = $jukir['is_migration'];
+        $this->is_migration = (bool) ($jukir['is_migration'] ?? false);
+        $this->migrasi_qr = (bool) ($jukir['is_migration'] ?? false);
         if ($this->migrasi_qr == true) {
             $histori = HistoriMerchant::where('jukir_id', $this->jukirId)->first();
 
-            $this->merchant_baru = $histori->new_merchant_id;
-            $this->merchant_lama = $histori->old_merchant_id;
-            $this->tgl_migrasi_qr = $histori->tanggal_perubahan;
+            $this->merchant_baru = $histori?->new_merchant_id;
+            $this->merchant_lama = $histori?->old_merchant_id;
+            $this->tgl_migrasi_qr = $histori?->tanggal_perubahan;
             // dd($this->merchant_lama);
         }
         // $this->areas = Area::select('*')->where('Kecamatan', $this->selectedKecamatan)->get();
@@ -337,12 +350,6 @@ class EditJukir extends Component
         }
     }
 
-    public function mount()
-    {
-        $this->lokasis = Lokasi::orderBy('titik_parkir', 'asc')->get();
-        $this->merchants = Merchant::orderBy('merchant_name')->get();
-    }
-
     public function updateHistoriMerchant()
     {
         HistoriMerchant::updateOrCreate(
@@ -430,11 +437,12 @@ class EditJukir extends Component
         $this->areas = null;
         $this->tgl_nonactive = '';
         $this->old_ket_jukir = '';
-        $this->to_active = '';
-        $this->merchant_baru = '';
-        $this->merchant_lama = '';
-        $this->tgl_migrasi_qr = '';
-        $this->is_migration = '';
+        $this->to_active = false;
+        $this->merchant_baru = null;
+        $this->merchant_lama = null;
+        $this->tgl_migrasi_qr = null;
+        $this->migrasi_qr = false;
+        $this->is_migration = false;
     }
 
     public function changeIsJukirLokasiLama($id)

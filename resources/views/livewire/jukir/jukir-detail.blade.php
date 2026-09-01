@@ -649,7 +649,8 @@
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
-                    @foreach ($this->perTahun() as $data)
+                    @php $rekapTahunList = $this->rekapTahunan; @endphp
+                    @foreach ($rekapTahunList as $data)
                         <tr class="hover:bg-slate-50/60 dark:hover:bg-slate-800/40 transition-colors">
                             <td class="px-5 py-3 font-bold text-slate-900 dark:text-white">
                                 {{ $data->tahun }}
@@ -685,13 +686,13 @@
                 <tfoot class="bg-slate-50/75 dark:bg-slate-800/60 border-t border-slate-200 dark:border-slate-800 font-bold text-slate-900 dark:text-white">
                     <tr>
                         <td class="px-5 py-3.5">Total Keseluruhan</td>
-                        <td class="px-5 py-3.5 text-right font-mono">{{ number_format($this->perTahun()->sum('Jml_Trx')) }}</td>
-                        <td class="px-5 py-3.5 text-right">Rp {{ number_format($this->perTahun()->sum('Potensi')) }}</td>
-                        <td class="px-5 py-3.5 text-right text-blue-600 dark:text-blue-400">Rp {{ number_format($this->perTahun()->sum('NonTunai')) }}</td>
+                        <td class="px-5 py-3.5 text-right font-mono">{{ number_format($rekapTahunList->sum('Jml_Trx')) }}</td>
+                        <td class="px-5 py-3.5 text-right">Rp {{ number_format($rekapTahunList->sum('Potensi')) }}</td>
+                        <td class="px-5 py-3.5 text-right text-blue-600 dark:text-blue-400">Rp {{ number_format($rekapTahunList->sum('NonTunai')) }}</td>
                         <td class="px-5 py-3.5 text-right">Rp {{ number_format($jukir->jmlBayarKurangSetorAll()) }}</td>
                         <td class="px-5 py-3.5 text-right">Rp {{ number_format($jukir->totalKompensasi()) }}</td>
                         <td class="px-5 py-3.5 text-right font-bold text-rose-600 dark:text-rose-400">
-                            Rp {{ number_format($this->kurangSetorWithKompensasi()) }}
+                            Rp {{ number_format($this->kurangSetorWithKompensasi) }}
                         </td>
                     </tr>
                 </tfoot>
@@ -749,7 +750,8 @@
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
-                        @foreach ($this->perBulan($perYear) as $data)
+                        @php $rekapBulanList = $this->rekapBulanan; @endphp
+                        @foreach ($rekapBulanList as $data)
                             <tr class="hover:bg-slate-50/60 dark:hover:bg-slate-800/40 transition-colors">
                                 <td class="px-5 py-3 font-semibold text-slate-900 dark:text-white">
                                     {{ date('F', mktime(0, 0, 0, $data->bulan, 1)) }} {{ $data->tahun }}
@@ -782,9 +784,9 @@
                     <tfoot class="bg-slate-50/75 dark:bg-slate-800/60 border-t border-slate-200 dark:border-slate-800 font-bold text-slate-900 dark:text-white">
                         <tr>
                             <td class="px-5 py-3.5">Total Tahun {{ $perYear }}</td>
-                            <td class="px-5 py-3.5 text-right font-mono">{{ number_format($this->perBulan($perYear)->sum('jml_trx')) }}</td>
-                            <td class="px-5 py-3.5 text-right text-blue-600 dark:text-blue-400">Rp {{ number_format($this->perBulan($perYear)->sum('non_tunai')) }}</td>
-                            <td class="px-5 py-3.5 text-right">Rp {{ number_format($this->perBulan($perYear)->sum('potensi')) }}</td>
+                            <td class="px-5 py-3.5 text-right font-mono">{{ number_format($rekapBulanList->sum('jml_trx')) }}</td>
+                            <td class="px-5 py-3.5 text-right text-blue-600 dark:text-blue-400">Rp {{ number_format($rekapBulanList->sum('non_tunai')) }}</td>
+                            <td class="px-5 py-3.5 text-right">Rp {{ number_format($rekapBulanList->sum('potensi')) }}</td>
                             <td class="px-5 py-3.5 text-right">Rp {{ number_format($this->jukir->jmlKompensasi($perYear)) }}</td>
                             <td class="px-5 py-3.5 text-right font-bold text-rose-600 dark:text-rose-400">
                                 Rp {{ number_format($this->kurangSetorWithKompensasiTahunan($perYear)) }}

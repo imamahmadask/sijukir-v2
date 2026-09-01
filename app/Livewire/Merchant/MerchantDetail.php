@@ -3,43 +3,46 @@
 namespace App\Livewire\Merchant;
 
 use App\Models\Merchant;
+use Illuminate\Contracts\View\View;
+use Livewire\Attributes\On;
 use Livewire\Component;
 
 class MerchantDetail extends Component
 {
-    public $merchant_name;
+    public ?int $merchantId = null;
 
-    public $vendor;
+    public string $merchant_name = '';
 
-    public $no_rekening;
+    public string $vendor = '';
 
-    public $tgl_terdaftar;
+    public string $no_rekening = '';
 
-    public $merchantId;
+    public string $tgl_terdaftar = '';
 
-    public $nmid;
+    public string $nmid = '';
 
-    public $area;
+    public string $area = '';
 
-    public function render()
+    public function render(): View
     {
         return view('livewire.merchant.merchant-detail');
     }
 
-    protected $listeners = [
-        'detailMerchant' => 'showMerchant',
-    ];
-
-    public function showMerchant($merchant_id)
+    #[On('detailMerchant')]
+    public function showMerchant($merchant_id): void
     {
-        $merchant = Merchant::find($merchant_id);
+        $merchant = Merchant::with('area')->find($merchant_id);
+
+        if (! $merchant) {
+            return;
+        }
 
         $this->merchantId = $merchant->id;
-        $this->nmid = $merchant->nmid;
-        $this->merchant_name = $merchant->merchant_name;
-        $this->vendor = $merchant->vendor;
-        $this->no_rekening = $merchant->no_rekening;
-        $this->tgl_terdaftar = $merchant->tgl_terdaftar;
-        $this->area = $merchant->area->Kecamatan;
+        $this->nmid = (string) $merchant->nmid;
+        $this->merchant_name = (string) $merchant->merchant_name;
+        $this->vendor = (string) $merchant->vendor;
+        $this->no_rekening = (string) $merchant->no_rekening;
+        $this->tgl_terdaftar = (string) $merchant->tgl_terdaftar;
+        $this->area = $merchant->area?->Kecamatan ?? '-';
     }
 }

@@ -4,6 +4,9 @@ namespace App\Livewire\Merchant;
 
 use App\Models\Area;
 use App\Models\Merchant;
+use Illuminate\Contracts\View\View;
+use Illuminate\Support\Collection;
+use Livewire\Attributes\Computed;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 
@@ -11,39 +14,46 @@ class CreateMerchant extends Component
 {
     use WithFileUploads;
 
-    public $merchant_id;
+    public ?int $merchant_id = null;
 
-    public $merchant_name;
+    public string $merchant_name = '';
 
-    public $vendor;
+    public string $vendor = '';
 
-    public $nmid;
+    public string $nmid = '';
 
-    public $no_rekening;
+    public string $no_rekening = '';
 
-    public $tgl_terdaftar;
+    public string $tgl_terdaftar = '';
 
-    public $area;
+    public ?int $area = null;
 
     public $qris;
 
-    public function render()
+    #[Computed]
+    public function areas(): Collection
     {
-        $areas = Area::orderBy('id', 'asc')->get();
-
-        return view('livewire.merchant.create-merchant', ['areas' => $areas]);
+        return Area::orderBy('Kecamatan', 'asc')->get();
     }
 
-    protected $rules = [
-        'merchant_id' => 'required',
-        'merchant_name' => 'required',
-        'vendor' => 'required',
-        'nmid' => 'required',
-        'no_rekening' => 'required',
-        'tgl_terdaftar' => 'required',
-        'area' => 'required',
-        'qris' => 'required|mimes:pdf|max:2000',
-    ];
+    public function render(): View
+    {
+        return view('livewire.merchant.create-merchant');
+    }
+
+    protected function rules(): array
+    {
+        return [
+            'merchant_id' => 'required|unique:merchants,id',
+            'merchant_name' => 'required',
+            'vendor' => 'required',
+            'nmid' => 'required',
+            'no_rekening' => 'required',
+            'tgl_terdaftar' => 'required|date',
+            'area' => 'required|exists:areas,id',
+            'qris' => 'required|mimes:pdf,jpg,jpeg,png|max:2048',
+        ];
+    }
 
     public function addMerchant()
     {

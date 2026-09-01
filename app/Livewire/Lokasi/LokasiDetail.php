@@ -3,38 +3,26 @@
 namespace App\Livewire\Lokasi;
 
 use App\Models\Lokasi;
+use Illuminate\Contracts\View\View;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
 #[Title('Detail Titik Lokasi Parkir')]
 class LokasiDetail extends Component
 {
-    public $lokasi;
+    public Lokasi $lokasi;
 
-    public $kordinat;
+    public array $kordinat = [];
 
-    public function mount(?Lokasi $lokasi = null)
+    public function mount(Lokasi $lokasi): void
     {
-        if ($lokasi && $lokasi->exists) {
-            $this->lokasi = $lokasi;
-            $this->kordinat = [
-                0 => $lokasi->kord_lat,
-                1 => $lokasi->kord_long,
-                2 => $lokasi->titik_parkir,
-                3 => $lokasi->lokasi_parkir,
-                4 => $lokasi->google_maps,
-            ];
-        }
-    }
-
-    public function render()
-    {
-        return view('livewire.lokasi.lokasi-detail');
-    }
-
-    public function detailLokasi(Lokasi $lokasi)
-    {
-        $this->lokasi = $lokasi;
+        $this->lokasi = $lokasi->loadMissing([
+            'area',
+            'kelurahan',
+            'korlap',
+            'jukir.merchant',
+            'jukir.jukir_pembantu',
+        ]);
 
         $this->kordinat = [
             0 => $lokasi->kord_lat,
@@ -43,10 +31,10 @@ class LokasiDetail extends Component
             3 => $lokasi->lokasi_parkir,
             4 => $lokasi->google_maps,
         ];
+    }
 
-        return view('lokasi', [
-            'lokasi' => $this->lokasi,
-            'kordinat' => $this->kordinat,
-        ]);
+    public function render(): View
+    {
+        return view('livewire.lokasi.lokasi-detail');
     }
 }

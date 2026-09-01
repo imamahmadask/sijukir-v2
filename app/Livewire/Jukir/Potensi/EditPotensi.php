@@ -5,6 +5,7 @@ namespace App\Livewire\Jukir\Potensi;
 use App\Models\Jukir;
 use App\Models\SummaryJukirMonth;
 use Carbon\Carbon;
+use Livewire\Attributes\On;
 use Livewire\Component;
 
 class EditPotensi extends Component
@@ -74,10 +75,7 @@ class EditPotensi extends Component
         $this->validateOnly($field);
     }
 
-    protected $listeners = [
-        'getPotensi' => 'showPotensi',
-    ];
-
+    #[On('getPotensi')]
     public function showPotensi($jukir)
     {
         $this->jukirId = $jukir['id'];

@@ -5,7 +5,12 @@ namespace App\Livewire\Lokasi;
 use App\Models\Area;
 use App\Models\Korlap;
 use App\Models\Lokasi;
+use Illuminate\Contracts\View\View;
+use Illuminate\Support\Collection;
+use Livewire\Attributes\Computed;
+use Livewire\Attributes\On;
 use Livewire\Attributes\Title;
+use Livewire\Attributes\Url;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -14,120 +19,112 @@ class LokasiIndex extends Component
 {
     use WithPagination;
 
-    public $lokasiUpdate = false;
+    public bool $lokasiUpdate = false;
 
-    public $lokasiDelete = false;
+    public bool $lokasiDelete = false;
 
-    public $lokasiId;
+    public ?int $lokasiId = null;
 
-    public $titik_parkir;
+    public ?string $titik_parkir = null;
 
-    public $jml_no_jukir;
+    #[Url]
+    public string $search = '';
 
-    public $jml_jukir;
+    #[Url]
+    public string $filter = '';
 
-    public $lokasi;
+    #[Url]
+    public string $byArea = '';
 
-    public $jukir;
+    #[Url]
+    public string $pendaftaran = '';
 
-    public $korlaps;
+    #[Url]
+    public string $byKorlap = '';
 
-    public $areas;
+    #[Url]
+    public string $is_active = '';
 
-    public $search = '';
+    #[Url]
+    public int $perPage = 25;
 
-    public $filter = '';
-
-    public $byArea = '';
-
-    public $pendaftaran = '';
-
-    public $byKorlap = '';
-
-    public $is_active = '';
-
-    public $perPage = 25;
-
-    public function getQueryString()
-    {
-        return [];
-    }
-
-    public function updatingSearch()
+    public function updatedSearch(): void
     {
         $this->resetPage();
     }
 
-    public function updatingFilter()
+    public function updatedFilter(): void
     {
         $this->resetPage();
     }
 
-    public function updatingByArea()
+    public function updatedByArea(): void
     {
         $this->resetPage();
     }
 
-    public function updatingByKorlap()
+    public function updatedByKorlap(): void
     {
         $this->resetPage();
     }
 
-    public function updatingPendaftaran()
+    public function updatedPendaftaran(): void
     {
         $this->resetPage();
     }
 
-    public function createLokasi()
+    public function updatedIsActive(): void
     {
-        return redirect()->route('registrasi-lokasi');
+        $this->resetPage();
     }
 
-    public function render()
+    public function updatedPerPage(): void
     {
-        $lokasis = Lokasi::with(['area', 'kelurahan', 'jukir'])
-            ->withWhereHas('korlap', function ($query) {
-                $query->where('nama', 'like', '%'.$this->byKorlap.'%');
-            })
-            ->where(function ($query) {
-                $query->where('jenis_lokasi', 'like', '%'.$this->filter.'%')
-                    ->orWhere('status', '=', $this->filter)
-                    ->orWhere('is_jukir', '=', $this->filter);
-            })
-            ->where(function ($query) {
-                $query->orWhere('is_active', 'like', '%'.$this->is_active.'%');
-            })
-            ->where(function ($query) {
-                $query->where('lokasi_parkir', 'like', '%'.$this->search.'%')
-                    ->orWhere('titik_parkir', 'like', '%'.$this->search.'%')
-                    ->orWhere('kategori', 'like', '%'.$this->search.'%');
-            })
-            ->where(function ($query) {
-                $query->where('area_id', 'like', '%'.$this->byArea.'%');
-            })
-            ->where(function ($query) {
-                $query->orWhere('pendaftaran', 'like', '%'.$this->pendaftaran.'%');
-            })
-            ->orderBy('titik_parkir', 'asc')
-            ->paginate($this->perPage);
+        $this->resetPage();
+    }
 
-        $lokasi = Lokasi::all();
+    #[Computed]
+    public function korlaps(): Collection
+    {
+        return Korlap::select('id', 'nama')
+            ->orderBy('nama', 'asc')
+            ->get();
+    }
 
-        $baru = $lokasi->where('pendaftaran', 'Baru')->count();
-        $ulang = $lokasi->where('pendaftaran', 'Ulang')->count();
+    #[Computed]
+    public function areas(): Collection
+    {
+        return Area::select('id', 'Kecamatan')->get();
+    }
+
+    #[Computed]
+    public function count(): array
+    {
+        $stats = Lokasi::selectRaw('
+            SUM(CASE WHEN pendaftaran = "Baru" THEN 1 ELSE 0 END) as baru,
+            SUM(CASE WHEN pendaftaran = "Ulang" THEN 1 ELSE 0 END) as ulang,
+            SUM(CASE WHEN is_jukir = 1 THEN 1 ELSE 0 END) as is_jukir,
+            SUM(CASE WHEN is_jukir = 0 THEN 1 ELSE 0 END) as is_no_jukir
+        ')->first();
+
+        $baru = (int) ($stats->baru ?? 0);
+        $ulang = (int) ($stats->ulang ?? 0);
+        $isJukir = (int) ($stats->is_jukir ?? 0);
+        $isNoJukir = (int) ($stats->is_no_jukir ?? 0);
+        $total = $isJukir + $isNoJukir;
+
         $tkp = Lokasi::whereHas('jukir')->where('jenis_lokasi', 'TKP')->count();
         $tju = Lokasi::whereHas('jukir')->where('jenis_lokasi', 'TJU')->count();
-        $isJukir = $lokasi->where('is_jukir', 1)->count();
-        $isNoJukir = $lokasi->where('is_jukir', 0)->count();
-        $total = $isJukir + $isNoJukir;
+
         $active = Lokasi::whereHas('jukir', function ($query) {
             $query->where('ket_jukir', '!=', 'Non Active');
         })->count();
+
         $non_active = Lokasi::whereDoesntHave('jukir', function ($query) {
             $query->where('ket_jukir', '!=', 'Non Active');
         })->count();
 
-        $count = [
+        return [
             'baru' => $baru,
             'ulang' => $ulang,
             'tkp' => $tkp,
@@ -138,55 +135,86 @@ class LokasiIndex extends Component
             'active' => $active,
             'non_active' => $non_active,
         ];
-
-        return view('livewire.lokasi.lokasi-index', [
-            'lokasis' => $lokasis,
-            'count' => $count,
-        ]);
     }
 
-    protected $listeners = [
-        'lokasiEdited',
-    ];
+    public function createLokasi()
+    {
+        return redirect()->route('registrasi-lokasi');
+    }
 
-    public function lokasiEdited() {}
+    #[On('lokasiEdited')]
+    public function lokasiEdited(): void
+    {
+        $this->lokasiUpdate = false;
+    }
 
-    public function getLokasi($id)
+    public function getLokasi(int $id): void
     {
         $this->lokasiUpdate = true;
+        $this->lokasiDelete = false;
 
         $lokasi = Lokasi::find($id);
         $this->dispatch('getLokasi', $lokasi);
     }
 
-    public function mount()
-    {
-        $this->korlaps = Korlap::select('id', 'nama')
-            ->orderBy('nama', 'asc')->get();
-        $this->areas = Area::all();
-    }
-
-    public function deleteLokasi($id)
+    public function deleteLokasi(int $id): void
     {
         $this->lokasiUpdate = false;
         $this->lokasiDelete = true;
 
         $this->lokasiId = $id;
-
         $this->titik_parkir = Lokasi::where('id', $id)->value('titik_parkir');
     }
 
-    public function destroy($id)
+    public function destroy(?int $id = null): void
     {
-        if ($id) {
-            $data = Lokasi::find($id);
-            $data->delete();
+        $targetId = $id ?: $this->lokasiId;
+        if ($targetId) {
+            $data = Lokasi::find($targetId);
+            $data?->delete();
         }
 
+        $this->lokasiDelete = false;
         $this->dispatch('lokasi-deleted');
     }
 
-    // public function countJukirs(){
-    //     return Lokasi::with('jukir')->count();
-    // }
+    public function render(): View
+    {
+        $lokasis = Lokasi::with(['area', 'kelurahan', 'jukir'])
+            ->when($this->byKorlap, function ($query) {
+                $query->whereHas('korlap', fn ($q) => $q->where('nama', 'like', '%'.$this->byKorlap.'%'));
+            })
+            ->when($this->filter, function ($query) {
+                $query->where(function ($q) {
+                    $q->where('jenis_lokasi', $this->filter)
+                        ->orWhere('status', $this->filter)
+                        ->orWhere('is_jukir', $this->filter);
+                });
+            })
+            ->when($this->is_active !== '', function ($query) {
+                $query->where('is_active', $this->is_active);
+            })
+            ->when($this->search, function ($query) {
+                $query->where(function ($q) {
+                    $q->where('lokasi_parkir', 'like', '%'.$this->search.'%')
+                        ->orWhere('titik_parkir', 'like', '%'.$this->search.'%')
+                        ->orWhere('kategori', 'like', '%'.$this->search.'%');
+                });
+            })
+            ->when($this->byArea, function ($query) {
+                $query->where('area_id', $this->byArea);
+            })
+            ->when($this->pendaftaran, function ($query) {
+                $query->where('pendaftaran', $this->pendaftaran);
+            })
+            ->orderBy('titik_parkir', 'asc')
+            ->paginate($this->perPage);
+
+        return view('livewire.lokasi.lokasi-index', [
+            'lokasis' => $lokasis,
+            'count' => $this->count,
+            'areas' => $this->areas,
+            'korlaps' => $this->korlaps,
+        ]);
+    }
 }

@@ -7,314 +7,269 @@ use App\Models\Jukir;
 use App\Models\Jukir_Pembantu;
 use App\Models\SummaryJukirMonth;
 use Carbon\Carbon;
+use Illuminate\Contracts\View\View;
+use Illuminate\Support\Collection;
+use Livewire\Attributes\Computed;
+use Livewire\Attributes\On;
 use Livewire\Attributes\Title;
+use Livewire\Attributes\Url;
 use Livewire\Component;
-use Livewire\WithPagination;
 
 #[Title('Detail Juru Parkir')]
 class JukirDetail extends Component
 {
-    use WithPagination;
+    public Jukir $jukir;
 
-    public $jukir;
+    #[Url]
+    public int $perYear;
 
-    public $start_date;
+    public bool $jukpemUpdate = false;
 
-    public $finish_date;
+    public bool $jukpemDelete = false;
 
-    public $jukpemUpdate;
+    public bool $jukpemAdd = false;
 
-    public $jukpemDelete;
+    public bool $historiUpdate = false;
 
-    public $jukpemAdd = false;
+    public bool $historiDelete = false;
 
-    public $historiUpdate;
+    public bool $historiAdd = false;
 
-    public $historiDelete;
+    public bool $jukirUpdate = false;
 
-    public $historiAdd = false;
+    public bool $potensiUpdate = false;
 
-    public $jukirUpdate = false;
+    public ?int $jukpemId = null;
 
-    public $potensiUpdate = false;
+    public ?string $jukpemName = null;
 
-    public $perPage = 10;
+    public ?int $historiId = null;
 
-    public $perYear;
-
-    public $totalNonTunai;
-
-    public $trxNonTunai = 0;
-
-    public $jukpemId;
-
-    public $jukpemName;
-
-    public $historiId;
-
-    public $historiName;
-    // public $rekapBulan = [];
-
-    protected $listeners = [
-        'jukpemEdited',
-        'jukpemAdded',
-        'jukpemDeleted',
-        'historiAdded',
-        'historiEdited',
-        'jukirEdited',
-        'potensiEdited',
-    ];
-
-    public function potensiEdited() {}
-
-    public function jukpemAdded() {}
-
-    public function jukpemEdited() {}
-
-    public function jukpemDeleted() {}
-
-    public function createJukpem()
+    public function mount(Jukir $jukir): void
     {
-        $this->jukpemAdd = true;
+        $this->jukir = $jukir->loadMissing([
+            'lokasi.area',
+            'lokasi.korlap',
+            'merchant',
+            'jukir_pembantu',
+            'histori_Jukir',
+            'suratPeringatan.surat_klarifikasi',
+        ]);
 
-        $this->jukpemUpdate = false;
-        $this->jukpemDelete = false;
-        $this->historiAdd = false;
-        $this->historiUpdate = false;
-        $this->historiDelete = false;
+        if (! isset($this->perYear)) {
+            $this->perYear = (int) Carbon::now()->format('Y');
+        }
+    }
+
+    #[On('potensiEdited')]
+    public function potensiEdited(): void
+    {
         $this->potensiUpdate = false;
+    }
+
+    #[On('jukpemAdded')]
+    public function jukpemAdded(): void
+    {
+        $this->jukpemAdd = false;
+    }
+
+    #[On('jukpemEdited')]
+    public function jukpemEdited(): void
+    {
+        $this->jukpemUpdate = false;
+    }
+
+    #[On('jukpemDeleted')]
+    public function jukpemDeleted(): void
+    {
+        $this->jukpemDelete = false;
+    }
+
+    #[On('jukirEdited')]
+    public function jukirEdited(): void
+    {
         $this->jukirUpdate = false;
     }
 
-    public function getJukpem($id)
+    #[On('historiAdded')]
+    public function historiAdded(): void
     {
-        $this->jukpemUpdate = true;
-
-        $this->jukpemAdd = false;
-        $this->jukpemDelete = false;
         $this->historiAdd = false;
+    }
+
+    #[On('historiEdited')]
+    public function historiEdited(): void
+    {
         $this->historiUpdate = false;
+    }
+
+    #[On('historiDeleted')]
+    public function historiDeleted(): void
+    {
         $this->historiDelete = false;
-        $this->potensiUpdate = false;
-        $this->jukirUpdate = false;
+    }
+
+    public function createJukpem(): void
+    {
+        $this->resetModals();
+        $this->jukpemAdd = true;
+    }
+
+    public function getJukpem(int $id): void
+    {
+        $this->resetModals();
+        $this->jukpemUpdate = true;
 
         $jukpem = Jukir_Pembantu::find($id);
         $this->dispatch('getJukpem', $jukpem);
     }
 
-    public function getPotensi($id)
+    public function deleteJukpem(int $id): void
     {
-        $this->potensiUpdate = true;
+        $this->resetModals();
+        $this->jukpemDelete = true;
 
-        $this->jukpemUpdate = false;
-        $this->jukpemAdd = false;
+        $this->jukpemId = $id;
+        $this->jukpemName = Jukir_Pembantu::where('id', $id)->value('nama');
+    }
+
+    public function destroy(?int $id = null): void
+    {
+        $targetId = $id ?: $this->jukpemId;
+        if ($targetId) {
+            $data = Jukir_Pembantu::find($targetId);
+            $data?->delete();
+        }
+
         $this->jukpemDelete = false;
-        $this->historiAdd = false;
-        $this->historiUpdate = false;
-        $this->historiDelete = false;
-        $this->jukirUpdate = false;
+        $this->dispatch('jukpem-deleted');
+    }
+
+    public function getPotensi(int $id): void
+    {
+        $this->resetModals();
+        $this->potensiUpdate = true;
 
         $jukir = Jukir::find($id);
         $this->dispatch('getPotensi', $jukir);
     }
 
-    public function deleteJukpem($id)
+    public function getJukir(int $id): void
     {
-        $this->jukpemDelete = true;
-
-        $this->jukpemUpdate = false;
-        $this->jukpemAdd = false;
-        $this->historiAdd = false;
-        $this->historiUpdate = false;
-        $this->historiDelete = false;
-        $this->potensiUpdate = false;
-        $this->jukirUpdate = false;
-
-        $this->jukpemId = $id;
-
-        $this->jukpemName = Jukir_Pembantu::where('id', $id)->value('nama');
-    }
-
-    public function destroy($id)
-    {
-        if ($id) {
-            $data = Jukir_Pembantu::find($id);
-            $data->delete();
-        }
-        $this->dispatch('jukpem-deleted');
-    }
-
-    public function getJukir($id)
-    {
-        $this->jukpemUpdate = false;
-        $this->jukpemAdd = false;
-        $this->historiAdd = false;
-        $this->historiUpdate = false;
-        $this->historiDelete = false;
-        $this->jukpemDelete = false;
-        $this->potensiUpdate = false;
-
+        $this->resetModals();
         $this->jukirUpdate = true;
 
         $jukir = Jukir::find($id);
         $this->dispatch('getJukir', $jukir);
     }
 
-    public function jukirEdited() {}
-
-    protected $rules = [
-        'start_date' => 'date|before_or_equal:finish_date',
-        'finish_date' => 'date|after_or_equal:start_date|before_or_equal:today',
-    ];
-
-    // pesan error khusus
-    protected $messages = [
-        'start_date.before_or_equal' => 'Tgl harus sebelum finish date',
-        'finish_date.after_or_equal' => 'Tgl harus setelah start date',
-        'finish_date.before_or_equal' => 'Tgl tidak boleh setelah hari ini',
-    ];
-
-    // realtime validation form
-    public function updated($field)
+    public function createHistori(): void
     {
-        $this->validateOnly($field);
-    }
-
-    public function render()
-    {
-        return view('livewire.jukir.jukir-detail');
-    }
-
-    public function detailJukir(Jukir $jukir)
-    {
-        $this->jukir = $jukir;
-
-        return view('jukir', ['jukir' => $this->jukir]);
-    }
-
-    public function getQueryString()
-    {
-        return [];
-    }
-
-    public function mount(?Jukir $jukir = null)
-    {
-        if ($jukir && $jukir->exists) {
-            $this->jukir = $jukir;
-        }
-        $this->perYear = (int) Carbon::now()->format('Y');
-    }
-
-    public function historiAdded() {}
-
-    public function historiEdited() {}
-
-    public function historiDeleted() {}
-
-    public function createHistori()
-    {
+        $this->resetModals();
         $this->historiAdd = true;
-
-        $this->historiUpdate = false;
-        $this->historiDelete = false;
-        $this->jukpemUpdate = false;
-        $this->jukpemAdd = false;
-        $this->jukpemDelete = false;
-        $this->potensiUpdate = false;
-        $this->jukirUpdate = false;
     }
 
-    public function getHistori($id)
+    public function getHistori(int $id): void
     {
+        $this->resetModals();
         $this->historiUpdate = true;
-
-        $this->historiDelete = false;
-        $this->historiAdd = false;
-        $this->jukpemUpdate = false;
-        $this->jukpemAdd = false;
-        $this->jukpemDelete = false;
-        $this->potensiUpdate = false;
-        $this->jukirUpdate = false;
 
         $histori = HistoriJukir::find($id);
         $this->dispatch('getHistori', $histori);
     }
 
-    public function deleteHistori($id)
+    public function deleteHistori(int $id): void
     {
+        $this->resetModals();
         $this->historiDelete = true;
-
-        $this->historiUpdate = false;
-        $this->historiAdd = false;
-        $this->jukpemUpdate = false;
-        $this->jukpemAdd = false;
-        $this->jukpemDelete = false;
-        $this->potensiUpdate = false;
-        $this->jukirUpdate = false;
 
         $this->historiId = $id;
     }
 
-    public function destroyHistori($id)
+    public function destroyHistori(?int $id = null): void
     {
-        if ($id) {
-            $dataHistori = HistoriJukir::find($id);
-            $dataHistori->delete();
+        $targetId = $id ?: $this->historiId;
+        if ($targetId) {
+            $dataHistori = HistoriJukir::find($targetId);
+            $dataHistori?->delete();
         }
+
+        $this->historiDelete = false;
         $this->dispatch('historiDeleted');
         $this->dispatch('histori-deleted');
-
-        return redirect(request()->header('Referer'));
     }
 
-    public function perBulan($perYear)
+    private function resetModals(): void
     {
-        return SummaryJukirMonth::where('jukir_id', $this->jukir->id)
-            ->where('tahun', $perYear)
-            ->orderBy('tahun', 'asc')
-            ->orderBy('bulan', 'asc')
-            ->get();
+        $this->jukpemAdd = false;
+        $this->jukpemUpdate = false;
+        $this->jukpemDelete = false;
+        $this->historiAdd = false;
+        $this->historiUpdate = false;
+        $this->historiDelete = false;
+        $this->potensiUpdate = false;
+        $this->jukirUpdate = false;
     }
 
-    public function perTahun()
+    #[Computed]
+    public function rekapTahunan(): Collection
     {
-        return SummaryJukirMonth::selectRaw('tahun,
-                                    SUM(potensi) as Potensi,
-                                    SUM(jml_trx) as Jml_Trx,
-                                    SUM(non_tunai) as NonTunai,
-                                    SUM(kompensasi) as Kompensasi,
-                                    SUM(kurang_setor) as Kurang_Setor'
-        )
+        return SummaryJukirMonth::selectRaw('
+            tahun,
+            SUM(potensi) as Potensi,
+            SUM(jml_trx) as Jml_Trx,
+            SUM(non_tunai) as NonTunai,
+            SUM(kompensasi) as Kompensasi,
+            SUM(kurang_setor) as Kurang_Setor
+        ')
             ->where('jukir_id', $this->jukir->id)
             ->groupBy('tahun')
             ->orderBy('tahun', 'asc')
             ->get();
     }
 
-    public function potensiWithKompensasiTahunan($year)
+    #[Computed]
+    public function rekapBulanan(): Collection
     {
-        return $this->perBulan($year)->sum('potensi') - $this->jukir->jmlKompensasi($year);
+        return SummaryJukirMonth::where('jukir_id', $this->jukir->id)
+            ->where('tahun', $this->perYear)
+            ->orderBy('bulan', 'asc')
+            ->get();
     }
 
-    public function kurangSetorWithKompensasiTahunan($year)
+    public function perBulan(?int $year = null): Collection
     {
-        if ($year < 2025) {
-            return $this->perBulan($year)->sum('kurang_setor') + $this->jukir->jmlKompensasi($year);
-        } else {
-            return $this->perBulan($year)->sum('kurang_setor');
+        if ($year === null || $year === $this->perYear) {
+            return $this->rekapBulanan;
         }
+
+        return SummaryJukirMonth::where('jukir_id', $this->jukir->id)
+            ->where('tahun', $year)
+            ->orderBy('bulan', 'asc')
+            ->get();
     }
 
-    public function potensiWithKompensasi()
+    public function perTahun(): Collection
     {
-        return $this->perTahun()->sum('Potensi') - $this->jukir->totalKompensasi();
+        return $this->rekapTahunan;
     }
 
-    public function kurangSetorWithKompensasi()
+    public function kurangSetorWithKompensasiTahunan(int $year): float|int
     {
+        $dataBulan = $this->perBulan($year);
 
+        if ($year < 2025) {
+            return $dataBulan->sum('kurang_setor') + $this->jukir->jmlKompensasi($year);
+        }
+
+        return $dataBulan->sum('kurang_setor');
+    }
+
+    #[Computed]
+    public function kurangSetorWithKompensasi(): float|int
+    {
         $total = 0;
-        foreach ($this->perTahun() as $item) {
+        foreach ($this->rekapTahunan as $item) {
             if ($item->tahun < 2025) {
                 $kurangSetor = $item->Kurang_Setor + $this->jukir->jmlKompensasi($item->tahun);
             } else {
@@ -326,12 +281,8 @@ class JukirDetail extends Component
         return $total;
     }
 
-    public function suratPeringatan()
+    public function render(): View
     {
-        Jukir::with(['suratPeringatan' => function ($query) {
-            $query->with(['suratKlarifikasi' => function ($query) {
-                $query->orderBy('tanggal_klarifikasi', 'asc');
-            }]);
-        }])->get();
+        return view('livewire.jukir.jukir-detail');
     }
 }

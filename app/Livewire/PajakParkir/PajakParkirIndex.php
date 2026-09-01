@@ -3,6 +3,8 @@
 namespace App\Livewire\PajakParkir;
 
 use App\Models\PajakParkir;
+use Illuminate\Contracts\View\View;
+use Livewire\Attributes\Computed;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 use Livewire\WithPagination;
@@ -35,7 +37,35 @@ class PajakParkirIndex extends Component
         $this->resetPage();
     }
 
-    public function render()
+    #[Computed]
+    public function stats(): array
+    {
+        $raw = PajakParkir::query()
+            ->selectRaw('
+                COUNT(*) as total,
+                COUNT(CASE WHEN status_pengelolaan = "Pihak Ketiga" THEN 1 END) as pihak_ketiga,
+                COUNT(CASE WHEN status_pengelolaan = "Perorangan" THEN 1 END) as perorangan,
+                COUNT(CASE WHEN status_pengelolaan = "Pemilik Usaha" THEN 1 END) as pemilik_usaha,
+                COUNT(CASE WHEN status_pengelolaan = "Pihak Ketiga" AND is_rekomendasi = 1 THEN 1 END) as rekomendasi_pihak_ketiga,
+                COUNT(CASE WHEN status_pengelolaan = "Perorangan" AND is_rekomendasi = 1 THEN 1 END) as rekomendasi_perorangan,
+                COUNT(CASE WHEN status_pengelolaan = "Pihak Ketiga" AND is_rekomendasi = 0 THEN 1 END) as tidak_rekomendasi_pihak_ketiga,
+                COUNT(CASE WHEN status_pengelolaan = "Perorangan" AND is_rekomendasi = 0 THEN 1 END) as tidak_rekomendasi_perorangan
+            ')
+            ->first();
+
+        return [
+            'total' => (int) ($raw->total ?? 0),
+            'pihak_ketiga' => (int) ($raw->pihak_ketiga ?? 0),
+            'perorangan' => (int) ($raw->perorangan ?? 0),
+            'pemilik_usaha' => (int) ($raw->pemilik_usaha ?? 0),
+            'rekomendasi_pihak_ketiga' => (int) ($raw->rekomendasi_pihak_ketiga ?? 0),
+            'rekomendasi_perorangan' => (int) ($raw->rekomendasi_perorangan ?? 0),
+            'tidak_rekomendasi_pihak_ketiga' => (int) ($raw->tidak_rekomendasi_pihak_ketiga ?? 0),
+            'tidak_rekomendasi_perorangan' => (int) ($raw->tidak_rekomendasi_perorangan ?? 0),
+        ];
+    }
+
+    public function render(): View
     {
         $pajakParkirs = PajakParkir::query();
 
@@ -58,26 +88,15 @@ class PajakParkirIndex extends Component
 
         $pajakParkirs = $pajakParkirs->orderBy('nama_objek', 'asc')->paginate($this->perPage);
 
-        $stats = [
-            'total' => PajakParkir::count(),
-            'pihak_ketiga' => PajakParkir::where('status_pengelolaan', 'Pihak Ketiga')->count(),
-            'perorangan' => PajakParkir::where('status_pengelolaan', 'Perorangan')->count(),
-            'pemilik_usaha' => PajakParkir::where('status_pengelolaan', 'Pemilik Usaha')->count(),
-            'rekomendasi_pihak_ketiga' => PajakParkir::where('status_pengelolaan', 'Pihak Ketiga')->where('is_rekomendasi', 1)->count(),
-            'rekomendasi_perorangan' => PajakParkir::where('status_pengelolaan', 'Perorangan')->where('is_rekomendasi', 1)->count(),
-            'tidak_rekomendasi_pihak_ketiga' => PajakParkir::where('status_pengelolaan', 'Pihak Ketiga')->where('is_rekomendasi', 0)->count(),
-            'tidak_rekomendasi_perorangan' => PajakParkir::where('status_pengelolaan', 'Perorangan')->where('is_rekomendasi', 0)->count(),
-        ];
-
         return view('livewire.pajak-parkir.pajak-parkir-index', [
             'pajakParkirs' => $pajakParkirs,
-            'stats' => $stats,
+            'stats' => $this->stats,
         ]);
     }
 
-    public function delete($id)
+    public function delete($id): void
     {
-        PajakParkir::find($id)->delete();
+        PajakParkir::find($id)?->delete();
         session()->flash('message', 'Pajak Parkir Deleted Successfully.');
     }
 }

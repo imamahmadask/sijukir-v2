@@ -3,6 +3,8 @@
 namespace App\Livewire\Korlap;
 
 use App\Models\Korlap;
+use Illuminate\Contracts\View\View;
+use Livewire\Attributes\On;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 
@@ -10,35 +12,31 @@ class EditKorlap extends Component
 {
     use WithFileUploads;
 
-    public $korlapId;
+    public ?int $korlapId = null;
 
-    public $nama;
+    public string $nama = '';
 
-    public $nik;
+    public string $nik = '';
 
-    public $alamat;
+    public string $alamat = '';
 
-    public $telepon;
+    public string $telepon = '';
 
     public $foto;
 
-    public $status;
+    public string $status = '';
 
-    public function render()
+    public function render(): View
     {
         return view('livewire.korlap.edit-korlap');
     }
 
-    protected $listeners = [
-        'getKorlap' => 'showKorlap',
-    ];
-
-    public function updated($field)
+    public function updated($field): void
     {
         $this->validateOnly($field);
     }
 
-    protected function rules()
+    protected function rules(): array
     {
         return [
             'nama' => 'required',
@@ -49,17 +47,16 @@ class EditKorlap extends Component
         ];
     }
 
-    public function showKorlap($korlap)
+    #[On('getKorlap')]
+    public function showKorlap($korlap): void
     {
-
-        $this->korlapId = $korlap['id'];
-        $this->nama = $korlap['nama'];
-        $this->nik = $korlap['nik'];
-        $this->alamat = $korlap['alamat'];
-        $this->telepon = $korlap['telepon'];
-        $this->status = $korlap['status'];
-        $this->foto = $korlap['foto'];
-
+        $this->korlapId = (int) ($korlap['id'] ?? 0);
+        $this->nama = (string) ($korlap['nama'] ?? '');
+        $this->nik = (string) ($korlap['nik'] ?? '');
+        $this->alamat = (string) ($korlap['alamat'] ?? '');
+        $this->telepon = (string) ($korlap['telepon'] ?? '');
+        $this->status = (string) ($korlap['status'] ?? '');
+        $this->foto = $korlap['foto'] ?? null;
     }
 
     public function editKorlap()

@@ -3,127 +3,127 @@
 namespace App\Livewire\Jukir;
 
 use App\Exports\JukirExport;
-use App\Models\HistoriJukir;
 use App\Models\Jukir;
 use App\Models\Korlap;
-use App\Models\SummaryJukirMonth;
+use Illuminate\Contracts\View\View;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
+use Livewire\Attributes\Computed;
+use Livewire\Attributes\On;
 use Livewire\Attributes\Title;
+use Livewire\Attributes\Url;
 use Livewire\Component;
 use Livewire\WithPagination;
 use Maatwebsite\Excel\Facades\Excel;
+use Symfony\Component\HttpFoundation\BinaryFileResponse;
 
 #[Title('Data Juru Parkir')]
 class JukirIndex extends Component
 {
     use WithPagination;
 
-    public $jukirUpdate = false;
+    public bool $jukirUpdate = false;
 
-    public $jukirAdd = false;
+    public bool $jukirAdd = false;
 
-    public $nama_jukir;
+    public ?string $nama_jukir = null;
 
-    public $korlaps;
+    #[Url]
+    public string $search = '';
 
-    public $search;
+    #[Url]
+    public string $filter = '';
 
-    public $filter;
+    #[Url]
+    public string $filterArea = '';
 
-    public $filterArea;
+    #[Url]
+    public string $filterKorlap = '';
 
-    public $filterKorlap = '';
+    #[Url]
+    public string $active = '';
 
-    public $active = '';
+    #[Url]
+    public int $perPage = 25;
 
-    public $perPage = 25;
-
-    public $jukir;
-
-    public function getQueryString()
-    {
-        return [];
-    }
-
-    public function updatingSearch()
+    public function updatedSearch(): void
     {
         $this->resetPage();
     }
 
-    public function updatingFilter()
+    public function updatedFilter(): void
     {
         $this->resetPage();
     }
 
-    public function updatingFilterKorlap()
+    public function updatedFilterArea(): void
     {
         $this->resetPage();
     }
 
-    protected $listeners = [
-        'jukirAdded',
-        'jukirEdited',
-    ];
-
-    public function jukirAdded()
+    public function updatedFilterKorlap(): void
     {
+        $this->resetPage();
+    }
+
+    public function updatedActive(): void
+    {
+        $this->resetPage();
+    }
+
+    public function updatedPerPage(): void
+    {
+        $this->resetPage();
+    }
+
+    #[On('jukirAdded')]
+    public function jukirAdded(): void
+    {
+        $this->jukirAdd = false;
         session()->flash('message', 'Data Jukir berhasil ditambahkan!');
     }
 
-    public function jukirEdited() {}
-
-    public function render()
+    #[On('jukirEdited')]
+    public function jukirEdited(): void
     {
-        $jukirs = DB::table('jukirs')
-            ->select('jukirs.id', 'jukirs.nama_jukir', 'jukirs.status', 'jukirs.kode_jukir', 'jukirs.ket_jukir', 'lokasis.titik_parkir', 'lokasis.lokasi_parkir',
-                'areas.Kecamatan', 'korlaps.nama', 'merchant.merchant_name')
-            ->leftjoin('lokasis', 'lokasis.id', '=', 'jukirs.lokasi_id')
-            ->leftjoin('areas', 'areas.id', '=', 'lokasis.area_id')
-            ->leftjoin('korlaps', 'korlaps.id', '=', 'lokasis.korlap_id')
-            ->leftJoin('merchant', 'merchant.id', '=', 'jukirs.merchant_id')
-            ->where(function ($query) {
-                $query->orWhere('jukirs.nama_jukir', 'like', '%'.$this->search.'%')
-                    ->orWhere('jukirs.kode_jukir', 'like', '%'.$this->search.'%')
-                    ->orWhere('merchant.merchant_name', 'like', '%'.$this->search.'%')
-                    ->orWhere('lokasis.lokasi_parkir', 'like', '%'.$this->search.'%')
-                    ->orWhere('lokasis.titik_parkir', 'like', '%'.$this->search.'%');
-            })
-            ->where(function ($query) {
-                $query->orWhere('jukirs.status', 'like', $this->filter.'%');
-                $query->orWhere('merchant.vendor', 'like', $this->filter.'%');
-                // $query->orWhere('jukirs.ket_jukir', 'like', $this->active.'%');
-            })
-            ->where(function ($query) {
-                $query->orWhere('jukirs.ket_jukir', 'like', $this->active.'%');
-            })
-            ->where(function ($query) {
-                $query->orWhere('areas.kode', 'like', '%'.$this->filterArea.'%');
-            })
-            ->where(function ($query) {
-                $query->orWhere('korlaps.nama', 'like', '%'.$this->filterKorlap.'%');
-            })
-            ->orderBy('jukirs.ket_jukir', 'Asc')
-            ->orderBy('merchant.merchant_name', 'asc')
-            ->paginate($this->perPage);
+        $this->jukirUpdate = false;
+    }
 
-        $counts = Jukir::select('status', 'ket_jukir')->get();
+    #[Computed]
+    public function korlaps(): Collection
+    {
+        return Korlap::select('id', 'nama')
+            ->orderBy('nama', 'asc')
+            ->get();
+    }
 
-        $tunai = $counts->where('status', 'Tunai')->count();
-        $non_tunai = $counts->where('status', 'Non-Tunai')->count();
-        $active = $counts->where('ket_jukir', 'Active')->count();
-        $non_active = $counts->where('ket_jukir', 'Non Active')->count();
-        $pending = $counts->where('ket_jukir', 'Pending')->count();
+    #[Computed]
+    public function count(): array
+    {
+        $stats = Jukir::selectRaw('
+            SUM(CASE WHEN status = "Tunai" THEN 1 ELSE 0 END) as tunai,
+            SUM(CASE WHEN status = "Non-Tunai" THEN 1 ELSE 0 END) as non_tunai,
+            SUM(CASE WHEN ket_jukir = "Active" THEN 1 ELSE 0 END) as active,
+            SUM(CASE WHEN ket_jukir = "Non Active" THEN 1 ELSE 0 END) as non_active,
+            SUM(CASE WHEN ket_jukir = "Pending" THEN 1 ELSE 0 END) as pending
+        ')->first();
+
+        $tunai = (int) ($stats->tunai ?? 0);
+        $non_tunai = (int) ($stats->non_tunai ?? 0);
+        $active = (int) ($stats->active ?? 0);
+        $non_active = (int) ($stats->non_active ?? 0);
+        $pending = (int) ($stats->pending ?? 0);
         $total = $tunai + $non_tunai;
 
-        $qren = Jukir::withWhereHas('merchant', function ($query) {
+        $qren = Jukir::whereHas('merchant', function ($query) {
             $query->where('vendor', 'QR PTEN');
         })->count();
 
-        $bntbs = Jukir::withWhereHas('merchant', function ($query) {
+        $bntbs = Jukir::whereHas('merchant', function ($query) {
             $query->where('vendor', 'BNTBS');
         })->count();
 
-        $count = [
+        return [
             'tunai' => $tunai,
             'non_tunai' => $non_tunai,
             'active' => $active,
@@ -133,20 +133,15 @@ class JukirIndex extends Component
             'qren' => $qren,
             'bntbs' => $bntbs,
         ];
-
-        return view('livewire.jukir.jukir-index', [
-            'jukirs' => $jukirs,
-            'count' => $count,
-        ]);
     }
 
-    public function createJukir()
+    public function createJukir(): void
     {
         $this->jukirUpdate = false;
         $this->jukirAdd = true;
     }
 
-    public function getJukir($id)
+    public function getJukir(int $id): void
     {
         $this->jukirAdd = false;
         $this->jukirUpdate = true;
@@ -155,58 +150,62 @@ class JukirIndex extends Component
         $this->dispatch('getJukir', $jukir);
     }
 
-    public function exportJukir()
+    public function exportJukir(): BinaryFileResponse
     {
         return Excel::download(new JukirExport($this->search, $this->filter, $this->active), 'jukirs.xlsx', \Maatwebsite\Excel\Excel::XLSX);
     }
 
-    public function mount()
+    public function render(): View
     {
-        $this->korlaps = Korlap::select('id', 'nama')
-            ->orderBy('nama', 'asc')->get();
-        // $jukirs = Jukir::where('ket_jukir', '!=', 'Non Active')->get('id');
-        // for($i = 1; $i <= 4; $i++)
-        // {
-        //     foreach($jukirs as $data){
-        //         $this->updateKompensasi($data->id, $i, 2025);
-        //     }
-        // }
+        $jukirs = DB::table('jukirs')
+            ->select(
+                'jukirs.id',
+                'jukirs.nama_jukir',
+                'jukirs.status',
+                'jukirs.kode_jukir',
+                'jukirs.ket_jukir',
+                'lokasis.titik_parkir',
+                'lokasis.lokasi_parkir',
+                'areas.Kecamatan',
+                'korlaps.nama',
+                'merchant.merchant_name'
+            )
+            ->leftJoin('lokasis', 'lokasis.id', '=', 'jukirs.lokasi_id')
+            ->leftJoin('areas', 'areas.id', '=', 'lokasis.area_id')
+            ->leftJoin('korlaps', 'korlaps.id', '=', 'lokasis.korlap_id')
+            ->leftJoin('merchant', 'merchant.id', '=', 'jukirs.merchant_id')
+            ->when($this->search, function ($query) {
+                $query->where(function ($q) {
+                    $q->where('jukirs.nama_jukir', 'like', '%'.$this->search.'%')
+                        ->orWhere('jukirs.kode_jukir', 'like', '%'.$this->search.'%')
+                        ->orWhere('merchant.merchant_name', 'like', '%'.$this->search.'%')
+                        ->orWhere('lokasis.lokasi_parkir', 'like', '%'.$this->search.'%')
+                        ->orWhere('lokasis.titik_parkir', 'like', '%'.$this->search.'%');
+                });
+            })
+            ->when($this->filter, function ($query) {
+                $query->where(function ($q) {
+                    $q->where('jukirs.status', 'like', $this->filter.'%')
+                        ->orWhere('merchant.vendor', 'like', $this->filter.'%');
+                });
+            })
+            ->when($this->active, function ($query) {
+                $query->where('jukirs.ket_jukir', $this->active);
+            })
+            ->when($this->filterArea, function ($query) {
+                $query->where('areas.kode', 'like', '%'.$this->filterArea.'%');
+            })
+            ->when($this->filterKorlap, function ($query) {
+                $query->where('korlaps.nama', 'like', '%'.$this->filterKorlap.'%');
+            })
+            ->orderBy('jukirs.ket_jukir', 'asc')
+            ->orderBy('merchant.merchant_name', 'asc')
+            ->paginate($this->perPage);
+
+        return view('livewire.jukir.jukir-index', [
+            'jukirs' => $jukirs,
+            'count' => $this->count,
+            'korlaps' => $this->korlaps,
+        ]);
     }
-
-    // public function updateKompensasi($jukir_id, $bulan, $tahun){
-    //     $summaryJukirMonth = SummaryJukirMonth::where('jukir_id', $jukir_id)
-    //         ->where('bulan', $bulan)
-    //         ->where('tahun', $tahun)
-    //         ->first();
-
-    //     if($summaryJukirMonth)
-    //     {
-    //         $totalKompensasi = HistoriJukir::where('jukir_id', $jukir_id)
-    //             ->where('bulan_libur', $bulan)
-    //             ->where('tahun_libur', $tahun)
-    //             ->sum('kompensasi');
-
-    //         $summaryJukirMonth->update([
-    //             'kompensasi' => $totalKompensasi,
-    //             'kurang_setor' => ($summaryJukirMonth->non_tunai + $totalKompensasi) - $summaryJukirMonth->potensi,
-    //             'total' => $summaryJukirMonth->non_tunai + $summaryJukirMonth->tunai
-    //         ]);
-    //     }
-    // }
-
-    // public function updateJukirsByArea(){
-    //     $lokasi = Lokasi::selectRaw('COUNT(jukirs.id) as jukir, areas.Kecamatan')
-    //     ->join('jukirs', 'lokasis.id', '=', 'jukirs.lokasi_id')
-    //     ->join('areas', 'areas.id', '=', 'lokasis.area_id')
-    //     ->groupBy('lokasis.area_id')
-    //     ->get();
-
-    //     dd($lokasi);
-    //     foreach($lokasi as $data){
-    //         SummaryArea::where('area', $data->Kecamatan)
-    //                 ->update([
-    //                     'jukirs' => $data->jukir
-    //         ]);
-    //     }
-    // }
 }

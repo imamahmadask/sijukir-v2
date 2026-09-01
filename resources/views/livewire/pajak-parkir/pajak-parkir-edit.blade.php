@@ -80,7 +80,7 @@
                             <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
                                 Status Pengelolaan
                             </label>
-                            <select wire:model="status_pengelolaan" name="status_pengelolaan" class="form-select text-xs">
+                            <select wire:model.live="status_pengelolaan" name="status_pengelolaan" class="form-select text-xs">
                                 <option value="">-- Pilih Status --</option>
                                 <option value="Perorangan">Perorangan</option>
                                 <option value="Pihak Ketiga">Pihak Ketiga</option>

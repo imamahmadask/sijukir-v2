@@ -100,9 +100,9 @@
                                 <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
                                     Kecamatan <span class="text-rose-500">*</span>
                                 </label>
-                                <select name="kecamatan" wire:model="kecamatan" class="form-select text-xs">
+                                <select name="kecamatan" wire:model.live="kecamatan" class="form-select text-xs">
                                     <option value="">-- Pilih Kecamatan --</option>
-                                    @foreach ($areas as $area)
+                                    @foreach ($this->areas as $area)
                                         <option value="{{ $area->id }}">{{ $area->Kecamatan }}</option>
                                     @endforeach
                                 </select>
@@ -115,9 +115,9 @@
                                 <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
                                     Kelurahan <span class="text-rose-500">*</span>
                                 </label>
-                                <select name="kelurahan_id" wire:model="kelurahan_id" class="form-select text-xs">
+                                <select name="kelurahan_id" wire:model="kelurahan_id" class="form-select text-xs" @if(empty($kecamatan)) disabled @endif>
                                     <option value="">-- Pilih Kelurahan --</option>
-                                    @foreach ($kel as $data)
+                                    @foreach ($this->kelurahans as $data)
                                         <option value="{{ $data->id }}">{{ $data->kelurahan }}</option>
                                     @endforeach
                                 </select>
@@ -132,7 +132,7 @@
                                 </label>
                                 <select name="korlap" wire:model="korlap" class="form-select text-xs">
                                     <option value="">-- Pilih Korlap --</option>
-                                    @foreach ($korlaps as $korlap)
+                                    @foreach ($this->korlaps as $korlap)
                                         <option value="{{ $korlap->id }}">{{ $korlap->nama }}</option>
                                     @endforeach
                                 </select>
@@ -265,7 +265,7 @@
                                 <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
                                     Dasar Ketetapan
                                 </label>
-                                <select wire:model="dasarKetetapan" name="dasarKetetapan" class="form-select text-xs">
+                                <select wire:model.live="dasarKetetapan" name="dasarKetetapan" class="form-select text-xs">
                                     <option value="">-- Pilih Dasar --</option>
                                     <option value="PERWAL">PERWAL</option>
                                     <option value="SK WALIKOTA">SK WALIKOTA</option>

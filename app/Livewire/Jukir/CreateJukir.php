@@ -8,6 +8,8 @@ use App\Models\SummaryArea;
 use App\Models\SummaryJukir;
 use App\Models\SummaryJukirMonth;
 use Carbon\Carbon;
+use Illuminate\Support\Collection;
+use Livewire\Attributes\Computed;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 
@@ -16,8 +18,6 @@ class CreateJukir extends Component
     use WithFileUploads;
 
     public $areas = null;
-
-    public $lokasis = [];
 
     public $kode_jukir;
 
@@ -104,35 +104,46 @@ class CreateJukir extends Component
     public $array_bln = [1 => 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII'];
 
     // rules untuk validasi form
-    protected $rules = [
-        'lokasi_id' => 'required',
-        'kode_jukir' => 'required|min:7|unique:jukirs,kode_jukir',
-        'nik_jukir' => 'required|min:16|numeric|unique:jukirs,nik_jukir',
-        'nama_jukir' => 'required',
-        'tempat_lahir' => 'required',
-        'tgl_lahir' => 'required|date',
-        'alamat' => 'required',
-        'kel_alamat' => 'required',
-        'kec_alamat' => 'required',
-        'kab_kota_alamat' => 'required',
-        'telepon' => 'required|numeric',
-        'agama' => 'required',
-        'waktu_kerja' => 'required',
-        'jenis_kelamin' => 'required',
-        'no_perjanjian' => 'required',
-        'tgl_perjanjian' => 'required|date|before_or_equal:today',
-        'potensi_harian' => 'required|numeric|min:0',
-        'potensi_bulanan' => 'required|numeric|min:0',
-        'foto' => 'required|image|mimes:jpeg,png,jpg|max:2000',
-        'document' => 'required|mimes:pdf|max:5000',
-        'jml_hari_kerja' => 'required|numeric|min:1|max:7',
-        'hari_kerja_bulan' => 'required|numeric|min:1|max:30',
-    ];
+    protected function rules()
+    {
+        $rules = [
+            'lokasi_id' => 'required',
+            'kode_jukir' => 'required|min:7|unique:jukirs,kode_jukir',
+            'nik_jukir' => 'required|min:16|numeric|unique:jukirs,nik_jukir',
+            'nama_jukir' => 'required',
+            'tempat_lahir' => 'required',
+            'tgl_lahir' => 'required|date',
+            'alamat' => 'required',
+            'kel_alamat' => 'required',
+            'kec_alamat' => 'required',
+            'kab_kota_alamat' => 'required',
+            'telepon' => 'required|numeric',
+            'agama' => 'required',
+            'waktu_kerja' => 'required',
+            'jenis_kelamin' => 'required',
+            'no_perjanjian' => 'required',
+            'tgl_perjanjian' => 'required|date|before_or_equal:today',
+            'potensi_harian' => 'required|numeric|min:0',
+            'potensi_bulanan' => 'required|numeric|min:0',
+            'foto' => 'required|image|mimes:jpeg,png,jpg|max:2000',
+            'document' => 'required|mimes:pdf|max:5000',
+            'jml_hari_kerja' => 'required|numeric|min:1|max:7',
+            'hari_kerja_bulan' => 'required|numeric|min:1|max:31',
+        ];
+
+        if ((int) $this->jml_hari_kerja > 0 && (int) $this->jml_hari_kerja < 7) {
+            $rules['hari_libur'] = 'required|array|min:1';
+        }
+
+        return $rules;
+    }
 
     // pesan error khusus
     protected $messages = [
         'lokasi_id.required' => 'Lokasi Parkir wajib dipilih',
         'document.mimes' => 'File document harus tipe PDF!',
+        'hari_libur.required' => 'Hari libur wajib dipilih jika hari kerja kurang dari 7 hari.',
+        'hari_libur.min' => 'Pilih minimal 1 hari libur.',
     ];
 
     // realtime validation form
@@ -189,7 +200,7 @@ class CreateJukir extends Component
             'jml_hari_kerja' => $this->jml_hari_kerja,
             'hari_kerja_bulan' => $this->hari_kerja_bulan,
             'waktu_kerja' => $this->waktu_kerja,
-            'hari_libur' => json_encode($this->hari_libur),
+            'hari_libur' => ((int) $this->jml_hari_kerja < 7 && is_array($this->hari_libur)) ? json_encode(array_values($this->hari_libur)) : json_encode([]),
             'area_id' => Lokasi::find($this->lokasi_id)->value('area_id'),
         ]);
 
@@ -255,7 +266,7 @@ class CreateJukir extends Component
         $this->foto = '';
         $this->jml_hari_kerja = '';
         $this->hari_kerja_bulan = '';
-        $this->hari_libur = '';
+        $this->hari_libur = [];
         $this->waktu_kerja = '';
         $this->areas = null;
     }
@@ -265,12 +276,34 @@ class CreateJukir extends Component
         return view('livewire.jukir.create-jukir');
     }
 
-    public function mount()
+    #[Computed]
+    public function lokasis(): Collection
     {
-        // Ambil data lokasi yang belum punya jukir
-        $this->lokasis = Lokasi::orderBy('titik_parkir', 'asc')->get();
+        return Lokasi::select('id', 'titik_parkir', 'lokasi_parkir')
+            ->orderBy('titik_parkir', 'asc')
+            ->get();
+    }
 
+    public function mount(): void
+    {
         $this->no_perjanjian = '550/'.sprintf('%04s', Jukir::count() + 1).'/UPTD.P/PK/'.$this->array_bln[date('n')].'/'.Carbon::now()->format('Y');
+    }
+
+    public function updatedJmlHariKerja($value)
+    {
+        if ((int) $value === 7) {
+            $this->hari_libur = [];
+        }
+
+        if ($value > 0) {
+            $this->hari_kerja_bulan = (int) $value * 4;
+            if ($this->potensi_harian > 0) {
+                $this->potensi_bulanan = $this->hari_kerja_bulan * $this->potensi_harian;
+            }
+            if ($this->uji_petik > 0) {
+                $this->potensi_bulanan_upl = $this->hari_kerja_bulan * $this->uji_petik;
+            }
+        }
     }
 
     public function updatedHariKerjaBulan($value)

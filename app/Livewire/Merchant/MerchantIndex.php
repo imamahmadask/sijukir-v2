@@ -4,7 +4,12 @@ namespace App\Livewire\Merchant;
 
 use App\Imports\importMerchant;
 use App\Models\Merchant;
+use Illuminate\Contracts\View\View;
+use Livewire\Attributes\Computed;
+use Livewire\Attributes\On;
 use Livewire\Attributes\Title;
+use Livewire\Attributes\Url;
+use Livewire\Attributes\Validate;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 use Livewire\WithPagination;
@@ -16,47 +21,50 @@ class MerchantIndex extends Component
     use WithFileUploads;
     use WithPagination;
 
+    #[Validate('required|mimes:xlsx,xls,csv|max:5000')]
     public $fileMerchant;
 
-    public $search = '';
+    #[Url]
+    public string $search = '';
 
-    public $filter = '';
+    #[Url]
+    public string $filter = '';
 
-    public $perPage = 50;
+    #[Url]
+    public int $perPage = 50;
 
-    public $merchantUpdate;
+    public bool $merchantUpdate = false;
 
-    public $merchantDetail;
+    public bool $merchantDetail = false;
 
-    public $merchantAdd;
+    public bool $merchantAdd = false;
 
-    protected $rules = [
-        'fileMerchant' => 'required|mimes:xlsx,xls,csv|max:5000',
-    ];
-
-    public function getQueryString()
-    {
-        return [];
-    }
-
-    public function updatingSearch()
+    public function updatedSearch(): void
     {
         $this->resetPage();
     }
 
-    public function updatingFilter()
+    public function updatedFilter(): void
     {
         $this->resetPage();
     }
 
-    protected $listeners = [
-        'merchantAdded',
-        'merchantEdited',
-    ];
+    public function updatedPerPage(): void
+    {
+        $this->resetPage();
+    }
 
-    public function merchantAdded() {}
+    #[On('merchantAdded')]
+    public function merchantAdded(): void
+    {
+        $this->merchantAdd = false;
+    }
 
-    public function merchantEdited() {}
+    #[On('merchantEdited')]
+    public function merchantEdited(): void
+    {
+        $this->merchantUpdate = false;
+    }
 
     public function injectMerchant()
     {
@@ -71,7 +79,7 @@ class MerchantIndex extends Component
         return redirect()->route('merchant');
     }
 
-    public function getMerchant($id)
+    public function getMerchant(int $id): void
     {
         $this->merchantUpdate = true;
         $this->merchantDetail = false;
@@ -81,30 +89,35 @@ class MerchantIndex extends Component
         $this->dispatch('getMerchant', $merchant);
     }
 
-    public function detailMerchant($id)
+    public function detailMerchant(int $id): void
     {
         $this->merchantUpdate = false;
         $this->merchantAdd = false;
         $this->merchantDetail = true;
 
-        $merchant_id = $id;
-        $this->dispatch('detailMerchant', $merchant_id);
+        $this->dispatch('detailMerchant', $id);
     }
 
-    public function createMerchant()
+    public function createMerchant(): void
     {
         $this->merchantUpdate = false;
         $this->merchantDetail = false;
         $this->merchantAdd = true;
     }
 
-    public function render()
+    #[Computed]
+    public function totalJumlah(): int
+    {
+        return Merchant::count('id');
+    }
+
+    public function render(): View
     {
         $merchants = Merchant::select('id', 'merchant_name', 'no_rekening', 'tgl_terdaftar', 'vendor', 'qris')
-            ->where(function ($query) {
-                $query->orWhere('merchant_name', 'like', '%'.$this->search.'%');
+            ->when($this->search, function ($query) {
+                $query->where('merchant_name', 'like', '%'.$this->search.'%');
             })
-            ->where(function ($query) {
+            ->when($this->filter, function ($query) {
                 $query->where('vendor', 'like', '%'.$this->filter.'%');
             })
             ->orderBy('vendor', 'desc')
@@ -113,13 +126,7 @@ class MerchantIndex extends Component
 
         return view('livewire.merchant.merchant-index', [
             'merchants' => $merchants,
+            'totalJumlah' => $this->totalJumlah,
         ]);
-    }
-
-    public function totalJumlah()
-    {
-        $totalJumlah = Merchant::count('id');
-
-        return $totalJumlah;
     }
 }

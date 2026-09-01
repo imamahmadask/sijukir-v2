@@ -111,7 +111,7 @@
     <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl overflow-hidden shadow-xs">
         <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
             <h3 class="text-sm font-bold text-slate-900 dark:text-white">Daftar Merchant Pembayaran Parkir</h3>
-            <span class="text-xs text-slate-400 font-mono-num">Total: <b class="text-slate-800 dark:text-slate-200">{{ $this->totalJumlah() }}</b> Merchant</span>
+            <span class="text-xs text-slate-400 font-mono-num">Total: <b class="text-slate-800 dark:text-slate-200">{{ $this->totalJumlah }}</b> Merchant</span>
         </div>
 
         <div class="overflow-x-auto">

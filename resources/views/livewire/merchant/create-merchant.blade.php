@@ -120,7 +120,7 @@
                             </label>
                             <select name="area" wire:model="area" class="form-select text-xs">
                                 <option value="">-- Pilih Wilayah --</option>
-                                @foreach ($areas as $area)
+                                @foreach ($this->areas as $area)
                                     <option value="{{ $area->id }}">{{ $area->Kecamatan }}</option>
                                 @endforeach
                             </select>

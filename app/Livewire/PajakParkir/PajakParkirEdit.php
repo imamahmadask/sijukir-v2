@@ -12,66 +12,69 @@ class PajakParkirEdit extends Component
 {
     use WithFileUploads;
 
-    public $pajakParkirId;
+    public ?int $pajakParkirId = null;
 
-    public $npwpd;
+    public ?string $npwpd = null;
 
-    public $nama_objek;
+    public string $nama_objek = '';
 
-    public $kecamatan;
+    public string $kecamatan = '';
 
-    public $alamat_objek;
+    public string $alamat_objek = '';
 
-    public $nama_pengelola;
+    public ?string $nama_pengelola = null;
 
-    public $status_pengelolaan;
+    public string $status_pengelolaan = '';
 
-    public $coordinate;
+    public string $coordinate = '';
 
-    public $keterangan;
+    public ?string $keterangan = null;
 
-    public $link_google_maps;
+    public ?string $link_google_maps = null;
 
-    public $jenis_tarif;
+    public string $jenis_tarif = 'Flat';
 
     public $foto_lokasi;
 
     public $file_rekomendasi;
 
-    public $tarif_roda2;
+    public ?int $tarif_roda2 = 0;
 
-    public $tarif_roda4;
+    public ?int $tarif_roda4 = 0;
 
-    public $srp_roda2;
+    public ?int $srp_roda2 = 0;
 
-    public $srp_roda4;
+    public ?int $srp_roda4 = 0;
 
     public $is_rekomendasi;
 
-    public $no_rekomendasi;
+    public ?string $no_rekomendasi = null;
 
-    public $tgl_rekomendasi;
+    public ?string $tgl_rekomendasi = null;
 
     public $file_document;
 
-    public $existing_file_document;
+    public ?string $existing_file_document = null;
 
-    public $existing_file_rekomendasi;
+    public ?string $existing_file_rekomendasi = null;
 
-    public $existing_foto_lokasi;
+    public ?string $existing_foto_lokasi = null;
 
-    protected $rules = [
-        'nama_objek' => 'required',
-        'kecamatan' => 'required',
-        'alamat_objek' => 'required',
-        'coordinate' => 'required|regex:/^\s*-?\d{1,3}(?:\.\d+)?\s*,\s*-?\d{1,3}(?:\.\d+)?\s*$/',
-        'jenis_tarif' => 'required|in:Flat,Progresif',
-        'file_document' => 'nullable|mimes:pdf,jpg,jpeg,png|max:5120',
-        'file_rekomendasi' => 'nullable|mimes:pdf,jpg,jpeg,png|max:5120',
-        'foto_lokasi' => 'nullable|image|max:10240',
-        'is_rekomendasi' => 'nullable|in:0,1',
-        'status_pengelolaan' => 'required',
-    ];
+    protected function rules(): array
+    {
+        return [
+            'nama_objek' => 'required',
+            'kecamatan' => 'required',
+            'alamat_objek' => 'required',
+            'coordinate' => 'required|regex:/^\s*-?\d{1,3}(?:\.\d+)?\s*,\s*-?\d{1,3}(?:\.\d+)?\s*$/',
+            'jenis_tarif' => 'required|in:Flat,Progresif',
+            'file_document' => 'nullable|mimes:pdf,jpg,jpeg,png|max:5120',
+            'file_rekomendasi' => 'nullable|mimes:pdf,jpg,jpeg,png|max:5120',
+            'foto_lokasi' => 'nullable|image|max:10240',
+            'is_rekomendasi' => 'nullable|in:0,1',
+            'status_pengelolaan' => 'required',
+        ];
+    }
 
     public function mount($id)
     {

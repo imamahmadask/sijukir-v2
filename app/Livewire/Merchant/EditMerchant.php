@@ -4,6 +4,10 @@ namespace App\Livewire\Merchant;
 
 use App\Models\Area;
 use App\Models\Merchant;
+use Illuminate\Contracts\View\View;
+use Illuminate\Support\Collection;
+use Livewire\Attributes\Computed;
+use Livewire\Attributes\On;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 
@@ -11,56 +15,62 @@ class EditMerchant extends Component
 {
     use WithFileUploads;
 
-    public $merchant_name;
+    public ?int $merchantId = null;
 
-    public $vendor;
+    public string $merchant_name = '';
 
-    public $no_rekening;
+    public string $vendor = '';
 
-    public $tgl_terdaftar;
+    public string $no_rekening = '';
 
-    public $nmid;
+    public string $tgl_terdaftar = '';
 
-    public $area;
+    public string $nmid = '';
+
+    public ?int $area = null;
 
     public $qris;
 
-    public $merchantId;
+    public ?string $qris_asli = null;
 
-    public function render()
+    #[Computed]
+    public function areas(): Collection
     {
-        $areas = Area::orderBy('id', 'asc')->get();
-
-        return view('livewire.merchant.edit-merchant', ['areas' => $areas]);
+        return Area::orderBy('Kecamatan', 'asc')->get();
     }
 
-    protected $listeners = [
-        'getMerchant' => 'showMerchant',
-    ];
+    public function render(): View
+    {
+        return view('livewire.merchant.edit-merchant');
+    }
 
-    public function updated($field)
+    public function updated($field): void
     {
         $this->validateOnly($field);
     }
 
-    protected $rules = [
-        'no_rekening' => 'required',
-        'tgl_terdaftar' => 'required|date',
-        'merchantId' => 'required',
-        'nmid' => 'required',
-        'area' => 'required',
-    ];
-
-    public function showMerchant($merchant)
+    protected function rules(): array
     {
-        $this->merchantId = $merchant['id'];
-        $this->nmid = $merchant['nmid'];
-        $this->merchant_name = $merchant['merchant_name'];
-        $this->vendor = $merchant['vendor'];
-        $this->no_rekening = $merchant['no_rekening'];
-        $this->tgl_terdaftar = $merchant['tgl_terdaftar'];
-        $this->area = $merchant['area_id'];
-        $this->qris = $merchant['qris'];
+        return [
+            'no_rekening' => 'required',
+            'tgl_terdaftar' => 'required|date',
+            'merchantId' => 'required|exists:merchants,id',
+            'nmid' => 'required',
+            'area' => 'required|exists:areas,id',
+        ];
+    }
+
+    #[On('getMerchant')]
+    public function showMerchant($merchant): void
+    {
+        $this->merchantId = (int) ($merchant['id'] ?? 0);
+        $this->nmid = (string) ($merchant['nmid'] ?? '');
+        $this->merchant_name = (string) ($merchant['merchant_name'] ?? '');
+        $this->vendor = (string) ($merchant['vendor'] ?? '');
+        $this->no_rekening = (string) ($merchant['no_rekening'] ?? '');
+        $this->tgl_terdaftar = (string) ($merchant['tgl_terdaftar'] ?? '');
+        $this->area = ! empty($merchant['area_id']) ? (int) $merchant['area_id'] : null;
+        $this->qris_asli = $merchant['qris'] ?? null;
     }
 
     public function updatedQris()

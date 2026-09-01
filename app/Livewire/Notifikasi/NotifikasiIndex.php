@@ -4,7 +4,9 @@ namespace App\Livewire\Notifikasi;
 
 use App\Models\ReceiveNotifApi;
 use Carbon\Carbon;
+use Livewire\Attributes\Computed;
 use Livewire\Attributes\Title;
+use Livewire\Attributes\Url;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -13,28 +15,94 @@ class NotifikasiIndex extends Component
 {
     use WithPagination;
 
-    public $search;
+    #[Url]
+    public string $search = '';
 
-    public $filter = '';
+    #[Url]
+    public int $perPage = 50;
 
-    public $perPage = 50;
+    #[Url]
+    public string $start_date = '';
 
-    public $start_date;
+    #[Url]
+    public string $finish_date = '';
 
-    public $finish_date;
+    #[Url]
+    public string $filterStatis = '';
 
-    public $rekap = [];
+    public function mount(): void
+    {
+        if (! $this->finish_date) {
+            $this->finish_date = Carbon::today()->toDateString();
+        }
 
-    public $filterStatis = '';
+        if (! $this->start_date) {
+            $this->start_date = Carbon::today()->subDays(5)->toDateString();
+        }
+    }
 
-    public function updatingSearch()
+    public function updatedSearch(): void
     {
         $this->resetPage();
     }
 
-    public function getQueryString()
+    public function updatedFilterStatis(): void
     {
-        return [];
+        $this->resetPage();
+    }
+
+    public function updatedStartDate(): void
+    {
+        $this->resetPage();
+    }
+
+    public function updatedFinishDate(): void
+    {
+        $this->resetPage();
+    }
+
+    public function updatedPerPage(): void
+    {
+        $this->resetPage();
+    }
+
+    #[Computed]
+    public function rekap(): array
+    {
+        $today = Carbon::today();
+        $lastWeekStart = $today->copy()->subDays(7);
+
+        $todayStats = $this->getTodayStats($today);
+        $weeklyStats = $this->getWeeklyStats($lastWeekStart, $today);
+
+        return [
+            'jml_today' => (int) ($todayStats->jml_today ?? 0),
+            'count_today' => (int) ($todayStats->count_today ?? 0),
+            'count_jukir' => (int) ($todayStats->count_jukir ?? 0),
+            'jml_lastweek' => (int) ($weeklyStats->jml_lastweek ?? 0),
+        ];
+    }
+
+    private function getTodayStats(Carbon $date): ?object
+    {
+        return ReceiveNotifApi::selectRaw('
+            SUM(jumlah) as jml_today,
+            COUNT(*) as count_today,
+            COUNT(DISTINCT merchant_id) as count_jukir
+        ')
+            ->whereBetween('tgl_transaksi', [$date->copy()->startOfDay(), $date->copy()->endOfDay()])
+            ->first();
+    }
+
+    private function getWeeklyStats(Carbon $startDate, Carbon $endDate): ?object
+    {
+        return ReceiveNotifApi::selectRaw('
+            SUM(jumlah) as jml_lastweek,
+            COUNT(*) as count_lastweek,
+            COUNT(DISTINCT merchant_id) as count_jukir_lastweek
+        ')
+            ->whereBetween('tgl_transaksi', [$startDate->copy()->startOfDay(), $endDate->copy()->endOfDay()])
+            ->first();
     }
 
     public function render()
@@ -74,51 +142,7 @@ class NotifikasiIndex extends Component
 
         return view('livewire.notifikasi.notifikasi-index', [
             'notifikasis' => $notifikasis,
-            'rekap' => $this->rekap(),
+            'rekap' => $this->rekap,
         ]);
-    }
-
-    public function mount()
-    {
-        $this->finish_date = Carbon::today()->toDateString();
-        $this->start_date = Carbon::today()->subDays(5)->toDateString();
-    }
-
-    public function rekap()
-    {
-        $today = Carbon::today();
-        $lastWeekStart = $today->copy()->subDays(7);
-
-        $todayStats = $this->getTodayStats($today);
-        $weeklyStats = $this->getWeeklyStats($lastWeekStart, $today);
-
-        return $this->rekap = [
-            'jml_today' => $todayStats->jml_today,
-            'count_today' => $todayStats->count_today,
-            'count_jukir' => $todayStats->count_jukir,
-            'jml_lastweek' => $weeklyStats->jml_lastweek,
-        ];
-    }
-
-    private function getTodayStats($date)
-    {
-        return ReceiveNotifApi::selectRaw('
-            SUM(jumlah) as jml_today,
-            COUNT(*) as count_today,
-            COUNT(DISTINCT merchant_id) as count_jukir
-        ')
-            ->whereDate('tgl_transaksi', $date)
-            ->first();
-    }
-
-    private function getWeeklyStats($startDate, $endDate)
-    {
-        return ReceiveNotifApi::selectRaw('
-            SUM(jumlah) as jml_lastweek,
-            COUNT(*) as count_lastweek,
-            COUNT(DISTINCT merchant_id) as count_jukir_lastweek
-        ')
-            ->whereBetween('tgl_transaksi', [$startDate, $endDate])
-            ->first();
     }
 }
