@@ -174,7 +174,7 @@
                 </thead>
                 <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
                     @forelse ($jukirs as $jukir)
-                        <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+                        <tr wire:key="jukir-{{ $jukir->id }}" class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
                             <td class="py-3 px-4">
                                 <a href="{{ url('admin/jukir/' . $jukir->id) }}" class="font-semibold text-blue-600 dark:text-blue-400 hover:underline block">
                                     {{ $jukir->nama_jukir }}

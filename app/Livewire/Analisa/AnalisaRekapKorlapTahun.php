@@ -73,6 +73,11 @@ class AnalisaRekapKorlapTahun extends Component
         $this->selectedMonths = [];
     }
 
+    public function updated($propertyName)
+    {
+        // triggers live re-render
+    }
+
     public function resetToAll(): void
     {
         $this->setPeriod('all');
@@ -80,10 +85,11 @@ class AnalisaRekapKorlapTahun extends Component
 
     public function render()
     {
+        $selectedYear = ! empty($this->tahun) ? (int) $this->tahun : (int) date('Y');
 
         $summaries = SummaryKorlap::query()
             ->with(['korlap:id,nama,status', 'area:id,Kecamatan,kode'])
-            ->where('tahun', $this->tahun)
+            ->where('tahun', $selectedYear)
             ->when($this->search, function ($query) {
                 $query->whereHas('korlap', function ($query) {
                     $query->where('nama', 'like', '%'.$this->search.'%');
@@ -107,21 +113,21 @@ class AnalisaRekapKorlapTahun extends Component
             $korlapNama = $korlap->nama ?? 'Unknown';
             $status = $korlap->status ?? '-';
 
-            $totalHijau = $korlapData->sum('hijau');
-            $totalKuning = $korlapData->sum('kuning');
-            $totalMerah = $korlapData->sum('merah');
-            $totalJukir = $korlapData->sum('jml_jukir');
+            // Filter data according to active selected months
+            $activeData = ! empty($this->selectedMonths)
+                ? $korlapData->whereIn('bulan', $this->selectedMonths)
+                : $korlapData;
+
+            $totalHijau = $activeData->sum('hijau');
+            $totalKuning = $activeData->sum('kuning');
+            $totalMerah = $activeData->sum('merah');
+            $totalJukir = $activeData->sum('jml_jukir');
 
             $persenHijau = $totalJukir > 0 ? ($totalHijau / $totalJukir) * 100 : 0;
             $persenKuning = $totalJukir > 0 ? ($totalKuning / $totalJukir) * 100 : 0;
             $persenMerah = $totalJukir > 0 ? ($totalMerah / $totalJukir) * 100 : 0;
 
-            // Menghitung skor tertimbang (Max: 100)
-            // $skorTertimbang = (($persenHijau * 9) + ($persenKuning * 3) + ($persenMerah * 0));
             $skorAkhir = ((($persenHijau * 9) + ($persenKuning * 3)) / 9);
-
-            // Normalisasi ke skala 0-100
-            // $skorNormalisasi = $skorTertimbang / 9;
 
             return [
                 'korlap_nama' => $korlapNama,
@@ -130,19 +136,17 @@ class AnalisaRekapKorlapTahun extends Component
                 'persen_hijau' => $persenHijau,
                 'persen_kuning' => $persenKuning,
                 'persen_merah' => $persenMerah,
-                // 'skor_tertimbang' => $skorTertimbang,
-                // 'skor_normalisasi' => $skorNormalisasi,
                 'skor_akhir' => $skorAkhir,
                 'data' => $korlapData,
             ];
         });
-        // dd($processedSummaries);
-        // $sortedSummaries = $processedSummaries->sortByDesc('skor_tertimbang');
+
         $sortedSummaries = $processedSummaries->sortByDesc('skor_akhir');
 
         return view('livewire.analisa.analisa-rekap-korlap-tahun', [
             'summaries' => $summaries,
             'processedSummaries' => $sortedSummaries,
+            'tahun' => $selectedYear,
         ]);
     }
 

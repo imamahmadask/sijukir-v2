@@ -17,16 +17,24 @@ class TitikParkir extends Component
 
     public $tahun;
 
+    public function updated($propertyName)
+    {
+        // triggers live re-render
+    }
+
     public function render()
     {
+        $selectedYear = ! empty($this->tahun) ? (int) $this->tahun : (int) date('Y');
+
         $lokasiData = Lokasi::selectRaw('YEAR(tgl_registrasi) as tahun, MONTH(tgl_registrasi) as bulan, COUNT(id) as jumlah_titik')
             ->groupByRaw('YEAR(tgl_registrasi), MONTH(tgl_registrasi)')
-            ->whereRaw('YEAR(tgl_registrasi) = ?', [$this->tahun])
+            ->whereRaw('YEAR(tgl_registrasi) = ?', [$selectedYear])
             ->get();
 
-        $detailTitik = Lokasi::whereRaw('YEAR(tgl_registrasi) = ?', [$this->tahun])
+        $detailTitik = Lokasi::with(['area', 'korlap', 'jukir.merchant'])
+            ->whereRaw('YEAR(tgl_registrasi) = ?', [$selectedYear])
             ->when($this->bulan, function ($query) {
-                return $query->whereRaw('MONTH(tgl_registrasi) = ?', [$this->bulan]);
+                return $query->whereRaw('MONTH(tgl_registrasi) = ?', [(int) $this->bulan]);
             })
             ->orderBy('tgl_registrasi')
             ->get();

@@ -165,7 +165,7 @@
                 </thead>
                 <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
                     @forelse ($data as $index => $row)
-                        <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+                        <tr wire:key="korlap-bulan-{{ $row->id ?? $index }}" class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
                             <td class="py-3.5 px-4 text-center font-mono-num font-bold {{ $index < 3 ? 'text-blue-600 dark:text-blue-400' : 'text-slate-400' }}">
                                 {{ $index + 1 }}
                             </td>

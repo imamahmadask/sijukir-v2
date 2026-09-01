@@ -29,8 +29,30 @@ class AnalisaRekapKategori extends Component
 
     public function mount()
     {
-        $this->tahun = date('Y');
+        $this->tahun = (int) date('Y');
         $this->bulan = date('m');
+    }
+
+    public function updated($propertyName)
+    {
+        if (in_array($propertyName, ['tahun', 'bulan', 'search'])) {
+            $this->resetPage();
+        }
+    }
+
+    public function updatingTahun()
+    {
+        $this->resetPage();
+    }
+
+    public function updatingBulan()
+    {
+        $this->resetPage();
+    }
+
+    public function updatingSearch()
+    {
+        $this->resetPage();
     }
 
     public function selectGroup($jenis, $kategori = null)
@@ -64,19 +86,15 @@ class AnalisaRekapKategori extends Component
         );
     }
 
-    public function updatingSearch()
-    {
-        $this->resetPage();
-    }
-
     public function render()
     {
+        $selectedYear = ! empty($this->tahun) ? (int) $this->tahun : (int) date('Y');
         $targetBulan = $this->bulan;
         if ($targetBulan === 'ALL') {
-            $targetBulan = DB::table('summary_kategori_2')->where('tahun', $this->tahun)->max('bulan') ?? date('m');
+            $targetBulan = DB::table('summary_kategori_2')->where('tahun', $selectedYear)->max('bulan') ?? (int) date('m');
         }
 
-        $tanggalAkhirBulan = Carbon::createFromDate($this->tahun, $targetBulan, 1)->endOfMonth()->format('Y-m-d');
+        $tanggalAkhirBulan = Carbon::createFromDate($selectedYear, (int) $targetBulan, 1)->endOfMonth()->format('Y-m-d');
         $kategoriCase = $this->kategoriCaseSql();
 
         $summaryData = $this->baseQuery($tanggalAkhirBulan)
@@ -197,6 +215,8 @@ class AnalisaRekapKategori extends Component
 
     private function summaryJukirMonthQuery()
     {
+        $selectedYear = ! empty($this->tahun) ? (int) $this->tahun : (int) date('Y');
+
         return DB::table('summary_jukir_month')
             ->select(
                 'jukir_id',
@@ -205,9 +225,9 @@ class AnalisaRekapKategori extends Component
                 DB::raw('SUM(kurang_setor) as kurang_setor'),
                 DB::raw('SUM(kompensasi) as kompensasi')
             )
-            ->where('tahun', $this->tahun)
+            ->where('tahun', $selectedYear)
             ->when($this->bulan !== 'ALL', function ($query) {
-                $query->where('bulan', $this->bulan);
+                $query->where('bulan', (int) $this->bulan);
             })
             ->groupBy('jukir_id');
     }

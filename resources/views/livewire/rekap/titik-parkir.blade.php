@@ -46,11 +46,9 @@
             <div class="flex items-center gap-2">
                 <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Tahun:</span>
                 <select wire:model.live="tahun" class="form-select text-xs py-1.5 px-3">
-                    <option value="2022">2022</option>
-                    <option value="2023">2023</option>
-                    <option value="2024">2024</option>
-                    <option value="2025">2025</option>
-                    <option value="2026">2026</option>
+                    @for ($y = date('Y') + 1; $y >= 2022; $y--)
+                        <option value="{{ $y }}">{{ $y }}</option>
+                    @endfor
                 </select>
             </div>
         </div>
@@ -65,8 +63,8 @@
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
-                    @forelse ($lokasiData as $data)
-                        <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+                    @forelse ($lokasiData as $index => $data)
+                        <tr wire:key="titik-stat-{{ $data->tahun }}-{{ $data->bulan }}-{{ $index }}" class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
                             <td class="py-3 px-4 font-mono-num font-semibold text-slate-600 dark:text-slate-300">
                                 {{ $data->tahun }}
                             </td>
@@ -146,7 +144,7 @@
                 </thead>
                 <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
                     @forelse ($detailTitik as $data)
-                        <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+                        <tr wire:key="detail-titik-{{ $data->id }}" class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
                             <td class="py-3 px-4 font-mono-num text-slate-500 whitespace-nowrap">
                                 {{ \Carbon\Carbon::parse($data->tgl_registrasi)->format('M Y') }}
                             </td>

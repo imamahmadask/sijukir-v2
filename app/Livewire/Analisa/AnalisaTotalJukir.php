@@ -27,6 +27,11 @@ class AnalisaTotalJukir extends Component
         return [];
     }
 
+    public function updated($propertyName)
+    {
+        $this->resetPage();
+    }
+
     public function updatingSearch()
     {
         $this->resetPage();

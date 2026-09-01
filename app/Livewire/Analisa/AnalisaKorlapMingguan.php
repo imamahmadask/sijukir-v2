@@ -50,18 +50,20 @@ class AnalisaKorlapMingguan extends Component
 
     public function render()
     {
+        $selectedMonth = (int) ($this->month ?: date('m'));
+        $selectedYear = (int) ($this->year ?: date('Y'));
+        $selectedMinggu = (int) ($this->filterMinggu ?: 1);
+
         // ── Main table query ────────────────────────────────────────────────
         $data = SummaryKorlapWeekly::with(['korlap.lokasi.area'])
-            ->where('bulan', $this->month)
-            ->where('tahun', $this->year)
-            ->where('minggu', $this->filterMinggu)
-            ->when($this->filterKorlap, fn ($q) => $q->where('korlap_id', $this->filterKorlap))
-            ->when($this->filterKecamatan, fn ($q) => $q->whereHas('korlap.lokasi.area', fn ($sq) => $sq->where('id', $this->filterKecamatan)
-            )
-            )
+            ->where('summary_korlap_weekly.bulan', $selectedMonth)
+            ->where('summary_korlap_weekly.tahun', $selectedYear)
+            ->where('summary_korlap_weekly.minggu', $selectedMinggu)
+            ->when($this->filterKorlap, fn ($q) => $q->where('summary_korlap_weekly.korlap_id', $this->filterKorlap))
+            ->when($this->filterKecamatan, fn ($q) => $q->whereHas('korlap.lokasi.area', fn ($sq) => $sq->where('id', $this->filterKecamatan)))
             ->join('korlaps', 'summary_korlap_weekly.korlap_id', '=', 'korlaps.id')
             ->select('summary_korlap_weekly.*')
-            ->orderBy('ach', 'desc')
+            ->orderBy('summary_korlap_weekly.ach', 'desc')
             ->paginate(50);
 
         // ── Chart data ──────────────────────────────────────────────────────

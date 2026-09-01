@@ -144,7 +144,7 @@
                 </thead>
                 <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
                     @forelse ($data as $item)
-                        <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+                        <tr wire:key="korlap-minggu-{{ $item->id }}" class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
                             <td class="py-3 px-4">
                                 <span class="font-semibold text-slate-900 dark:text-white block">{{ $item->korlap->nama }}</span>
                                 <span class="text-[11px] text-slate-400">

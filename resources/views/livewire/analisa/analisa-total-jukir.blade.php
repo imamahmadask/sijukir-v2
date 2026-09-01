@@ -137,7 +137,7 @@
                 </thead>
                 <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
                     @forelse ($jukirs as $index => $jukir)
-                        <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+                        <tr wire:key="total-jukir-{{ $jukir->id }}" class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
                             <td class="py-3 px-4 text-center font-mono-num text-slate-400 whitespace-nowrap">
                                 {{ $jukirs->firstItem() + $index }}
                             </td>

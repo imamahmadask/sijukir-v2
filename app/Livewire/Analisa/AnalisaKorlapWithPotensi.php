@@ -24,24 +24,28 @@ class AnalisaKorlapWithPotensi extends Component
 
     public $currentMonth;
 
+    public function updated($propertyName)
+    {
+        // triggers live re-render
+    }
+
     public function mount()
     {
-        $this->tahun = date('Y');
+        $this->tahun = (int) date('Y');
         $this->bulan = date('m');
 
         $this->kecamatans = Area::all();
-
-        // $this->inputdatakorlap();
     }
 
     public function render()
     {
-        $this->currentMonth = $this->bulan;
+        $selectedYear = ! empty($this->tahun) ? (int) $this->tahun : (int) date('Y');
+        $this->currentMonth = $this->bulan ?: 'all';
 
         $query = SummaryKorlap2::with('korlap')
-            ->where('tahun', $this->tahun)
+            ->where('tahun', $selectedYear)
             ->when($this->currentMonth !== 'all', function ($q) {
-                return $q->where('bulan', $this->currentMonth);
+                return $q->where('bulan', (int) $this->currentMonth);
             })
             ->when($this->filterKecamatan, function ($q) {
                 return $q->whereHas('korlap.lokasi.area', function ($q) {
@@ -50,11 +54,13 @@ class AnalisaKorlapWithPotensi extends Component
             })
             ->when($this->search, function ($q) {
                 return $q->whereHas('korlap', function ($q) {
-                    return $q->where('nama', 'like', '%'.$this->search.'%');
+                    $query = '%'.$this->search.'%';
+
+                    return $q->where('nama', 'like', $query);
                 });
             });
 
-        if ($this->currentMonth == 'all') {
+        if ($this->currentMonth === 'all') {
             $korlaps = $query->selectRaw(
                 'korlap_id,
                     SUM(jml_jukir) as jml_jukir,
@@ -73,6 +79,7 @@ class AnalisaKorlapWithPotensi extends Component
 
         return view('livewire.analisa.analisa-korlap-with-potensi', [
             'korlaps' => $korlaps,
+            'tahun' => $selectedYear,
         ]);
     }
 

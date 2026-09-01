@@ -45,13 +45,16 @@ class AnalisaJukirPerKorlap extends Component
     public $ach_merah = 0;
 
     protected $rules = [
-        'bulan' => 'required|after_or_equal:2022-01',
+        'bulan' => 'nullable|string',
     ];
 
     // realtime validation form
     public function updated($field)
     {
-        $this->validateOnly($field);
+        if ($field === 'bulan' && ! empty($this->bulan)) {
+            $this->validateOnly($field);
+        }
+        $this->resetPage();
     }
 
     public function getQueryString()
@@ -74,38 +77,54 @@ class AnalisaJukirPerKorlap extends Component
         $this->resetPage();
     }
 
+    public function updatingPerPage()
+    {
+        $this->resetPage();
+    }
+
     public function render()
     {
-        $this->pecah_bulan = explode('-', $this->bulan);
-        $this->namaKorlap = Korlap::where('id', $this->filterKorlap)->value('nama');
+        $selectedBulan = ! empty($this->bulan) && str_contains($this->bulan, '-')
+            ? $this->bulan
+            : Carbon::now()->format('Y-m');
 
-        $jukirs = DB::table('jukirs')
+        $this->pecah_bulan = explode('-', $selectedBulan);
+        $tahun = (int) $this->pecah_bulan[0];
+        $bulanAngka = (int) ($this->pecah_bulan[1] ?? Carbon::now()->format('m'));
+
+        $this->namaKorlap = Korlap::where('id', $this->filterKorlap)->value('nama') ?? 'Semua / Tidak Dipilih';
+
+        $query = DB::table('jukirs')
             ->select(
                 DB::raw("jukirs.id, jukirs.nama_jukir, jukirs.status, jukirs.kode_jukir,
                                 lokasis.titik_parkir, lokasis.lokasi_parkir, lokasis.jenis_lokasi, korlaps.nama, merchant.merchant_name,
                                 summary_jukir_month.potensi, summary_jukir_month.jml_trx, summary_jukir_month.non_tunai as Total,
                                 summary_jukir_month.kurang_setor, summary_jukir_month.kompensasi,
-                                IF(DATE_FORMAT(jukirs.tgl_pkh_upl, '%Y-%m') <= '$this->bulan', jukirs.uji_petik, jukirs.potensi_harian) as PotensiHarian")
+                                IF(DATE_FORMAT(jukirs.tgl_pkh_upl, '%Y-%m') <= '{$selectedBulan}', jukirs.uji_petik, jukirs.potensi_harian) as PotensiHarian")
             )
             ->leftJoin('lokasis', 'jukirs.lokasi_id', 'lokasis.id')
             ->leftJoin('merchant', 'jukirs.merchant_id', 'merchant.id')
             ->leftJoin('korlaps', 'korlaps.id', 'lokasis.korlap_id')
-            ->leftJoin('summary_jukir_month', 'jukirs.id', 'summary_jukir_month.jukir_id')
-            ->where('summary_jukir_month.tahun', $this->pecah_bulan[0])
-            ->where('summary_jukir_month.bulan', $this->pecah_bulan[1])
+            ->leftJoin('summary_jukir_month', function ($join) use ($tahun, $bulanAngka) {
+                $join->on('jukirs.id', '=', 'summary_jukir_month.jukir_id')
+                    ->where('summary_jukir_month.tahun', $tahun)
+                    ->where('summary_jukir_month.bulan', $bulanAngka);
+            })
             ->where(function ($query) {
                 $query->where('jukirs.nama_jukir', 'like', '%'.$this->search.'%')
                     ->orWhere('merchant.merchant_name', 'like', '%'.$this->search.'%')
-                    ->orWhere('lokasis.titik_parkir', 'like', '%'.$this->search.'%');
+                    ->orWhere('lokasis.titik_parkir', 'like', '%'.$this->search.'%')
+                    ->orWhere('jukirs.kode_jukir', 'like', '%'.$this->search.'%');
             })
-            ->where(function ($query) {
+            ->when($this->filterKorlap, function ($query) {
                 $query->where('korlaps.id', $this->filterKorlap);
             })
             ->where('jukirs.status', 'Non-Tunai')
-            ->where('summary_jukir_month.ket_jukir', 'Active')
+            ->where('jukirs.ket_jukir', 'Active')
             ->orderBy('Total', 'Desc')
-            ->orderBy('jukirs.nama_jukir', 'Asc')
-            ->get();
+            ->orderBy('jukirs.nama_jukir', 'Asc');
+
+        $jukirs = $this->perPage ? $query->take((int) $this->perPage)->get() : $query->get();
 
         $this->hijau = $jukirs->filter(function ($jukir) {
             return ($jukir->Total + $jukir->kompensasi) >= $jukir->potensi && ($jukir->Total + $jukir->kompensasi) > 0;
@@ -140,14 +159,18 @@ class AnalisaJukirPerKorlap extends Component
     {
         $this->korlaps = Korlap::select('id', 'nama')->orderBy('nama', 'asc')->get();
 
-        $this->filterKorlap = $this->korlaps->first()->id;
+        $this->filterKorlap = $this->korlaps->first()?->id;
 
         $this->bulan = Carbon::now()->format('Y-m');
     }
 
     public function exportAnalisaKorlap()
     {
-        $tahun = $this->pecah_bulan[0];
+        $selectedBulan = ! empty($this->bulan) && str_contains($this->bulan, '-')
+            ? $this->bulan
+            : Carbon::now()->format('Y-m');
+        $pecah = explode('-', $selectedBulan);
+        $tahun = (int) $pecah[0];
 
         return Excel::download(new AnalisaKorlapExport($tahun, $this->filterKorlap), 'analisa_korlap.xlsx');
     }

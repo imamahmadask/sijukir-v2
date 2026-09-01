@@ -21,10 +21,9 @@
             <!-- Filter Tahun -->
             <div>
                 <select wire:model.live="tahun" class="form-select text-xs">
-                    <option value="">Pilih Tahun</option>
-                    <option value="2024">Tahun 2024</option>
-                    <option value="2025">Tahun 2025</option>
-                    <option value="2026">Tahun 2026</option>
+                    @for ($y = date('Y') + 1; $y >= 2024; $y--)
+                        <option value="{{ $y }}">Tahun {{ $y }}</option>
+                    @endfor
                 </select>
             </div>
 
@@ -224,8 +223,8 @@
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
-                    @forelse ($processedSummaries as $summary)
-                        <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+                    @forelse ($processedSummaries as $index => $summary)
+                        <tr wire:key="matrix-korlap-{{ $index }}-{{ Str::slug($summary['korlap_nama']) }}" class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
                             <td class="sticky left-0 bg-white dark:bg-slate-900 z-10 px-4 py-2.5 min-w-[200px] border-r border-slate-200/80 dark:border-slate-800 shadow-xs">
                                 <span class="font-semibold text-slate-900 dark:text-white block leading-tight">{{ $summary['korlap_nama'] }}</span>
                                 <span class="text-[10px] text-slate-400 font-medium">Status: {{ $summary['korlap_status'] }}</span>

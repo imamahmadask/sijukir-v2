@@ -34,15 +34,26 @@ class AnalisaRekapKorlapBulan extends Component
     public $input_revision_reason = '';
 
     protected $rules = [
-        'bulan' => 'required|after_or_equal:2022-01',
+        'bulan' => 'nullable|string',
     ];
+
+    public function updated($field)
+    {
+        // triggers live update
+    }
 
     public function render()
     {
-        $this->pecah_bulan = explode('-', $this->bulan);
+        $selectedBulan = ! empty($this->bulan) && str_contains($this->bulan, '-')
+            ? $this->bulan
+            : Carbon::now()->format('Y-m');
 
-        $status_lock = SummaryKorlap::where('tahun', $this->pecah_bulan[0])
-            ->where('bulan', $this->pecah_bulan[1])
+        $this->pecah_bulan = explode('-', $selectedBulan);
+        $tahun = (int) $this->pecah_bulan[0];
+        $bulanAngka = (int) ($this->pecah_bulan[1] ?? Carbon::now()->format('m'));
+
+        $status_lock = SummaryKorlap::where('tahun', $tahun)
+            ->where('bulan', $bulanAngka)
             ->first();
 
         $this->is_locked = $status_lock ? $status_lock->is_locked : false;
@@ -50,9 +61,10 @@ class AnalisaRekapKorlapBulan extends Component
         $this->revision_reason = $status_lock ? $status_lock->revision_reason : '';
 
         $data = SummaryKorlap::select(
+            'summary_korlaps.id',
             'korlaps.nama as korlap',
             'korlaps.status as status',
-            'areas.Kecamatan as wilayah',
+            DB::raw("COALESCE(areas.Kecamatan, '-') as wilayah"),
             'summary_korlaps.jml_jukir',
             'summary_korlaps.hijau',
             'summary_korlaps.kuning',
@@ -69,23 +81,26 @@ class AnalisaRekapKorlapBulan extends Component
             ) as skor_akhir
         ')
             ->join('korlaps', 'korlaps.id', '=', 'summary_korlaps.korlap_id')
-            ->join('lokasis', 'korlaps.id', '=', 'lokasis.korlap_id')
-            ->join('areas', 'areas.id', '=', 'lokasis.area_id')
-            ->where('summary_korlaps.tahun', $this->pecah_bulan[0])
-            ->where('summary_korlaps.bulan', $this->pecah_bulan[1])
-            ->where(function ($query) {
+            ->leftJoinSub(
+                DB::table('lokasis')->select('korlap_id', DB::raw('MIN(area_id) as area_id'))->groupBy('korlap_id'),
+                'klok',
+                'klok.korlap_id',
+                '=',
+                'korlaps.id'
+            )
+            ->leftJoin('areas', 'areas.id', '=', 'klok.area_id')
+            ->where('summary_korlaps.tahun', $tahun)
+            ->where('summary_korlaps.bulan', $bulanAngka)
+            ->when($this->search, function ($query) {
                 $query->where('korlaps.nama', 'like', '%'.$this->search.'%');
             })
-            ->where(function ($query) {
-                $query->orWhere('areas.kode', 'like', '%'.$this->filterKecamatan.'%');
+            ->when($this->filterKecamatan, function ($query) {
+                $query->where('areas.kode', 'like', '%'.$this->filterKecamatan.'%');
             })
-            ->where(function ($query) {
-                if ($this->filterStatus) {
-                    $query->where('korlaps.status', $this->filterStatus);
-                }
+            ->when($this->filterStatus, function ($query) {
+                $query->where('korlaps.status', $this->filterStatus);
             })
             ->orderByDesc('skor_akhir')
-            ->distinct()
             ->get();
 
         return view('livewire.analisa.analisa-rekap-korlap-bulan', [

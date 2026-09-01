@@ -19,8 +19,9 @@
             <div class="flex items-center gap-2 px-2 border-r border-slate-200 dark:border-slate-800">
                 <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Periode:</span>
                 <select wire:model.live="tahun" class="form-select text-xs py-1 px-2 border-none bg-transparent focus:ring-0">
-                    <option value="2025">2025</option>
-                    <option value="2026">2026</option>
+                    @for ($y = date('Y') + 1; $y >= 2024; $y--)
+                        <option value="{{ $y }}">{{ $y }}</option>
+                    @endfor
                 </select>
                 <select wire:model.live="bulan" class="form-select text-xs py-1 px-2 border-none bg-transparent focus:ring-0">
                     <option value="ALL">TAHUNAN</option>
@@ -93,7 +94,7 @@
                             @else
                                 @foreach ($jenisSummary as $kat => $vals)
                                     @php $ach = $vals['potensi'] > 0 ? (($vals['pendapatan'] + $vals['kompensasi']) / $vals['potensi'] * 100) : 0; @endphp
-                                    <tr class="cursor-pointer hover:bg-blue-50/40 dark:hover:bg-blue-950/30 transition-colors {{ $selectedJenis == $jenis && $selectedKategori == $kat ? 'bg-blue-50/80 dark:bg-blue-950/50 font-semibold' : '' }}"
+                                    <tr wire:key="kat-sum-{{ $jenis }}-{{ Str::slug($kat ?: 'none') }}" class="cursor-pointer hover:bg-blue-50/40 dark:hover:bg-blue-950/30 transition-colors {{ $selectedJenis == $jenis && $selectedKategori == $kat ? 'bg-blue-50/80 dark:bg-blue-950/50 font-semibold' : '' }}"
                                         wire:click="selectGroup('{{ $jenis }}', '{{ $kat }}')">
                                         <td class="py-3 px-4 whitespace-nowrap">
                                             <div class="font-bold text-slate-800 dark:text-slate-200">
@@ -216,7 +217,7 @@
                     </thead>
                     <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
                         @forelse($details as $jukir)
-                            <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+                            <tr wire:key="kat-jukir-{{ $jukir->id }}" class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
                                 <td class="py-3 px-4 font-mono-num text-slate-400 whitespace-nowrap">
                                     {{ $details->firstItem() + $loop->index }}
                                 </td>

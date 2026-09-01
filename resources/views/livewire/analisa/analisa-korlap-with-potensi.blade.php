@@ -22,8 +22,9 @@
             <div>
                 <label class="block mb-1 text-[11px] font-bold text-slate-500 uppercase tracking-wider">Tahun</label>
                 <select wire:model.live="tahun" class="form-select text-xs">
-                    <option value="2025">Tahun 2025</option>
-                    <option value="2026">Tahun 2026</option>
+                    @for ($y = date('Y') + 1; $y >= 2024; $y--)
+                        <option value="{{ $y }}">Tahun {{ $y }}</option>
+                    @endfor
                 </select>
             </div>
 
@@ -75,7 +76,7 @@
 
         <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
             <div>
-                Periode Analisa: <span class="font-bold text-blue-600 dark:text-blue-400">{{ $bulan == 'all' ? 'Sepanjang Tahun ' . $tahun : \Carbon\Carbon::createFromFormat('m', $bulan)->format('F') . ' ' . $tahun }}</span>
+                Periode Analisa: <span class="font-bold text-blue-600 dark:text-blue-400">{{ $bulan == 'all' ? 'Sepanjang Tahun ' . $tahun : date('F', mktime(0, 0, 0, (int)$bulan, 1)) . ' ' . $tahun }}</span>
             </div>
             <div>
                 Total Korlap: <span class="font-bold text-slate-800 dark:text-slate-200">{{ $korlaps->count() }}</span>
@@ -103,7 +104,7 @@
                 </thead>
                 <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
                     @forelse ($korlaps as $index => $korlap)
-                        <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+                        <tr wire:key="potensi-korlap-{{ $korlap->korlap_id ?? $index }}" class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
                             <td class="py-3 px-4 text-center font-mono-num text-slate-400">
                                 {{ $index + 1 }}
                             </td>
