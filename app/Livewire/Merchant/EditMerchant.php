@@ -116,15 +116,15 @@ class EditMerchant extends Component
         }
     }
 
-    public function clearForm()
+    public function clearForm(): void
     {
-        $this->merchantId = '';
+        $this->merchantId = null;
         $this->merchant_name = '';
         $this->vendor = '';
         $this->no_rekening = '';
         $this->tgl_terdaftar = '';
         $this->nmid = '';
-        $this->area = '';
+        $this->area = null;
         $this->qris = '';
     }
 }

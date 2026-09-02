@@ -94,8 +94,9 @@ class EditKorlap extends Component
         }
     }
 
-    public function clearForm()
+    public function clearForm(): void
     {
+        $this->korlapId = null;
         $this->nama = '';
         $this->nik = '';
         $this->alamat = '';

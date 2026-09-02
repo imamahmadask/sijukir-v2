@@ -413,38 +413,43 @@ class EditJukir extends Component
     }
 
     // clear form
-    public function clearForm()
+    public function clearForm(): void
     {
-        $this->jukirId = '';
-        $this->kode_jukir = '';
-        $this->nik_jukir = '';
-        $this->nama_jukir = '';
-        $this->tempat_lahir = '';
-        $this->tgl_lahir = '';
-        $this->alamat = '';
-        $this->kel_alamat = '';
-        $this->kec_alamat = '';
-        $this->kab_kota_alamat = '';
-        $this->telepon = '';
-        $this->agama = '';
-        $this->jenis_jukir = '';
-        $this->lokasi_id = '';
-        $this->merchant_id = '';
-        $this->jenis_kelamin = '';
-        $this->no_perjanjian = '';
-        $this->tgl_perjanjian = '';
-        $this->foto = '';
-        $this->waktu_kerja = '';
-        $this->ket_jukir = '';
+        $this->jukirId = null;
+        $this->kode_jukir = null;
+        $this->nik_jukir = null;
+        $this->nama_jukir = null;
+        $this->tempat_lahir = null;
+        $this->tgl_lahir = null;
+        $this->alamat = null;
+        $this->kel_alamat = null;
+        $this->kec_alamat = null;
+        $this->kab_kota_alamat = null;
+        $this->telepon = null;
+        $this->agama = null;
+        $this->jenis_jukir = null;
+        $this->lokasi_id = null;
+        $this->merchant_id = null;
+        $this->jenis_kelamin = null;
+        $this->no_perjanjian = null;
+        $this->tgl_perjanjian = null;
+        $this->foto = null;
+        $this->document = null;
+        $this->waktu_kerja = null;
+        $this->ket_jukir = 'Active';
         $this->areas = null;
-        $this->tgl_nonactive = '';
-        $this->old_ket_jukir = '';
+        $this->tgl_nonactive = null;
+        $this->old_ket_jukir = null;
         $this->to_active = false;
         $this->merchant_baru = null;
         $this->merchant_lama = null;
         $this->tgl_migrasi_qr = null;
         $this->migrasi_qr = false;
         $this->is_migration = false;
+        $this->area_id = null;
+        $this->lokasi_id_lama = null;
+        $this->old_merchant_id = null;
+        $this->foto_asli = null;
     }
 
     public function changeIsJukirLokasiLama($id)

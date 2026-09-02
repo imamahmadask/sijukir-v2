@@ -82,15 +82,15 @@ class CreateMerchant extends Component
         session()->flash('message', 'Data merchant berhasil diinput!');
     }
 
-    public function clearForm()
+    public function clearForm(): void
     {
-        $this->merchant_id = '';
+        $this->merchant_id = null;
         $this->nmid = '';
         $this->merchant_name = '';
         $this->vendor = '';
         $this->no_rekening = '';
         $this->tgl_terdaftar = '';
-        $this->area = '';
+        $this->area = null;
         $this->qris = '';
     }
 
