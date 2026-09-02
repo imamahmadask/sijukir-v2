@@ -19,6 +19,8 @@ class LokasiIndex extends Component
 {
     use WithPagination;
 
+    public bool $lokasiCreate = false;
+
     public bool $lokasiUpdate = false;
 
     public bool $lokasiDelete = false;
@@ -137,9 +139,17 @@ class LokasiIndex extends Component
         ];
     }
 
-    public function createLokasi()
+    public function createLokasi(): void
     {
-        return redirect()->route('registrasi-lokasi');
+        $this->lokasiCreate = true;
+        $this->lokasiUpdate = false;
+        $this->lokasiDelete = false;
+    }
+
+    #[On('lokasiAdded')]
+    public function lokasiAdded(): void
+    {
+        $this->lokasiCreate = false;
     }
 
     #[On('lokasiEdited')]
@@ -168,6 +178,8 @@ class LokasiIndex extends Component
 
     public function destroy(?int $id = null): void
     {
+        abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
+
         $targetId = $id ?: $this->lokasiId;
         if ($targetId) {
             $data = Lokasi::find($targetId);
@@ -176,6 +188,8 @@ class LokasiIndex extends Component
 
         $this->lokasiDelete = false;
         $this->dispatch('lokasi-deleted');
+        $this->dispatch('notify', type: 'success', message: 'Titik lokasi parkir berhasil dihapus!');
+        session()->flash('message', 'Titik lokasi parkir berhasil dihapus!');
     }
 
     public function render(): View

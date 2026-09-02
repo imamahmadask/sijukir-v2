@@ -56,37 +56,37 @@
     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
         <!-- Total Titik -->
         <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
-            <span class="text-[11px] font-semibold text-slate-400 dark:text-slate-500 block">Total Titik</span>
+            <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 block">Total Titik</span>
             <div class="mt-1 text-xl font-bold text-slate-900 dark:text-white font-mono-num">{{ $count['total'] }}</div>
-            <span class="text-[10px] text-blue-600 font-medium">Terdata di sistem</span>
+            <span class="text-[10px] text-blue-600 dark:text-blue-400 font-medium">Terdata di sistem</span>
         </div>
 
         <!-- TKP -->
         <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
-            <span class="text-[11px] font-semibold text-slate-400 dark:text-slate-500 block">TKP (Khusus)</span>
+            <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 block">TKP (Khusus)</span>
             <div class="mt-1 text-xl font-bold text-slate-900 dark:text-white font-mono-num">{{ $count['tkp'] }}</div>
-            <span class="text-[10px] text-slate-400 font-medium">Tempat khusus</span>
+            <span class="text-[10px] text-slate-500 dark:text-slate-400 font-medium">Tempat khusus</span>
         </div>
 
         <!-- TJU -->
         <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
-            <span class="text-[11px] font-semibold text-slate-400 dark:text-slate-500 block">TJU (Jalan Umum)</span>
+            <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 block">TJU (Jalan Umum)</span>
             <div class="mt-1 text-xl font-bold text-slate-900 dark:text-white font-mono-num">{{ $count['tju'] }}</div>
-            <span class="text-[10px] text-slate-400 font-medium">Tepi jalan umum</span>
+            <span class="text-[10px] text-slate-500 dark:text-slate-400 font-medium">Tepi jalan umum</span>
         </div>
 
         <!-- Active -->
         <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
-            <span class="text-[11px] font-semibold text-slate-400 dark:text-slate-500 block">Status Aktif</span>
+            <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 block">Status Aktif</span>
             <div class="mt-1 text-xl font-bold text-emerald-600 dark:text-emerald-400 font-mono-num">{{ $count['active'] }}</div>
-            <span class="text-[10px] text-emerald-600 font-medium">Beroperasi</span>
+            <span class="text-[10px] text-emerald-600 dark:text-emerald-400 font-medium">Beroperasi</span>
         </div>
 
         <!-- Non-Active -->
         <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
-            <span class="text-[11px] font-semibold text-slate-400 dark:text-slate-500 block">Non-Aktif</span>
-            <div class="mt-1 text-xl font-bold text-rose-500 font-mono-num">{{ $count['non_active'] }}</div>
-            <span class="text-[10px] text-rose-500 font-medium">Ditutup/Peralihan</span>
+            <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 block">Non-Aktif</span>
+            <div class="mt-1 text-xl font-bold text-rose-600 dark:text-rose-400 font-mono-num">{{ $count['non_active'] }}</div>
+            <span class="text-[10px] text-rose-600 dark:text-rose-400 font-medium">Ditutup/Peralihan</span>
         </div>
     </div>
 
@@ -162,9 +162,9 @@
         <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
             <div>
                 <h3 class="text-sm font-bold text-slate-900 dark:text-white">Daftar Titik Lokasi Parkir</h3>
-                <p class="text-xs text-slate-400 dark:text-slate-500">Menampilkan data titik parkir terdaftar dan personel yang bertugas.</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Menampilkan data titik parkir terdaftar dan personel yang bertugas.</p>
             </div>
-            <div class="text-xs text-slate-400">
+            <div class="text-xs text-slate-500 dark:text-slate-400">
                 Total: <span class="font-semibold text-slate-800 dark:text-slate-200 font-mono-num">{{ $lokasis->total() }}</span> Titik
             </div>
         </div>
@@ -172,7 +172,7 @@
         <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
                 <thead>
-                    <tr class="border-b border-slate-100 dark:border-slate-800 text-slate-400 dark:text-slate-500 font-semibold uppercase tracking-wider bg-slate-50/50 dark:bg-slate-900/50">
+                    <tr class="border-b border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 font-semibold uppercase tracking-wider bg-slate-50/50 dark:bg-slate-800/40">
                         <th class="py-3 px-4">Titik Lokasi</th>
                         <th class="py-3 px-4">Wilayah</th>
                         <th class="py-3 px-3">Jenis</th>
@@ -194,7 +194,7 @@
                                     class="font-bold text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400">
                                     {{ $lokasi->titik_parkir }}
                                 </a>
-                                <p class="text-[10px] text-slate-400 dark:text-slate-500 mt-0.5 max-w-sm truncate">
+                                <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 max-w-sm truncate">
                                     {{ $lokasi->lokasi_parkir }}
                                 </p>
                             </td>
@@ -202,7 +202,7 @@
                             <!-- Wilayah -->
                             <td class="px-4 py-3">
                                 <span class="font-semibold text-slate-800 dark:text-slate-200 block">{{ $lokasi->area->Kecamatan ?? '-' }}</span>
-                                <span class="text-[10px] text-slate-400 block">{{ $lokasi->kelurahan->kelurahan ?? '-' }}</span>
+                                <span class="text-[10px] text-slate-500 dark:text-slate-400 block">{{ $lokasi->kelurahan->kelurahan ?? '-' }}</span>
                             </td>
 
                             <!-- Jenis & Kategori -->
@@ -210,7 +210,7 @@
                                 {{ $lokasi->jenis_lokasi }}
                             </td>
                             <td class="px-3 py-3">
-                                <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold {{ $lokasi->kategori == 'TKP' ? 'bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300' : 'bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300' }}">
+                                <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold {{ $lokasi->kategori == 'TKP' ? 'bg-amber-50 text-amber-700 dark:bg-amber-950/70 dark:text-amber-300 border border-amber-200/50 dark:border-amber-800/50' : 'bg-blue-50 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300 border border-blue-200/50 dark:border-blue-800/50' }}">
                                     {{ $lokasi->kategori }}
                                 </span>
                             </td>
@@ -223,11 +223,11 @@
                             <!-- Jukir Count -->
                             <td class="px-3 py-3 text-center font-mono-num">
                                 @if ($lokasi->is_jukir == 1 && $lokasi->jukir->count() > 0)
-                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300">
+                                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300 border border-blue-200/50 dark:border-blue-800/50">
                                         {{ $lokasi->jukir->count() }} Jukir
                                     </span>
                                 @else
-                                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-rose-50 text-rose-700 dark:bg-rose-950/70 dark:text-rose-300 border border-rose-200/50 dark:border-rose-800/50">
                                         Kosong
                                     </span>
                                 @endif
@@ -236,11 +236,11 @@
                             <!-- Status -->
                             <td class="px-3 py-3 text-center">
                                 @if ($lokasi->is_active == '1')
-                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
-                                        <span class="w-1 h-1 rounded-full bg-emerald-500"></span> Aktif
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200/50 dark:border-emerald-800/50">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Aktif
                                     </span>
                                 @else
-                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400">
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200/50 dark:border-slate-700/50">
                                         Non-Aktif
                                     </span>
                                 @endif
@@ -251,14 +251,14 @@
                                 <td class="px-4 py-3 text-center">
                                     <div class="inline-flex items-center gap-1">
                                         <button @click="openModal" wire:click="getLokasi({{ $lokasi->id }})"
-                                            class="p-1.5 rounded-lg text-slate-500 hover:text-blue-600 hover:bg-blue-50 dark:text-slate-400 dark:hover:text-blue-400 dark:hover:bg-slate-800 transition-colors"
+                                            class="p-1.5 rounded-lg text-slate-500 hover:text-blue-600 hover:bg-blue-50 dark:text-slate-400 dark:hover:text-blue-400 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                                             title="Edit Titik">
                                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" />
                                             </svg>
                                         </button>
                                         <button @click="openModal" wire:click="deleteLokasi({{ $lokasi->id }})"
-                                            class="p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 dark:text-slate-400 dark:hover:text-rose-400 dark:hover:bg-slate-800 transition-colors"
+                                            class="p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-rose-50 dark:text-slate-400 dark:hover:text-rose-400 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                                             title="Hapus Titik">
                                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" />
@@ -270,7 +270,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="8" class="px-4 py-8 text-center text-slate-400 dark:text-slate-500">
+                            <td colspan="8" class="px-4 py-8 text-center text-slate-500 dark:text-slate-400">
                                 <div class="flex flex-col items-center justify-center gap-2">
                                     <svg class="w-8 h-8 text-slate-300 dark:text-slate-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
@@ -291,8 +291,10 @@
         </div>
     </div>
 
-    <!-- Modals (Edit & Delete) -->
-    @if ($lokasiUpdate)
+    <!-- Modals (Create, Edit & Delete) -->
+    @if ($lokasiCreate)
+        @livewire('lokasi.create-lokasi')
+    @elseif ($lokasiUpdate)
         @livewire('lokasi.edit-lokasi')
     @elseif ($lokasiDelete)
         <div x-show="isModalOpen" x-transition:enter="transition ease-out duration-150"

@@ -65,6 +65,8 @@
 
         @stack('modals')
 
+        <x-toast-notification />
+
         @livewireScripts
 
         @stack('scripts')

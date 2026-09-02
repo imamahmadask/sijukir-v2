@@ -138,6 +138,8 @@ class CreatePotensi extends Component
         $this->dispatch('potensiAdded');
 
         $this->dispatch('potensi-added');
+        $this->dispatch('notify', type: 'success', message: 'Data Potensi Titik Baru berhasil ditambahkan!');
+        session()->flash('message', 'Data Potensi Titik Baru berhasil ditambahkan!');
 
     }
 

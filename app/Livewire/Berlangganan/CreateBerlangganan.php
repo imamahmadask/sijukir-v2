@@ -98,6 +98,8 @@ class CreateBerlangganan extends Component
         $this->clearForm();
 
         $this->dispatch('berlangganan-added');
+        $this->dispatch('notify', type: 'success', message: 'Data Parkir Berlangganan berhasil ditambahkan!');
+        session()->flash('message', 'Data Parkir Berlangganan berhasil ditambahkan!');
     }
 
     public function clearForm()

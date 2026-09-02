@@ -94,6 +94,8 @@ class InsidentilIndex extends Component
         }
 
         $this->dispatch('insidentil-deleted');
+        $this->dispatch('notify', type: 'success', message: 'Data Parkir Insidentil berhasil dihapus!');
+        session()->flash('message', 'Data Parkir Insidentil berhasil dihapus!');
     }
 
     public function totalInsidentil()

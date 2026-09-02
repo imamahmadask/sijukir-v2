@@ -96,7 +96,10 @@ class PajakParkirIndex extends Component
 
     public function delete($id): void
     {
+        abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
+
         PajakParkir::find($id)?->delete();
-        session()->flash('message', 'Pajak Parkir Deleted Successfully.');
+        $this->dispatch('notify', type: 'success', message: 'Data Pajak Parkir berhasil dihapus!');
+        session()->flash('message', 'Data Pajak Parkir berhasil dihapus!');
     }
 }

@@ -180,6 +180,8 @@ class CreateKlarifikasi extends Component
         $this->clearForm();
 
         $this->dispatch('klarifikasi-added');
+        $this->dispatch('notify', type: 'success', message: 'Surat Klarifikasi berhasil diterbitkan!');
+        session()->flash('message', 'Surat Klarifikasi berhasil diterbitkan!');
     }
 
     public function mount()

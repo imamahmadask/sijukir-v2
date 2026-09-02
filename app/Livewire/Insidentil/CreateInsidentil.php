@@ -172,6 +172,8 @@ class CreateInsidentil extends Component
         $this->clearForm();
 
         $this->dispatch('insidentil-added');
+        $this->dispatch('notify', type: 'success', message: 'Data Parkir Insidentil berhasil ditambahkan!');
+        session()->flash('message', 'Data Parkir Insidentil berhasil ditambahkan!');
     }
 
     public function clearForm()

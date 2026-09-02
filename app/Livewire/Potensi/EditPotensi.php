@@ -174,6 +174,8 @@ class EditPotensi extends Component
             $this->clearForm();
 
             $this->dispatch('potensi-edited');
+            $this->dispatch('notify', type: 'success', message: 'Data Potensi Titik Baru berhasil diperbarui!');
+            session()->flash('message', 'Data Potensi Titik Baru berhasil diperbarui!');
         }
     }
 

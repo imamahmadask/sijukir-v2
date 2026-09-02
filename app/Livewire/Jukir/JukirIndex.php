@@ -80,6 +80,7 @@ class JukirIndex extends Component
     public function jukirAdded(): void
     {
         $this->jukirAdd = false;
+        $this->dispatch('notify', type: 'success', message: 'Data Jukir berhasil ditambahkan!');
         session()->flash('message', 'Data Jukir berhasil ditambahkan!');
     }
 
@@ -87,6 +88,8 @@ class JukirIndex extends Component
     public function jukirEdited(): void
     {
         $this->jukirUpdate = false;
+        $this->dispatch('notify', type: 'success', message: 'Data Jukir berhasil diperbarui!');
+        session()->flash('message', 'Data Jukir berhasil diperbarui!');
     }
 
     #[Computed]

@@ -35,15 +35,6 @@ class InsidentilDetail extends Component
 
     public function transInsidentilAdded() {}
 
-    public function detailInsidentil(Insidentil $insidentil)
-    {
-        $this->insidentil = $insidentil;
-
-        return view('insidentil', [
-            'insidentil' => $this->insidentil,
-        ]);
-    }
-
     public function createTransInsidentil()
     {
         $this->transInsidentilAdd = true;

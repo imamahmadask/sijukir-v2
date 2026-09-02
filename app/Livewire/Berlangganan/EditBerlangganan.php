@@ -120,6 +120,8 @@ class EditBerlangganan extends Component
             $this->clearForm();
 
             $this->dispatch('berlangganan-edited');
+            $this->dispatch('notify', type: 'success', message: 'Data Parkir Berlangganan berhasil diperbarui!');
+            session()->flash('message', 'Data Parkir Berlangganan berhasil diperbarui!');
         }
     }
 

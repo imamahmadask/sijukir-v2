@@ -171,6 +171,8 @@ class CreateHistoriJukir extends Component
         $this->clearForm();
 
         $this->dispatch('histori-added');
+        $this->dispatch('notify', type: 'success', message: 'Histori Jukir berhasil ditambahkan!');
+        session()->flash('message', 'Histori Jukir berhasil ditambahkan!');
     }
 
     public function clearForm()

@@ -3,6 +3,7 @@
 namespace App\Livewire\Users;
 
 use App\Models\User;
+use Illuminate\Validation\Rule;
 use Livewire\Component;
 
 class EditUsers extends Component
@@ -39,18 +40,26 @@ class EditUsers extends Component
         $this->validateOnly($field);
     }
 
-    protected $rules = [
-        'name' => 'required',
-        'email' => 'required|email',
-        'role' => 'required',
-    ];
+    protected function rules(): array
+    {
+        return [
+            'name' => 'required|string|max:255',
+            'email' => ['required', 'email', 'max:255', Rule::unique('users', 'email')->ignore($this->user_id)],
+            'role' => ['required', Rule::in(['admin', 'user', 'korlap'])],
+        ];
+    }
 
     public function editUser()
     {
+        abort_unless(auth()->user()?->role === 'admin', 403, 'Hanya Administrator yang berhak mengedit user.');
+
         $this->validate();
 
         if ($this->user_id) {
             $user = User::find($this->user_id);
+            if (! $user) {
+                return;
+            }
 
             $user->update([
                 'name' => $this->name,
@@ -63,6 +72,8 @@ class EditUsers extends Component
             $this->clearForm();
 
             $this->dispatch('user-edited');
+            $this->dispatch('notify', type: 'success', message: 'Data user berhasil diperbarui!');
+            session()->flash('message', 'Data user berhasil diperbarui!');
         }
     }
 

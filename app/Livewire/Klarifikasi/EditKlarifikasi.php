@@ -151,6 +151,8 @@ class EditKlarifikasi extends Component
             $this->clearForm();
 
             $this->dispatch('klarifikasi-edited');
+            $this->dispatch('notify', type: 'success', message: 'Surat Klarifikasi berhasil diperbarui!');
+            session()->flash('message', 'Surat Klarifikasi berhasil diperbarui!');
         }
     }
 

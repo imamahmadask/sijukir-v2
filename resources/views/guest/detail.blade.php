@@ -307,7 +307,7 @@
             const mapElement = document.getElementById('map');
             if (!mapElement || typeof L === 'undefined') return;
 
-            const locations = {!! json_encode($kordinat) !!};
+            const locations = @json($kordinat);
             const lat = parseFloat(locations[0]);
             const lng = parseFloat(locations[1]);
 

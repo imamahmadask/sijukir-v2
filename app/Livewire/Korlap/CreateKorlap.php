@@ -71,6 +71,8 @@ class CreateKorlap extends Component
         $this->clearForm();
 
         $this->dispatch('korlap-added');
+        $this->dispatch('notify', type: 'success', message: 'Data Koordinator Lapangan berhasil ditambahkan!');
+        session()->flash('message', 'Data Koordinator Lapangan berhasil ditambahkan!');
     }
 
     public function clearForm()

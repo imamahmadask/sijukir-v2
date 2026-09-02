@@ -73,7 +73,7 @@ class CreateLokasi extends Component
             'titik_parkir' => 'required|min:6|unique:lokasis,titik_parkir',
             'lokasi_parkir' => 'required|min:6',
             'kecamatan' => 'required|exists:areas,id',
-            'kelurahan' => 'required|exists:kelurahans,id',
+            'kelurahan' => 'required|exists:kelurahan,id',
             'korlap' => 'required|exists:korlaps,id',
             'jenis_lokasi' => 'required',
             'waktu_pelayanan' => 'required',
@@ -150,6 +150,8 @@ class CreateLokasi extends Component
 
     public function addLokasi()
     {
+        abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
+
         $this->validate();
 
         // Gambar Lokasi
@@ -193,9 +195,11 @@ class CreateLokasi extends Component
 
         $this->resetForm();
 
-        session()->flash('message', 'Titik lokasi parkir berhasil didaftarkan!');
+        $this->dispatch('lokasiAdded');
+        $this->dispatch('lokasi-added');
+        $this->dispatch('notify', type: 'success', message: 'Titik lokasi parkir berhasil didaftarkan!');
 
-        return redirect()->route('lokasi.index');
+        session()->flash('message', 'Titik lokasi parkir berhasil didaftarkan!');
     }
 
     public function resetForm(): void

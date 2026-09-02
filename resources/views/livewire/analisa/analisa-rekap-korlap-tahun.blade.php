@@ -150,7 +150,7 @@
 
             <!-- Barisan Pills 12 Bulan (Akses & Toggle Multi-Pilih Bebas) -->
             <div class="flex flex-wrap items-center gap-1.5 pt-1">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 mr-1 shrink-0">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mr-1 shrink-0">
                     Pilih Bulan:
                 </span>
                 @php
@@ -167,7 +167,7 @@
                     <div class="inline-flex items-center">
                         <button type="button"
                             wire:click="toggleMonth({{ $mNum }})"
-                            class="px-2.5 py-1 text-[11px] font-semibold rounded-lg transition-all cursor-pointer border flex items-center gap-1 {{ $isSelected ? 'bg-blue-600 text-white border-blue-600 shadow-xs' : 'bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 border-slate-200/80 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600' }}"
+                            class="px-2.5 py-1 text-[11px] font-semibold rounded-lg transition-all cursor-pointer border flex items-center gap-1 {{ $isSelected ? 'bg-blue-600 text-white border-blue-600 shadow-xs' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200/80 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600' }}"
                             title="{{ $isSelected ? 'Klik untuk melepas bulan ' . $mLabel : 'Klik untuk menambahkan bulan ' . $mLabel . ' ke tabel perbandingan' }}">
                             @if($isSelected)
                                 <svg class="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor">
@@ -179,7 +179,7 @@
                     </div>
                 @endforeach
 
-                <span class="text-[10px] text-slate-400 dark:text-slate-500 ml-1 italic">
+                <span class="text-[10px] text-slate-500 dark:text-slate-400 ml-1 italic">
                     (Klik tombol bulan untuk menambah / mengurangi bulan pembanding)
                 </span>
             </div>
@@ -189,7 +189,7 @@
         <div class="overflow-x-auto max-h-[680px]">
             <table class="w-full text-left border-collapse text-xs">
                 <thead class="sticky top-0 z-20 bg-slate-50/95 dark:bg-slate-900/95 backdrop-blur-xs border-b border-slate-200/80 dark:border-slate-800">
-                    <tr class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                    <tr class="text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
                         <th rowspan="2" class="sticky left-0 bg-slate-50/95 dark:bg-slate-900/95 z-30 px-4 py-3 min-w-[200px] border-r border-slate-200/80 dark:border-slate-800 shadow-xs">
                             Nama Korlap
                         </th>

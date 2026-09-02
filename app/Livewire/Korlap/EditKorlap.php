@@ -89,6 +89,8 @@ class EditKorlap extends Component
             $this->clearForm();
 
             $this->dispatch('korlap-edited');
+            $this->dispatch('notify', type: 'success', message: 'Data Koordinator Lapangan berhasil diperbarui!');
+            session()->flash('message', 'Data Koordinator Lapangan berhasil diperbarui!');
         }
     }
 

@@ -41,13 +41,6 @@ class KlarifikasiDetail extends Component
         return view('livewire.klarifikasi.klarifikasi-detail');
     }
 
-    public function detailKlarifikasi(SuratKlarifikasi $suratKlarifikasi)
-    {
-        $this->suratKlarifikasi = $suratKlarifikasi;
-
-        return view('klarifikasi', ['suratKlarifikasi' => $this->suratKlarifikasi]);
-    }
-
     protected $listeners = [
         'klarifikasiEdited',
         'historyEdited',

@@ -217,6 +217,8 @@ class CreateJukir extends Component
         $this->clearForm();
 
         $this->dispatch('jukir-added');
+        $this->dispatch('notify', type: 'success', message: 'Data Jukir berhasil ditambahkan!');
+        session()->flash('message', 'Data Jukir berhasil ditambahkan!');
     }
 
     private function setFotoJukir()

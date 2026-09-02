@@ -20,7 +20,16 @@ class DashboardReportController extends Controller
 {
     public function downloadReport($tahun)
     {
+        $tahun = (int) $tahun;
+        if ($tahun < 2000 || $tahun > 2100) {
+            abort(404, 'Tahun tidak valid.');
+        }
+
         $targets = Target::where('tahun', $tahun)->first();
+        if (! $targets) {
+            abort(404, 'Data target untuk tahun '.$tahun.' tidak ditemukan.');
+        }
+
         $latestUpdate = TransNonTunai::selectRaw('created_at as date')->orderBy('date', 'desc')->first();
         $date = Carbon::parse($tahun.'-01-01')->startOfYear();
         $dateAkhir = Carbon::parse($date)->endOfYear();
@@ -52,14 +61,16 @@ class DashboardReportController extends Controller
             $netto = ($nonTunai * 0.5) + $tunai + $berlangganan;
         }
 
-        $jukirs = Jukir::selectRaw("SUM( IF( DATE_FORMAT(tgl_pkh_upl,'%Y') <= '$tahun', uji_petik, potensi_harian ) ) as PotensiHarian,
-                                    SUM( IF( DATE_FORMAT(tgl_pkh_upl,'%Y') <= '$tahun', potensi_bulanan_upl, potensi_bulanan ) ) as PotensiBulanan,
-                                    SUM( IF( DATE_FORMAT(tgl_pkh_upl,'%Y') <= '$tahun', potensi_bulanan_upl, potensi_bulanan ) ) * 12 as PotensiTahunan")
+        $jukirs = Jukir::selectRaw('SUM( IF( DATE_FORMAT(tgl_pkh_upl, "%Y") <= ?, uji_petik, potensi_harian ) ) as PotensiHarian,
+                                    SUM( IF( DATE_FORMAT(tgl_pkh_upl, "%Y") <= ?, potensi_bulanan_upl, potensi_bulanan ) ) as PotensiBulanan,
+                                    SUM( IF( DATE_FORMAT(tgl_pkh_upl, "%Y") <= ?, potensi_bulanan_upl, potensi_bulanan ) ) * 12 as PotensiTahunan',
+            [(string) $tahun, (string) $tahun, (string) $tahun]
+        )
             ->whereYear('tgl_perjanjian', '<=', $tahun)
             ->where('ket_jukir', '!=', 'Non Active')
             ->first();
 
-        $total_potensiTidakMasuk = $total - $jukirs->PotensiTahunan;
+        $total_potensiTidakMasuk = $total - ($jukirs->PotensiTahunan ?? 0);
         $selisihtarget = $targets->selisih;
 
         $persentase = $targets->persentase;

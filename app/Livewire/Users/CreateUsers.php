@@ -5,6 +5,7 @@ namespace App\Livewire\Users;
 use App\Actions\Fortify\PasswordValidationRules;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
 use Livewire\Component;
 
 class CreateUsers extends Component
@@ -26,12 +27,15 @@ class CreateUsers extends Component
         return view('livewire.users.create-users');
     }
 
-    protected $rules = [
-        'name' => 'required',
-        'email' => 'required|email|unique:users',
-        'password' => 'required|min:8',
-        'role' => 'required',
-    ];
+    protected function rules(): array
+    {
+        return [
+            'name' => 'required|string|max:255',
+            'email' => 'required|email|max:255|unique:users,email',
+            'password' => 'required|string|min:8',
+            'role' => ['required', Rule::in(['admin', 'user', 'korlap'])],
+        ];
+    }
 
     public function updated($field)
     {
@@ -40,6 +44,8 @@ class CreateUsers extends Component
 
     public function addUser()
     {
+        abort_unless(auth()->user()?->role === 'admin', 403, 'Hanya Administrator yang berhak menambah user.');
+
         $this->validate();
 
         User::create([
@@ -54,6 +60,8 @@ class CreateUsers extends Component
         $this->clearForm();
 
         $this->dispatch('user-added');
+        $this->dispatch('notify', type: 'success', message: 'User baru berhasil ditambahkan!');
+        session()->flash('message', 'User baru berhasil ditambahkan!');
 
     }
 

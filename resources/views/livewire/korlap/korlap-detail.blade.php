@@ -357,7 +357,7 @@
         }
 
         function setMarkers(map) {
-            const locations = {!! json_encode($korlap->lokasi->toArray()) !!};
+            const locations = @json($korlap->lokasi->toArray());
             const bounds = [];
             
             const titikParkirIcon = L.icon({

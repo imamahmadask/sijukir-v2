@@ -111,13 +111,13 @@
     <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl overflow-hidden shadow-xs">
         <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
             <h3 class="text-sm font-bold text-slate-900 dark:text-white">Daftar Merchant Pembayaran Parkir</h3>
-            <span class="text-xs text-slate-400 font-mono-num">Total: <b class="text-slate-800 dark:text-slate-200">{{ $this->totalJumlah }}</b> Merchant</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400 font-mono-num">Total: <b class="text-slate-900 dark:text-white">{{ $this->totalJumlah }}</b> Merchant</span>
         </div>
 
         <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
                 <thead>
-                    <tr class="border-b border-slate-100 dark:border-slate-800 text-slate-400 dark:text-slate-500 font-semibold uppercase tracking-wider bg-slate-50/50 dark:bg-slate-900/50">
+                    <tr class="border-b border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 font-semibold uppercase tracking-wider bg-slate-50/50 dark:bg-slate-800/40">
                         <th class="py-3 px-4">ID Merchant</th>
                         <th class="py-3 px-4">Nama Merchant</th>
                         <th class="py-3 px-4">No. Rekening</th>
@@ -136,14 +136,14 @@
                             <td class="px-4 py-3 font-medium text-slate-800 dark:text-slate-200">
                                 {{ $merchant->merchant_name }}
                             </td>
-                            <td class="px-4 py-3 text-slate-600 dark:text-slate-300 font-mono-num">
+                            <td class="px-4 py-3 text-slate-700 dark:text-slate-300 font-mono-num">
                                 {{ $merchant->no_rekening ?: '-' }}
                             </td>
-                            <td class="px-4 py-3 text-slate-600 dark:text-slate-300 font-mono-num whitespace-nowrap">
+                            <td class="px-4 py-3 text-slate-700 dark:text-slate-300 font-mono-num whitespace-nowrap">
                                 {{ date('d M Y', strtotime($merchant->tgl_terdaftar)) }}
                             </td>
                             <td class="px-4 py-3">
-                                <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold {{ $merchant->vendor == 'QR PTEN' ? 'bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300' : 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300' }}">
+                                <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold {{ $merchant->vendor == 'QR PTEN' ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300 border border-blue-200/50 dark:border-blue-800/50' : 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200/50 dark:border-emerald-800/50' }}">
                                     {{ $merchant->vendor }}
                                 </span>
                             </td>
@@ -157,7 +157,7 @@
                                         <span>Lihat QR</span>
                                     </a>
                                 @else
-                                    <span class="text-slate-300 dark:text-slate-600 text-[11px]">-</span>
+                                    <span class="text-slate-400 dark:text-slate-500 text-[11px]">-</span>
                                 @endif
                             </td>
                             <td class="px-4 py-3 text-center">
@@ -182,7 +182,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="7" class="px-4 py-8 text-center text-slate-400 dark:text-slate-500">
+                            <td colspan="7" class="px-4 py-8 text-center text-slate-500 dark:text-slate-400">
                                 Tidak ada data merchant yang ditemukan.
                             </td>
                         </tr>

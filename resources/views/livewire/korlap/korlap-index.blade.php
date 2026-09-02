@@ -42,7 +42,7 @@
 
             <div class="flex items-center gap-4 text-xs text-slate-500 dark:text-slate-400">
                 <div>Total Korlap: <span class="font-bold text-slate-900 dark:text-white font-mono-num">{{ $korlaps->count() }}</span> Orang</div>
-                <span class="text-slate-300 dark:text-slate-700">•</span>
+                <span class="text-slate-300 dark:text-slate-600">•</span>
                 <div>Total Titik Binaan: <span class="font-bold text-blue-600 dark:text-blue-400 font-mono-num">{{ $jml }}</span> Titik</div>
             </div>
         </div>
@@ -52,13 +52,13 @@
     <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl overflow-hidden shadow-xs">
         <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
             <h3 class="text-sm font-bold text-slate-900 dark:text-white">Daftar Personel Koordinator Lapangan</h3>
-            <span class="text-xs text-slate-400">Kota Mataram</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">Kota Mataram</span>
         </div>
 
         <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
                 <thead>
-                    <tr class="border-b border-slate-100 dark:border-slate-800 text-slate-400 dark:text-slate-500 font-semibold uppercase tracking-wider bg-slate-50/50 dark:bg-slate-900/50">
+                    <tr class="border-b border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 font-semibold uppercase tracking-wider bg-slate-50/50 dark:bg-slate-800/40">
                         <th class="py-3 px-4">Nama Koordinator</th>
                         <th class="py-3 px-4">No. Telepon</th>
                         <th class="py-3 px-4">Wilayah / Area Kerja</th>
@@ -75,13 +75,13 @@
                                     {{ $korlap->nama }}
                                 </a>
                             </td>
-                            <td class="px-4 py-3 text-slate-600 dark:text-slate-300 font-mono-num">
+                            <td class="px-4 py-3 text-slate-700 dark:text-slate-300 font-mono-num">
                                 {{ $korlap->telepon ?: '-' }}
                             </td>
-                            <td class="px-4 py-3 text-slate-600 dark:text-slate-300">
+                            <td class="px-4 py-3 text-slate-700 dark:text-slate-300">
                                 <div class="flex flex-wrap gap-1">
                                     @forelse ($korlap->getArea() as $data)
-                                        <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200/50 dark:border-slate-700/50">
                                             {{ $data->Area }}
                                         </span>
                                     @empty
@@ -90,17 +90,17 @@
                                 </div>
                             </td>
                             <td class="px-4 py-3 text-center font-mono-num">
-                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 dark:bg-blue-950 dark:text-blue-300">
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 dark:bg-blue-950/80 dark:text-blue-300 border border-blue-200/50 dark:border-blue-800/50">
                                     {{ $korlap->lokasi->count() }} Titik
                                 </span>
                             </td>
                             <td class="px-4 py-3 text-center">
                                 @if ($korlap->status == 'Active' || $korlap->status == 'aktif')
-                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
-                                        <span class="w-1 h-1 rounded-full bg-emerald-500"></span> Aktif
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200/50 dark:border-emerald-800/50">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Aktif
                                     </span>
                                 @else
-                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400">
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200/50 dark:border-slate-700/50">
                                         {{ $korlap->status ?? 'Non-Aktif' }}
                                     </span>
                                 @endif
@@ -136,7 +136,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="px-4 py-8 text-center text-slate-400 dark:text-slate-500">
+                            <td colspan="6" class="px-4 py-8 text-center text-slate-500 dark:text-slate-400">
                                 Tidak ada data koordinator lapangan yang ditemukan.
                             </td>
                         </tr>

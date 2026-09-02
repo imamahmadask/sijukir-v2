@@ -144,6 +144,8 @@ class EditTunai extends Component
             $this->clearForm();
 
             $this->dispatch('transaksi-edited');
+            $this->dispatch('notify', type: 'success', message: 'Transaksi Setoran Tunai berhasil diperbarui!');
+            session()->flash('message', 'Transaksi Setoran Tunai berhasil diperbarui!');
         }
     }
 

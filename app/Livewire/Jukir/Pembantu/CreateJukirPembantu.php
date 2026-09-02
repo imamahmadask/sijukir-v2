@@ -95,6 +95,8 @@ class CreateJukirPembantu extends Component
         $this->clearForm();
 
         $this->dispatch('jukpem-added');
+        $this->dispatch('notify', type: 'success', message: 'Data Jukir Pembantu berhasil ditambahkan!');
+        session()->flash('message', 'Data Jukir Pembantu berhasil ditambahkan!');
     }
 
     public function clearForm()

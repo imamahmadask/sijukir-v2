@@ -11,5 +11,14 @@ class Target extends Model
 
     protected $table = 'target';
 
-    protected $guarded = [];
+    protected $fillable = [
+        'tahun',
+        'target',
+        'pencapaian',
+        'penangguhan_year_before',
+        'penangguhan_year_after',
+        'potensi',
+        'selisih',
+        'persentase',
+    ];
 }

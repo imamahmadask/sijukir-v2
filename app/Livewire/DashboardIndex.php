@@ -172,17 +172,20 @@ class DashboardIndex extends Component
             $netto = ($nonTunai * 0.5) + $tunai + $berlangganan;
         }
 
-        $jukirs = Jukir::selectRaw("SUM( IF( DATE_FORMAT(tgl_pkh_upl,'%Y') <= '{$this->tahun}', uji_petik, potensi_harian ) ) as PotensiHarian,
-                                    SUM( IF( DATE_FORMAT(tgl_pkh_upl,'%Y') <= '{$this->tahun}', potensi_bulanan_upl, potensi_bulanan ) ) as PotensiBulanan,
-                                    SUM( IF( DATE_FORMAT(tgl_pkh_upl,'%Y') <= '{$this->tahun}', potensi_bulanan_upl, potensi_bulanan ) ) * 12 as PotensiTahunan")
-            ->whereYear('tgl_perjanjian', '<=', $this->tahun)
+        $tahunStr = (string) (int) $this->tahun;
+        $jukirs = Jukir::selectRaw('SUM( IF( DATE_FORMAT(tgl_pkh_upl, "%Y") <= ?, uji_petik, potensi_harian ) ) as PotensiHarian,
+                                    SUM( IF( DATE_FORMAT(tgl_pkh_upl, "%Y") <= ?, potensi_bulanan_upl, potensi_bulanan ) ) as PotensiBulanan,
+                                    SUM( IF( DATE_FORMAT(tgl_pkh_upl, "%Y") <= ?, potensi_bulanan_upl, potensi_bulanan ) ) * 12 as PotensiTahunan',
+            [$tahunStr, $tahunStr, $tahunStr]
+        )
+            ->whereYear('tgl_perjanjian', '<=', (int) $this->tahun)
             ->where('ket_jukir', '!=', 'Non Active')
             ->first();
 
         $total_potensiTidakMasuk = $total - ($this->targets->potensi ?? 0);
         $selisihtarget = $this->targets->selisih ?? 0;
 
-        $endOfYear = "{$this->tahun}-12-31";
+        $endOfYear = ((int) $this->tahun).'-12-31';
         $potensiKategori = Jukir::join('lokasis', 'jukirs.lokasi_id', '=', 'lokasis.id')
             ->selectRaw("
                 CASE 

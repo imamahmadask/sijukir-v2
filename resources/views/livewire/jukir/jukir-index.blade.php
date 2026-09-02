@@ -50,53 +50,53 @@
     <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
         <!-- Total Jukir -->
         <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3.5 shadow-xs">
-            <span class="text-[10px] font-semibold text-slate-400 dark:text-slate-500 block">Total Jukir</span>
+            <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 block">Total Jukir</span>
             <div class="mt-1 text-lg font-bold text-slate-900 dark:text-white font-mono-num">{{ $count['total'] }}</div>
-            <span class="text-[10px] text-blue-600 font-medium">Terdaftar</span>
+            <span class="text-[10px] text-blue-600 dark:text-blue-400 font-medium">Terdaftar</span>
         </div>
 
         <!-- Aktif -->
         <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3.5 shadow-xs">
-            <span class="text-[10px] font-semibold text-slate-400 dark:text-slate-500 block">Status Aktif</span>
+            <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 block">Status Aktif</span>
             <div class="mt-1 text-lg font-bold text-emerald-600 dark:text-emerald-400 font-mono-num">{{ $count['active'] }}</div>
-            <span class="text-[10px] text-emerald-600 font-medium">Bertugas</span>
+            <span class="text-[10px] text-emerald-600 dark:text-emerald-400 font-medium">Bertugas</span>
         </div>
 
         <!-- Pending -->
         <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3.5 shadow-xs">
-            <span class="text-[10px] font-semibold text-slate-400 dark:text-slate-500 block">Pending</span>
-            <div class="mt-1 text-lg font-bold text-amber-500 font-mono-num">{{ $count['pending'] }}</div>
-            <span class="text-[10px] text-amber-500 font-medium">Verifikasi</span>
+            <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 block">Pending</span>
+            <div class="mt-1 text-lg font-bold text-amber-600 dark:text-amber-400 font-mono-num">{{ $count['pending'] }}</div>
+            <span class="text-[10px] text-amber-600 dark:text-amber-400 font-medium">Verifikasi</span>
         </div>
 
         <!-- Non-Aktif -->
         <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3.5 shadow-xs">
-            <span class="text-[10px] font-semibold text-slate-400 dark:text-slate-500 block">Non-Aktif</span>
-            <div class="mt-1 text-lg font-bold text-rose-500 font-mono-num">{{ $count['non_active'] }}</div>
-            <span class="text-[10px] text-rose-500 font-medium">Tidak bertugas</span>
+            <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 block">Non-Aktif</span>
+            <div class="mt-1 text-lg font-bold text-rose-600 dark:text-rose-400 font-mono-num">{{ $count['non_active'] }}</div>
+            <span class="text-[10px] text-rose-600 dark:text-rose-400 font-medium">Tidak bertugas</span>
         </div>
 
         <!-- Non-Tunai -->
         <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3.5 shadow-xs">
-            <span class="text-[10px] font-semibold text-slate-400 dark:text-slate-500 block">Non-Tunai</span>
+            <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 block">Non-Tunai</span>
             <div class="mt-1 text-lg font-bold text-blue-600 dark:text-blue-400 font-mono-num">{{ $count['non_tunai'] }}</div>
-            <span class="text-[10px] text-blue-600 font-medium">QRIS Ready</span>
+            <span class="text-[10px] text-blue-600 dark:text-blue-400 font-medium">QRIS Ready</span>
         </div>
 
         <!-- Tunai -->
         <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3.5 shadow-xs">
-            <span class="text-[10px] font-semibold text-slate-400 dark:text-slate-500 block">Tunai (Karcis)</span>
+            <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 block">Tunai (Karcis)</span>
             <div class="mt-1 text-lg font-bold text-slate-700 dark:text-slate-300 font-mono-num">{{ $count['tunai'] }}</div>
-            <span class="text-[10px] text-slate-400 font-medium">Konvensional</span>
+            <span class="text-[10px] text-slate-500 dark:text-slate-400 font-medium">Konvensional</span>
         </div>
 
         <!-- QREN / BNTBS -->
         <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3.5 shadow-xs">
-            <span class="text-[10px] font-semibold text-slate-400 dark:text-slate-500 block">QREN / NTB Syariah</span>
+            <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 block">QREN / NTB Syariah</span>
             <div class="mt-1 text-lg font-bold text-slate-900 dark:text-white font-mono-num">
-                {{ $count['qren'] }} <span class="text-xs font-normal text-slate-400">/</span> {{ $count['bntbs'] }}
+                {{ $count['qren'] }} <span class="text-xs font-normal text-slate-400 dark:text-slate-500">/</span> {{ $count['bntbs'] }}
             </div>
-            <span class="text-[10px] text-sky-500 font-medium">Akun Merchant</span>
+            <span class="text-[10px] text-sky-600 dark:text-sky-400 font-medium">Akun Merchant</span>
         </div>
     </div>
 
@@ -174,9 +174,9 @@
         <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
             <div>
                 <h3 class="text-sm font-bold text-slate-900 dark:text-white">Daftar Personel Juru Parkir</h3>
-                <p class="text-xs text-slate-400 dark:text-slate-500">Menampilkan jukir resmi yang terdaftar di Kota Mataram.</p>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Menampilkan jukir resmi yang terdaftar di Kota Mataram.</p>
             </div>
-            <div class="text-xs text-slate-400">
+            <div class="text-xs text-slate-500 dark:text-slate-400">
                 Total: <span class="font-semibold text-slate-800 dark:text-slate-200 font-mono-num">{{ $jukirs->total() }}</span> Jukir
             </div>
         </div>
@@ -184,7 +184,7 @@
         <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
                 <thead>
-                    <tr class="border-b border-slate-100 dark:border-slate-800 text-slate-400 dark:text-slate-500 font-semibold uppercase tracking-wider bg-slate-50/50 dark:bg-slate-900/50">
+                    <tr class="border-b border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 font-semibold uppercase tracking-wider bg-slate-50/50 dark:bg-slate-800/40">
                         <th class="py-3 px-4">Nama Jukir & Kode/Merchant</th>
                         <th class="py-3 px-4">Titik Penugasan</th>
                         <th class="py-3 px-3">Wilayah</th>
@@ -205,7 +205,7 @@
                                     class="font-bold text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400">
                                     {{ $jukir->nama_jukir }}
                                 </a>
-                                <p class="text-[10px] text-slate-400 dark:text-slate-500 mt-0.5 font-mono-num">
+                                <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 font-mono-num">
                                     @if ($jukir->status == 'Non-Tunai')
                                         {{ $jukir->merchant_name ?? '-' }}
                                     @else
@@ -217,7 +217,7 @@
                             <!-- Titik Parkir -->
                             <td class="px-4 py-3">
                                 <span class="font-semibold text-slate-800 dark:text-slate-200 block">{{ $jukir->titik_parkir }}</span>
-                                <span class="text-[10px] text-slate-400 dark:text-slate-500 block max-w-xs truncate">{{ $jukir->lokasi_parkir }}</span>
+                                <span class="text-[10px] text-slate-500 dark:text-slate-400 block max-w-xs truncate">{{ $jukir->lokasi_parkir }}</span>
                             </td>
 
                             <!-- Wilayah -->
@@ -233,11 +233,11 @@
                             <!-- Kanal / Metode -->
                             <td class="px-3 py-3 text-center">
                                 @if ($jukir->status == 'Non-Tunai')
-                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">
-                                        <span class="w-1 h-1 rounded-full bg-blue-500"></span> Non-Tunai
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300 border border-blue-200/50 dark:border-blue-800/50">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span> Non-Tunai
                                     </span>
                                 @else
-                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300">
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-700 dark:bg-amber-950/70 dark:text-amber-300 border border-amber-200/50 dark:border-amber-800/50">
                                         Tunai
                                     </span>
                                 @endif
@@ -246,15 +246,15 @@
                             <!-- Status Keaktifan -->
                             <td class="px-3 py-3 text-center">
                                 @if ($jukir->ket_jukir == 'Active')
-                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
-                                        <span class="w-1 h-1 rounded-full bg-emerald-500"></span> Aktif
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200/50 dark:border-emerald-800/50">
+                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Aktif
                                     </span>
                                 @elseif ($jukir->ket_jukir == 'Pending')
-                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300">
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 dark:bg-amber-950/70 dark:text-amber-300 border border-amber-200/50 dark:border-amber-800/50">
                                         Pending
                                     </span>
                                 @else
-                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400">
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200/50 dark:border-slate-700/50">
                                         Non-Aktif
                                     </span>
                                 @endif
@@ -277,7 +277,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="7" class="px-4 py-8 text-center text-slate-400 dark:text-slate-500">
+                            <td colspan="7" class="px-4 py-8 text-center text-slate-500 dark:text-slate-400">
                                 <div class="flex flex-col items-center justify-center gap-2">
                                     <svg class="w-8 h-8 text-slate-300 dark:text-slate-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21c-2.676 0-5.216-.584-7.499-1.632Z" />

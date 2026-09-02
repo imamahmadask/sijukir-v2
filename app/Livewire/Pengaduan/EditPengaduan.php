@@ -91,6 +91,8 @@ class EditPengaduan extends Component
             $this->clearForm();
 
             $this->dispatch('pengaduan-edited');
+            $this->dispatch('notify', type: 'success', message: 'Status pengaduan masyarakat berhasil diperbarui!');
+            session()->flash('message', 'Status pengaduan masyarakat berhasil diperbarui!');
         }
     }
 

@@ -119,11 +119,23 @@ class UsersIndex extends Component
 
     public function destroy($id)
     {
+        abort_unless(auth()->user()?->role === 'admin', 403, 'Hanya Administrator yang berhak menghapus user.');
+
         if ($id) {
+            if ((int) $id === (int) auth()->id()) {
+                $this->dispatch('notify', type: 'error', message: 'Anda tidak dapat menghapus akun yang sedang Anda gunakan saat ini.');
+                session()->flash('error', 'Anda tidak dapat menghapus akun yang sedang Anda gunakan saat ini.');
+
+                return;
+            }
+
             $data = User::find($id);
-            $data->delete();
+            $data?->delete();
         }
 
+        $this->userDelete = false;
         $this->dispatch('user-deleted');
+        $this->dispatch('notify', type: 'success', message: 'User berhasil dihapus!');
+        session()->flash('message', 'User berhasil dihapus!');
     }
 }

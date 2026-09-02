@@ -56,9 +56,11 @@ class NotificationController extends Controller
                 return response()->json(['status' => 'success', 'message' => 'Notification received but not processed due to statusPay condition'], 200);
             }
         } catch (\Exception $e) {
-            Log::error('Error receiving notification: '.$e->getMessage());
+            Log::error('Error receiving notification: '.$e->getMessage(), [
+                'exception' => $e,
+            ]);
 
-            return response()->json(['status' => 'error', 'message' => $e->getMessage()], 500);
+            return response()->json(['status' => 'error', 'message' => 'Internal server error processing notification'], 500);
         }
     }
 }

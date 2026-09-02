@@ -153,6 +153,8 @@ class CreateTunai extends Component
         $this->dispatch('transTunaiAdded');
 
         $this->dispatch('transaksi-added');
+        $this->dispatch('notify', type: 'success', message: 'Transaksi Setoran Tunai berhasil disimpan!');
+        session()->flash('message', 'Transaksi Setoran Tunai berhasil disimpan!');
     }
 
     public function clearForm()

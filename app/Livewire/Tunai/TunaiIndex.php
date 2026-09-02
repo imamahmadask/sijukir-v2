@@ -155,6 +155,8 @@ class TunaiIndex extends Component
         $this->transTunaiDelete = false;
 
         $this->dispatch('transaksi-deleted');
+        $this->dispatch('notify', type: 'success', message: 'Transaksi Setoran Tunai berhasil dihapus!');
+        session()->flash('message', 'Transaksi Setoran Tunai berhasil dihapus!');
     }
 
     public function render()

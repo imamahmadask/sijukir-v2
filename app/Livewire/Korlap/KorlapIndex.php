@@ -38,6 +38,7 @@ class KorlapIndex extends Component
     public function korlapAdded(): void
     {
         $this->korlapAdd = false;
+        $this->dispatch('notify', type: 'success', message: 'Data Koordinator Lapangan berhasil ditambahkan!');
         session()->flash('message', 'Data Koordinator berhasil ditambahkan!');
     }
 
@@ -45,6 +46,8 @@ class KorlapIndex extends Component
     public function korlapEdited(): void
     {
         $this->korlapUpdate = false;
+        $this->dispatch('notify', type: 'success', message: 'Data Koordinator Lapangan berhasil diperbarui!');
+        session()->flash('message', 'Data Koordinator berhasil diperbarui!');
     }
 
     public function createKorlap(): void
@@ -76,6 +79,8 @@ class KorlapIndex extends Component
 
     public function destroy(?int $id = null): void
     {
+        abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
+
         $targetId = $id ?: $this->korlapId;
         if ($targetId) {
             $data = Korlap::find($targetId);
@@ -84,6 +89,8 @@ class KorlapIndex extends Component
 
         $this->korlapDelete = false;
         $this->dispatch('korlap-deleted');
+        $this->dispatch('notify', type: 'success', message: 'Data Koordinator Lapangan berhasil dihapus!');
+        session()->flash('message', 'Data Koordinator Lapangan berhasil dihapus!');
     }
 
     #[Computed]

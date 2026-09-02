@@ -231,6 +231,8 @@ class EditInsidentil extends Component
             $this->clearForm();
 
             $this->dispatch('insidentil-edited');
+            $this->dispatch('notify', type: 'success', message: 'Data Parkir Insidentil berhasil diperbarui!');
+            session()->flash('message', 'Data Parkir Insidentil berhasil diperbarui!');
         }
     }
 

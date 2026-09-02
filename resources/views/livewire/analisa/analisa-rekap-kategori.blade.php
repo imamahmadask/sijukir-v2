@@ -17,7 +17,7 @@
         <!-- Filter Periode & Search -->
         <div class="flex flex-wrap items-center gap-2.5 bg-white dark:bg-slate-900 p-2 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
             <div class="flex items-center gap-2 px-2 border-r border-slate-200 dark:border-slate-800">
-                <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Periode:</span>
+                <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Periode:</span>
                 <select wire:model.live="tahun" class="form-select text-xs py-1 px-2 border-none bg-transparent focus:ring-0">
                     @for ($y = date('Y') + 1; $y >= 2024; $y--)
                         <option value="{{ $y }}">{{ $y }}</option>
@@ -56,7 +56,7 @@
                             <h3 class="font-bold text-sm text-slate-900 dark:text-white">
                                 Rekapitulasi Lokasi {{ $jenis == 'TKP' ? 'Tempat Khusus Parkir (TKP)' : 'Tepi Jalan Umum (TJU)' }}
                             </h3>
-                            <span class="text-[11px] text-slate-400">Klik header atau baris kategori untuk menyaring rincian jukir</span>
+                            <span class="text-[11px] text-slate-500 dark:text-slate-400">Klik header atau baris kategori untuk menyaring rincian jukir</span>
                         </div>
                     </div>
                     <div class="flex items-center gap-2">
@@ -64,7 +64,7 @@
                             <span class="flex h-2 w-2 rounded-full bg-blue-600 animate-pulse"></span>
                             <span class="text-xs font-semibold text-blue-600 dark:text-blue-400">Terpilih</span>
                         @else
-                            <span class="text-xs text-slate-400 font-medium">Lihat Semua {{ $jenis }} &rarr;</span>
+                            <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">Lihat Semua {{ $jenis }} &rarr;</span>
                         @endif
                     </div>
                 </div>
@@ -72,7 +72,7 @@
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse text-xs">
                         <thead>
-                            <tr class="border-b border-slate-100 dark:border-slate-800 bg-slate-50/30 dark:bg-slate-900/30 text-[11px] font-bold text-slate-500 uppercase tracking-wider whitespace-nowrap">
+                            <tr class="border-b border-slate-100 dark:border-slate-800 bg-slate-50/30 dark:bg-slate-800/30 text-[11px] font-semibold text-slate-600 dark:text-slate-300 uppercase tracking-wider whitespace-nowrap">
                                 <th class="py-3 px-4">Kategori Lokasi</th>
                                 <th class="py-3 px-3 text-center">Jml Jukir</th>
                                 <th class="py-3 px-3 text-center">Jml Titik</th>
@@ -87,7 +87,7 @@
                             @php $jenisSummary = $summary->get($jenis, collect()); @endphp
                             @if ($jenisSummary->isEmpty())
                                 <tr>
-                                    <td colspan="8" class="py-8 text-center text-slate-400">
+                                    <td colspan="8" class="py-8 text-center text-slate-500 dark:text-slate-400">
                                         Data tidak ditemukan untuk periode ini
                                     </td>
                                 </tr>
@@ -265,7 +265,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="10" class="py-10 text-center text-slate-400">
+                                <td colspan="10" class="py-10 text-center text-slate-500 dark:text-slate-400">
                                     Tidak ada data untuk filter saat ini.
                                 </td>
                             </tr>
@@ -285,7 +285,7 @@
             <svg class="w-12 h-12 text-slate-300 dark:text-slate-600 mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122" />
             </svg>
-            <p class="text-xs text-slate-400 font-medium">Klik pada salah satu baris Kategori di tabel TKP atau TJU untuk memfilter rincian data Jukir di bawah.</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-medium">Klik pada salah satu baris Kategori di tabel TKP atau TJU untuk memfilter rincian data Jukir di bawah.</p>
         </div>
     @endif
 </div>

@@ -87,7 +87,7 @@
             </div>
 
             <!-- Footer note -->
-            <p class="mt-6 text-center text-xs text-slate-400 dark:text-slate-500">
+            <p class="mt-6 text-center text-xs text-slate-500 dark:text-slate-400">
                 &copy; {{ date('Y') }} Dinas Perhubungan Kota Mataram. All rights reserved.
             </p>
         </div>

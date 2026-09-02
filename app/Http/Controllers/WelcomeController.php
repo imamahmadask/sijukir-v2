@@ -11,6 +11,7 @@ use App\Models\Target;
 use App\Models\TransNonTunai;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 class WelcomeController extends Controller
 {
@@ -82,7 +83,8 @@ class WelcomeController extends Controller
             ->whereHas('jukir', function ($query) {
                 $query->where('ket_jukir', '!=', 'Non Active');
             })
-            ->where('slug', $slug)->first();
+            ->where('slug', $slug)
+            ->firstOrFail();
 
         $kordinat = [
             0 => $data->kord_lat,
@@ -98,22 +100,22 @@ class WelcomeController extends Controller
     public function addPengaduan(Request $request)
     {
         $request->validate([
-            'nama' => 'required|max:255',
-            'telepon' => 'required|numeric',
-            'titik' => 'required',
-            'lokasi' => 'required',
-            'jenis' => 'required',
-            'pesan' => 'required',
-            'foto' => 'mimetypes:image/jpeg,image/png,image/jpg|max:2048',
+            'nama' => 'required|string|max:255',
+            'telepon' => 'required|numeric|digits_between:8,16',
+            'titik' => 'required|string|max:255',
+            'lokasi' => 'required|string|max:255',
+            'jenis' => 'required|string|max:100',
+            'pesan' => 'required|string|max:2000',
+            'foto' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
         ]);
 
-        $fileName = null;
+        $fotoPath = '-';
 
-        if ($request->foto) {
-            $fileName = $request->titik.'.'.$request->foto->extension();
-            $foto = $request->foto->storeAs('foto_pengaduan', $fileName, 'public');
-        } else {
-            $foto = '-';
+        if ($request->hasFile('foto') && $request->file('foto')->isValid()) {
+            $extension = $request->file('foto')->getClientOriginalExtension();
+            $safeTitik = Str::slug($request->titik) ?: 'titik';
+            $fileName = $safeTitik.'_'.time().'_'.Str::random(8).'.'.$extension;
+            $fotoPath = $request->file('foto')->storeAs('foto_pengaduan', $fileName, 'public');
         }
 
         Pengaduan::create([
@@ -123,7 +125,7 @@ class WelcomeController extends Controller
             'lokasi' => $request->lokasi,
             'jenis' => $request->jenis,
             'pesan' => $request->pesan,
-            // 'foto' => $foto
+            'foto' => $fotoPath,
         ]);
 
         return redirect()->back()->with('success', 'Pengaduan anda berhasil dikirimkan!');

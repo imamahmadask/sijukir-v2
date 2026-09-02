@@ -347,6 +347,8 @@ class EditJukir extends Component
             $this->clearForm();
 
             $this->dispatch('jukir-edited');
+            $this->dispatch('notify', type: 'success', message: 'Data Jukir berhasil diperbarui!');
+            session()->flash('message', 'Data Jukir berhasil diperbarui!');
         }
     }
 

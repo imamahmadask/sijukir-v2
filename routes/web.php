@@ -22,7 +22,6 @@ use App\Livewire\Klarifikasi\KlarifikasiDetail;
 use App\Livewire\Klarifikasi\KlarifikasiIndex;
 use App\Livewire\Korlap\KorlapDetail;
 use App\Livewire\Korlap\KorlapIndex;
-use App\Livewire\Lokasi\CreateLokasi;
 use App\Livewire\Lokasi\LokasiDetail;
 use App\Livewire\Lokasi\LokasiIndex;
 use App\Livewire\Lomba\Dashboard as LombaDashboard;
@@ -45,17 +44,17 @@ use Illuminate\Support\Facades\Route;
 // Public / Guest Routes
 Route::get('/', [WelcomeController::class, 'index'])->name('home');
 Route::get('guest/titik/{slug}', [WelcomeController::class, 'detail'])->name('detailTitik');
-Route::post('add-pengaduan', [WelcomeController::class, 'addPengaduan'])->name('addPengaduan');
+Route::post('add-pengaduan', [WelcomeController::class, 'addPengaduan'])->middleware('throttle:pengaduan')->name('addPengaduan');
 Route::view('guest/gallery', 'guest.gallery')->name('guestGallery');
 
 // Authentication Routes
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
-Route::post('/login', [AuthController::class, 'login']);
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // Authenticated Routes: Admin & User (Staff)
 Route::group(['middleware' => ['auth', 'role:admin,user']], function () {
-    Route::get('admin/registrasi-lokasi', CreateLokasi::class)->name('registrasi-lokasi');
+    Route::redirect('admin/registrasi-lokasi', '/admin/lokasi')->name('registrasi-lokasi');
     Route::get('admin/merchant', MerchantIndex::class)->name('merchant');
     Route::get('admin/berlangganan', BerlanggananIndex::class)->name('berlangganan');
     Route::get('admin/insidentil', InsidentilIndex::class)->name('insidentil.index');

@@ -86,7 +86,7 @@ class EditLokasi extends Component
             'pendaftaran' => 'required',
             'korlap' => 'required|exists:korlaps,id',
             'kecamatan' => 'required|exists:areas,id',
-            'kelurahan_id' => 'required|exists:kelurahans,id',
+            'kelurahan_id' => 'required|exists:kelurahan,id',
             'jenis_lokasi' => 'required',
             'waktu_pelayanan' => 'required',
             'dasarKetetapan' => 'required',
@@ -274,6 +274,8 @@ class EditLokasi extends Component
         $this->dispatch('lokasiEdited');
         $this->clearForm();
         $this->dispatch('lokasi-edited');
+        $this->dispatch('notify', type: 'success', message: 'Data titik lokasi parkir berhasil diperbarui!');
+        session()->flash('message', 'Data titik lokasi parkir berhasil diperbarui!');
     }
 
     public function clearForm(): void

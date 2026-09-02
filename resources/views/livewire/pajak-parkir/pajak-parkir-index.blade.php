@@ -151,13 +151,13 @@
     <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl overflow-hidden shadow-xs">
         <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
             <h3 class="text-sm font-bold text-slate-900 dark:text-white">Daftar Objek Pajak Parkir</h3>
-            <span class="text-xs text-slate-400 font-mono-num">Total: <b class="text-slate-800 dark:text-slate-200">{{ $pajakParkirs->total() }}</b> Objek</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400 font-mono-num">Total: <b class="text-slate-900 dark:text-white">{{ $pajakParkirs->total() }}</b> Objek</span>
         </div>
 
         <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
                 <thead>
-                    <tr class="border-b border-slate-100 dark:border-slate-800 text-slate-400 dark:text-slate-500 font-semibold uppercase tracking-wider bg-slate-50/50 dark:bg-slate-900/50">
+                    <tr class="border-b border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 font-semibold uppercase tracking-wider bg-slate-50/50 dark:bg-slate-800/40">
                         <th class="py-3 px-3 text-center">No</th>
                         <th class="py-3 px-4">Nama Objek & Alamat</th>
                         <th class="py-3 px-4">Pengelola</th>
@@ -172,7 +172,7 @@
                 <tbody class="divide-y divide-slate-100 dark:divide-slate-800/60">
                     @forelse ($pajakParkirs as $data)
                         <tr class="hover:bg-blue-50/20 dark:hover:bg-slate-800/40 transition-colors">
-                            <td class="px-3 py-3 text-center font-mono-num text-slate-400">
+                            <td class="px-3 py-3 text-center font-mono-num text-slate-500 dark:text-slate-400">
                                 {{ $loop->iteration + $pajakParkirs->firstItem() - 1 }}
                             </td>
                             <td class="px-4 py-3">
@@ -180,7 +180,7 @@
                                     class="font-bold text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400">
                                     {{ $data->nama_objek }}
                                 </a>
-                                <p class="text-[10px] text-slate-400 dark:text-slate-500 mt-0.5" title="{{ $data->alamat_objek }}">
+                                <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5" title="{{ $data->alamat_objek }}">
                                     {{ Str::limit($data->alamat_objek, 40) }}
                                 </p>
                             </td>
@@ -188,23 +188,23 @@
                                 {{ $data->nama_pengelola }}
                             </td>
                             <td class="px-3 py-3">
-                                <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                                <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200/50 dark:border-slate-700/50">
                                     {{ $data->status_pengelolaan }}
                                 </span>
                             </td>
                             <td class="px-3 py-3 text-center font-mono-num">
-                                <span class="text-[10px] text-slate-600 dark:text-slate-300 block">R2: <b>{{ $data->srp['roda2'] ?? 0 }}</b></span>
-                                <span class="text-[10px] text-slate-600 dark:text-slate-300 block">R4: <b>{{ $data->srp['roda4'] ?? 0 }}</b></span>
+                                <span class="text-[10px] text-slate-700 dark:text-slate-300 block">R2: <b>{{ $data->srp['roda2'] ?? 0 }}</b></span>
+                                <span class="text-[10px] text-slate-700 dark:text-slate-300 block">R4: <b>{{ $data->srp['roda4'] ?? 0 }}</b></span>
                             </td>
                             <td class="px-3 py-3 text-right font-mono-num whitespace-nowrap">
-                                <span class="text-[10px] text-slate-600 dark:text-slate-300 block">R2: Rp. {{ number_format($data->tarif['roda2'] ?? 0) }}</span>
-                                <span class="text-[10px] text-slate-600 dark:text-slate-300 block">R4: Rp. {{ number_format($data->tarif['roda4'] ?? 0) }}</span>
+                                <span class="text-[10px] text-slate-700 dark:text-slate-300 block">R2: Rp. {{ number_format($data->tarif['roda2'] ?? 0) }}</span>
+                                <span class="text-[10px] text-slate-700 dark:text-slate-300 block">R4: Rp. {{ number_format($data->tarif['roda4'] ?? 0) }}</span>
                             </td>
                             <td class="px-3 py-3 text-center">
                                 <div class="inline-flex items-center justify-center gap-1.5">
                                     @if($data->is_rekomendasi == 1)
-                                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
-                                            <span class="w-1 h-1 rounded-full bg-emerald-500"></span> Ada
+                                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200/50 dark:border-emerald-800/50">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Ada
                                         </span>
                                         @if($data->file_rekomendasi)
                                             <a href="{{ Storage::url($data->file_rekomendasi) }}" target="_blank"
@@ -215,7 +215,7 @@
                                             </a>
                                         @endif
                                     @else
-                                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">
+                                        <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-50 text-rose-700 dark:bg-rose-950/70 dark:text-rose-300 border border-rose-200/50 dark:border-rose-800/50">
                                             Tidak Ada
                                         </span>
                                     @endif
@@ -231,7 +231,7 @@
                                         <span>Berkas</span>
                                     </a>
                                 @else
-                                    <span class="text-slate-300 dark:text-slate-600 text-[11px]">-</span>
+                                    <span class="text-slate-400 dark:text-slate-500 text-[11px]">-</span>
                                 @endif
                             </td>
                             <td class="px-4 py-3 text-center">
@@ -256,7 +256,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="9" class="px-4 py-8 text-center text-slate-400 dark:text-slate-500">
+                            <td colspan="9" class="px-4 py-8 text-center text-slate-500 dark:text-slate-400">
                                 Tidak ada data objek pajak parkir yang ditemukan.
                             </td>
                         </tr>

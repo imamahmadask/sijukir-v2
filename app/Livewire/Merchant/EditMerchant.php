@@ -54,7 +54,7 @@ class EditMerchant extends Component
         return [
             'no_rekening' => 'required',
             'tgl_terdaftar' => 'required|date',
-            'merchantId' => 'required|exists:merchants,id',
+            'merchantId' => 'required|exists:merchant,id',
             'nmid' => 'required',
             'area' => 'required|exists:areas,id',
         ];
@@ -111,6 +111,8 @@ class EditMerchant extends Component
             $this->clearForm();
 
             $this->dispatch('merchant-edited');
+            $this->dispatch('notify', type: 'success', message: 'Data Merchant QRIS berhasil diperbarui!');
+            session()->flash('message', 'Data merchant berhasil diperbarui!');
         }
     }
 

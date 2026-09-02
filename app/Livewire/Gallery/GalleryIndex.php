@@ -92,17 +92,20 @@ class GalleryIndex extends Component
 
     public function galleryAdded()
     {
-        session()->flash('message', 'Data Gallery berhasil diinput!');
+        $this->dispatch('notify', type: 'success', message: 'Data Galeri Foto berhasil ditambahkan!');
+        session()->flash('message', 'Data Galeri Foto berhasil ditambahkan!');
     }
 
     public function galleryEdited()
     {
-        session()->flash('message', 'Data Gallery berhasil diedit!');
+        $this->dispatch('notify', type: 'success', message: 'Data Galeri Foto berhasil diperbarui!');
+        session()->flash('message', 'Data Galeri Foto berhasil diperbarui!');
     }
 
     public function galleryDeleted()
     {
-        session()->flash('message', 'Data Gallery berhasil Didelete!');
+        $this->dispatch('notify', type: 'success', message: 'Data Galeri Foto berhasil dihapus!');
+        session()->flash('message', 'Data Galeri Foto berhasil dihapus!');
     }
 
     public function createGallery()

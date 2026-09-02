@@ -128,6 +128,8 @@ class EditJukirPembantu extends Component
             $this->clearForm();
 
             $this->dispatch('jukpem-edited');
+            $this->dispatch('notify', type: 'success', message: 'Data Jukir Pembantu berhasil diperbarui!');
+            session()->flash('message', 'Data Jukir Pembantu berhasil diperbarui!');
         }
     }
 

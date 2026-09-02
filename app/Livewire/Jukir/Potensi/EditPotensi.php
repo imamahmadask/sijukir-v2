@@ -213,6 +213,8 @@ class EditPotensi extends Component
         $this->clearForm();
 
         $this->dispatch('potensi-edited');
+        $this->dispatch('notify', type: 'success', message: 'Potensi Jukir berhasil diperbarui!');
+        session()->flash('message', 'Potensi Jukir berhasil diperbarui!');
     }
 
     public function updatedOpsi($value)

@@ -154,7 +154,8 @@ class PajakParkirEdit extends Component
             'keterangan' => $this->keterangan,
         ]);
 
-        session()->flash('message', 'Pajak Parkir Updated Successfully.');
+        session()->flash('message', 'Data Pajak Parkir berhasil diperbarui.');
+        session()->flash('success', 'Data Pajak Parkir berhasil diperbarui.');
 
         return redirect()->route('pajak-parkir.index');
     }

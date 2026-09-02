@@ -192,6 +192,8 @@ class EditHistoriJukir extends Component
             $this->clearForm();
 
             $this->dispatch('histori-edited');
+            $this->dispatch('notify', type: 'success', message: 'Histori Jukir berhasil diperbarui!');
+            session()->flash('message', 'Histori Jukir berhasil diperbarui!');
         }
     }
 

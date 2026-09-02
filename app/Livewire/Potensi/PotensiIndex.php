@@ -130,5 +130,7 @@ class PotensiIndex extends Component
         }
 
         $this->dispatch('potensi-deleted');
+        $this->dispatch('notify', type: 'success', message: 'Data Potensi Titik Baru berhasil dihapus!');
+        session()->flash('message', 'Data Potensi Titik Baru berhasil dihapus!');
     }
 }

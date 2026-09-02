@@ -44,7 +44,7 @@ class CreateMerchant extends Component
     protected function rules(): array
     {
         return [
-            'merchant_id' => 'required|unique:merchants,id',
+            'merchant_id' => 'required|unique:merchant,id',
             'merchant_name' => 'required',
             'vendor' => 'required',
             'nmid' => 'required',
@@ -77,6 +77,7 @@ class CreateMerchant extends Component
         $this->clearForm();
 
         $this->dispatch('merchant-added');
+        $this->dispatch('notify', type: 'success', message: 'Data Merchant QRIS berhasil ditambahkan!');
 
         session()->flash('message', 'Data merchant berhasil diinput!');
     }
