@@ -21,7 +21,7 @@ class MerchantIndex extends Component
     use WithFileUploads;
     use WithPagination;
 
-    #[Validate('required|mimes:xlsx,xls,csv|max:5000')]
+    #[Validate('required|file|extensions:xlsx,xls,csv|max:5000')]
     public $fileMerchant;
 
     #[Url]

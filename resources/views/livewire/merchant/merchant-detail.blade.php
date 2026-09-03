@@ -8,7 +8,7 @@
         <div x-show="isModalOpen" x-transition:enter="transition ease-out duration-200"
             x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
             x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 scale-100"
-            x-transition:leave-end="opacity-0 scale-95" @click.away="closeModal" @keydown.escape="closeModal"
+            x-transition:leave-end="opacity-0 scale-95" @keydown.escape="closeModal"
             class="w-full max-w-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xl overflow-hidden flex flex-col"
             role="dialog" id="modal">
 

@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
 
 class Jukir extends Model
 {
@@ -179,5 +180,19 @@ class Jukir extends Model
     public function jmlBayarKurangSetorAll()
     {
         return $this->bayarKurangSetor->sum('jumlah');
+    }
+
+    public function getFotoUrlAttribute(): string
+    {
+        if (! empty($this->foto) && Storage::disk('public')->exists($this->foto)) {
+            return asset('storage/'.$this->foto);
+        }
+
+        return asset('img/noimage.jpg');
+    }
+
+    public function hasFoto(): bool
+    {
+        return ! empty($this->foto) && Storage::disk('public')->exists($this->foto);
     }
 }

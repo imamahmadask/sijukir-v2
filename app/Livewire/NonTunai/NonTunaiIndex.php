@@ -7,6 +7,7 @@ use App\Models\Area;
 use App\Models\SummaryArea;
 use App\Models\TransNonTunai;
 use Carbon\Carbon;
+use Livewire\Attributes\On;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 use Livewire\WithPagination;
@@ -16,6 +17,12 @@ use Maatwebsite\Excel\Facades\Excel;
 class NonTunaiIndex extends Component
 {
     use WithPagination;
+
+    #[On('transaksi-non-tunai-updated')]
+    public function refreshData(): void
+    {
+        $this->resetPage();
+    }
 
     public $search;
 

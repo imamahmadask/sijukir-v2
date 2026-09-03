@@ -2,7 +2,6 @@
 
 namespace App\Livewire\Users;
 
-use App\Actions\Fortify\PasswordValidationRules;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rule;
@@ -10,8 +9,6 @@ use Livewire\Component;
 
 class CreateUsers extends Component
 {
-    use PasswordValidationRules;
-
     public $name;
 
     public $email;

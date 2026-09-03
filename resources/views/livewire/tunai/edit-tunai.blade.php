@@ -10,7 +10,7 @@
             x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 scale-100" x-transition:leave-end="opacity-0 scale-95"
             @transaksi-edited.window="closeModal"
             wire:ignore.self
-            @keydown.escape.window="closeModal" @click.away="closeModal"
+            @keydown.escape.window="closeModal"
             role="dialog" aria-modal="true"
             class="w-full max-w-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl overflow-hidden max-h-[90vh] flex flex-col">
 

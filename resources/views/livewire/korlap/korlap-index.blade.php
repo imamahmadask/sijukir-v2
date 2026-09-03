@@ -157,8 +157,7 @@
             x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100"
             x-transition:leave-end="opacity-0"
             class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-xs">
-            <div @korlap-deleted.window="closeModal" x-show="isModalOpen"
-                @click.away="closeModal" @keydown.escape="closeModal"
+            <div @korlap-deleted.window="closeModal" x-show="isModalOpen" @keydown.escape="closeModal"
                 class="w-full max-w-md p-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xl"
                 role="dialog" id="modal">
                 <form wire:submit.prevent="destroy({{ $korlapId }})">

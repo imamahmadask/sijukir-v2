@@ -143,6 +143,7 @@ class JukirDetail extends Component
 
         $this->jukpemDelete = false;
         $this->dispatch('jukpem-deleted');
+        $this->dispatch('notify', type: 'success', message: 'Data Jukir Pembantu berhasil dihapus!');
     }
 
     public function getPotensi(int $id): void
@@ -197,6 +198,7 @@ class JukirDetail extends Component
         $this->historiDelete = false;
         $this->dispatch('historiDeleted');
         $this->dispatch('histori-deleted');
+        $this->dispatch('notify', type: 'success', message: 'Histori Jukir berhasil dihapus!');
     }
 
     private function resetModals(): void

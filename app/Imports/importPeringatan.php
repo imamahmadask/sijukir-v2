@@ -4,6 +4,7 @@ namespace App\Imports;
 
 use App\Models\Jukir;
 use App\Models\SuratPeringatan;
+use Illuminate\Database\Eloquent\Model;
 use Maatwebsite\Excel\Concerns\ToModel;
 use Maatwebsite\Excel\Concerns\WithBatchInserts;
 use Maatwebsite\Excel\Concerns\WithChunkReading;
@@ -12,22 +13,26 @@ use Maatwebsite\Excel\Concerns\WithUpserts;
 
 class importPeringatan implements ToModel, WithBatchInserts, WithChunkReading, WithHeadingRow, WithUpserts
 {
-    public function model(array $row)
+    public function model(array $row): Model|array|null
     {
-        $jukir_id = Jukir::where('merchant_id', $row['merchant_id'])
-            ->orWhere('merchant_id', $row['merchant_id_old'])
+        $jukir_id = Jukir::where('merchant_id', $row['merchant_id'] ?? null)
+            ->orWhere('merchant_id', $row['merchant_id_old'] ?? null)
             ->value('id');
 
-        $kode = $jukir_id.'.'.$row['kode'];
+        if (! $jukir_id) {
+            return null;
+        }
+
+        $kode = $jukir_id.'.'.($row['kode'] ?? '');
 
         return new SuratPeringatan([
             'jukir_id' => $jukir_id,
             'kode' => $kode,
-            'tipe' => $row['tipe'],
-            'no_sp' => $row['nomor_sp'],
-            'tanggal_sp' => $row['tanggal_sp'],
-            'periode' => $row['periode'],
-            'kurang_setor' => $row['kurang_setor'],
+            'tipe' => $row['tipe'] ?? null,
+            'no_sp' => $row['nomor_sp'] ?? null,
+            'tanggal_sp' => $row['tanggal_sp'] ?? null,
+            'periode' => $row['periode'] ?? null,
+            'kurang_setor' => $row['kurang_setor'] ?? 0,
         ]);
     }
 
@@ -41,7 +46,7 @@ class importPeringatan implements ToModel, WithBatchInserts, WithChunkReading, W
         return 50;
     }
 
-    public function uniqueBy()
+    public function uniqueBy(): string|array
     {
         return 'kode';
     }

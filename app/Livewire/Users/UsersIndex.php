@@ -3,6 +3,7 @@
 namespace App\Livewire\Users;
 
 use App\Models\User;
+use Livewire\Attributes\On;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 use Livewire\WithPagination;
@@ -97,14 +98,17 @@ class UsersIndex extends Component
         // return redirect('register');
     }
 
-    protected $listeners = [
-        'userEdited',
-        'userAdded',
-    ];
+    #[On('userAdded')]
+    public function userAdded()
+    {
+        $this->userCreate = false;
+    }
 
-    public function userAdded() {}
-
-    public function userEdited() {}
+    #[On('userEdited')]
+    public function userEdited()
+    {
+        $this->userUpdate = false;
+    }
 
     public function deleteUser($id)
     {

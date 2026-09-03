@@ -9,7 +9,7 @@
             x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
             x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 scale-100"
             x-transition:leave-end="opacity-0 scale-95" @histori-added.window="closeModal"
-            role="dialog" id="modal" aria-modal="true" @keydown.escape.window="closeModal" @click.away="closeModal"
+            role="dialog" id="modal" aria-modal="true" @keydown.escape.window="closeModal"
             class="w-full max-w-xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xl overflow-hidden flex flex-col max-h-[92vh]">
 
             <!-- Modal Header -->

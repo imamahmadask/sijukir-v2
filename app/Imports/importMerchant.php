@@ -3,8 +3,8 @@
 namespace App\Imports;
 
 use App\Models\Area;
-use App\Models\Kelurahan;
 use App\Models\Merchant;
+use Illuminate\Database\Eloquent\Model;
 use Maatwebsite\Excel\Concerns\ToModel;
 use Maatwebsite\Excel\Concerns\WithBatchInserts;
 use Maatwebsite\Excel\Concerns\WithChunkReading;
@@ -13,12 +13,11 @@ use Maatwebsite\Excel\Concerns\WithUpserts;
 
 class importMerchant implements ToModel, WithBatchInserts, WithChunkReading, WithHeadingRow, WithUpserts
 {
-    public function model(array $row)
+    public function model(array $row): Model|array|null
     {
-        $area_id = Area::where('Kecamatan', $row['kecamatan'])->value('id');
-        // $kelurahan_id = Kelurahan::where('kelurahan', $row['kelurahan'])->value('id');
+        $area_id = Area::where('Kecamatan', $row['kecamatan'] ?? null)->value('id');
 
-        $data = Merchant::find($row['id']);
+        $data = Merchant::find($row['id'] ?? null);
         if (empty($data)) {
             return new Merchant([
                 'id' => $row['id'],
@@ -31,6 +30,8 @@ class importMerchant implements ToModel, WithBatchInserts, WithChunkReading, Wit
                 'area_id' => $area_id,
             ]);
         }
+
+        return null;
     }
 
     public function batchSize(): int
@@ -43,7 +44,7 @@ class importMerchant implements ToModel, WithBatchInserts, WithChunkReading, Wit
         return 100;
     }
 
-    public function uniqueBy()
+    public function uniqueBy(): string|array
     {
         return 'id';
     }

@@ -5,6 +5,8 @@ namespace App\Imports;
 use App\Models\Merchant;
 use App\Models\TransNonTunai;
 use Carbon\Carbon;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Log;
 use Maatwebsite\Excel\Concerns\ToModel;
 use Maatwebsite\Excel\Concerns\WithBatchInserts;
 use Maatwebsite\Excel\Concerns\WithChunkReading;
@@ -21,38 +23,56 @@ class importTransNonTunai implements ToModel, WithBatchInserts, WithChunkReading
         $this->filename = $filename;
     }
 
-    public function model(array $row)
+    public function model(array $row): Model|array|null
     {
-        $merchant = Merchant::find($row['merchant_id']);
-
-        if ($merchant) {
-            $area_id = $merchant->area->id;
-            $area = $merchant->area->Kecamatan;
-
-            $dt = $row['tanggal_transaksi'];
-
-            $bulan = Carbon::parse($dt)->format('m');
-            $tahun = Carbon::parse($dt)->format('Y');
-
-            return new TransNonTunai([
-                'tgl_transaksi' => $dt,
-                'bulan' => $bulan,
-                'tahun' => $tahun,
-                'merchant_id' => $row['merchant_id'],
-                'merchant_name' => $row['merchant'],
-                'issuer_name' => $row['issuer_name'],
-                'total_nilai' => $row['nilai_settled'],
-                'status' => $row['status'],
-                'syslog' => $row['tmoney_syslog'],
-                'area_id' => $area_id,
-                'kecamatan' => $area,
-                'filename' => $this->filename,
-                'info' => $row['info'],
-                'settlement' => $row['settlement'],
-            ]);
-        } else {
-            abort(404);
+        $merchantId = $row['merchant_id'] ?? null;
+        if (empty($merchantId)) {
+            return null;
         }
+
+        $merchant = Merchant::find($merchantId);
+
+        if (! $merchant) {
+            Log::warning("importTransNonTunai: Merchant ID [{$merchantId}] tidak ditemukan di database. Baris dilewati.", [
+                'filename' => $this->filename,
+                'row' => $row,
+            ]);
+
+            return null;
+        }
+
+        $area_id = $merchant->area?->id ?? $merchant->area_id;
+        $area = $merchant->area?->Kecamatan ?? '';
+
+        $dt = $row['tanggal_transaksi'] ?? null;
+        if (! $dt) {
+            return null;
+        }
+
+        try {
+            $parsed = Carbon::parse($dt);
+            $bulan = $parsed->format('m');
+            $tahun = $parsed->format('Y');
+        } catch (\Throwable) {
+            return null;
+        }
+
+        return new TransNonTunai([
+            'tgl_transaksi' => $dt,
+            'bulan' => $bulan,
+            'tahun' => $tahun,
+            'merchant_id' => $merchantId,
+            'merchant_name' => $row['merchant'] ?? $merchant->merchant_name,
+            'issuer_name' => $row['issuer_name'] ?? null,
+            'total_nilai' => $row['nilai_settled'] ?? 0,
+            'status' => $row['status'] ?? null,
+            'syslog' => $row['tmoney_syslog'] ?? null,
+            'area_id' => $area_id,
+            'kecamatan' => $area,
+            'filename' => $this->filename,
+            'info' => $row['info'] ?? null,
+            'settlement' => $row['settlement'] ?? null,
+        ]);
     }
 
     public function batchSize(): int
@@ -65,12 +85,12 @@ class importTransNonTunai implements ToModel, WithBatchInserts, WithChunkReading
         return 1000;
     }
 
-    public function uniqueBy()
+    public function uniqueBy(): string|array
     {
         return 'syslog';
     }
 
-    public function upsertColumns()
+    public function upsertColumns(): array
     {
         return ['total_nilai', 'issuer_name'];
     }

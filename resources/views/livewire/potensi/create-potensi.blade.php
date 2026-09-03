@@ -9,7 +9,7 @@
             x-transition:enter-start="opacity-0 transform translate-y-1/2" x-transition:enter-end="opacity-100"
             x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100"
             x-transition:leave-end="opacity-0 transform translate-y-1/2" @potensi-added.window="closeModal"
-            role="dialog" id="modal" aria-modal="true" @keydown.escape.window="closeModal" @click.away="closeModal"
+            role="dialog" id="modal" aria-modal="true" @keydown.escape.window="closeModal"
             class="w-full h-full px-6 pt-4 overflow-hidden overflow-x-hidden overflow-y-auto bg-white rounded-t-lg dark:bg-gray-800 sm:rounded-lg sm:m-4 sm:max-w-3xl">
             <!-- Remove header if you don't want a close icon. Use modal body to place modal tile. -->
             <header class="flex justify-end">
