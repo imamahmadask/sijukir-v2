@@ -3,6 +3,7 @@
 namespace App\Exports;
 
 use Illuminate\Support\Collection;
+use Illuminate\Support\Enumerable;
 use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\ShouldAutoSize;
@@ -87,7 +88,7 @@ class JukirExport implements FromCollection, ShouldAutoSize, WithHeadings, WithM
     /**
      * @return Collection
      */
-    public function collection()
+    public function collection(): Enumerable
     {
         $jukirs = DB::table('jukirs')
             ->select('jukirs.id',

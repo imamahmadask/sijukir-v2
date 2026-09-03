@@ -2,6 +2,7 @@
 
 namespace App\Exports;
 
+use Illuminate\Support\Enumerable;
 use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\ShouldAutoSize;
@@ -74,7 +75,7 @@ class LombaExport implements FromCollection, ShouldAutoSize, WithHeadings, WithM
         ];
     }
 
-    public function collection()
+    public function collection(): Enumerable
     {
         $kat_1 = DB::table('jukirs')
             ->selectRaw('jukirs.nama_jukir, merchant.merchant_name, lokasis.titik_parkir, lokasis.lokasi_parkir, korlaps.nama,

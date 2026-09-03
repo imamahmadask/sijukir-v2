@@ -2,6 +2,7 @@
 
 namespace App\Exports;
 
+use Illuminate\Support\Enumerable;
 use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\ShouldAutoSize;
@@ -79,7 +80,7 @@ class AnalisaTotalJukirExport implements FromCollection, ShouldAutoSize, WithHea
         ];
     }
 
-    public function collection()
+    public function collection(): Enumerable
     {
         // Subquery 1: Agregasi dari summary_jukir_month
         $sjmSub = DB::table('summary_jukir_month')

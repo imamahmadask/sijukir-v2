@@ -4,6 +4,7 @@ namespace App\Exports;
 
 use App\Models\TransNonTunai;
 use Carbon\Carbon;
+use Illuminate\Support\Enumerable;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\ShouldAutoSize;
 use Maatwebsite\Excel\Concerns\WithHeadings;
@@ -48,7 +49,7 @@ class NonTunaiExport implements FromCollection, ShouldAutoSize, WithHeadings, Wi
         ];
     }
 
-    public function collection()
+    public function collection(): Enumerable
     {
         $non_tunai = TransNonTunai::selectRaw('merchant_name, merchant_id, count(*) as jumlah, sum(total_nilai) as total, info')
             ->whereBetween('tgl_transaksi', [$this->start, $this->finish])

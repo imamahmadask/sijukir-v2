@@ -2,6 +2,7 @@
 
 namespace App\Exports;
 
+use Illuminate\Support\Enumerable;
 use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\WithHeadings;
@@ -55,7 +56,7 @@ class AnalisaKorlapExport implements FromCollection, WithHeadings, WithMapping
         ];
     }
 
-    public function collection()
+    public function collection(): Enumerable
     {
         $analisa = DB::table('jukirs')
             ->select(

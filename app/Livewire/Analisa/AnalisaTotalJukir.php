@@ -95,7 +95,8 @@ class AnalisaTotalJukir extends Component
                         ->orWhere('lokasis.titik_parkir', 'like', $search)
                         ->orWhere('lokasis.lokasi_parkir', 'like', $search)
                         ->orWhere('merchant.merchant_name', 'like', $search)
-                        ->orWhere('korlaps.nama', 'like', $search);
+                        ->orWhere('korlaps.nama', 'like', $search)
+                        ->orWhere('areas.Kecamatan', 'like', $search);
                 });
             })
             ->select(

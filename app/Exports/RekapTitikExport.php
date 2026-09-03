@@ -5,6 +5,7 @@ namespace App\Exports;
 use App\Models\Lokasi;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Enumerable;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\ShouldAutoSize;
 use Maatwebsite\Excel\Concerns\WithHeadings;
@@ -51,7 +52,7 @@ class RekapTitikExport implements FromCollection, ShouldAutoSize, WithHeadings, 
     /**
      * @return Collection
      */
-    public function collection()
+    public function collection(): Enumerable
     {
         $titik = Lokasi::with('jukir')->whereRaw('YEAR(tgl_registrasi) = ?', [$this->tahun])
             ->when($this->bulan, function ($query) {

@@ -14,23 +14,23 @@ class PajakParkirCreate extends Component
 
     public ?string $npwpd = null;
 
-    public string $nama_objek = '';
+    public ?string $nama_objek = null;
 
-    public string $kecamatan = '';
+    public ?string $kecamatan = null;
 
-    public string $alamat_objek = '';
+    public ?string $alamat_objek = null;
 
     public ?string $nama_pengelola = null;
 
-    public string $status_pengelolaan = '';
+    public ?string $status_pengelolaan = null;
 
-    public string $coordinate = '';
+    public ?string $coordinate = null;
 
     public ?string $keterangan = null;
 
     public ?string $link_google_maps = null;
 
-    public string $jenis_tarif = 'Flat';
+    public ?string $jenis_tarif = 'Flat';
 
     public $foto_lokasi;
 

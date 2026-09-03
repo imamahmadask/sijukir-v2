@@ -3,6 +3,7 @@
 namespace App\Exports;
 
 use App\Models\SummaryLombaKorlap;
+use Illuminate\Support\Enumerable;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\ShouldAutoSize;
 use Maatwebsite\Excel\Concerns\WithHeadings;
@@ -76,7 +77,7 @@ class LombaKorlapExport implements FromCollection, ShouldAutoSize, WithHeadings,
         ];
     }
 
-    public function collection()
+    public function collection(): Enumerable
     {
         $korlap = SummaryLombaKorlap::with('korlap')
             ->selectRaw('korlap_id, sum(kategori_1) as kategori_1, sum(kategori_2) as kategori_2, sum(kategori_3) as kategori_3,

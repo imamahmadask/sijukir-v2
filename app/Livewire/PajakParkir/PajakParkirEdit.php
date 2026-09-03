@@ -16,23 +16,23 @@ class PajakParkirEdit extends Component
 
     public ?string $npwpd = null;
 
-    public string $nama_objek = '';
+    public ?string $nama_objek = null;
 
-    public string $kecamatan = '';
+    public ?string $kecamatan = null;
 
-    public string $alamat_objek = '';
+    public ?string $alamat_objek = null;
 
     public ?string $nama_pengelola = null;
 
-    public string $status_pengelolaan = '';
+    public ?string $status_pengelolaan = null;
 
-    public string $coordinate = '';
+    public ?string $coordinate = null;
 
     public ?string $keterangan = null;
 
     public ?string $link_google_maps = null;
 
-    public string $jenis_tarif = 'Flat';
+    public ?string $jenis_tarif = 'Flat';
 
     public $foto_lokasi;
 
@@ -86,12 +86,14 @@ class PajakParkirEdit extends Component
         $this->kecamatan = $pajakParkir->kecamatan;
         $this->nama_pengelola = $pajakParkir->nama_pengelola;
         $this->status_pengelolaan = $pajakParkir->status_pengelolaan;
-        $this->coordinate = $pajakParkir->latitude.', '.$pajakParkir->longitude;
+        $this->coordinate = ($pajakParkir->latitude && $pajakParkir->longitude)
+            ? $pajakParkir->latitude.', '.$pajakParkir->longitude
+            : null;
         $this->link_google_maps = $pajakParkir->link_google_maps;
         $this->keterangan = $pajakParkir->keterangan;
         $this->tarif_roda2 = $pajakParkir->tarif['roda2'] ?? null;
         $this->tarif_roda4 = $pajakParkir->tarif['roda4'] ?? null;
-        $this->jenis_tarif = $pajakParkir->jenis_tarif;
+        $this->jenis_tarif = $pajakParkir->jenis_tarif ?? 'Flat';
         $this->srp_roda2 = $pajakParkir->srp['roda2'] ?? null;
         $this->srp_roda4 = $pajakParkir->srp['roda4'] ?? null;
         $this->is_rekomendasi = $pajakParkir->is_rekomendasi;

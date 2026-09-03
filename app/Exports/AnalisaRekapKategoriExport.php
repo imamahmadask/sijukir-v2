@@ -3,6 +3,7 @@
 namespace App\Exports;
 
 use Carbon\Carbon;
+use Illuminate\Support\Enumerable;
 use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Concerns\FromCollection;
 use Maatwebsite\Excel\Concerns\ShouldAutoSize;
@@ -96,7 +97,7 @@ class AnalisaRekapKategoriExport implements FromCollection, ShouldAutoSize, With
         ];
     }
 
-    public function collection()
+    public function collection(): Enumerable
     {
         $targetBulan = $this->bulan;
         if ($targetBulan === 'ALL') {
