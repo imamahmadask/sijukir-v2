@@ -5,6 +5,7 @@ namespace App\Livewire\Notifikasi;
 use App\Models\ReceiveNotifApi;
 use Carbon\Carbon;
 use Livewire\Attributes\Computed;
+use Livewire\Attributes\On;
 use Livewire\Attributes\Title;
 use Livewire\Attributes\Url;
 use Livewire\Component;
@@ -14,6 +15,12 @@ use Livewire\WithPagination;
 class NotifikasiIndex extends Component
 {
     use WithPagination;
+
+    #[On('qris-notif-received')]
+    public function refreshNotif(): void
+    {
+        $this->resetPage();
+    }
 
     #[Url]
     public string $search = '';
@@ -125,8 +132,8 @@ class NotifikasiIndex extends Component
                 'receive_notif_api.status',
                 'receive_notif_api.sender_name',
             ])
-            ->join('jukirs', 'receive_notif_api.merchant_id', '=', 'jukirs.merchant_id')
-            ->join('lokasis', 'lokasis.id', '=', 'jukirs.lokasi_id')
+            ->leftJoin('jukirs', 'receive_notif_api.merchant_id', '=', 'jukirs.merchant_id')
+            ->leftJoin('lokasis', 'lokasis.id', '=', 'jukirs.lokasi_id')
             ->whereBetween('receive_notif_api.tgl_transaksi', [$start, $finish])
             ->where(function ($query) {
                 $query->where('receive_notif_api.merchant_name', 'like', "%{$this->search}%")

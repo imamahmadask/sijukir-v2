@@ -14,10 +14,23 @@
             </p>
         </div>
 
-        <div
+        <div x-data="{
+                pusherStatus: 'connecting',
+                statusLabel() {
+                    if (this.pusherStatus === 'connected') return 'Webhook Listener Aktif';
+                    if (this.pusherStatus === 'connecting') return 'Menghubungkan Pusher...';
+                    return 'Webhook Listener Terputus';
+                }
+            }"
+            @pusher-status-change.window="pusherStatus = $event.detail"
             class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 px-3 py-1.5 rounded-xl shadow-xs">
-            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-            <span>Webhook Listener Aktif</span>
+            <span class="w-2 h-2 rounded-full"
+                :class="{
+                    'bg-emerald-500 animate-pulse': pusherStatus === 'connected',
+                    'bg-amber-500 animate-pulse': pusherStatus === 'connecting',
+                    'bg-slate-400': pusherStatus === 'disconnected'
+                }"></span>
+            <span x-text="statusLabel()"></span>
         </div>
     </div>
 
@@ -203,19 +216,25 @@
                     @forelse ($notifikasis as $notifikasi)
                         <tr class="hover:bg-blue-50/20 dark:hover:bg-slate-800/40 transition-colors">
                             <td class="px-4 py-3">
-                                <a href="{{ url('admin/jukir/' . $notifikasi->jukir_id) }}" target="_blank"
-                                    class="font-bold text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400">
-                                    {{ $notifikasi->nama_jukir }}
-                                </a>
+                                @if ($notifikasi->jukir_id)
+                                    <a href="{{ url('admin/jukir/' . $notifikasi->jukir_id) }}" target="_blank"
+                                        class="font-bold text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400">
+                                        {{ $notifikasi->nama_jukir }}
+                                    </a>
+                                @else
+                                    <span class="font-semibold text-slate-500 dark:text-slate-400 italic">
+                                        {{ $notifikasi->nama_jukir ?: '(Jukir belum dipetakan)' }}
+                                    </span>
+                                @endif
                                 <p class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 font-mono-num">
                                     {{ $notifikasi->merchant_name }}
                                 </p>
                             </td>
                             <td class="px-4 py-3">
                                 <span
-                                    class="font-semibold text-slate-800 dark:text-slate-200 block">{{ $notifikasi->titik_parkir }}</span>
+                                    class="font-semibold text-slate-800 dark:text-slate-200 block">{{ $notifikasi->titik_parkir ?: '-' }}</span>
                                 <span
-                                    class="text-[10px] text-slate-500 dark:text-slate-400 block truncate max-w-xs">{{ $notifikasi->lokasi_parkir }}</span>
+                                    class="text-[10px] text-slate-500 dark:text-slate-400 block truncate max-w-xs">{{ $notifikasi->lokasi_parkir ?: '-' }}</span>
                             </td>
                             <td class="px-4 py-3 text-slate-700 dark:text-slate-300 font-mono-num whitespace-nowrap">
                                 <div>{{ \Carbon\Carbon::parse($notifikasi->tgl_transaksi)->format('d M Y') }}</div>
@@ -285,3 +304,121 @@
         </div>
     </div>
 </div>
+
+@push('scripts')
+<script src="https://cdn.jsdelivr.net/npm/pusher-js@8.4.0/dist/web/pusher.min.js"></script>
+<script>
+    (function() {
+        if (window._qrisPusherInitialized) {
+            return;
+        }
+        window._qrisPusherInitialized = true;
+
+        const pusherKey = @json(config('broadcasting.connections.pusher.key'));
+        const pusherCluster = @json(config('broadcasting.connections.pusher.options.cluster') ?: 'ap1');
+
+        if (!pusherKey) {
+            console.error('[Pusher] PUSHER_APP_KEY belum dikonfigurasi di server!');
+            window.dispatchEvent(new CustomEvent('pusher-status-change', { detail: 'disconnected' }));
+            return;
+        }
+
+        const pusherClient = new Pusher(pusherKey, {
+            cluster: pusherCluster,
+            forceTLS: true
+        });
+
+        // Pantau status koneksi untuk indikator UI
+        pusherClient.connection.bind('connected', function() {
+            window.dispatchEvent(new CustomEvent('pusher-status-change', { detail: 'connected' }));
+        });
+
+        pusherClient.connection.bind('connecting', function() {
+            window.dispatchEvent(new CustomEvent('pusher-status-change', { detail: 'connecting' }));
+        });
+
+        pusherClient.connection.bind('disconnected', function() {
+            window.dispatchEvent(new CustomEvent('pusher-status-change', { detail: 'disconnected' }));
+        });
+
+        pusherClient.connection.bind('failed', function() {
+            window.dispatchEvent(new CustomEvent('pusher-status-change', { detail: 'disconnected' }));
+        });
+
+        // Fungsi pemutar nada dering notifikasi transaksi (Web Audio API sintetis)
+        function playNotificationSound() {
+            try {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) return;
+                const ctx = new AudioContextClass();
+                const now = ctx.currentTime;
+
+                const osc1 = ctx.createOscillator();
+                const osc2 = ctx.createOscillator();
+                const gain = ctx.createGain();
+
+                osc1.type = 'sine';
+                osc1.frequency.setValueAtTime(587.33, now); // D5
+                osc1.frequency.exponentialRampToValueAtTime(880, now + 0.12); // A5
+
+                osc2.type = 'sine';
+                osc2.frequency.setValueAtTime(880, now + 0.12); // A5
+                osc2.frequency.exponentialRampToValueAtTime(1174.66, now + 0.28); // D6
+
+                gain.gain.setValueAtTime(0.2, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.45);
+
+                osc1.connect(gain);
+                osc2.connect(gain);
+                gain.connect(ctx.destination);
+
+                osc1.start(now);
+                osc1.stop(now + 0.15);
+                osc2.start(now + 0.12);
+                osc2.stop(now + 0.45);
+            } catch (e) {
+                console.warn('[Pusher Audio] Web Audio blocked or not permitted:', e);
+            }
+        }
+
+        // Tampilkan Toast Notifikasi via komponen x-toast-notification
+        function showTransactionToast(payload) {
+            const notif = payload?.notifikasi || payload || {};
+            const nominal = notif.jumlah ? 'Rp ' + Number(notif.jumlah).toLocaleString('id-ID') : 'Rp -';
+            const merchant = notif.merchant_name || 'Merchant Parkir';
+            const sender = notif.sender_name ? ' • Pengirim: ' + notif.sender_name : '';
+
+            window.dispatchEvent(new CustomEvent('toast', {
+                detail: {
+                    type: 'success',
+                    title: 'Transaksi QRIS Masuk: ' + nominal,
+                    message: merchant + sender,
+                    duration: 6000
+                }
+            }));
+        }
+
+        // Callback ketika event QRIS diterima
+        function handleQrisNotification(eventName, data) {
+            console.log('[Pusher] Event QRIS diterima (' + eventName + '):', data);
+            playNotificationSound();
+            showTransactionToast(data);
+
+            if (window.Livewire) {
+                window.Livewire.dispatch('qris-notif-received', data);
+            }
+        }
+
+        // Berlangganan channel public qris-notifications
+        const channel = pusherClient.subscribe('qris-notifications');
+
+        channel.bind('notif.qris', function(data) {
+            handleQrisNotification('notif.qris', data);
+        });
+
+        channel.bind('App\\Events\\QrisNotificationReceived', function(data) {
+            handleQrisNotification('App\\Events\\QrisNotificationReceived', data);
+        });
+    })();
+</script>
+@endpush
