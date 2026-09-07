@@ -120,7 +120,6 @@ class PajakParkirCreate extends Component
             'keterangan' => $this->keterangan,
         ]);
 
-        session()->flash('message', 'Data Pajak Parkir berhasil ditambahkan.');
         session()->flash('success', 'Data Pajak Parkir berhasil ditambahkan.');
 
         return redirect()->route('pajak-parkir.index');

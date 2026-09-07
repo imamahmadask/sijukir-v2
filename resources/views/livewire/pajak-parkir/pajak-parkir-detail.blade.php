@@ -164,18 +164,6 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            setTimeout(function() {
-                document.querySelectorAll('.alert').forEach(function(el) {
-                    el.style.transition = 'opacity 0.5s';
-                    el.style.opacity = '0';
-                    setTimeout(function() {
-                        el.remove();
-                    }, 500);
-                });
-            }, 4000);
-        });
-
         document.addEventListener('DOMContentLoaded', initLeafletMap);
 
         function initLeafletMap() {

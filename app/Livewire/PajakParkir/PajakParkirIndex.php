@@ -100,6 +100,5 @@ class PajakParkirIndex extends Component
 
         PajakParkir::find($id)?->delete();
         $this->dispatch('notify', type: 'success', message: 'Data Pajak Parkir berhasil dihapus!');
-        session()->flash('message', 'Data Pajak Parkir berhasil dihapus!');
     }
 }

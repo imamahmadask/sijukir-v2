@@ -1,4 +1,4 @@
-﻿<div x-data="toastManager()"
+<div x-data="toastManager()"
     @notify.window="add($event.detail)"
     @toast.window="add($event.detail)"
     @flash.window="add($event.detail)"
@@ -99,8 +99,7 @@
                 // Check for standard Laravel session flashes on page load
                 @if (session()->has('success'))
                     this.add({ type: 'success', message: '{{ addslashes(session('success')) }}' });
-                @endif
-                @if (session()->has('message'))
+                @elseif (session()->has('message'))
                     this.add({ type: 'success', message: '{{ addslashes(session('message')) }}' });
                 @endif
                 @if (session()->has('error'))
