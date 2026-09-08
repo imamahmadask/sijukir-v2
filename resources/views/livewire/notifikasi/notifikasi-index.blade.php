@@ -15,13 +15,13 @@
         </div>
 
         <div x-data="{
-                pusherStatus: 'connecting',
-                statusLabel() {
-                    if (this.pusherStatus === 'connected') return 'Webhook Listener Aktif';
-                    if (this.pusherStatus === 'connecting') return 'Menghubungkan Pusher...';
-                    return 'Webhook Listener Terputus';
-                }
-            }"
+            pusherStatus: 'connecting',
+            statusLabel() {
+                if (this.pusherStatus === 'connected') return 'Webhook Listener Aktif';
+                if (this.pusherStatus === 'connecting') return 'Menghubungkan Pusher...';
+                return 'Webhook Listener Terputus';
+            }
+        }"
             @pusher-status-change.window="pusherStatus = $event.detail"
             class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 px-3 py-1.5 rounded-xl shadow-xs">
             <span class="w-2 h-2 rounded-full"
@@ -34,9 +34,9 @@
         </div>
     </div>
 
-    <!-- 4 Metrik Ringkasan Transaksi (Clean White & Blue Style) -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <!-- Pendapatan Hari Ini -->
+    <!-- 6 Metrik Ringkasan Transaksi (Clean Modern Card Style) -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+        <!-- 1. Pendapatan Hari Ini -->
         <div
             class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs relative overflow-hidden">
             <div class="absolute top-0 left-0 right-0 h-1 bg-blue-500" style="background-color: #3b82f6;"></div>
@@ -53,18 +53,18 @@
                 <div class="text-xl font-extrabold text-slate-900 dark:text-white font-mono-num">
                     Rp. {{ number_format($this->rekap['jml_today'] ?? 0) }}
                 </div>
-                <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium mt-1">
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 font-medium mt-1 truncate">
                     Akumulasi hari ini
                 </p>
             </div>
         </div>
 
-        <!-- Jml Trx Hari Ini -->
+        <!-- 2. Volume Trx Hari Ini -->
         <div
             class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs relative overflow-hidden">
             <div class="absolute top-0 left-0 right-0 h-1 bg-emerald-500" style="background-color: #10b981;"></div>
             <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Volume Transaksi Hari Ini</span>
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Volume Trx Hari Ini</span>
                 <span
                     class="p-1.5 rounded-lg bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
@@ -78,13 +78,13 @@
                     {{ number_format($this->rekap['count_today'] ?? 0) }} <span
                         class="text-xs font-normal text-slate-500 dark:text-slate-400">trx</span>
                 </div>
-                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
-                    Sukses terverifikasi
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 truncate">
+                    Semua nominal sukses
                 </p>
             </div>
         </div>
 
-        <!-- Jml Jukir Bertransaksi Hari ini -->
+        <!-- 3. Jml Jukir Bertransaksi Hari ini -->
         <div
             class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs relative overflow-hidden">
             <div class="absolute top-0 left-0 right-0 h-1 bg-sky-500" style="background-color: #0ea5e9;"></div>
@@ -102,18 +102,74 @@
                     {{ number_format($this->rekap['count_jukir'] ?? 0) }} <span
                         class="text-xs font-normal text-slate-500 dark:text-slate-400">personel</span>
                 </div>
-                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
-                    Jumlah jukir menyetor Non-Tunai
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 truncate">
+                    Setoran Non-Tunai
                 </p>
             </div>
         </div>
 
-        <!-- Pendapatan 7 Hari Terakhir -->
+        <!-- 4. Volume Trx Rp 1.000 -->
+        <div
+            class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-amber-500" style="background-color: #f59e0b;"></div>
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Volume Rp 1.000 (R2)</span>
+                <span class="p-1.5 rounded-lg bg-amber-50 text-amber-600 dark:bg-amber-950/60 dark:text-amber-400">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M16.5 6v.75m0 3v.75m0 3v.75m0 3V18m-9-5.25h5.25M7.5 15h3M3.375 5.25c-.621 0-1.125.504-1.125 1.125v3.026a2.999 2.999 0 0 1 0 5.198v3.026c0 .621.504 1.125 1.125 1.125h17.25c.621 0 1.125-.504 1.125-1.125v-3.026a2.999 2.999 0 0 1 0-5.198V6.375c0-.621-.504-1.125-1.125-1.125H3.375Z" />
+                    </svg>
+                </span>
+            </div>
+            <div class="mt-3">
+                <div class="text-xl font-extrabold text-slate-900 dark:text-white font-mono-num">
+                    {{ number_format($this->rekap['count_today_1000'] ?? 0) }} <span
+                        class="text-xs font-normal text-slate-500 dark:text-slate-400">trx</span>
+                </div>
+                <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 mt-1 gap-1">
+                    <span class="truncate">Rp. {{ number_format($this->rekap['jml_today_1000'] ?? 0) }}</span>
+                    <span class="font-mono-num text-xs text-amber-600 dark:text-amber-400 shrink-0 font-medium"
+                        title="Total volume transaksi Rp 1.000 pada rentang filter tanggal aktif">
+                        Filter: {{ number_format($this->rekap['count_period_1000'] ?? 0) }}
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Volume Trx Rp 2.000 -->
+        <div
+            class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-purple-500" style="background-color: #8b5cf6;"></div>
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Volume Rp 2.000 (R4)</span>
+                <span class="p-1.5 rounded-lg bg-purple-50 text-purple-600 dark:bg-purple-950/60 dark:text-purple-400">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 0 1-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 0 0-3.213-9.193 2.056 2.056 0 0 0-1.58-.86H14.25M16.5 18.75h-2.25m0-11.25V3.75m0 3.75h3.75m-3.75 0H7.5m9 0V3.75m-9 3.75V3.75m0 3.75H4.125c-.621 0-1.125.504-1.125 1.125v5.625" />
+                    </svg>
+                </span>
+            </div>
+            <div class="mt-3">
+                <div class="text-xl font-extrabold text-slate-900 dark:text-white font-mono-num">
+                    {{ number_format($this->rekap['count_today_2000'] ?? 0) }} <span
+                        class="text-xs font-normal text-slate-500 dark:text-slate-400">trx</span>
+                </div>
+                <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 mt-1 gap-1">
+                    <span class="truncate">Rp. {{ number_format($this->rekap['jml_today_2000'] ?? 0) }}</span>
+                    <span class="font-mono-num text-xs text-purple-600 dark:text-purple-400 shrink-0 font-medium"
+                        title="Total volume transaksi Rp 2.000 pada rentang filter tanggal aktif">
+                        Filter: {{ number_format($this->rekap['count_period_2000'] ?? 0) }}
+                    </span>
+                </div>
+            </div>
+        </div>        
+
+        <!-- 6. Pendapatan 7 Hari Terakhir -->
         <div
             class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs relative overflow-hidden">
             <div class="absolute top-0 left-0 right-0 h-1 bg-indigo-500" style="background-color: #6366f1;"></div>
             <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold text-slate-600 dark:text-slate-400">7 Hari Terakhir</span>
+                <span class="text-xs font-semibold text-slate-600 dark:text-slate-400">Pendapatan 7 Hari Terakhir</span>
                 <span class="p-1.5 rounded-lg bg-indigo-50 text-indigo-600 dark:bg-indigo-950/60 dark:text-indigo-400">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round"
@@ -125,8 +181,8 @@
                 <div class="text-xl font-extrabold text-slate-900 dark:text-white font-mono-num">
                     Rp. {{ number_format($this->rekap['jml_lastweek'] ?? 0) }}
                 </div>
-                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">
-                    Tren 1 minggu ke belakang
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 truncate">
+                    Tren 1 minggu lalu
                 </p>
             </div>
         </div>
@@ -306,119 +362,128 @@
 </div>
 
 @push('scripts')
-<script src="https://cdn.jsdelivr.net/npm/pusher-js@8.4.0/dist/web/pusher.min.js"></script>
-<script>
-    (function() {
-        if (window._qrisPusherInitialized) {
-            return;
-        }
-        window._qrisPusherInitialized = true;
-
-        const pusherKey = @json(config('broadcasting.connections.pusher.key'));
-        const pusherCluster = @json(config('broadcasting.connections.pusher.options.cluster') ?: 'ap1');
-
-        if (!pusherKey) {
-            console.error('[Pusher] PUSHER_APP_KEY belum dikonfigurasi di server!');
-            window.dispatchEvent(new CustomEvent('pusher-status-change', { detail: 'disconnected' }));
-            return;
-        }
-
-        const pusherClient = new Pusher(pusherKey, {
-            cluster: pusherCluster,
-            forceTLS: true
-        });
-
-        // Pantau status koneksi untuk indikator UI
-        pusherClient.connection.bind('connected', function() {
-            window.dispatchEvent(new CustomEvent('pusher-status-change', { detail: 'connected' }));
-        });
-
-        pusherClient.connection.bind('connecting', function() {
-            window.dispatchEvent(new CustomEvent('pusher-status-change', { detail: 'connecting' }));
-        });
-
-        pusherClient.connection.bind('disconnected', function() {
-            window.dispatchEvent(new CustomEvent('pusher-status-change', { detail: 'disconnected' }));
-        });
-
-        pusherClient.connection.bind('failed', function() {
-            window.dispatchEvent(new CustomEvent('pusher-status-change', { detail: 'disconnected' }));
-        });
-
-        // Fungsi pemutar nada dering notifikasi transaksi (Web Audio API sintetis)
-        function playNotificationSound() {
-            try {
-                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-                if (!AudioContextClass) return;
-                const ctx = new AudioContextClass();
-                const now = ctx.currentTime;
-
-                const osc1 = ctx.createOscillator();
-                const osc2 = ctx.createOscillator();
-                const gain = ctx.createGain();
-
-                osc1.type = 'sine';
-                osc1.frequency.setValueAtTime(587.33, now); // D5
-                osc1.frequency.exponentialRampToValueAtTime(880, now + 0.12); // A5
-
-                osc2.type = 'sine';
-                osc2.frequency.setValueAtTime(880, now + 0.12); // A5
-                osc2.frequency.exponentialRampToValueAtTime(1174.66, now + 0.28); // D6
-
-                gain.gain.setValueAtTime(0.2, now);
-                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.45);
-
-                osc1.connect(gain);
-                osc2.connect(gain);
-                gain.connect(ctx.destination);
-
-                osc1.start(now);
-                osc1.stop(now + 0.15);
-                osc2.start(now + 0.12);
-                osc2.stop(now + 0.45);
-            } catch (e) {
-                console.warn('[Pusher Audio] Web Audio blocked or not permitted:', e);
+    <script src="https://cdn.jsdelivr.net/npm/pusher-js@8.4.0/dist/web/pusher.min.js"></script>
+    <script>
+        (function() {
+            if (window._qrisPusherInitialized) {
+                return;
             }
-        }
+            window._qrisPusherInitialized = true;
 
-        // Tampilkan Toast Notifikasi via komponen x-toast-notification
-        function showTransactionToast(payload) {
-            const notif = payload?.notifikasi || payload || {};
-            const nominal = notif.jumlah ? 'Rp ' + Number(notif.jumlah).toLocaleString('id-ID') : 'Rp -';
-            const merchant = notif.merchant_name || 'Merchant Parkir';
-            const sender = notif.sender_name ? ' • Pengirim: ' + notif.sender_name : '';
+            const pusherKey = @json(config('broadcasting.connections.pusher.key'));
+            const pusherCluster = @json(config('broadcasting.connections.pusher.options.cluster') ?: 'ap1');
 
-            window.dispatchEvent(new CustomEvent('toast', {
-                detail: {
-                    type: 'success',
-                    title: 'Transaksi QRIS Masuk: ' + nominal,
-                    message: merchant + sender,
-                    duration: 6000
+            if (!pusherKey) {
+                console.error('[Pusher] PUSHER_APP_KEY belum dikonfigurasi di server!');
+                window.dispatchEvent(new CustomEvent('pusher-status-change', {
+                    detail: 'disconnected'
+                }));
+                return;
+            }
+
+            const pusherClient = new Pusher(pusherKey, {
+                cluster: pusherCluster,
+                forceTLS: true
+            });
+
+            // Pantau status koneksi untuk indikator UI
+            pusherClient.connection.bind('connected', function() {
+                window.dispatchEvent(new CustomEvent('pusher-status-change', {
+                    detail: 'connected'
+                }));
+            });
+
+            pusherClient.connection.bind('connecting', function() {
+                window.dispatchEvent(new CustomEvent('pusher-status-change', {
+                    detail: 'connecting'
+                }));
+            });
+
+            pusherClient.connection.bind('disconnected', function() {
+                window.dispatchEvent(new CustomEvent('pusher-status-change', {
+                    detail: 'disconnected'
+                }));
+            });
+
+            pusherClient.connection.bind('failed', function() {
+                window.dispatchEvent(new CustomEvent('pusher-status-change', {
+                    detail: 'disconnected'
+                }));
+            });
+
+            // Fungsi pemutar nada dering notifikasi transaksi (Web Audio API sintetis)
+            function playNotificationSound() {
+                try {
+                    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioContextClass) return;
+                    const ctx = new AudioContextClass();
+                    const now = ctx.currentTime;
+
+                    const osc1 = ctx.createOscillator();
+                    const osc2 = ctx.createOscillator();
+                    const gain = ctx.createGain();
+
+                    osc1.type = 'sine';
+                    osc1.frequency.setValueAtTime(587.33, now); // D5
+                    osc1.frequency.exponentialRampToValueAtTime(880, now + 0.12); // A5
+
+                    osc2.type = 'sine';
+                    osc2.frequency.setValueAtTime(880, now + 0.12); // A5
+                    osc2.frequency.exponentialRampToValueAtTime(1174.66, now + 0.28); // D6
+
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.45);
+
+                    osc1.connect(gain);
+                    osc2.connect(gain);
+                    gain.connect(ctx.destination);
+
+                    osc1.start(now);
+                    osc1.stop(now + 0.15);
+                    osc2.start(now + 0.12);
+                    osc2.stop(now + 0.45);
+                } catch (e) {
+                    console.warn('[Pusher Audio] Web Audio blocked or not permitted:', e);
                 }
-            }));
-        }
-
-        // Callback ketika event QRIS diterima
-        function handleQrisNotification(eventName, data) {
-            console.log('[Pusher] Event QRIS diterima (' + eventName + '):', data);
-            playNotificationSound();
-            showTransactionToast(data);
-
-            if (window.Livewire) {
-                window.Livewire.dispatch('qris-notif-received', data);
             }
-        }
 
-        // Berlangganan channel public qris-notifications
-        const channel = pusherClient.subscribe('qris-notifications');
+            // Tampilkan Toast Notifikasi via komponen x-toast-notification
+            function showTransactionToast(payload) {
+                const notif = payload?.notifikasi || payload || {};
+                const nominal = notif.jumlah ? 'Rp ' + Number(notif.jumlah).toLocaleString('id-ID') : 'Rp -';
+                const merchant = notif.merchant_name || 'Merchant Parkir';
+                const sender = notif.sender_name ? ' • Pengirim: ' + notif.sender_name : '';
 
-        channel.bind('notif.qris', function(data) {
-            handleQrisNotification('notif.qris', data);
-        });
+                window.dispatchEvent(new CustomEvent('toast', {
+                    detail: {
+                        type: 'success',
+                        title: 'Transaksi QRIS Masuk: ' + nominal,
+                        message: merchant + sender,
+                        duration: 6000
+                    }
+                }));
+            }
 
-        channel.bind('App\\Events\\QrisNotificationReceived', function(data) {
-            handleQrisNotification('App\\Events\\QrisNotificationReceived', data);
-        });
-    })();
-</script>
+            // Callback ketika event QRIS diterima
+            function handleQrisNotification(eventName, data) {
+                playNotificationSound();
+                showTransactionToast(data);
+
+                if (window.Livewire) {
+                    window.Livewire.dispatch('qris-notif-received', data);
+                }
+            }
+
+            // Berlangganan channel public qris-notifications
+            const channel = pusherClient.subscribe('qris-notifications');
+
+            channel.bind('notif.qris', function(data) {
+                handleQrisNotification('notif.qris', data);
+            });
+
+            channel.bind('App\\Events\\QrisNotificationReceived', function(data) {
+                handleQrisNotification('App\\Events\\QrisNotificationReceived', data);
+            });
+        })();
+    </script>
 @endpush

@@ -98,4 +98,92 @@ class NotificationWebhookTest extends TestCase
             ])
             ->assertStatus(200);
     }
+
+    public function test_notifikasi_livewire_component_calculates_and_renders_volume_nominal_cards(): void
+    {
+        $admin = User::first() ?? User::factory()->create(['role' => 'admin']);
+        $this->actingAs($admin);
+
+        $now = now();
+        $syslogs = [
+            'TEST-SYS-1000-1-'.uniqid(),
+            'TEST-SYS-1000-2-'.uniqid(),
+            'TEST-SYS-2000-1-'.uniqid(),
+            'TEST-SYS-2000-2-'.uniqid(),
+            'TEST-SYS-2000-3-'.uniqid(),
+        ];
+
+        try {
+            ReceiveNotifApi::create([
+                'syslog' => $syslogs[0],
+                'merchant_id' => 999901,
+                'merchant_name' => 'TEST MERCHANT 1',
+                'tgl_transaksi' => $now,
+                'jumlah' => 1000,
+                'issuer_name' => 'TEST BANK',
+                'status' => '0',
+                'pesan_notif' => '{}',
+                'tgl_notif' => $now,
+            ]);
+            ReceiveNotifApi::create([
+                'syslog' => $syslogs[1],
+                'merchant_id' => 999902,
+                'merchant_name' => 'TEST MERCHANT 2',
+                'tgl_transaksi' => $now,
+                'jumlah' => 1000,
+                'issuer_name' => 'TEST BANK',
+                'status' => '0',
+                'pesan_notif' => '{}',
+                'tgl_notif' => $now,
+            ]);
+            ReceiveNotifApi::create([
+                'syslog' => $syslogs[2],
+                'merchant_id' => 999903,
+                'merchant_name' => 'TEST MERCHANT 3',
+                'tgl_transaksi' => $now,
+                'jumlah' => 2000,
+                'issuer_name' => 'TEST BANK',
+                'status' => '0',
+                'pesan_notif' => '{}',
+                'tgl_notif' => $now,
+            ]);
+            ReceiveNotifApi::create([
+                'syslog' => $syslogs[3],
+                'merchant_id' => 999904,
+                'merchant_name' => 'TEST MERCHANT 4',
+                'tgl_transaksi' => $now,
+                'jumlah' => 2000,
+                'issuer_name' => 'TEST BANK',
+                'status' => '0',
+                'pesan_notif' => '{}',
+                'tgl_notif' => $now,
+            ]);
+            ReceiveNotifApi::create([
+                'syslog' => $syslogs[4],
+                'merchant_id' => 999905,
+                'merchant_name' => 'TEST MERCHANT 5',
+                'tgl_transaksi' => $now,
+                'jumlah' => 2000,
+                'issuer_name' => 'TEST BANK',
+                'status' => '0',
+                'pesan_notif' => '{}',
+                'tgl_notif' => $now,
+            ]);
+
+            $component = Livewire::test(NotifikasiIndex::class);
+            $component->assertStatus(200);
+            $component->assertSee('Volume Rp 1.000');
+            $component->assertSee('Volume Rp 2.000');
+
+            $rekap = $component->get('rekap');
+            $this->assertGreaterThanOrEqual(2, $rekap['count_today_1000']);
+            $this->assertGreaterThanOrEqual(2000, $rekap['jml_today_1000']);
+            $this->assertGreaterThanOrEqual(3, $rekap['count_today_2000']);
+            $this->assertGreaterThanOrEqual(6000, $rekap['jml_today_2000']);
+            $this->assertGreaterThanOrEqual(2, $rekap['count_period_1000']);
+            $this->assertGreaterThanOrEqual(3, $rekap['count_period_2000']);
+        } finally {
+            ReceiveNotifApi::whereIn('syslog', $syslogs)->delete();
+        }
+    }
 }

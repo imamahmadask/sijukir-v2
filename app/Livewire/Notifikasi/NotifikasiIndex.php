@@ -81,12 +81,21 @@ class NotifikasiIndex extends Component
 
         $todayStats = $this->getTodayStats($today);
         $weeklyStats = $this->getWeeklyStats($lastWeekStart, $today);
+        $periodStats = $this->getPeriodStats();
 
         return [
             'jml_today' => (int) ($todayStats->jml_today ?? 0),
             'count_today' => (int) ($todayStats->count_today ?? 0),
             'count_jukir' => (int) ($todayStats->count_jukir ?? 0),
+            'count_today_1000' => (int) ($todayStats->count_1000_today ?? 0),
+            'jml_today_1000' => (int) ($todayStats->jml_1000_today ?? 0),
+            'count_today_2000' => (int) ($todayStats->count_2000_today ?? 0),
+            'jml_today_2000' => (int) ($todayStats->jml_2000_today ?? 0),
             'jml_lastweek' => (int) ($weeklyStats->jml_lastweek ?? 0),
+            'count_period_1000' => (int) ($periodStats->count_1000_period ?? 0),
+            'jml_period_1000' => (int) ($periodStats->jml_1000_period ?? 0),
+            'count_period_2000' => (int) ($periodStats->count_2000_period ?? 0),
+            'jml_period_2000' => (int) ($periodStats->jml_2000_period ?? 0),
         ];
     }
 
@@ -95,9 +104,14 @@ class NotifikasiIndex extends Component
         return ReceiveNotifApi::selectRaw('
             SUM(jumlah) as jml_today,
             COUNT(*) as count_today,
-            COUNT(DISTINCT merchant_id) as count_jukir
+            COUNT(DISTINCT merchant_id) as count_jukir,
+            COUNT(CASE WHEN jumlah = 1000 THEN 1 END) as count_1000_today,
+            SUM(CASE WHEN jumlah = 1000 THEN jumlah ELSE 0 END) as jml_1000_today,
+            COUNT(CASE WHEN jumlah = 2000 THEN 1 END) as count_2000_today,
+            SUM(CASE WHEN jumlah = 2000 THEN jumlah ELSE 0 END) as jml_2000_today
         ')
             ->whereBetween('tgl_transaksi', [$date->copy()->startOfDay(), $date->copy()->endOfDay()])
+            ->where('status', '0')
             ->first();
     }
 
@@ -109,13 +123,30 @@ class NotifikasiIndex extends Component
             COUNT(DISTINCT merchant_id) as count_jukir_lastweek
         ')
             ->whereBetween('tgl_transaksi', [$startDate->copy()->startOfDay(), $endDate->copy()->endOfDay()])
+            ->where('status', '0')
+            ->first();
+    }
+
+    private function getPeriodStats(): ?object
+    {
+        $start = $this->start_date ? Carbon::parse($this->start_date)->startOfDay() : Carbon::today()->subDays(5)->startOfDay();
+        $finish = $this->finish_date ? Carbon::parse($this->finish_date)->endOfDay() : Carbon::today()->endOfDay();
+
+        return ReceiveNotifApi::selectRaw('
+            COUNT(CASE WHEN jumlah = 1000 THEN 1 END) as count_1000_period,
+            SUM(CASE WHEN jumlah = 1000 THEN jumlah ELSE 0 END) as jml_1000_period,
+            COUNT(CASE WHEN jumlah = 2000 THEN 1 END) as count_2000_period,
+            SUM(CASE WHEN jumlah = 2000 THEN jumlah ELSE 0 END) as jml_2000_period
+        ')
+            ->whereBetween('tgl_transaksi', [$start, $finish])
+            ->where('status', '0')
             ->first();
     }
 
     public function render()
     {
-        $start = Carbon::createFromFormat('Y-m-d', $this->start_date)->startOfDay();
-        $finish = Carbon::createFromFormat('Y-m-d', $this->finish_date)->endOfDay();
+        $start = $this->start_date ? Carbon::parse($this->start_date)->startOfDay() : Carbon::today()->subDays(5)->startOfDay();
+        $finish = $this->finish_date ? Carbon::parse($this->finish_date)->endOfDay() : Carbon::today()->endOfDay();
 
         $notifikasis = ReceiveNotifApi::query()
             ->select([
