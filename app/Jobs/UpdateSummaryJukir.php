@@ -50,12 +50,15 @@ class UpdateSummaryJukir implements ShouldQueue
     public function handle()
     {
         $jukir = Jukir::find($this->jukirId);
+        if (! $jukir) {
+            return;
+        }
 
         $month_now = Carbon::createFromDate($this->tahun, $this->bulan, 1)->format('Y-m');
-        $month_awal_tap = Carbon::parse($jukir->tgl_terbit_qr)->format('Y-m');
+        $month_awal_tap = ! empty($jukir->tgl_terbit_qr) ? Carbon::parse($jukir->tgl_terbit_qr)->format('Y-m') : null;
 
-        // Cek jika awal tappingnya lebih kecil dari bulan update
-        if ($month_awal_tap <= $month_now) {
+        // Cek jika awal tappingnya lebih kecil dari bulan update (atau tgl_terbit_qr null)
+        if (! $month_awal_tap || $month_awal_tap <= $month_now) {
             $summary_bulan = $this->getSummaryBulan();
             $non_tunai_data = $this->getNonTunaiData($jukir);
             $tunai = $this->getTunaiData();
@@ -66,7 +69,7 @@ class UpdateSummaryJukir implements ShouldQueue
                 ->where('tahun_libur', $this->tahun)
                 ->sum('kompensasi');
 
-            $summaryData = $this->prepareSummaryData($non_tunai_data, $tunai, $potensi, $kompensasiBulan);
+            $summaryData = $this->prepareSummaryData($non_tunai_data, $tunai, $potensi, $kompensasiBulan, $jukir->ket_jukir);
 
             if ($summary_bulan) {
                 $summary_bulan->update($summaryData);
@@ -104,17 +107,12 @@ class UpdateSummaryJukir implements ShouldQueue
                     'bayar_kurang_setor' => $bayarKurangSetor,
                     'kompensasi' => $kompensasi,
                     'jml_transaksi' => $summaryAll->jml_trx ?? 0,
-                    'total' => $summaryAll->tunai + $non_tunai,
+                    'total' => ($summaryAll->tunai ?? 0) + $non_tunai,
                     'kurang_setor' => $kurang_setor,
                     'persentase' => $persentaseSetoran,
                 ]
             );
-
-            info("Update Summary Jukir Success for Jukir ID: $this->jukirId");
-        } else {
-            info("Update Summary Jukir Pending for Jukir ID: $this->jukirId");
         }
-
     }
 
     private function getKompensasi($id)
@@ -124,9 +122,8 @@ class UpdateSummaryJukir implements ShouldQueue
 
     private function getSummaryBulan()
     {
-        return SummaryJukirMonth::whereHas('jukir', function ($q) {
-            $q->where('id', $this->jukirId);
-        })->where('bulan', $this->bulan)
+        return SummaryJukirMonth::where('jukir_id', $this->jukirId)
+            ->where('bulan', $this->bulan)
             ->where('tahun', $this->tahun)
             ->first();
     }
@@ -159,7 +156,7 @@ class UpdateSummaryJukir implements ShouldQueue
         return ($jukir->ket_jukir == 'Non Active') ? 0 : $potensi_bulanan;
     }
 
-    private function prepareSummaryData($non_tunai_data, $tunai, $potensi, $kompensasiBulan)
+    private function prepareSummaryData($non_tunai_data, $tunai, $potensi, $kompensasiBulan, $ketJukir = 'Active')
     {
         $total_non_tunai = $non_tunai_data->total ?? 0;
         $jumlah_non_tunai = $non_tunai_data->jumlah ?? 0;
@@ -175,7 +172,7 @@ class UpdateSummaryJukir implements ShouldQueue
             'total' => $tunai + $total_non_tunai,
             'kompensasi' => $kompensasiBulan,
             'kurang_setor' => $total_non_tunai + $kompensasiBulan - $potensi,
-            'ket_jukir' => Jukir::find($this->jukirId)->ket_jukir,
+            'ket_jukir' => $ketJukir,
         ];
     }
 
@@ -185,60 +182,4 @@ class UpdateSummaryJukir implements ShouldQueue
             ->where('tahun', $this->tahun)
             ->sum('jumlah');
     }
-
-    // public function handle()
-    // {
-    //     $potensi_bulanan = 0;
-
-    //     $jukir = Jukir::find($this->jukirId);
-
-    //     $summary_bulan = SummaryJukirMonth::whereHas('jukir', function($q) {
-    //                         $q->where('id', $this->jukirId);
-    //                     })->where('bulan', $this->bulan)
-    //                     ->where('tahun', $this->tahun)
-    //                     ->first();
-
-    //     $non_tunai = TransNonTunai::selectRaw('SUM(total_nilai) as total, COUNT(total_nilai) as jumlah')
-    //         ->where(function ($query) use ($jukir) {
-    //             $query->where('merchant_id', $jukir->merchant_id)
-    //                 ->orWhere('merchant_id', $jukir->old_merchant_id);
-    //         })
-    //         ->where('bulan', $this->bulan)
-    //         ->where('tahun', $this->tahun)
-    //         ->where('status', 'SUCCEED')
-    //         ->first();
-
-    //     $total_non_tunai = $non_tunai->total ?? 0;
-    //     $jumlah_non_tunai = $non_tunai->jumlah ?? 0;
-
-    //     $potensi_bulanan = ($jukir->potensi_bulanan_upl > 0) ? $jukir->potensi_bulanan_upl : $jukir->potensi_bulanan;
-
-    //     $tunai = TransaksiTunai::where('jukir_id', $this->jukirId)
-    //         ->whereYear('tgl_transaksi', $this->tahun)
-    //         ->whereMonth('tgl_transaksi', $this->bulan)
-    //         ->sum('jumlah_transaksi');
-
-    //     $potensi = ($jukir->ket_jukir == 'Non Active') ? 0 : $potensi_bulanan;
-
-    //     $summaryData = [
-    //         'jukir_id' => $this->jukirId,
-    //         'bulan' => $this->bulan,
-    //         'tahun' => $this->tahun,
-    //         'potensi' => $potensi,
-    //         'jml_trx' => $jumlah_non_tunai,
-    //         'tunai' => $tunai,
-    //         'non_tunai' => $total_non_tunai,
-    //         'total' => $tunai + $total_non_tunai,
-    //         'kurang_setor' => $total_non_tunai - $potensi
-    //     ];
-
-    //     if ($summary_bulan) {
-    //         $summary_bulan->update($summaryData);
-    //     } else {
-    //         SummaryJukirMonth::create($summaryData);
-    //     }
-
-    //     info("Update Summary Jukir Success for Jukir ID: $this->jukirId");
-
-    // }
 }

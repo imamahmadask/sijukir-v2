@@ -3,12 +3,11 @@
 namespace App\Livewire\NonTunai;
 
 use App\Exports\NonTunaiExport;
-use App\Models\Area;
-use App\Models\SummaryArea;
 use App\Models\TransNonTunai;
 use Carbon\Carbon;
 use Livewire\Attributes\On;
 use Livewire\Attributes\Title;
+use Livewire\Attributes\Url;
 use Livewire\Component;
 use Livewire\WithPagination;
 use Maatwebsite\Excel\Facades\Excel;
@@ -24,16 +23,20 @@ class NonTunaiIndex extends Component
         $this->resetPage();
     }
 
-    public $search;
+    #[Url]
+    public $search = '';
 
+    #[Url]
     public $filter = '';
 
     public $perPage = 10;
 
     public $tglTransaksi = '';
 
+    #[Url]
     public $start_date;
 
+    #[Url]
     public $finish_date;
 
     protected $rules = [
@@ -52,11 +55,10 @@ class NonTunaiIndex extends Component
     public function updated($field)
     {
         $this->validateOnly($field);
-    }
 
-    public function getQueryString()
-    {
-        return [];
+        if (in_array($field, ['start_date', 'finish_date', 'perPage', 'search', 'filter'])) {
+            $this->resetPage();
+        }
     }
 
     public function updatingSearch()
@@ -111,27 +113,14 @@ class NonTunaiIndex extends Component
         return $jmlTransaksi;
     }
 
-    public function mount()
+    public function mount(): void
     {
-        $this->finish_date = Carbon::today()->toDateString();
-        $this->start_date = Carbon::today()->subDays(14)->toDateString();
+        if (! $this->finish_date) {
+            $this->finish_date = request()->query('finish_date', Carbon::today()->toDateString());
+        }
 
-        // $this->updateSummaryArea();
+        if (! $this->start_date) {
+            $this->start_date = request()->query('start_date', Carbon::today()->subDays(14)->toDateString());
+        }
     }
-
-    // public function updateSummaryArea(){
-    //     $area = Area::all();
-
-    //     foreach ($area as $data) {
-    //         $nontunai = TransNonTunai::where('area_id', $data->id)->where('status', 'SUCCEED')->where('tahun', 2023)->sum('total_nilai');
-    //         $tunai = SummaryArea::where('area_id', $data->id)->value('tunai');
-    //         $total = $tunai + $nontunai;
-
-    //         SummaryArea::where('area_id', $data->id)->where('tahun', 2023)
-    //                 ->update([
-    //                     'non_tunai' => $nontunai,
-    //                     'total' => $total
-    //         ]);
-    //     }
-    // }
 }

@@ -18,9 +18,21 @@ class importTransNonTunai implements ToModel, WithBatchInserts, WithChunkReading
 {
     private $filename;
 
+    private $merchants;
+
     public function __construct($filename)
     {
         $this->filename = $filename;
+        $this->merchants = Merchant::with('area')->get()->keyBy('id');
+    }
+
+    private function getMerchant($merchantId): ?Merchant
+    {
+        if ($this->merchants === null) {
+            $this->merchants = Merchant::with('area')->get()->keyBy('id');
+        }
+
+        return $this->merchants->get($merchantId);
     }
 
     public function model(array $row): Model|array|null
@@ -30,7 +42,7 @@ class importTransNonTunai implements ToModel, WithBatchInserts, WithChunkReading
             return null;
         }
 
-        $merchant = Merchant::find($merchantId);
+        $merchant = $this->getMerchant($merchantId);
 
         if (! $merchant) {
             Log::warning("importTransNonTunai: Merchant ID [{$merchantId}] tidak ditemukan di database. Baris dilewati.", [

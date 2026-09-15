@@ -6,6 +6,7 @@ use App\Models\Merchant;
 use App\Models\TransNonTunai;
 use Carbon\Carbon;
 use Livewire\Attributes\Title;
+use Livewire\Attributes\Url;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -18,8 +19,10 @@ class NonTunaiDetail extends Component
 
     public $merchant_id;
 
+    #[Url]
     public $start_date;
 
+    #[Url]
     public $finish_date;
 
     public $perPage = 10;
@@ -47,39 +50,41 @@ class NonTunaiDetail extends Component
         'finish_date.before_or_equal' => 'Tgl tidak boleh setelah hari ini',
     ];
 
-    public function updated($field)
+    public function updated($field): void
     {
         $this->validateOnly($field);
+
+        if (in_array($field, ['start_date', 'finish_date', 'perPage'])) {
+            $this->resetPage();
+        }
     }
 
-    public function getQueryString()
-    {
-        return [];
-    }
-
-    public function detailNonTunai($merchant_id)
-    {
-
-        return view('non_tunai', [
-            'merchant_id' => $merchant_id,
-        ]);
-    }
-
-    public function mount($merchant_id = null)
+    public function mount($merchant_id = null): void
     {
         if ($merchant_id) {
             $this->merchant_id = $merchant_id;
         }
-        $this->finish_date = Carbon::today()->toDateString();
-        $this->start_date = Carbon::today()->subDays(14)->toDateString();
+
+        if (! $this->finish_date) {
+            $this->finish_date = request()->query('finish_date', Carbon::today()->toDateString());
+        }
+
+        if (! $this->start_date) {
+            $this->start_date = request()->query('start_date', Carbon::today()->subDays(14)->toDateString());
+        }
     }
 
     public function detailTransNonTunai($merchant_id)
     {
-        $start_date = Carbon::parse($this->start_date)->startOfDay();
-        $finish_date = Carbon::parse($this->finish_date)->endOfDay();
+        try {
+            $start_date = Carbon::parse($this->start_date)->startOfDay();
+            $finish_date = Carbon::parse($this->finish_date)->endOfDay();
+        } catch (\Throwable) {
+            $start_date = Carbon::today()->subDays(14)->startOfDay();
+            $finish_date = Carbon::today()->endOfDay();
+        }
 
-        if ($merchant_id > 1000) {
+        if (! empty($merchant_id)) {
             $nonTunai = TransNonTunai::select('tgl_transaksi', 'merchant_name', 'issuer_name', 'syslog', 'total_nilai', 'status', 'sender_name')
                 ->where('merchant_id', '=', $merchant_id)
                 ->whereBetween('tgl_transaksi', [$start_date, $finish_date])
