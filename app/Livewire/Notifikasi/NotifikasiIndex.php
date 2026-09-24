@@ -74,14 +74,22 @@ class NotifikasiIndex extends Component
     }
 
     #[Computed]
-    public function rekap(): array
+    public function rekap(?Carbon $start = null, ?Carbon $finish = null): array
     {
         $today = Carbon::today();
         $lastWeekStart = $today->copy()->subDays(7);
 
+        $startDate = $start ?? ($this->start_date ? Carbon::parse($this->start_date)->startOfDay() : $today->copy()->subDays(5)->startOfDay());
+        $finishDate = $finish ?? ($this->finish_date ? Carbon::parse($this->finish_date)->endOfDay() : $today->copy()->endOfDay());
+
         $todayStats = $this->getTodayStats($today);
         $weeklyStats = $this->getWeeklyStats($lastWeekStart, $today);
-        $periodStats = $this->getPeriodStats();
+        $filterStats = $this->getFilterStats($startDate, $finishDate);
+
+        $jmlTju = (int) ($filterStats->jml_tju ?? 0);
+        $countTju = (int) ($filterStats->count_tju ?? 0);
+        $jmlTkp = (int) ($filterStats->jml_tkp ?? 0);
+        $countTkp = (int) ($filterStats->count_tkp ?? 0);
 
         return [
             'jml_today' => (int) ($todayStats->jml_today ?? 0),
@@ -91,11 +99,19 @@ class NotifikasiIndex extends Component
             'jml_today_1000' => (int) ($todayStats->jml_1000_today ?? 0),
             'count_today_2000' => (int) ($todayStats->count_2000_today ?? 0),
             'jml_today_2000' => (int) ($todayStats->jml_2000_today ?? 0),
+            'count_r2' => (int) ($filterStats->count_r2 ?? 0),
+            'count_r4' => (int) ($filterStats->count_r4 ?? 0),
             'jml_lastweek' => (int) ($weeklyStats->jml_lastweek ?? 0),
-            'count_period_1000' => (int) ($periodStats->count_1000_period ?? 0),
-            'jml_period_1000' => (int) ($periodStats->jml_1000_period ?? 0),
-            'count_period_2000' => (int) ($periodStats->count_2000_period ?? 0),
-            'jml_period_2000' => (int) ($periodStats->jml_2000_period ?? 0),
+            'jml_tju' => $jmlTju,
+            'count_tju' => $countTju,
+            'jml_tkp' => $jmlTkp,
+            'count_tkp' => $countTkp,
+            'jml_total' => $jmlTju + $jmlTkp,
+            'count_total' => $countTju + $countTkp,
+            'count_period_1000' => (int) ($filterStats->count_r2 ?? 0),
+            'jml_period_1000' => (int) ($filterStats->jml_r2 ?? 0),
+            'count_period_2000' => (int) ($filterStats->count_r4 ?? 0),
+            'jml_period_2000' => (int) ($filterStats->jml_r4 ?? 0),
         ];
     }
 
@@ -127,19 +143,35 @@ class NotifikasiIndex extends Component
             ->first();
     }
 
-    private function getPeriodStats(): ?object
+    private function getFilterStats(Carbon $start, Carbon $finish): ?object
     {
-        $start = $this->start_date ? Carbon::parse($this->start_date)->startOfDay() : Carbon::today()->subDays(5)->startOfDay();
-        $finish = $this->finish_date ? Carbon::parse($this->finish_date)->endOfDay() : Carbon::today()->endOfDay();
-
-        return ReceiveNotifApi::selectRaw('
-            COUNT(CASE WHEN jumlah = 1000 THEN 1 END) as count_1000_period,
-            SUM(CASE WHEN jumlah = 1000 THEN jumlah ELSE 0 END) as jml_1000_period,
-            COUNT(CASE WHEN jumlah = 2000 THEN 1 END) as count_2000_period,
-            SUM(CASE WHEN jumlah = 2000 THEN jumlah ELSE 0 END) as jml_2000_period
-        ')
-            ->whereBetween('tgl_transaksi', [$start, $finish])
-            ->where('status', '0')
+        return ReceiveNotifApi::query()
+            ->leftJoin('jukirs', 'receive_notif_api.merchant_id', '=', 'jukirs.merchant_id')
+            ->leftJoin('lokasis', 'lokasis.id', '=', 'jukirs.lokasi_id')
+            ->whereBetween('receive_notif_api.tgl_transaksi', [$start, $finish])
+            ->when($this->search, function ($query) {
+                $query->where(function ($q) {
+                    $q->where('receive_notif_api.merchant_name', 'like', "%{$this->search}%")
+                        ->orWhere('jukirs.nama_jukir', 'like', "%{$this->search}%")
+                        ->orWhere('lokasis.titik_parkir', 'like', "%{$this->search}%");
+                });
+            })
+            ->when($this->filterStatis, function ($query) {
+                $query->where('receive_notif_api.jumlah', $this->filterStatis);
+            })
+            ->where('receive_notif_api.status', '0')
+            ->selectRaw('
+                COUNT(CASE WHEN receive_notif_api.jumlah = 1000 THEN 1 END) as count_r2,
+                SUM(CASE WHEN receive_notif_api.jumlah = 1000 THEN receive_notif_api.jumlah ELSE 0 END) as jml_r2,
+                COUNT(CASE WHEN receive_notif_api.jumlah = 2000 THEN 1 END) as count_r4,
+                SUM(CASE WHEN receive_notif_api.jumlah = 2000 THEN receive_notif_api.jumlah ELSE 0 END) as jml_r4,
+                COALESCE(SUM(CASE WHEN lokasis.jenis_lokasi = "TJU" THEN receive_notif_api.jumlah ELSE 0 END), 0) as jml_tju,
+                COUNT(CASE WHEN lokasis.jenis_lokasi = "TJU" THEN 1 END) as count_tju,
+                COALESCE(SUM(CASE WHEN lokasis.jenis_lokasi = "TKP" THEN receive_notif_api.jumlah ELSE 0 END), 0) as jml_tkp,
+                COUNT(CASE WHEN lokasis.jenis_lokasi = "TKP" THEN 1 END) as count_tkp,
+                COALESCE(SUM(CASE WHEN lokasis.jenis_lokasi IN ("TJU", "TKP") THEN receive_notif_api.jumlah ELSE 0 END), 0) as jml_total,
+                COUNT(CASE WHEN lokasis.jenis_lokasi IN ("TJU", "TKP") THEN 1 END) as count_total
+            ')
             ->first();
     }
 
@@ -154,6 +186,7 @@ class NotifikasiIndex extends Component
                 'jukirs.nama_jukir',
                 'lokasis.titik_parkir',
                 'lokasis.lokasi_parkir',
+                'lokasis.jenis_lokasi',
                 'receive_notif_api.syslog',
                 'receive_notif_api.merchant_name',
                 'receive_notif_api.merchant_id',

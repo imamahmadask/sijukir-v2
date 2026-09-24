@@ -1,6 +1,6 @@
 <div class="space-y-6 relative">
     <!-- Center Screen Blur Loading Overlay -->
-    <div wire:loading.flex wire:target="bulan,filterKorlap,search,perPage"
+    <div wire:loading.flex wire:target="bulan,filterKorlap,search,perPage,sortOrder,sortBy"
         class="fixed inset-0 z-50 items-center justify-center bg-slate-900/40 dark:bg-slate-950/60 backdrop-blur-xs transition-all">
         <div
             class="flex flex-col items-center gap-3 p-6 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200/80 dark:border-slate-800 max-w-xs text-center mx-4">
@@ -126,7 +126,7 @@
 
     <!-- Filter Bar Modern -->
     <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-center">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-center">
             <!-- Search -->
             <div class="lg:col-span-2 relative">
                 <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
@@ -154,6 +154,20 @@
                 @error('bulan')
                     <span class="text-[10px] text-rose-500 block mt-0.5">{{ $message }}</span>
                 @enderror
+            </div>
+
+            <!-- Opsi Pengurutan -->
+            <div>
+                <select wire:model.live="sortOrder" class="form-select text-xs">
+                    <option value="total_desc">Setoran (Terbanyak)</option>
+                    <option value="total_asc">Setoran (Tersedikit)</option>
+                    <option value="lokasi_asc">Lokasi Parkir (A - Z)</option>
+                    <option value="lokasi_desc">Lokasi Parkir (Z - A)</option>
+                    <option value="titik_asc">Titik Parkir (A - Z)</option>
+                    <option value="titik_desc">Titik Parkir (Z - A)</option>
+                    <option value="nama_asc">Nama Jukir (A - Z)</option>
+                    <option value="nama_desc">Nama Jukir (Z - A)</option>
+                </select>
             </div>
 
             <!-- Baris per Halaman -->
@@ -188,12 +202,33 @@
                 <thead>
                     <tr
                         class="border-b border-slate-200/80 dark:border-slate-800 bg-slate-50/75 dark:bg-slate-900/50 text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
-                        <th class="py-3 px-4">Jukir</th>
-                        <th class="py-3 px-4">Titik Parkir</th>
+                        <th wire:click="sortBy('nama_jukir')" class="py-3 px-4 cursor-pointer select-none hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                            <div class="inline-flex items-center gap-1">
+                                <span>Jukir</span>
+                                @if ($sortField === 'nama_jukir')
+                                    <span class="text-blue-600 dark:text-blue-400 font-bold">{{ $sortDirection === 'asc' ? '↑' : '↓' }}</span>
+                                @endif
+                            </div>
+                        </th>
+                        <th wire:click="sortBy('lokasi_parkir')" class="py-3 px-4 cursor-pointer select-none hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                            <div class="inline-flex items-center gap-1">
+                                <span>Titik & Lokasi Parkir</span>
+                                @if ($sortField === 'lokasi_parkir' || $sortField === 'titik_parkir')
+                                    <span class="text-blue-600 dark:text-blue-400 font-bold">{{ $sortDirection === 'asc' ? '↑' : '↓' }}</span>
+                                @endif
+                            </div>
+                        </th>
                         <th class="py-3 px-4">Jenis</th>
                         <th class="py-3 px-4 text-right">Potensi Harian</th>
                         <th class="py-3 px-4 text-right">Target Bulan</th>
-                        <th class="py-3 px-4 text-right">Setoran Real</th>
+                        <th wire:click="sortBy('Total')" class="py-3 px-4 text-right cursor-pointer select-none hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                            <div class="inline-flex items-center justify-end gap-1 w-full">
+                                <span>Setoran Real</span>
+                                @if ($sortField === 'Total')
+                                    <span class="text-blue-600 dark:text-blue-400 font-bold">{{ $sortDirection === 'asc' ? '↑' : '↓' }}</span>
+                                @endif
+                            </div>
+                        </th>
                         <th class="py-3 px-4 text-right">Kompensasi</th>
                         <th class="py-3 px-4 text-right">Kurang Setor</th>
                     </tr>

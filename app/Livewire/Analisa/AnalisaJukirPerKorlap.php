@@ -44,6 +44,12 @@ class AnalisaJukirPerKorlap extends Component
 
     public $ach_merah = 0;
 
+    public $sortField = 'Total';
+
+    public $sortDirection = 'desc';
+
+    public $sortOrder = 'total_desc';
+
     protected $rules = [
         'bulan' => 'nullable|string',
     ];
@@ -82,8 +88,83 @@ class AnalisaJukirPerKorlap extends Component
         $this->resetPage();
     }
 
+    public function updatingSortOrder()
+    {
+        $this->resetPage();
+    }
+
+    public function updatedSortOrder($value)
+    {
+        $this->syncSortFromOrder();
+        $this->resetPage();
+    }
+
+    public function sortBy($field)
+    {
+        if ($this->sortField === $field) {
+            $this->sortDirection = $this->sortDirection === 'asc' ? 'desc' : 'asc';
+        } else {
+            $this->sortField = $field;
+            $this->sortDirection = ($field === 'Total') ? 'desc' : 'asc';
+        }
+
+        $mapping = [
+            'Total_desc' => 'total_desc',
+            'Total_asc' => 'total_asc',
+            'lokasi_parkir_asc' => 'lokasi_asc',
+            'lokasi_parkir_desc' => 'lokasi_desc',
+            'titik_parkir_asc' => 'titik_asc',
+            'titik_parkir_desc' => 'titik_desc',
+            'nama_jukir_asc' => 'nama_asc',
+            'nama_jukir_desc' => 'nama_desc',
+        ];
+        $key = $this->sortField.'_'.$this->sortDirection;
+        $this->sortOrder = $mapping[$key] ?? '';
+        $this->resetPage();
+    }
+
+    protected function syncSortFromOrder(): void
+    {
+        switch ($this->sortOrder) {
+            case 'total_desc':
+                $this->sortField = 'Total';
+                $this->sortDirection = 'desc';
+                break;
+            case 'total_asc':
+                $this->sortField = 'Total';
+                $this->sortDirection = 'asc';
+                break;
+            case 'lokasi_asc':
+                $this->sortField = 'lokasi_parkir';
+                $this->sortDirection = 'asc';
+                break;
+            case 'lokasi_desc':
+                $this->sortField = 'lokasi_parkir';
+                $this->sortDirection = 'desc';
+                break;
+            case 'titik_asc':
+                $this->sortField = 'titik_parkir';
+                $this->sortDirection = 'asc';
+                break;
+            case 'titik_desc':
+                $this->sortField = 'titik_parkir';
+                $this->sortDirection = 'desc';
+                break;
+            case 'nama_asc':
+                $this->sortField = 'nama_jukir';
+                $this->sortDirection = 'asc';
+                break;
+            case 'nama_desc':
+                $this->sortField = 'nama_jukir';
+                $this->sortDirection = 'desc';
+                break;
+        }
+    }
+
     public function render()
     {
+        $this->syncSortFromOrder();
+
         $selectedBulan = ! empty($this->bulan) && str_contains($this->bulan, '-')
             ? $this->bulan
             : Carbon::now()->format('Y-m');
@@ -114,15 +195,31 @@ class AnalisaJukirPerKorlap extends Component
                 $query->where('jukirs.nama_jukir', 'like', '%'.$this->search.'%')
                     ->orWhere('merchant.merchant_name', 'like', '%'.$this->search.'%')
                     ->orWhere('lokasis.titik_parkir', 'like', '%'.$this->search.'%')
+                    ->orWhere('lokasis.lokasi_parkir', 'like', '%'.$this->search.'%')
                     ->orWhere('jukirs.kode_jukir', 'like', '%'.$this->search.'%');
             })
             ->when($this->filterKorlap, function ($query) {
                 $query->where('korlaps.id', $this->filterKorlap);
             })
             ->where('jukirs.status', 'Non-Tunai')
-            ->where('jukirs.ket_jukir', 'Active')
-            ->orderBy('Total', 'Desc')
-            ->orderBy('jukirs.nama_jukir', 'Asc');
+            ->where('jukirs.ket_jukir', 'Active');
+
+        $direction = strtolower($this->sortDirection) === 'asc' ? 'asc' : 'desc';
+
+        if ($this->sortField === 'lokasi_parkir') {
+            $query->orderBy('lokasis.lokasi_parkir', $direction)
+                ->orderBy('lokasis.titik_parkir', $direction)
+                ->orderBy('jukirs.nama_jukir', 'asc');
+        } elseif ($this->sortField === 'titik_parkir') {
+            $query->orderBy('lokasis.titik_parkir', $direction)
+                ->orderBy('lokasis.lokasi_parkir', $direction)
+                ->orderBy('jukirs.nama_jukir', 'asc');
+        } elseif ($this->sortField === 'nama_jukir') {
+            $query->orderBy('jukirs.nama_jukir', $direction);
+        } else {
+            $query->orderBy('Total', $direction)
+                ->orderBy('jukirs.nama_jukir', 'asc');
+        }
 
         $jukirs = $this->perPage ? $query->take((int) $this->perPage)->get() : $query->get();
 

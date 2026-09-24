@@ -34,9 +34,35 @@
         </div>
     </div>
 
-    <!-- 6 Metrik Ringkasan Transaksi (Clean Modern Card Style) -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
-        <!-- 1. Pendapatan Hari Ini -->
+    <!-- 8 Metrik Ringkasan Transaksi (Clean Modern Card Style) -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <!-- 1. Total Pendapatan (TJU & TKP) -->
+        <div
+            class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-purple-600" style="background-color: #9333ea;"></div>
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Total Pendapatan</span>
+                <span class="p-1.5 rounded-lg bg-purple-50 text-purple-600 dark:bg-purple-950/60 dark:text-purple-400">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                    </svg>
+                </span>
+            </div>
+            <div class="mt-3">
+                <div class="text-xl font-extrabold text-slate-900 dark:text-white font-mono-num">
+                    Rp. {{ number_format($this->rekap['jml_total'] ?? 0) }}
+                </div>
+                <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+                    <span class="font-medium">({{ number_format($this->rekap['count_total'] ?? 0) }} trx)</span>
+                    <span class="text-[10px] text-slate-400 dark:text-slate-500 truncate" title="{{ date('d M Y', strtotime($start_date)) }} s/d {{ date('d M Y', strtotime($finish_date)) }}">
+                        {{ date('d-m-Y', strtotime($start_date)) }} s/d {{ date('d-m-Y', strtotime($finish_date)) }}
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Pendapatan Hari Ini -->
         <div
             class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs relative overflow-hidden">
             <div class="absolute top-0 left-0 right-0 h-1 bg-blue-500" style="background-color: #3b82f6;"></div>
@@ -45,7 +71,7 @@
                 <span class="p-1.5 rounded-lg bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
+                            d="M2.25 18.75a60.07 60.07 0 0 1 15.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 0 1 3 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 0 0-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 0 1-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 0 0 3 15h-.75M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm3 0h.008v.008H18V10.5Zm-12 0h.008v.008H6V10.5Z" />
                     </svg>
                 </span>
             </div>
@@ -59,7 +85,7 @@
             </div>
         </div>
 
-        <!-- 2. Volume Trx Hari Ini -->
+        <!-- 3. Volume Trx Hari Ini -->
         <div
             class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs relative overflow-hidden">
             <div class="absolute top-0 left-0 right-0 h-1 bg-emerald-500" style="background-color: #10b981;"></div>
@@ -84,7 +110,7 @@
             </div>
         </div>
 
-        <!-- 3. Jml Jukir Bertransaksi Hari ini -->
+        <!-- 4. Jukir Aktif Hari Ini -->
         <div
             class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs relative overflow-hidden">
             <div class="absolute top-0 left-0 right-0 h-1 bg-sky-500" style="background-color: #0ea5e9;"></div>
@@ -108,12 +134,12 @@
             </div>
         </div>
 
-        <!-- 4. Volume Trx Rp 1.000 -->
+        <!-- 5. Vol Trx 1.000 (R2) -->
         <div
             class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs relative overflow-hidden">
             <div class="absolute top-0 left-0 right-0 h-1 bg-amber-500" style="background-color: #f59e0b;"></div>
             <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Volume Rp 1.000 (R2)</span>
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Vol Trx 1.000 (R2)</span>
                 <span class="p-1.5 rounded-lg bg-amber-50 text-amber-600 dark:bg-amber-950/60 dark:text-amber-400">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round"
@@ -123,25 +149,25 @@
             </div>
             <div class="mt-3">
                 <div class="text-xl font-extrabold text-slate-900 dark:text-white font-mono-num">
-                    {{ number_format($this->rekap['count_today_1000'] ?? 0) }} <span
+                    {{ number_format($this->rekap['count_r2'] ?? 0) }} <span
                         class="text-xs font-normal text-slate-500 dark:text-slate-400">trx</span>
                 </div>
                 <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 mt-1 gap-1">
-                    <span class="truncate">Rp. {{ number_format($this->rekap['jml_today_1000'] ?? 0) }}</span>
+                    <span class="truncate">Filter Periode</span>
                     <span class="font-mono-num text-xs text-amber-600 dark:text-amber-400 shrink-0 font-medium"
-                        title="Total volume transaksi Rp 1.000 pada rentang filter tanggal aktif">
-                        Filter: {{ number_format($this->rekap['count_period_1000'] ?? 0) }}
+                        title="Total volume transaksi Rp 1.000 hari ini">
+                        Hari ini: {{ number_format($this->rekap['count_today_1000'] ?? 0) }}
                     </span>
                 </div>
             </div>
         </div>
 
-        <!-- 5. Volume Trx Rp 2.000 -->
+        <!-- 6. Vol Trx 2.000 (R4) -->
         <div
             class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs relative overflow-hidden">
             <div class="absolute top-0 left-0 right-0 h-1 bg-purple-500" style="background-color: #8b5cf6;"></div>
             <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Volume Rp 2.000 (R4)</span>
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Vol Trx 2.000 (R4)</span>
                 <span class="p-1.5 rounded-lg bg-purple-50 text-purple-600 dark:bg-purple-950/60 dark:text-purple-400">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round"
@@ -151,38 +177,61 @@
             </div>
             <div class="mt-3">
                 <div class="text-xl font-extrabold text-slate-900 dark:text-white font-mono-num">
-                    {{ number_format($this->rekap['count_today_2000'] ?? 0) }} <span
+                    {{ number_format($this->rekap['count_r4'] ?? 0) }} <span
                         class="text-xs font-normal text-slate-500 dark:text-slate-400">trx</span>
                 </div>
                 <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400 mt-1 gap-1">
-                    <span class="truncate">Rp. {{ number_format($this->rekap['jml_today_2000'] ?? 0) }}</span>
+                    <span class="truncate">Filter Periode</span>
                     <span class="font-mono-num text-xs text-purple-600 dark:text-purple-400 shrink-0 font-medium"
-                        title="Total volume transaksi Rp 2.000 pada rentang filter tanggal aktif">
-                        Filter: {{ number_format($this->rekap['count_period_2000'] ?? 0) }}
+                        title="Total volume transaksi Rp 2.000 hari ini">
+                        Hari ini: {{ number_format($this->rekap['count_today_2000'] ?? 0) }}
                     </span>
                 </div>
             </div>
-        </div>        
+        </div>
 
-        <!-- 6. Pendapatan 7 Hari Terakhir -->
+        <!-- 7. Pendapatan TJU -->
         <div
             class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs relative overflow-hidden">
-            <div class="absolute top-0 left-0 right-0 h-1 bg-indigo-500" style="background-color: #6366f1;"></div>
+            <div class="absolute top-0 left-0 right-0 h-1 bg-blue-600" style="background-color: #2563eb;"></div>
             <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold text-slate-600 dark:text-slate-400">Pendapatan 7 Hari Terakhir</span>
-                <span class="p-1.5 rounded-lg bg-indigo-50 text-indigo-600 dark:bg-indigo-950/60 dark:text-indigo-400">
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Pendapatan TJU</span>
+                <span class="p-1.5 rounded-lg bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
+                            d="M9 20l-5.447-2.724A1 1 0 0 1 3 16.382V5.618a1 1 0 0 1 1.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0 0 21 18.382V7.618a1 1 0 0 0-.553-.894L15 4m0 13V4m0 0L9 7" />
                     </svg>
                 </span>
             </div>
             <div class="mt-3">
                 <div class="text-xl font-extrabold text-slate-900 dark:text-white font-mono-num">
-                    Rp. {{ number_format($this->rekap['jml_lastweek'] ?? 0) }}
+                    Rp. {{ number_format($this->rekap['jml_tju'] ?? 0) }}
                 </div>
                 <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 truncate">
-                    Tren 1 minggu lalu
+                    {{ number_format($this->rekap['count_tju'] ?? 0) }} trx pada filter aktif
+                </p>
+            </div>
+        </div>
+
+        <!-- 8. Pendapatan TKP -->
+        <div
+            class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-teal-500" style="background-color: #14b8a6;"></div>
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Pendapatan TKP</span>
+                <span class="p-1.5 rounded-lg bg-teal-50 text-teal-600 dark:bg-teal-950/60 dark:text-teal-400">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M19 21V5a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5m-4 0h4" />
+                    </svg>
+                </span>
+            </div>
+            <div class="mt-3">
+                <div class="text-xl font-extrabold text-slate-900 dark:text-white font-mono-num">
+                    Rp. {{ number_format($this->rekap['jml_tkp'] ?? 0) }}
+                </div>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 truncate">
+                    {{ number_format($this->rekap['count_tkp'] ?? 0) }} trx pada filter aktif
                 </p>
             </div>
         </div>
@@ -287,8 +336,15 @@
                                 </p>
                             </td>
                             <td class="px-4 py-3">
-                                <span
-                                    class="font-semibold text-slate-800 dark:text-slate-200 block">{{ $notifikasi->titik_parkir ?: '-' }}</span>
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <span
+                                        class="font-semibold text-slate-800 dark:text-slate-200">{{ $notifikasi->titik_parkir ?: '-' }}</span>
+                                    @if (!empty($notifikasi->jenis_lokasi))
+                                        <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold {{ $notifikasi->jenis_lokasi === 'TJU' ? 'bg-blue-100 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800/60' : 'bg-teal-100 text-teal-700 dark:bg-teal-950/70 dark:text-teal-300 border border-teal-200/60 dark:border-teal-800/60' }}">
+                                            {{ $notifikasi->jenis_lokasi }}
+                                        </span>
+                                    @endif
+                                </div>
                                 <span
                                     class="text-[10px] text-slate-500 dark:text-slate-400 block truncate max-w-xs">{{ $notifikasi->lokasi_parkir ?: '-' }}</span>
                             </td>

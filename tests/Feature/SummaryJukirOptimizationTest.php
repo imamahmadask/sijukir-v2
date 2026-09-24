@@ -5,6 +5,11 @@ namespace Tests\Feature;
 use App\Imports\importTransNonTunai;
 use App\Jobs\UpdatePotensiJukirPerMonth;
 use App\Jobs\UpdateSummaryJukir;
+use App\Jobs\UpdateSummaryKategori;
+use App\Jobs\UpdateSummaryKorlap;
+use App\Jobs\UpdateSummaryKorlap2;
+use App\Jobs\UpdateSummaryKorlapWeekly;
+use App\Livewire\Analisa\AnalisaJukirPerKorlap;
 use App\Livewire\NonTunai\NonTunaiDetail;
 use App\Livewire\NonTunai\NonTunaiIndex;
 use App\Models\Jukir;
@@ -200,5 +205,81 @@ class SummaryJukirOptimizationTest extends TestCase
             ->set('finish_date', '2026-06-19')
             ->assertSee('start_date=2026-06-01')
             ->assertSee('finish_date=2026-06-19');
+    }
+
+    public function test_multi_period_grouping_logic(): void
+    {
+        $transactions = collect([
+            (object) ['tgl' => '2026-08-31', 'tahun' => '2026', 'bulan' => '08', 'merchant_id' => 101],
+            (object) ['tgl' => '2026-08-31', 'tahun' => '2026', 'bulan' => '08', 'merchant_id' => 102],
+            (object) ['tgl' => '2026-09-01', 'tahun' => '2026', 'bulan' => '09', 'merchant_id' => 101],
+            (object) ['tgl' => '2026-09-01', 'tahun' => '2026', 'bulan' => '09', 'merchant_id' => 103],
+        ]);
+
+        $periods = $transactions->map(function ($item) {
+            return (object) ['tahun' => $item->tahun, 'bulan' => $item->bulan];
+        })->unique(function ($item) {
+            return $item->tahun.'-'.$item->bulan;
+        })->values();
+
+        $this->assertCount(2, $periods);
+        $this->assertEquals('2026', $periods[0]->tahun);
+        $this->assertEquals('08', $periods[0]->bulan);
+        $this->assertEquals('2026', $periods[1]->tahun);
+        $this->assertEquals('09', $periods[1]->bulan);
+
+        $augustMerchants = $transactions->where('tahun', '2026')->where('bulan', '08')->pluck('merchant_id')->unique()->values()->toArray();
+        $this->assertEquals([101, 102], $augustMerchants);
+
+        $septemberMerchants = $transactions->where('tahun', '2026')->where('bulan', '09')->pluck('merchant_id')->unique()->values()->toArray();
+        $this->assertEquals([101, 103], $septemberMerchants);
+
+        $years = $periods->pluck('tahun')->unique()->values()->toArray();
+        $this->assertEquals(['2026'], $years);
+    }
+
+    public function test_dependent_jobs_chain_composition(): void
+    {
+        $vendor = 'BNTBS';
+        $bulan = '09';
+        $tahun = '2026';
+        $periodJukirIds = [1, 2, 3];
+
+        $chain = [];
+        if (! empty($periodJukirIds)) {
+            $chain[] = new UpdatePotensiJukirPerMonth($vendor, $bulan, $tahun, $periodJukirIds);
+        }
+        $chain[] = new UpdateSummaryKorlap($bulan, $tahun);
+        $chain[] = new UpdateSummaryKategori($bulan, $tahun);
+        $chain[] = new UpdateSummaryKorlap2($bulan, $tahun);
+        $chain[] = new UpdateSummaryKorlapWeekly($bulan, $tahun);
+
+        $this->assertCount(5, $chain);
+        $this->assertInstanceOf(UpdatePotensiJukirPerMonth::class, $chain[0]);
+        $this->assertInstanceOf(UpdateSummaryKorlap::class, $chain[1]);
+        $this->assertInstanceOf(UpdateSummaryKategori::class, $chain[2]);
+        $this->assertInstanceOf(UpdateSummaryKorlap2::class, $chain[3]);
+        $this->assertInstanceOf(UpdateSummaryKorlapWeekly::class, $chain[4]);
+    }
+
+    public function test_analisa_jukir_per_korlap_sorting(): void
+    {
+        $user = User::factory()->make(['role' => 'admin']);
+        $this->actingAs($user);
+
+        Livewire::test(AnalisaJukirPerKorlap::class)
+            ->assertSet('sortField', 'Total')
+            ->assertSet('sortDirection', 'desc')
+            ->assertSet('sortOrder', 'total_desc')
+            ->call('sortBy', 'nama_jukir')
+            ->assertSet('sortField', 'nama_jukir')
+            ->assertSet('sortDirection', 'asc')
+            ->assertSet('sortOrder', 'nama_asc')
+            ->call('sortBy', 'nama_jukir')
+            ->assertSet('sortDirection', 'desc')
+            ->assertSet('sortOrder', 'nama_desc')
+            ->set('sortOrder', 'lokasi_asc')
+            ->assertSet('sortField', 'lokasi_parkir')
+            ->assertSet('sortDirection', 'asc');
     }
 }

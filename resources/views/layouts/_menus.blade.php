@@ -73,6 +73,7 @@
                         <a href="{{ route('analisa.kategori') }}" class="block px-2.5 py-1.5 text-xs rounded-md {{ request()->routeIs('analisa.kategori') ? 'font-semibold text-blue-600 bg-blue-50 dark:bg-blue-950/60 dark:text-blue-300' : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white' }}">Analisa Kategori</a>
                         <a href="{{ route('analisa.historis') }}" class="block px-2.5 py-1.5 text-xs rounded-md {{ request()->routeIs('analisa.historis') ? 'font-semibold text-blue-600 bg-blue-50 dark:bg-blue-950/60 dark:text-blue-300' : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white' }}">Analisa Historis</a>
                         <a href="{{ route('analisa.total-jukir') }}" class="block px-2.5 py-1.5 text-xs rounded-md {{ request()->routeIs('analisa.total-jukir') ? 'font-semibold text-blue-600 bg-blue-50 dark:bg-blue-950/60 dark:text-blue-300' : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white' }}">Analisa Total Jukir</a>
+                        <a href="{{ route('analisa.qris-masyarakat') }}" class="block px-2.5 py-1.5 text-xs rounded-md {{ request()->routeIs('analisa.qris-masyarakat') ? 'font-semibold text-blue-600 bg-blue-50 dark:bg-blue-950/60 dark:text-blue-300' : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white' }}">Analisa QRIS</a>
                     </div>
                 </div>
             </div>

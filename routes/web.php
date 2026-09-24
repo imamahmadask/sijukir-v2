@@ -11,6 +11,7 @@ use App\Livewire\Analisa\AnalisaRekapKategori;
 use App\Livewire\Analisa\AnalisaRekapKorlapBulan;
 use App\Livewire\Analisa\AnalisaRekapKorlapTahun;
 use App\Livewire\Analisa\AnalisaTotalJukir;
+use App\Livewire\Analisa\WidgetChartQrisMasyarakat;
 use App\Livewire\Berlangganan\BerlanggananIndex;
 use App\Livewire\DashboardIndex;
 use App\Livewire\Gallery\GalleryIndex;
@@ -93,6 +94,7 @@ Route::group(['middleware' => ['auth', 'role:admin,user,korlap']], function () {
     Route::get('admin/analisa/rekap-kategori', AnalisaRekapKategori::class)->name('analisa.kategori');
     Route::get('admin/analisa/data-historis', AnalisaDataHistoris::class)->name('analisa.historis');
     Route::get('admin/analisa/total-jukir', AnalisaTotalJukir::class)->name('analisa.total-jukir');
+    Route::get('admin/analisa/qris-masyarakat', WidgetChartQrisMasyarakat::class)->name('analisa.qris-masyarakat');
 
     Route::get('admin/gallery', GalleryIndex::class)->name('gallery');
     Route::get('admin/lomba', LombaDashboard::class)->name('lomba');
