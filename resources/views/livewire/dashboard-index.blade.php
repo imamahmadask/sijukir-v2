@@ -1,7 +1,8 @@
-<div class="space-y-6 relative">
+<div>
     <!-- Center Screen Blur Loading Overlay -->
     <div wire:loading.flex wire:target="tahun"
-        class="fixed inset-0 z-50 items-center justify-center bg-slate-900/40 dark:bg-slate-950/60 backdrop-blur-xs transition-all">
+        class="fixed inset-0 z-[100] m-0 flex items-center justify-center w-screen h-screen min-h-dvh bg-slate-900/50 dark:bg-slate-950/70 backdrop-blur-sm transition-all duration-200"
+        style="margin: 0 !important;">
         <div
             class="flex flex-col items-center gap-3 p-6 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200/80 dark:border-slate-800 max-w-xs text-center mx-4">
             <div
@@ -22,7 +23,8 @@
         </div>
     </div>
 
-    <!-- Header Controls: Tahun Anggaran & Download Laporan -->
+    <div class="space-y-6">
+        <!-- Header Controls: Tahun Anggaran & Download Laporan -->
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
             <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
@@ -1542,6 +1544,7 @@
             </div>
         </div>
     </div>
+</div>
 </div>
 @push('scripts')
     <script>

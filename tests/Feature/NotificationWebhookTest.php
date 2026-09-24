@@ -172,8 +172,8 @@ class NotificationWebhookTest extends TestCase
 
             $component = Livewire::test(NotifikasiIndex::class);
             $component->assertStatus(200);
-            $component->assertSee('Volume Rp 1.000');
-            $component->assertSee('Volume Rp 2.000');
+            $component->assertSee('Vol Trx 1.000 (R2)');
+            $component->assertSee('Vol Trx 2.000 (R4)');
 
             $rekap = $component->get('rekap');
             $this->assertGreaterThanOrEqual(2, $rekap['count_today_1000']);
