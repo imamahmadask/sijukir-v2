@@ -62,15 +62,15 @@
                 {{ $slot }}
             </main>
         </div>
-
-        @stack('modals')
-
-        <x-toast-notification />
-
-        @livewireScripts
-
-        @stack('scripts')
     </div>
+
+    @stack('modals')
+
+    <x-toast-notification />
+
+    @livewireScripts
+
+    @stack('scripts')
 </body>
 
 </html>

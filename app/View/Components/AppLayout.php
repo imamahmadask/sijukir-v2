@@ -7,22 +7,15 @@ use Illuminate\View\View;
 
 class AppLayout extends Component
 {
-    public $title;
-
     /**
      * Create a new component instance.
      */
-    public function __construct($title = 'Sijukir')
-    {
-        $this->title = $title;
-    }
+    public function __construct(public string $title = 'Sijukir') {}
 
     /**
      * Get the view / contents that represents the component.
-     *
-     * @return View
      */
-    public function render()
+    public function render(): View
     {
         return view('layouts.app');
     }

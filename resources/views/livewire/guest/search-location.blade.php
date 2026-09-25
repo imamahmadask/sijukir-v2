@@ -1,4 +1,5 @@
 <div>
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
     <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center w-100 gap-2">
         <div class="d-flex align-items-center flex-grow-1 w-100">
             <label for="select2" class="text-secondary me-2 flex-shrink-0 mb-0"><i class="bi bi-search"></i> Cari
@@ -18,30 +19,57 @@
 </div>
 
 @push('scripts')
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"
-        integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
-    <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script>
-        $(document).ready(function() {
-            $('#select2').select2({
-                placeholder: "--Ketik Nama Lokasi/Jalan--",
-                allowClear: true
-            });
-            $('#select2').on('change', function(e) {
-                var data = $('#select2').select2("val");
-                @this.set('selected', data);
-
-                if (data) {
-                    window.dispatchEvent(new CustomEvent('zoomToLocation', {
-                        detail: {
-                            slug: data
-                        }
-                    }));
+        function initSelect2Location() {
+            if (typeof jQuery !== 'undefined' && typeof jQuery.fn.select2 !== 'undefined') {
+                const $select = $('#select2');
+                if ($select.hasClass("select2-hidden-accessible")) {
+                    $select.select2('destroy');
                 }
-            });
+                $select.select2({
+                    placeholder: "--Ketik Nama Lokasi/Jalan--",
+                    allowClear: true,
+                    width: '100%'
+                });
+                $select.off('change.zoomLocation').on('change.zoomLocation', function(e) {
+                    var data = $(this).val();
+                    if (typeof @this !== 'undefined') {
+                        @this.set('selected', data);
+                    }
+
+                    if (data) {
+                        window.dispatchEvent(new CustomEvent('zoomToLocation', {
+                            detail: {
+                                slug: data
+                            }
+                        }));
+                    }
+                });
+            }
+        }
+
+        $(document).ready(function() {
+            initSelect2Location();
+        });
+        document.addEventListener('livewire:navigated', function() {
+            initSelect2Location();
         });
     </script>
     <style>
+        /* Sembunyikan native select secara mutlak setelah Select2 aktif agar tidak muncul ganda */
+        select#select2.select2-hidden-accessible {
+            border: 0 !important;
+            clip: rect(0 0 0 0) !important;
+            -webkit-clip-path: inset(50%) !important;
+            clip-path: inset(50%) !important;
+            height: 1px !important;
+            overflow: hidden !important;
+            padding: 0 !important;
+            position: absolute !important;
+            width: 1px !important;
+            white-space: nowrap !important;
+        }
+
         .select2-container--default .select2-selection--single {
             border: 0 !important;
             border-radius: 50rem !important;

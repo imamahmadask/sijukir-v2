@@ -17,9 +17,7 @@
     <style>
         #map {
             height: 480px;
-            /* The height is 400 pixels */
             width: auto;
-            /* The width is the width of the web page */
         }
 
         .zoom {
@@ -34,7 +32,6 @@
         .zoom:hover,
         .zoom:active,
         .zoom:focus {
-            /**adjust scale to desired size, add browser prefixes**/
             -ms-transform: scale(1.5);
             -moz-transform: scale(1.5);
             -webkit-transform: scale(1.5);
@@ -78,17 +75,11 @@
 
     </div>
 
-    <!-- Footer-->
+    <!-- Feedback Modal -->
+    @include('guest.feedback-modal')
 
-    <footer class="py-5 text-center bg-black">
-        <div class="container px-5">
-            <div class="text-white-50 small">
-                <div>&copy; SIJUKIR {{ date('Y') }}</div>
-                UPTD Pengelolaan Perparkiran<br>
-                <a href="https://dishub.mataramkota.go.id/">DINAS PERHUBUNGAN KOTA MATARAM</a>
-            </div>
-        </div>
-    </footer>
+    <!-- Footer-->
+    @include('guest.footer')
 
     <!-- Bootstrap core JS-->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
@@ -96,6 +87,24 @@
     <script src="{{ asset('js/scripts.js') }}"></script>
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"
         integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(function() {
+                if (typeof jQuery !== 'undefined') {
+                    $(".alert").fadeTo(500, 0).slideUp(500, function() {
+                        $(this).remove();
+                    });
+                } else {
+                    document.querySelectorAll('.alert').forEach(function(el) {
+                        el.style.transition = 'opacity 0.5s ease';
+                        el.style.opacity = '0';
+                        setTimeout(function() { el.remove(); }, 500);
+                    });
+                }
+            }, 4000);
+        });
+    </script>
 
     @stack('scripts')
 

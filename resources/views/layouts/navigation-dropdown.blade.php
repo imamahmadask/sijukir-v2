@@ -33,7 +33,7 @@
             <button class="p-2 text-slate-600 rounded-lg hover:text-slate-900 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800 transition-colors cursor-pointer"
                 @click="toggleTheme" aria-label="Toggle color mode" title="Ganti Tema">
                 <!-- Moon icon (shows in light mode) -->
-                <svg x-show="!dark" class="w-5 h-5 text-slate-600" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+                <svg x-show="!dark" x-cloak class="w-5 h-5 text-slate-600" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0 1 18 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 0 0 3 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 0 0 9.002-5.998Z" />
                 </svg>
                 <!-- Sun icon (shows in dark mode) -->
@@ -58,6 +58,7 @@
                 </button>
 
                 <div x-show="isProfileMenuOpen"
+                    x-cloak
                     x-transition:enter="transition ease-out duration-150"
                     x-transition:enter-start="opacity-0 scale-95"
                     x-transition:enter-end="opacity-100 scale-100"
@@ -89,4 +90,3 @@
         </div>
     </div>
 </header>
-
