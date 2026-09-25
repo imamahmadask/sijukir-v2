@@ -99,8 +99,8 @@ Route::group(['middleware' => ['auth', 'role:admin,user,korlap']], function () {
     Route::get('admin/gallery', GalleryIndex::class)->name('gallery');
     Route::get('admin/lomba', LombaDashboard::class)->name('lomba');
     Route::get('admin/peringatan', KlarifikasiIndex::class)->name('peringatan.index');
-    Route::get('admin/klarifikasi/{suratKlarifikasi}', KlarifikasiDetail::class)->name('klarifikasi.detail');
-    Route::get('admin/klarifikasi/print/{suratKlarifikasi}', [KlarifikasiIndex::class, 'printklarifikasi']);
+    Route::get('admin/peringatan/{suratKlarifikasi}', KlarifikasiDetail::class)->name('peringatan.detail');
+    Route::get('admin/peringatan/print/{suratKlarifikasi}', [KlarifikasiIndex::class, 'printklarifikasi']);
 
     Route::get('admin/notifikasi', NotifikasiIndex::class)->name('notifikasi');
     Route::get('admin/potensi_baru', PotensiIndex::class)->name('potensi.index');
