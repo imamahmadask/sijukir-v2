@@ -1,13 +1,16 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-    <meta name="description" content="" />
-    <meta name="author" content="" />
+    <meta name="description"
+        content="SIJUKIR (Sistem Informasi Juru Parkir) adalah aplikasi pendataan juru parkir, pencatatan capaian retribusi parkir, serta monitoring kepatuhan juru parkir di Kota Mataram." />
+    <meta name="author" content="UPTD Pengelolaan Perparkiran Dinas Perhubungan Kota Mataram" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="{{ url()->current() }}" />
 
-    <title>SIJUKIR</title>
+    <title>SIJUKIR - Sistem Informasi Juru Parkir Kota Mataram</title>
 
     <!-- Meta Tag Open Graph -->
     <meta property="og:title" content="SIJUKIR - Sistem Informasi Juru Parkir" />
@@ -83,7 +86,7 @@
                     <li class="nav-item"><a class="nav-link me-lg-3" href="/guest/gallery">Galleries</a></li>
                     <li class="nav-item"><a class="nav-link me-lg-3"
                             href="https://drive.google.com/file/d/1xs1dtb53dRnBjDvKROrLPQyYox3n9WG1/view?usp=sharing"
-                            target="_blank">Download</a>
+                            target="_blank" rel="noopener noreferrer">Download</a>
                     </li>
                     @if (Route::has('login'))
                         @auth

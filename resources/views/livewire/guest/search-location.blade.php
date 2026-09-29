@@ -33,9 +33,6 @@
                 });
                 $select.off('change.zoomLocation').on('change.zoomLocation', function(e) {
                     var data = $(this).val();
-                    if (typeof @this !== 'undefined') {
-                        @this.set('selected', data);
-                    }
 
                     if (data) {
                         window.dispatchEvent(new CustomEvent('zoomToLocation', {

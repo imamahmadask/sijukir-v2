@@ -21,7 +21,8 @@
             <div class="row gx-5 align-items-center">
                 <div class="col-lg-6">
                     <!-- Masthead device mockup feature-->
-                    <img src="{{ asset('assets/img/Mockup1.webp') }}" class="img-fluid" alt="">
+                    <img src="{{ asset('assets/img/Mockup1.webp') }}" class="img-fluid"
+                        alt="Ilustrasi Aplikasi SIJUKIR Kota Mataram">
                 </div>
                 <div class="p-2 col-lg-6">
                     <!-- Mashead text and app badges-->
@@ -42,7 +43,8 @@
     <aside class="text-center bg-gradient-primary-to-secondary">
         <div class="container px-5">
             <div class="text-center">
-                <img src="{{ asset('assets/img/kadishub.jpeg') }}" width="150" class="rounded-circle img-thumbnail">
+                <img src="{{ asset('assets/img/kadishub.jpeg') }}" width="150" class="rounded-circle img-thumbnail"
+                    alt="Kepala Dinas Perhubungan Kota Mataram">
 
             </div>
             <blockquote class="blockquote text-center text-white mt-4">
@@ -123,7 +125,8 @@
                 </div>
                 <div class="col-lg-4 order-lg-0">
                     <!-- Features section device mockup-->
-                    <img src="{{ asset('assets/img/Mockup2.webp') }}" class="img-fluid" alt="">
+                    <img src="{{ asset('assets/img/Mockup2.webp') }}" class="img-fluid"
+                        alt="Fitur Pembayaran Parkir Non-Tunai QRIS SIJUKIR">
                 </div>
             </div>
             <div class="row my-5">
@@ -303,12 +306,14 @@
                     <p class="text-white">
                         Alamat : Jl. Ahmad Yani No. 9 Sayang-sayang Cakranegara, Kota Mataram.
                         <br>
-                        Instagram : <a class="text-white" href="https://www.instagram.com/dishub_mataram/">
+                        Instagram : <a class="text-white" href="https://www.instagram.com/dishub_mataram/"
+                            target="_blank" rel="noopener noreferrer">
                             @dishub_mataram
                         </a>
                     </p>
                     <iframe
                         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1658.7977748206927!2d116.13512979257797!3d-8.566331389459338!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dcdc0b5252a09f9%3A0xbcbba876413210c6!2sDinas%20Perhubungan%20Kota%20Mataram!5e0!3m2!1sen!2sid!4v1683876454821!5m2!1sen!2sid"
+                        title="Peta Lokasi Kantor Dinas Perhubungan Kota Mataram"
                         width="100%" height="450px" style="border:0;" allowfullscreen="" loading="lazy"
                         referrerpolicy="no-referrer-when-downgrade"></iframe>
                 </div>
@@ -330,6 +335,8 @@
         let markerGroup;
         let leafletMap;
         const allMarkers = [];
+        const locationsData = @json($loc);
+        const pajakParkirData = @json($pajakParkir);
 
         function initLeafletMap() {
             const mapElement = document.getElementById('map');
@@ -459,8 +466,8 @@
         }
 
         function setMarkers(map) {
-            const locations = @json($loc);
-            const pajakParkir = @json($pajakParkir);
+            const locations = locationsData;
+            const pajakParkir = pajakParkirData;
 
             const titikParkirIcon = L.icon({
                 iconUrl: '/img/marker.png',
@@ -549,8 +556,8 @@
         });
 
         function initKecamatanFilter(map) {
-            const locations = @json($loc);
-            const pajakParkir = @json($pajakParkir);
+            const locations = locationsData;
+            const pajakParkir = pajakParkirData;
             const filterSelect = document.getElementById('filter-kecamatan');
             const filterTipe = document.getElementById('filter-tipe');
             if (!filterSelect) return;

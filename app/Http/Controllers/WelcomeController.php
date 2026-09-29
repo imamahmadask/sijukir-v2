@@ -10,7 +10,7 @@ use App\Models\SummaryMonth;
 use App\Models\Target;
 use App\Models\TransNonTunai;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 
 class WelcomeController extends Controller
@@ -18,63 +18,80 @@ class WelcomeController extends Controller
     public function index()
     {
         $tahun = date('Y');
-        $loc = Lokasi::with(['kelurahan:id,kelurahan,area_id', 'area:id,Kecamatan'])
-            ->select('id', 'slug', 'titik_parkir', 'kord_lat', 'kord_long', 'lokasi_parkir', 'jenis_lokasi', 'waktu_pelayanan', 'status', 'kelurahan_id', 'area_id')
-            ->whereHas('jukir', function ($query) {
-                $query->where('ket_jukir', '!=', 'Non Active');
-            })->orderBy('titik_parkir')->get()->toArray();
+        $endOfYear = $tahun.'-12-31';
 
-        $pajakParkir = PajakParkir::all()->toArray();
+        $data = Cache::remember("welcome_homepage_data_{$tahun}", now()->addMinutes(30), function () use ($tahun, $endOfYear) {
+            $loc = Lokasi::with(['kelurahan:id,kelurahan,area_id', 'area:id,Kecamatan'])
+                ->select('id', 'slug', 'titik_parkir', 'kord_lat', 'kord_long', 'lokasi_parkir', 'jenis_lokasi', 'waktu_pelayanan', 'status', 'kelurahan_id', 'area_id')
+                ->whereHas('jukir', function ($query) {
+                    $query->where('ket_jukir', '!=', 'Non Active');
+                })->orderBy('titik_parkir')->get()->toArray();
 
-        $dashboard = [
-            'non_tunai' => TransNonTunai::select('total_nilai')->where('tahun', '<=', date('Y'))->where('status', 'SUCCEED')->count('total_nilai'),
-            'jukir' => Jukir::select('id')->whereYear('tgl_perjanjian', '<=', date('Y'))->where('ket_jukir', '!=', 'Non Active')->count('id'),
-            'lokasi' => Lokasi::select('id')->whereHas('jukir', function ($query) {
-                $query->where('ket_jukir', '!=', 'Non Active');
-            })->whereYear('tgl_registrasi', '<=', date('Y'))->count('id'),
-            'potensi' => Jukir::select('uji_petik', 'potensi_harian')->whereYear('tgl_perjanjian', '<=', date('Y'))
+            $pajakParkir = PajakParkir::all()->toArray();
+
+            $jukirStats = Jukir::where('tgl_perjanjian', '<=', $endOfYear)
                 ->where('ket_jukir', '!=', 'Non Active')
-                ->sum(DB::raw('IF(uji_petik > 0, uji_petik, potensi_harian)')),
-        ];
+                ->selectRaw('COUNT(id) as total_jukir, COALESCE(SUM(IF(uji_petik > 0, uji_petik, potensi_harian)), 0) as total_potensi')
+                ->first();
 
-        $targets = Target::where('tahun', $tahun)->first();
-        if ($targets) {
-            $ditangguhkan_sebelum = $targets->penangguhan_year_before ?? 0;
-            $ditangguhkan_setelah = $targets->penangguhan_year_after ?? 0;
-            $total = $targets->pencapaian + $ditangguhkan_sebelum - $ditangguhkan_setelah;
-            $targetVal = $targets->target ?: 1;
-            $persentase = ($total / $targetVal) * 100;
-        } else {
-            $ditangguhkan_sebelum = 0;
-            $ditangguhkan_setelah = 0;
-            $total = 0;
-            $persentase = 0;
-            $targets = (object) [
-                'target' => 0,
-                'pencapaian' => 0,
-                'penangguhan_year_before' => 0,
-                'penangguhan_year_after' => 0,
-                'potensi' => 0,
-                'selisih' => 0,
-                'persentase' => 0,
+            $lokasiCount = Lokasi::whereHas('jukir', function ($query) {
+                $query->where('ket_jukir', '!=', 'Non Active');
+            })->where('tgl_registrasi', '<=', $endOfYear)->count('id');
+
+            $nonTunaiCount = TransNonTunai::where('tahun', '<=', $tahun)
+                ->where('status', 'SUCCEED')
+                ->count();
+
+            $dashboard = [
+                'non_tunai' => $nonTunaiCount,
+                'jukir' => (int) ($jukirStats->total_jukir ?? 0),
+                'lokasi' => $lokasiCount,
+                'potensi' => (float) ($jukirStats->total_potensi ?? 0),
             ];
-        }
-        $pendapatan = SummaryMonth::select('tahun', 'bulan', 'total', 'max_createdAt')->where('tahun', $tahun)->get();
-        $max_update = SummaryMonth::orderBy('max_createdAt', 'DESC')->value('max_createdAt');
 
-        return view('layouts.welcome', [
-            'loc' => $loc,
-            'pajakParkir' => $pajakParkir,
-            'dashboard' => $dashboard,
-            'pendapatan' => $pendapatan,
-            'targets' => $targets,
-            'ditangguhkan_sebelum' => $ditangguhkan_sebelum,
-            'ditangguhkan_setelah' => $ditangguhkan_setelah,
-            'total' => $total,
-            'persentase' => $persentase,
-            'max_update' => $max_update,
-        ]);
+            $targets = Target::where('tahun', $tahun)->first();
+            if ($targets) {
+                $ditangguhkan_sebelum = $targets->penangguhan_year_before ?? 0;
+                $ditangguhkan_setelah = $targets->penangguhan_year_after ?? 0;
+                $total = $targets->pencapaian + $ditangguhkan_sebelum - $ditangguhkan_setelah;
+                $targetVal = $targets->target ?: 1;
+                $persentase = ($total / $targetVal) * 100;
+            } else {
+                $ditangguhkan_sebelum = 0;
+                $ditangguhkan_setelah = 0;
+                $total = 0;
+                $persentase = 0;
+                $targets = (object) [
+                    'target' => 0,
+                    'pencapaian' => 0,
+                    'penangguhan_year_before' => 0,
+                    'penangguhan_year_after' => 0,
+                    'potensi' => 0,
+                    'selisih' => 0,
+                    'persentase' => 0,
+                ];
+            }
 
+            $pendapatan = SummaryMonth::select('tahun', 'bulan', 'total', 'max_createdAt')
+                ->where('tahun', $tahun)
+                ->get();
+            $max_update = SummaryMonth::orderBy('max_createdAt', 'DESC')->value('max_createdAt');
+
+            return [
+                'loc' => $loc,
+                'pajakParkir' => $pajakParkir,
+                'dashboard' => $dashboard,
+                'pendapatan' => $pendapatan,
+                'targets' => $targets,
+                'ditangguhkan_sebelum' => $ditangguhkan_sebelum,
+                'ditangguhkan_setelah' => $ditangguhkan_setelah,
+                'total' => $total,
+                'persentase' => $persentase,
+                'max_update' => $max_update,
+            ];
+        });
+
+        return view('layouts.welcome', $data);
     }
 
     public function detail($slug)

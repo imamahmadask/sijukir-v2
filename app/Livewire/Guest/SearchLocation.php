@@ -6,9 +6,14 @@ use Livewire\Component;
 
 class SearchLocation extends Component
 {
-    public $search;
+    protected $search = [];
 
     public $selected = '';
+
+    public function mount($search = [])
+    {
+        $this->search = $search;
+    }
 
     public function render()
     {

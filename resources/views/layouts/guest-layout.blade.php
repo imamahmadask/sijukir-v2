@@ -1,11 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-    <meta name="description" content="" />
-    <meta name="author" content="" />
+    <meta name="description"
+        content="SIJUKIR (Sistem Informasi Juru Parkir) - Informasi titik lokasi parkir resmi, juru parkir, dan layanan perparkiran Dinas Perhubungan Kota Mataram." />
+    <meta name="author" content="UPTD Pengelolaan Perparkiran Dinas Perhubungan Kota Mataram" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="{{ url()->current() }}" />
     <title>SIJUKIR - @yield('title')</title>
     <!-- Favicon-->
     <link rel="icon" href="{{ asset('img/favicon.png') }}">
