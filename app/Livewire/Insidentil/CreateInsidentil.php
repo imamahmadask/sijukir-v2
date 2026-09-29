@@ -110,7 +110,7 @@ class CreateInsidentil extends Component
         'jenis_izin' => 'required',
         'kriteria_lokasi' => 'required',
         'jumlah_hari' => 'required',
-        // 'dokumen' => 'mimes:pdf|max:2000'
+        'dokumen' => 'nullable|mimes:pdf|max:2000',
     ];
 
     // realtime validation form
@@ -127,8 +127,7 @@ class CreateInsidentil extends Component
 
         // Setting insert dokumen
         if ($this->dokumen != null) {
-            $nama_dokumen = $this->nama_acara.'_'.$this->tgl_awal_acara.'.'.$this->dokumen->extension();
-            $file_dokumen = $this->dokumen->storeAs('dokumen_insidentil', $nama_dokumen, 'public');
+            $file_dokumen = $this->dokumen->store('dokumen_insidentil', 'local');
         } else {
             $file_dokumen = '-';
         }

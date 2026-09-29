@@ -5,6 +5,7 @@ namespace App\Livewire\Berlangganan;
 use App\Models\ParkirBerlangganan;
 use App\Models\SummaryKategori;
 use App\Models\SummaryMonth;
+use App\Support\AuditLogger;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -128,8 +129,15 @@ class BerlanggananIndex extends Component
     // Generate PDF
     public function printBerlangganan($id)
     {
+        $data = ParkirBerlangganan::findOrFail($id);
 
-        $data = ParkirBerlangganan::find($id);
+        AuditLogger::log(
+            action: 'print',
+            auditableType: 'ParkirBerlangganan',
+            auditableId: $id,
+            description: 'Mencetak Kartu Parkir Berlangganan'
+        );
+
         view()->share('data', $data);
 
         $customPaper = [0, 0, 360, 360];

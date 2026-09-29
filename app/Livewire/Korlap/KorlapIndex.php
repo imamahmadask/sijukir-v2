@@ -52,6 +52,8 @@ class KorlapIndex extends Component
 
     public function createKorlap(): void
     {
+        abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
+
         $this->korlapDelete = false;
         $this->korlapUpdate = false;
         $this->korlapAdd = true;
@@ -59,6 +61,8 @@ class KorlapIndex extends Component
 
     public function getKorlap(int $id): void
     {
+        abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
+
         $this->korlapDelete = false;
         $this->korlapAdd = false;
         $this->korlapUpdate = true;
@@ -69,6 +73,8 @@ class KorlapIndex extends Component
 
     public function deleteKorlap(int $id): void
     {
+        abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
+
         $this->korlapAdd = false;
         $this->korlapUpdate = false;
         $this->korlapDelete = true;

@@ -19,7 +19,7 @@ class DecryptJson
             return response()->json(['status' => 'error', 'message' => 'Invalid encrypted data format'], 400);
         }
 
-        $secret = config('services.qris.secret', env('QRIS_NOTIF_SECRET', 'QrisNotifDishub%^&!'));
+        $secret = config('services.qris.secret', 'QrisNotifDishub%^&!');
         $today = Carbon::now()->format('Ymd');
         $key = md5($secret.$today);
 

@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Insidentil;
 
+use App\Http\Controllers\PrivateDocumentController;
 use App\Models\Insidentil;
 use Carbon\Carbon;
 use Livewire\Component;
@@ -177,11 +178,11 @@ class EditInsidentil extends Component
             $insidentil = Insidentil::find($this->insidentil_id);
 
             // setting nama file document
-            if ($this->dokumen == $insidentil->dokumen) {
+            if ($this->dokumen == $insidentil->dokumen || $this->dokumen == null) {
                 $file_dokumen = $insidentil->dokumen;
             } else {
-                $nama_dokumen = $this->nama_acara.'_'.$this->tgl_awal_acara.'.'.$this->dokumen->extension();
-                $file_dokumen = $this->dokumen->storeAs('dokumen_insidentil', $nama_dokumen, 'public');
+                PrivateDocumentController::deleteStoredFile($insidentil->dokumen);
+                $file_dokumen = $this->dokumen->store('dokumen_insidentil', 'local');
             }
 
             if ($this->status == 'Succeed' && $this->jenis_izin == 'Pajak') {

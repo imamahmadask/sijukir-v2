@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DashboardReportController;
+use App\Http\Controllers\PrivateDocumentController;
 use App\Http\Controllers\WelcomeController;
 use App\Livewire\Analisa\AnalisaDataHistoris;
 use App\Livewire\Analisa\AnalisaJukirPerKorlap;
@@ -47,6 +48,7 @@ Route::get('/', [WelcomeController::class, 'index'])->name('home');
 Route::get('guest/titik/{slug}', [WelcomeController::class, 'detail'])->name('detailTitik');
 Route::post('add-pengaduan', [WelcomeController::class, 'addPengaduan'])->middleware('throttle:pengaduan')->name('addPengaduan');
 Route::view('guest/gallery', 'guest.gallery')->name('guestGallery');
+Route::get('kebijakan-privasi', [WelcomeController::class, 'privacyPolicy'])->name('privacy.policy');
 
 // Authentication Routes
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -64,11 +66,16 @@ Route::group(['middleware' => ['auth', 'role:admin,user']], function () {
     Route::get('admin/insidentil/print/{insidentil}', [InsidentilIndex::class, 'printInsidentil']);
     Route::get('admin/tunai/print/{tunai}', [TunaiIndex::class, 'printTransTunai']);
     Route::get('admin/berlangganan/print/{berlangganan}', [BerlanggananIndex::class, 'printBerlangganan']);
+
+    Route::get('admin/pajak-parkir/create', PajakParkirCreate::class)->name('pajak-parkir.create');
+    Route::get('admin/pajak-parkir/edit/{id}', PajakParkirEdit::class)->name('pajak-parkir.edit');
 });
 
 // Authenticated Routes: Admin, User & Korlap
 Route::group(['middleware' => ['auth', 'role:admin,user,korlap']], function () {
     Route::get('admin/dashboard', DashboardIndex::class)->name('dashboard');
+    Route::get('admin/berkas/{path}', [PrivateDocumentController::class, 'show'])->where('path', '.*')->name('admin.berkas');
+
     Route::get('admin/jukir', JukirIndex::class)->name('jukir.index');
     Route::get('admin/jukir/{jukir}', JukirDetail::class)->name('jukir.detail');
 
@@ -101,13 +108,12 @@ Route::group(['middleware' => ['auth', 'role:admin,user,korlap']], function () {
     Route::get('admin/peringatan', KlarifikasiIndex::class)->name('peringatan.index');
     Route::get('admin/peringatan/{suratKlarifikasi}', KlarifikasiDetail::class)->name('peringatan.detail');
     Route::get('admin/peringatan/print/{suratKlarifikasi}', [KlarifikasiIndex::class, 'printklarifikasi']);
+    Route::get('admin/klarifikasi/print/{suratKlarifikasi}', [KlarifikasiIndex::class, 'printklarifikasi']);
 
     Route::get('admin/notifikasi', NotifikasiIndex::class)->name('notifikasi');
     Route::get('admin/potensi_baru', PotensiIndex::class)->name('potensi.index');
 
     Route::get('admin/pajak-parkir', PajakParkirIndex::class)->name('pajak-parkir.index');
-    Route::get('admin/pajak-parkir/create', PajakParkirCreate::class)->name('pajak-parkir.create');
-    Route::get('admin/pajak-parkir/edit/{id}', PajakParkirEdit::class)->name('pajak-parkir.edit');
     Route::get('admin/pajak-parkir/detail/{id}', PajakParkirDetail::class)->name('pajak-parkir.detail');
 
     Route::get('admin/dasboard/report/{tahun}', [DashboardReportController::class, 'downloadReport'])->name('downloadReport');

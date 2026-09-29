@@ -60,7 +60,7 @@
                     :
                 </td>
                 <td>
-                    {{ $data['jukir']['nik_jukir'] }}
+                    {{ in_array(auth()->user()?->role, ['admin', 'user'], true) ? $data['jukir']['nik_jukir'] : \App\Support\PdpMasker::maskNik($data['jukir']['nik_jukir'] ?? null) }}
                 </td>
             </tr>
             <tr>

@@ -134,7 +134,7 @@
                     <div class="text-xs">
                         <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 block mb-2">Lampiran Bukti Foto</span>
                         <div class="rounded-xl overflow-hidden border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800 max-w-sm mx-auto">
-                            <img src="/storage/{{ $this->foto }}" class="w-full h-auto object-cover max-h-72" alt="Lampiran Pengaduan">
+                            <img src="{{ route('admin.berkas', ['path' => $this->foto]) }}" class="w-full h-auto object-cover max-h-72" alt="Lampiran Pengaduan">
                         </div>
                     </div>
                 @endif

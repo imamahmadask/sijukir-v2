@@ -5,6 +5,7 @@ namespace App\Livewire\Jukir;
 use App\Exports\JukirExport;
 use App\Models\Jukir;
 use App\Models\Korlap;
+use App\Support\AuditLogger;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -140,12 +141,16 @@ class JukirIndex extends Component
 
     public function createJukir(): void
     {
+        abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
+
         $this->jukirUpdate = false;
         $this->jukirAdd = true;
     }
 
     public function getJukir(int $id): void
     {
+        abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
+
         $this->jukirAdd = false;
         $this->jukirUpdate = true;
 
@@ -155,6 +160,13 @@ class JukirIndex extends Component
 
     public function exportJukir(): BinaryFileResponse
     {
+        AuditLogger::log(
+            action: 'export',
+            auditableType: 'Jukir',
+            description: 'Mengekspor data Jukir ke Excel',
+            metadata: ['search' => $this->search, 'filter' => $this->filter, 'active' => $this->active]
+        );
+
         return Excel::download(new JukirExport($this->search, $this->filter, $this->active), 'jukirs.xlsx', \Maatwebsite\Excel\Excel::XLSX);
     }
 

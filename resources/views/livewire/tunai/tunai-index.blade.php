@@ -258,7 +258,7 @@
                                 <td class="py-3.5 px-4 text-center whitespace-nowrap">
                                     <div class="inline-flex items-center gap-1">
                                         @if ($tt->dokumen)
-                                            <a href="{{ asset('/storage/' . $tt->dokumen) }}" target="_blank"
+                                            <a href="{{ route('admin.berkas', ['path' => $tt->dokumen]) }}" target="_blank"
                                                 class="p-1.5 text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors"
                                                 title="Lihat Bukti Setor">
                                                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24"

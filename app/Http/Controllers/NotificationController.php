@@ -11,7 +11,14 @@ class NotificationController extends Controller
 {
     public function receive(Request $request)
     {
-        Log::info('Notification received: ', $request->all());
+        Log::info('Notification received: ', $request->only([
+            'transaksiID',
+            'merchantID',
+            'paidTime',
+            'amount',
+            'statusPay',
+            'notifTime',
+        ]));
 
         try {
             // // Validasi data

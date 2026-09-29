@@ -17,3 +17,4 @@ Schedule::command('summary:weekly')->dailyAt('01:00');
 Schedule::command('summary:init-month')->monthlyOn(1, '00:05');
 Schedule::command('summary:auto-lock')->monthlyOn(1, '01:30');
 Schedule::command('data:delete-notif')->weekly();
+Schedule::command('pdp:retention-cleanup')->weekly();

@@ -2,24 +2,52 @@
 
 namespace App\Models;
 
+use App\Casts\SafeEncryptedString;
+use App\Http\Controllers\PrivateDocumentController;
+use App\Models\Concerns\LogsPdpActivity;
+use App\Support\PdpMasker;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
 
 class Jukir extends Model
 {
-    use HasFactory;
+    use HasFactory, LogsPdpActivity;
 
     protected $table = 'jukirs';
 
     protected $fillable = [
-        'kode_jukir', 'nik_jukir', 'nama_jukir', 'tempat_lahir', 'tgl_lahir', 'alamat',
+        'kode_jukir', 'nik_jukir', 'nik_hash', 'nama_jukir', 'tempat_lahir', 'tgl_lahir', 'alamat',
         'kel_alamat', 'kec_alamat', 'telepon', 'agama', 'jenis_jukir', 'status', 'foto',
         'lokasi_id', 'document', 'merchant_id', 'jenis_kelamin', 'no_perjanjian', 'tgl_perjanjian',
         'tgl_akhir_perjanjian', 'potensi_harian', 'ket_jukir', 'tgl_terbit_qr', 'hari_libur', 'jml_hari_kerja',
         'waktu_kerja', 'area_id', 'hari_kerja_bulan', 'kab_kota_alamat', 'uji_petik', 'tgl_pkh_upl', 'potensi_bulanan',
         'potensi_bulanan_upl', 'tgl_nonactive', 'old_merchant_id', 'is_migration',
     ];
+
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'nik_jukir' => SafeEncryptedString::class,
+        ];
+    }
+
+    protected static function booted(): void
+    {
+        static::saving(function (Jukir $jukir): void {
+            if (! empty($jukir->nik_jukir)) {
+                $jukir->nik_hash = PdpMasker::hashIdentifier($jukir->nik_jukir);
+            }
+        });
+
+        static::deleting(function (Jukir $jukir): void {
+            PrivateDocumentController::deleteStoredFile($jukir->document);
+            PrivateDocumentController::deleteStoredFile($jukir->foto);
+        });
+    }
 
     public function area()
     {

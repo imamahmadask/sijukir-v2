@@ -95,7 +95,7 @@
                                 {{ $data->issuer_name ?? '-' }}
                             </td>
                             <td class="py-3 px-4 text-slate-600 dark:text-slate-300">
-                                {{ $data->sender_name ?? '-' }}
+                                {{ in_array(Auth::user()->role, ['admin', 'user'], true) ? ($data->sender_name ?? '-') : \App\Support\PdpMasker::maskName($data->sender_name) }}
                             </td>
                             <td class="py-3 px-4 text-right font-mono-num font-bold text-slate-900 dark:text-white whitespace-nowrap">
                                 Rp {{ number_format($data->total_nilai) }}

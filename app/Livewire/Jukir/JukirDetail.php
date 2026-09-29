@@ -111,12 +111,16 @@ class JukirDetail extends Component
 
     public function createJukpem(): void
     {
+        abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
+
         $this->resetModals();
         $this->jukpemAdd = true;
     }
 
     public function getJukpem(int $id): void
     {
+        abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
+
         $this->resetModals();
         $this->jukpemUpdate = true;
 
@@ -126,6 +130,8 @@ class JukirDetail extends Component
 
     public function deleteJukpem(int $id): void
     {
+        abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
+
         $this->resetModals();
         $this->jukpemDelete = true;
 
@@ -135,6 +141,8 @@ class JukirDetail extends Component
 
     public function destroy(?int $id = null): void
     {
+        abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
+
         $targetId = $id ?: $this->jukpemId;
         if ($targetId) {
             $data = Jukir_Pembantu::find($targetId);
@@ -148,6 +156,8 @@ class JukirDetail extends Component
 
     public function getPotensi(int $id): void
     {
+        abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
+
         $this->resetModals();
         $this->potensiUpdate = true;
 
@@ -157,6 +167,8 @@ class JukirDetail extends Component
 
     public function getJukir(int $id): void
     {
+        abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
+
         $this->resetModals();
         $this->jukirUpdate = true;
 
@@ -166,12 +178,16 @@ class JukirDetail extends Component
 
     public function createHistori(): void
     {
+        abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
+
         $this->resetModals();
         $this->historiAdd = true;
     }
 
     public function getHistori(int $id): void
     {
+        abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
+
         $this->resetModals();
         $this->historiUpdate = true;
 
@@ -181,6 +197,8 @@ class JukirDetail extends Component
 
     public function deleteHistori(int $id): void
     {
+        abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
+
         $this->resetModals();
         $this->historiDelete = true;
 
@@ -189,6 +207,8 @@ class JukirDetail extends Component
 
     public function destroyHistori(?int $id = null): void
     {
+        abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
+
         $targetId = $id ?: $this->historiId;
         if ($targetId) {
             $dataHistori = HistoriJukir::find($targetId);

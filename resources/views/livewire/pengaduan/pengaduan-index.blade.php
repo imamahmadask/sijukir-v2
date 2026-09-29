@@ -177,10 +177,10 @@
 
                             <td class="py-3 px-4">
                                 <p class="font-semibold text-slate-900 dark:text-white">
-                                    {{ $pengaduan->nama }}
+                                    {{ in_array(Auth::user()->role, ['admin', 'user'], true) ? $pengaduan->nama : \App\Support\PdpMasker::maskName($pengaduan->nama) }}
                                 </p>
                                 <p class="text-[11px] text-slate-400 font-mono">
-                                    {{ $pengaduan->telepon }}
+                                    {{ in_array(Auth::user()->role, ['admin', 'user'], true) ? $pengaduan->telepon : \App\Support\PdpMasker::maskPhone($pengaduan->telepon) }}
                                 </p>
                             </td>
 

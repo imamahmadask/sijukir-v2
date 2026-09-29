@@ -66,13 +66,12 @@ class CreateJukirPembantu extends Component
 
     public function addJukpem()
     {
+        abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
+
         $this->validate();
 
-        $kode_jukir = Jukir::find($this->jukir_id)->value('kode_jukir');
-
         // Setting insert foto Jukir
-        $nama_foto = $this->nama.'_'.$kode_jukir.'.'.$this->foto->extension();
-        $file_foto = $this->foto->storeAs('foto_jukpem', $nama_foto, 'public');
+        $file_foto = $this->foto->store('foto_jukpem', 'public');
 
         Jukir_Pembantu::create([
             'nama' => $this->nama,

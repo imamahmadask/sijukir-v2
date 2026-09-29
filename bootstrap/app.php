@@ -35,7 +35,20 @@ return Application::configure(basePath: dirname(__DIR__))
             Log::error('404 DETECTED: '.$request->fullUrl().' - '.$e->getMessage(), [
                 'file' => $e->getFile().':'.$e->getLine(),
                 'trace' => $e->getTraceAsString(),
-                'payload' => $request->all(),
+                'payload' => $request->except([
+                    'password',
+                    'password_confirmation',
+                    'current_password',
+                    'token',
+                    '_token',
+                    'nik',
+                    'nik_jukir',
+                    'telepon',
+                    'npwp',
+                    'npwp_perusahaan',
+                    'npwpd',
+                    'PesanNotif',
+                ]),
             ]);
 
             return null;

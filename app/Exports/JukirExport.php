@@ -2,6 +2,7 @@
 
 namespace App\Exports;
 
+use App\Support\PdpMasker;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Enumerable;
 use Illuminate\Support\Facades\DB;
@@ -57,11 +58,13 @@ class JukirExport implements FromCollection, ShouldAutoSize, WithHeadings, WithM
 
     public function map($jukir): array
     {
+        $isPrivileged = in_array(auth()->user()?->role, ['admin', 'user'], true);
+
         return [
             $jukir->merchant_name,
             $jukir->kode_jukir,
             $jukir->nama_jukir,
-            $jukir->telepon,
+            $isPrivileged ? $jukir->telepon : PdpMasker::maskPhone($jukir->telepon),
             $jukir->titik_parkir,
             $jukir->lokasi_parkir,
             $jukir->jenis_lokasi,

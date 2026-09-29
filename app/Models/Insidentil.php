@@ -2,12 +2,15 @@
 
 namespace App\Models;
 
+use App\Casts\SafeEncryptedString;
+use App\Http\Controllers\PrivateDocumentController;
+use App\Models\Concerns\LogsPdpActivity;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Insidentil extends Model
 {
-    use HasFactory;
+    use HasFactory, LogsPdpActivity;
 
     protected $table = 'insidentil';
 
@@ -19,6 +22,16 @@ class Insidentil extends Model
         'potensi', 'setoran', 'dokumen', 'keterangan', 'status', 'merchant_id', 'tgl_surat', 'no_surat', 'jenis_izin', 'kriteria_lokasi', 'jumlah_hari',
     ];
 
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'nik' => SafeEncryptedString::class,
+        ];
+    }
+
     public function trans_insidentil()
     {
         return $this->hasMany(TransInsidentil::class);
@@ -28,6 +41,7 @@ class Insidentil extends Model
     {
         parent::boot();
         self::deleting(function ($insidentil) { // before delete() method call this
+            PrivateDocumentController::deleteStoredFile($insidentil->dokumen);
             $insidentil->trans_insidentil()->each(function ($trans_insidentil) {
                 $trans_insidentil->delete(); // <-- direct deletion
             });

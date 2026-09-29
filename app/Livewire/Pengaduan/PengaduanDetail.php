@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Pengaduan;
 
+use App\Support\PdpMasker;
 use Livewire\Component;
 
 class PengaduanDetail extends Component
@@ -45,19 +46,21 @@ class PengaduanDetail extends Component
 
     public function showPengaduan($pengaduan)
     {
-        $this->pengaduanId = $pengaduan['id'];
-        $this->nama = $pengaduan['nama'];
-        $this->telepon = $pengaduan['telepon'];
-        $this->titik = $pengaduan['titik'];
-        $this->lokasi = $pengaduan['lokasi'];
-        $this->pesan = $pengaduan['pesan'];
-        $this->foto = $pengaduan['foto'];
-        $this->status = $pengaduan['status'];
-        $this->jenis = $pengaduan['jenis'];
-        $this->saran = $pengaduan['saran'];
-        $this->tgl_pengaduan = $pengaduan['created_at'];
-        $this->tgl_diproses = $pengaduan['tgl_diproses'];
-        $this->tgl_selesai_proses = $pengaduan['tgl_selesai_proses'];
-        $this->edited_by = $pengaduan['edited_by'];
+        $isPrivileged = in_array(auth()->user()?->role, ['admin', 'user'], true);
+
+        $this->pengaduanId = $pengaduan['id'] ?? null;
+        $this->nama = $isPrivileged ? ($pengaduan['nama'] ?? null) : PdpMasker::maskName($pengaduan['nama'] ?? null);
+        $this->telepon = $isPrivileged ? ($pengaduan['telepon'] ?? null) : PdpMasker::maskPhone($pengaduan['telepon'] ?? null);
+        $this->titik = $pengaduan['titik'] ?? null;
+        $this->lokasi = $pengaduan['lokasi'] ?? null;
+        $this->pesan = $pengaduan['pesan'] ?? null;
+        $this->foto = $pengaduan['foto'] ?? null;
+        $this->status = $pengaduan['status'] ?? null;
+        $this->jenis = $pengaduan['jenis'] ?? null;
+        $this->saran = $pengaduan['saran'] ?? null;
+        $this->tgl_pengaduan = $pengaduan['created_at'] ?? null;
+        $this->tgl_diproses = $pengaduan['tgl_diproses'] ?? null;
+        $this->tgl_selesai_proses = $pengaduan['tgl_selesai_proses'] ?? null;
+        $this->edited_by = $pengaduan['edited_by'] ?? null;
     }
 }

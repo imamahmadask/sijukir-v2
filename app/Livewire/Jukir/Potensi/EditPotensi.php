@@ -78,6 +78,8 @@ class EditPotensi extends Component
     #[On('getPotensi')]
     public function showPotensi($jukir)
     {
+        abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
+
         $this->jukirId = $jukir['id'];
         $this->potensi_harian = $jukir['potensi_harian'];
         $this->potensi_bulanan = $jukir['potensi_bulanan'];
@@ -129,6 +131,8 @@ class EditPotensi extends Component
 
     public function editPotensi()
     {
+        abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
+
         $this->validate();
 
         $jukir = Jukir::find($this->jukirId);

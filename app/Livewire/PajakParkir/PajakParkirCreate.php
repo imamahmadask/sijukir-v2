@@ -71,6 +71,8 @@ class PajakParkirCreate extends Component
 
     public function store()
     {
+        abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
+
         $this->validate();
 
         $pecah = explode(',', str_replace(' ', '', $this->coordinate));
@@ -79,12 +81,12 @@ class PajakParkirCreate extends Component
 
         $filePath = null;
         if ($this->file_document) {
-            $filePath = $this->file_document->store('pajak-parkir', 'public');
+            $filePath = $this->file_document->store('pajak-parkir', 'local');
         }
 
         $fileRekomendasiPath = null;
         if ($this->file_rekomendasi) {
-            $fileRekomendasiPath = $this->file_rekomendasi->store('pajak-parkir', 'public');
+            $fileRekomendasiPath = $this->file_rekomendasi->store('pajak-parkir', 'local');
         }
 
         $fotoLokasiPath = null;

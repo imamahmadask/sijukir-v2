@@ -96,6 +96,8 @@ class EditHistoriJukir extends Component
 
     public function showHistori($histori)
     {
+        abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
+
         $this->historiId = $histori['id'];
         $this->tgl_histori = $histori['tgl_histori'];
         $this->jenis_histori = $histori['jenis_histori'];
@@ -127,6 +129,8 @@ class EditHistoriJukir extends Component
 
     public function editHistori()
     {
+        abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
+
         $this->validate();
 
         if ($this->historiId) {

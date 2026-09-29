@@ -2,6 +2,7 @@
 
 namespace App\Events;
 
+use App\Support\PdpMasker;
 use Illuminate\Broadcasting\Channel;
 use Illuminate\Contracts\Broadcasting\ShouldBroadcastNow;
 use Illuminate\Foundation\Events\Dispatchable;
@@ -32,5 +33,23 @@ class QrisNotificationReceived implements ShouldBroadcastNow
     public function broadcastAs(): string
     {
         return 'notif.qris';
+    }
+
+    /**
+     * Get the data to broadcast with personal sender name masked over public WebSocket channel.
+     *
+     * @return array{notifikasi: array<string, mixed>}
+     */
+    public function broadcastWith(): array
+    {
+        $payload = $this->notifikasi;
+
+        if (! empty($payload['sender_name'])) {
+            $payload['sender_name'] = PdpMasker::maskName((string) $payload['sender_name']);
+        }
+
+        return [
+            'notifikasi' => $payload,
+        ];
     }
 }

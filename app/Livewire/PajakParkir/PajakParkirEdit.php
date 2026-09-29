@@ -2,6 +2,7 @@
 
 namespace App\Livewire\PajakParkir;
 
+use App\Http\Controllers\PrivateDocumentController;
 use App\Models\PajakParkir;
 use Livewire\Attributes\Title;
 use Livewire\Component;
@@ -106,6 +107,8 @@ class PajakParkirEdit extends Component
 
     public function update()
     {
+        abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
+
         $this->validate();
 
         $pecah = explode(',', str_replace(' ', '', $this->coordinate));
@@ -114,16 +117,19 @@ class PajakParkirEdit extends Component
 
         $filePath = $this->existing_file_document;
         if ($this->file_document) {
-            $filePath = $this->file_document->store('pajak-parkir', 'public');
+            PrivateDocumentController::deleteStoredFile($this->existing_file_document);
+            $filePath = $this->file_document->store('pajak-parkir', 'local');
         }
 
         $fileRekomendasiPath = $this->existing_file_rekomendasi;
         if ($this->file_rekomendasi) {
-            $fileRekomendasiPath = $this->file_rekomendasi->store('pajak-parkir', 'public');
+            PrivateDocumentController::deleteStoredFile($this->existing_file_rekomendasi);
+            $fileRekomendasiPath = $this->file_rekomendasi->store('pajak-parkir', 'local');
         }
 
         $fotoLokasiPath = $this->existing_foto_lokasi;
         if ($this->foto_lokasi) {
+            PrivateDocumentController::deleteStoredFile($this->existing_foto_lokasi);
             $fotoLokasiPath = $this->foto_lokasi->store('pajak-parkir/foto', 'public');
         }
 

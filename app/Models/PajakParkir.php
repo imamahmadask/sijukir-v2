@@ -2,12 +2,14 @@
 
 namespace App\Models;
 
+use App\Http\Controllers\PrivateDocumentController;
+use App\Models\Concerns\LogsPdpActivity;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class PajakParkir extends Model
 {
-    use HasFactory;
+    use HasFactory, LogsPdpActivity;
 
     protected $table = 'pajak_parkirs';
 
@@ -37,4 +39,13 @@ class PajakParkir extends Model
         'tarif' => 'array',
         'srp' => 'array',
     ];
+
+    protected static function booted(): void
+    {
+        static::deleting(function (PajakParkir $pajakParkir): void {
+            PrivateDocumentController::deleteStoredFile($pajakParkir->file_document);
+            PrivateDocumentController::deleteStoredFile($pajakParkir->file_rekomendasi);
+            PrivateDocumentController::deleteStoredFile($pajakParkir->foto_lokasi);
+        });
+    }
 }

@@ -4,6 +4,7 @@ namespace App\Livewire\Insidentil;
 
 use App\Models\Insidentil;
 use App\Models\TransInsidentil;
+use App\Support\AuditLogger;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Livewire\Attributes\Title;
 use Livewire\Component;
@@ -108,7 +109,15 @@ class InsidentilIndex extends Component
     // Generate PDF
     public function printInsidentil($id)
     {
-        $data = Insidentil::find($id);
+        $data = Insidentil::findOrFail($id);
+
+        AuditLogger::log(
+            action: 'print',
+            auditableType: 'Insidentil',
+            auditableId: $id,
+            description: 'Mencetak PDF Surat Izin Parkir Insidentil'
+        );
+
         view()->share('data', $data);
 
         $pdf = Pdf::loadView('print_insidentil');

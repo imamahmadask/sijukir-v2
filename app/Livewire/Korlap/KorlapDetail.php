@@ -45,6 +45,8 @@ class KorlapDetail extends Component
 
     public function getKorlap($id)
     {
+        abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
+
         $this->korlapUpdate = true;
         $korlap = Korlap::find($id);
         $this->dispatch('getKorlap', $korlap);

@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Jukir\Pembantu;
 
+use App\Http\Controllers\PrivateDocumentController;
 use App\Models\Jukir_Pembantu;
 use Livewire\Attributes\On;
 use Livewire\Component;
@@ -76,6 +77,8 @@ class EditJukirPembantu extends Component
     #[On('getJukpem')]
     public function showJukpem($jukpem)
     {
+        abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
+
         $this->jukpemId = $jukpem['id'];
         $this->nama = $jukpem['nama'];
         $this->nik = $jukpem['nik'];
@@ -94,6 +97,8 @@ class EditJukirPembantu extends Component
 
     public function editJukpem()
     {
+        abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
+
         $this->validate();
 
         if ($this->jukpemId) {
@@ -103,8 +108,8 @@ class EditJukirPembantu extends Component
             if ($this->foto == $jukpem->foto || $this->foto == null) {
                 $file_foto = $jukpem->foto;
             } else {
-                $nama_foto = $this->nama.'_'.$jukpem->jukir->kode_jukir.'.'.$this->foto->extension();
-                $file_foto = $this->foto->storeAs('foto_jukpem', $nama_foto, 'public');
+                PrivateDocumentController::deleteStoredFile($jukpem->foto);
+                $file_foto = $this->foto->store('foto_jukpem', 'public');
             }
 
             $jukpem->update([

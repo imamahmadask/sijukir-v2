@@ -204,11 +204,11 @@
                     </div>
 
                     <!-- Tombol Berkas Dokumen & QRIS -->
-                    @if ($jukir->document || ($jukir->status == 'Non-Tunai' && optional($jukir->merchant)->qris))
+                    @if (($jukir->document && in_array(Auth::user()->role, ['admin', 'user'], true)) || ($jukir->status == 'Non-Tunai' && optional($jukir->merchant)->qris))
                         <div
                             class="mt-4 pt-3.5 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center justify-center md:justify-start gap-2.5">
-                            @if ($jukir->document)
-                                <a href="{{ asset('/storage/' . $jukir->document) }}" target="_blank"
+                            @if ($jukir->document && in_array(Auth::user()->role, ['admin', 'user'], true))
+                                <a href="{{ route('admin.berkas', ['path' => $jukir->document]) }}" target="_blank"
                                     class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100/80 dark:bg-indigo-950/60 dark:text-indigo-300 dark:hover:bg-indigo-900/50 border border-indigo-200/80 dark:border-indigo-800 shadow-2xs transition-all cursor-pointer">
                                     <svg class="w-4 h-4 text-indigo-500 shrink-0" fill="none" viewBox="0 0 24 24"
                                         stroke-width="2" stroke="currentColor">
@@ -289,7 +289,7 @@
                             @if (Auth::user()->role == 'admin' || Auth::user()->role == 'user')
                                 {{ $jukir->nik_jukir }}
                             @else
-                                {{ substr($jukir->nik_jukir, 0, 3) . str_repeat('*', 13) }}
+                                {{ \App\Support\PdpMasker::maskNik($jukir->nik_jukir) }}
                             @endif
                         </span>
                     </div>
@@ -309,7 +309,7 @@
                         class="flex justify-between items-center py-1 border-t border-slate-100 dark:border-slate-800/60">
                         <span class="text-slate-500 dark:text-slate-400">Nomor Telepon / WhatsApp</span>
                         <span
-                            class="font-semibold text-slate-800 dark:text-slate-200">{{ $jukir->telepon ?? '-' }}</span>
+                            class="font-semibold text-slate-800 dark:text-slate-200">{{ in_array(Auth::user()->role, ['admin', 'user'], true) ? ($jukir->telepon ?? '-') : \App\Support\PdpMasker::maskPhone($jukir->telepon) }}</span>
                     </div>
                     <div
                         class="flex justify-between items-center py-1 border-t border-slate-100 dark:border-slate-800/60">
@@ -719,12 +719,18 @@
                                             @endif
                                         </a>
                                         <div class="min-w-0">
-                                            <button @click="openModal" wire:click="getJukpem({{ $data->id }})"
-                                                class="text-xs font-bold text-slate-900 dark:text-white hover:text-blue-600 truncate block text-left">
-                                                {{ $data->nama }}
-                                            </button>
+                                            @if (Auth::user()->role == 'admin' || Auth::user()->role == 'user')
+                                                <button @click="openModal" wire:click="getJukpem({{ $data->id }})"
+                                                    class="text-xs font-bold text-slate-900 dark:text-white hover:text-blue-600 truncate block text-left">
+                                                    {{ $data->nama }}
+                                                </button>
+                                            @else
+                                                <span class="text-xs font-bold text-slate-900 dark:text-white truncate block text-left">
+                                                    {{ $data->nama }}
+                                                </span>
+                                            @endif
                                             <span class="text-[11px] text-slate-400 font-mono block truncate">NIK:
-                                                {{ $data->nik ?? '-' }}</span>
+                                                {{ in_array(Auth::user()->role, ['admin', 'user'], true) ? ($data->nik ?? '-') : \App\Support\PdpMasker::maskNik($data->nik) }}</span>
                                         </div>
                                     </div>
                                     @if (Auth::user()->role == 'admin' || Auth::user()->role == 'user')

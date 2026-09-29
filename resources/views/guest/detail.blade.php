@@ -144,20 +144,18 @@
                                                     <div class="collapse mt-2"
                                                         id="jukpembantu-collapse{{ $jukir->id }}">
                                                         <div class="list-group">
-                                                            <a href="/storage/{{ $data->foto }}"
-                                                                class="list-group-item list-group-item-action"
-                                                                target="_blank">
+                                                            <div class="list-group-item">
                                                                 <div class="row">
                                                                     <div class="col-md-2">
                                                                         <img src="/storage/{{ $data->foto }}"
-                                                                            alt="" width="200px"
+                                                                            alt="{{ $data->nama }}" width="200px"
                                                                             class="img-thumbnail">
                                                                     </div>
                                                                     <div class="col-md-10 d-flex align-items-center">
                                                                         {{ $data->nama }}
                                                                     </div>
                                                                 </div>
-                                                            </a>
+                                                            </div>
                                                         </div>
                                                     </div>
                                                 @endforeach

@@ -364,7 +364,7 @@
                                 </span>
                             </td>
                             <td class="px-4 py-3 text-slate-700 dark:text-slate-300">
-                                {{ Str::limit($notifikasi->sender_name ?: '-', 18) }}
+                                {{ Str::limit(in_array(Auth::user()->role, ['admin', 'user'], true) ? ($notifikasi->sender_name ?: '-') : \App\Support\PdpMasker::maskName($notifikasi->sender_name), 18) }}
                             </td>
                             <td class="px-4 py-3 text-center whitespace-nowrap">
                                 @if ($notifikasi->status == 0)

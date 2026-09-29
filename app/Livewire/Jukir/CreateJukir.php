@@ -7,6 +7,7 @@ use App\Models\Lokasi;
 use App\Models\SummaryArea;
 use App\Models\SummaryJukir;
 use App\Models\SummaryJukirMonth;
+use App\Support\PdpMasker;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
 use Livewire\Attributes\Computed;
@@ -109,7 +110,20 @@ class CreateJukir extends Component
         $rules = [
             'lokasi_id' => 'required',
             'kode_jukir' => 'required|min:7|unique:jukirs,kode_jukir',
-            'nik_jukir' => 'required|min:16|numeric|unique:jukirs,nik_jukir',
+            'nik_jukir' => [
+                'required',
+                'min:16',
+                'numeric',
+                function (string $attribute, mixed $value, \Closure $fail): void {
+                    $hash = PdpMasker::hashIdentifier((string) $value);
+                    $exists = Jukir::where('nik_hash', $hash)
+                        ->orWhere('nik_jukir', (string) $value)
+                        ->exists();
+                    if ($exists) {
+                        $fail('NIK Jukir sudah terdaftar.');
+                    }
+                },
+            ],
             'nama_jukir' => 'required',
             'tempat_lahir' => 'required',
             'tgl_lahir' => 'required|date',
@@ -155,6 +169,7 @@ class CreateJukir extends Component
     // tambah data jukir ke database
     public function addJukir()
     {
+        abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
 
         $this->validate();
 
@@ -223,14 +238,12 @@ class CreateJukir extends Component
 
     private function setFotoJukir()
     {
-        $nama_foto = $this->nama_jukir.'_'.$this->kode_jukir.'.'.$this->foto->extension();
-        $this->foto = $this->foto->storeAs('foto_jukir', $nama_foto, 'public');
+        $this->foto = $this->foto->store('foto_jukir', 'public');
     }
 
     private function setDocumentJukir()
     {
-        $nama_document = $this->nama_jukir.'_'.$this->kode_jukir.'.'.$this->document->extension();
-        $this->document = $this->document->storeAs('document_jukir', $nama_document, 'public');
+        $this->document = $this->document->store('document_jukir', 'local');
     }
 
     private function setYearAndMonth()

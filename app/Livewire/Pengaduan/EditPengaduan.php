@@ -48,6 +48,8 @@ class EditPengaduan extends Component
 
     public function showPengaduan($pengaduan)
     {
+        abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
+
         $this->pengaduanId = $pengaduan['id'];
         $this->tgl_pengaduan = $pengaduan['created_at'];
         $this->nama = $pengaduan['nama'];
@@ -66,6 +68,7 @@ class EditPengaduan extends Component
 
     public function editPengaduan()
     {
+        abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
 
         if ($this->pengaduanId) {
             $tgl_diproses = $this->tgl_diproses;

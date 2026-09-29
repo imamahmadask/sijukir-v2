@@ -2,12 +2,13 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\LogsPdpActivity;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class ParkirBerlangganan extends Model
 {
-    use HasFactory;
+    use HasFactory, LogsPdpActivity;
 
     protected $table = 'parkir_berlangganans';
 

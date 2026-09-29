@@ -65,12 +65,25 @@ class User extends Authenticatable
     protected function profilePhotoUrl(): Attribute
     {
         return Attribute::make(
-            get: function () {
+            get: function (): string {
                 if ($this->profile_photo_path && Storage::disk('public')->exists($this->profile_photo_path)) {
                     return asset('storage/'.$this->profile_photo_path);
                 }
 
-                return 'https://ui-avatars.com/api/?name='.urlencode($this->name).'&color=4F46E5&background=EEF2FF&bold=true';
+                $words = preg_split('/\s+/', trim((string) $this->name)) ?: [];
+                $initials = '';
+                foreach (array_slice($words, 0, 2) as $word) {
+                    $initials .= mb_strtoupper(mb_substr($word, 0, 1));
+                }
+                $initials = $initials !== '' ? $initials : 'U';
+
+                $svg = '<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">'
+                    .'<rect width="128" height="128" fill="#EEF2FF"/>'
+                    .'<text x="50%" y="50%" dominant-baseline="central" text-anchor="middle" fill="#4F46E5" font-family="sans-serif" font-weight="bold" font-size="52">'
+                    .htmlspecialchars($initials, ENT_QUOTES, 'UTF-8')
+                    .'</text></svg>';
+
+                return 'data:image/svg+xml;utf8,'.rawurlencode($svg);
             }
         );
     }

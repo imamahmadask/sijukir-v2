@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Jukir;
 
+use App\Http\Controllers\PrivateDocumentController;
 use App\Models\HistoriMerchant;
 use App\Models\Jukir;
 use App\Models\Lokasi;
@@ -168,6 +169,8 @@ class EditJukir extends Component
     #[On('getJukir')]
     public function showJukir($jukir)
     {
+        abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
+
         if ($jukir['merchant_id'] <= 1000) {
             $this->merchant_id = 0;
         } else {
@@ -230,6 +233,8 @@ class EditJukir extends Component
 
     public function editJukir()
     {
+        abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
+
         $this->validate();
 
         $this->year = Carbon::parse($this->tgl_perjanjian)->format('Y');
@@ -248,16 +253,16 @@ class EditJukir extends Component
             if ($this->foto == $jukir->foto || $this->foto == null) {
                 $file_foto = $jukir->foto;
             } else {
-                $nama_foto = $this->nama_jukir.'_'.$this->kode_jukir.'.'.$this->foto->extension();
-                $file_foto = $this->foto->storeAs('foto_jukir', $nama_foto, 'public');
+                PrivateDocumentController::deleteStoredFile($jukir->foto);
+                $file_foto = $this->foto->store('foto_jukir', 'public');
             }
 
             // setting nama file document jukir
-            if ($this->document == $jukir->document) {
+            if ($this->document == $jukir->document || $this->document == null) {
                 $file_document = $jukir->document;
             } else {
-                $nama_document = $this->nama_jukir.'_'.$this->kode_jukir.'.'.$this->document->extension();
-                $file_document = $this->document->storeAs('document_jukir', $nama_document, 'public');
+                PrivateDocumentController::deleteStoredFile($jukir->document);
+                $file_document = $this->document->store('document_jukir', 'local');
             }
 
             if ($this->status == 'Non-Tunai' && $this->merchant_id < 1000) {

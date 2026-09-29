@@ -12,6 +12,7 @@ use App\Models\SummaryMonth;
 use App\Models\Target;
 use App\Models\TransaksiTunai;
 use App\Models\TransNonTunai;
+use App\Support\AuditLogger;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -120,6 +121,13 @@ class DashboardReportController extends Controller
             'getKategori' => $this->getKategori($tahun),
             'getKategoriTKP' => $this->getKategoriTKP($tahun),
         ];
+
+        AuditLogger::log(
+            action: 'export',
+            auditableType: 'DashboardReport',
+            auditableId: $tahun,
+            description: 'Mengunduh laporan PDF Dashboard tahun '.$tahun
+        );
 
         $pdf = Pdf::loadView('reports.dashboard', ['data' => $data]);
 

@@ -6,6 +6,7 @@ use App\Imports\importPeringatan;
 use App\Models\Korlap;
 use App\Models\SuratKlarifikasi;
 use App\Models\SuratPeringatan;
+use App\Support\AuditLogger;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -157,6 +158,8 @@ class KlarifikasiIndex extends Component
 
     public function createKlarifikasi($id)
     {
+        abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
+
         $this->klarifikasiAdd = true;
         $this->peringatanDelete = false;
         $this->klarifikasiPeringatanAdd = false;
@@ -167,6 +170,8 @@ class KlarifikasiIndex extends Component
 
     public function createKlarifikasiPeringatan()
     {
+        abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
+
         $this->klarifikasiAdd = false;
         $this->peringatanDelete = false;
         $this->klarifikasiPeringatanAdd = true;
@@ -175,6 +180,8 @@ class KlarifikasiIndex extends Component
 
     public function deletePeringatan($id)
     {
+        abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
+
         $this->peringatanDelete = true;
         $this->klarifikasiAdd = false;
         $this->klarifikasiPeringatanAdd = false;
@@ -188,6 +195,8 @@ class KlarifikasiIndex extends Component
 
     public function destroy($id)
     {
+        abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
+
         if ($id) {
             // Temukan peringatan yang akan dihapus
             $peringatan = SuratPeringatan::find($id);
@@ -211,7 +220,14 @@ class KlarifikasiIndex extends Component
     // Generate PDF
     public function printKlarifikasi($id)
     {
-        $data = SuratKlarifikasi::find($id);
+        $data = SuratKlarifikasi::findOrFail($id);
+
+        AuditLogger::log(
+            action: 'print',
+            auditableType: 'SuratKlarifikasi',
+            auditableId: $id,
+            description: 'Mencetak PDF Surat Klarifikasi'
+        );
 
         view()->share('data', $data);
 
@@ -224,6 +240,8 @@ class KlarifikasiIndex extends Component
 
     public function injectPeringatan()
     {
+        abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
+
         $this->validate([
             'filePeringatan' => 'required|mimes:xlsx,xls,csv|max:5000',
         ]);

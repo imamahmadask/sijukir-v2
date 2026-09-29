@@ -174,8 +174,7 @@ class CreateTunai extends Component
 
     private function setDokumen()
     {
-        $nama_dokumen = $this->no_kwitansi.'.'.$this->dokumen->extension();
-        $this->dokumen = $this->dokumen->storeAs('document_tunai', $nama_dokumen, 'public');
+        $this->dokumen = $this->dokumen->store('document_tunai', 'local');
     }
 
     // public function mount(){

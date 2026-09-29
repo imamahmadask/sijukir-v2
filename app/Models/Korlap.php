@@ -2,19 +2,39 @@
 
 namespace App\Models;
 
+use App\Casts\SafeEncryptedString;
+use App\Http\Controllers\PrivateDocumentController;
+use App\Models\Concerns\LogsPdpActivity;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 
 class Korlap extends Model
 {
-    use HasFactory;
+    use HasFactory, LogsPdpActivity;
 
     protected $table = 'korlaps';
 
     protected $fillable = [
         'nama', 'nik', 'alamat', 'telepon', 'status', 'foto', 'created_by', 'edited_by',
     ];
+
+    /**
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'nik' => SafeEncryptedString::class,
+        ];
+    }
+
+    protected static function booted(): void
+    {
+        static::deleting(function (Korlap $korlap): void {
+            PrivateDocumentController::deleteStoredFile($korlap->foto);
+        });
+    }
 
     public function lokasi()
     {

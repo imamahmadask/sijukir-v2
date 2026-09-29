@@ -48,12 +48,12 @@ class CreateKorlap extends Component
 
     public function addKorlap()
     {
+        abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
 
         $this->validate();
 
         // Setting insert foto Jukir
-        $nama_foto = $this->nama.'_'.'.'.$this->foto->extension();
-        $file_foto = $this->foto->storeAs('foto_korlap', $nama_foto, 'public');
+        $file_foto = $this->foto->store('foto_korlap', 'public');
 
         Korlap::create([
             'nama' => $this->nama,

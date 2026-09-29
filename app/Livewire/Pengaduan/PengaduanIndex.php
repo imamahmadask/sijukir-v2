@@ -3,6 +3,7 @@
 namespace App\Livewire\Pengaduan;
 
 use App\Models\Pengaduan;
+use App\Support\PdpMasker;
 use Carbon\Carbon;
 use Livewire\Attributes\Title;
 use Livewire\Component;
@@ -61,6 +62,8 @@ class PengaduanIndex extends Component
 
     public function getPengaduan($id)
     {
+        abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
+
         $this->pengaduanUpdate = true;
         $this->pengaduanDetail = false;
 
@@ -74,6 +77,16 @@ class PengaduanIndex extends Component
         $this->pengaduanUpdate = false;
 
         $pengaduan = Pengaduan::find($id);
+
+        if ($pengaduan && ! in_array(auth()->user()?->role, ['admin', 'user'], true)) {
+            $payload = $pengaduan->toArray();
+            $payload['nama'] = PdpMasker::maskName($pengaduan->nama);
+            $payload['telepon'] = PdpMasker::maskPhone($pengaduan->telepon);
+            $this->dispatch('detailPengaduan', $payload);
+
+            return;
+        }
+
         $this->dispatch('detailPengaduan', $pengaduan);
     }
 

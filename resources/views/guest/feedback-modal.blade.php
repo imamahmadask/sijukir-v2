@@ -80,6 +80,18 @@
                         <div class="invalid-feedback" data-sb-feedback="pesan:required">A message is required.</div>
                     </div>
 
+                    <!-- Persetujuan Pelindungan Data Pribadi (UU No. 27 Tahun 2022) -->
+                    <div class="mb-3 form-check">
+                        <input class="form-check-input" type="checkbox" name="persetujuan_pdp" id="persetujuanPdp"
+                            value="1" {{ old('persetujuan_pdp') ? 'checked' : '' }} required />
+                        <label class="form-check-label small text-muted" for="persetujuanPdp">
+                            Saya menyetujui pemrosesan data pribadi (Nama &amp; Nomor Telepon/WA) oleh UPTD Pengelolaan
+                            Perparkiran Dinas Perhubungan Kota Mataram untuk keperluan verifikasi dan tindak lanjut
+                            pengaduan sesuai <a href="{{ route('privacy.policy') }}" target="_blank"
+                                rel="noopener noreferrer">Kebijakan Privasi &amp; Pelindungan Data Pribadi</a>.
+                        </label>
+                    </div>
+
                     <!-- Submit Button-->
                     <div class="d-grid">
                         <button class="btn btn-primary rounded-pill btn-lg" id="submitButton" type="submit">Submit</button>

@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Tunai;
 
+use App\Http\Controllers\PrivateDocumentController;
 use App\Models\Area;
 use App\Models\Jukir;
 use App\Models\ParkirBerlangganan;
@@ -111,11 +112,11 @@ class EditTunai extends Component
             $transTunai = TransaksiTunai::find($this->transTunaiId);
 
             // setting nama file document jukir
-            if ($this->dokumen == $transTunai->dokumen) {
+            if ($this->dokumen == $transTunai->dokumen || $this->dokumen == null) {
                 $file_dokumen = $transTunai->dokumen;
             } else {
-                $nama_dokumen = $this->no_kwitansi.'.'.$this->dokumen->extension();
-                $file_dokumen = $this->dokumen->storeAs('document_tunai', $nama_dokumen, 'public');
+                PrivateDocumentController::deleteStoredFile($transTunai->dokumen);
+                $file_dokumen = $this->dokumen->store('document_tunai', 'local');
             }
 
             $transTunai->update([

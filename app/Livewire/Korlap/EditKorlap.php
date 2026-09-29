@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Korlap;
 
+use App\Http\Controllers\PrivateDocumentController;
 use App\Models\Korlap;
 use Illuminate\Contracts\View\View;
 use Livewire\Attributes\On;
@@ -50,6 +51,8 @@ class EditKorlap extends Component
     #[On('getKorlap')]
     public function showKorlap($korlap): void
     {
+        abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
+
         $this->korlapId = (int) ($korlap['id'] ?? 0);
         $this->nama = (string) ($korlap['nama'] ?? '');
         $this->nik = (string) ($korlap['nik'] ?? '');
@@ -61,17 +64,19 @@ class EditKorlap extends Component
 
     public function editKorlap()
     {
+        abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
+
         $this->validate();
 
         if ($this->korlapId) {
             $korlap = Korlap::find($this->korlapId);
 
             // setting nama file foto korlap
-            if ($this->foto == $korlap->foto) {
+            if ($this->foto == $korlap->foto || $this->foto == null) {
                 $file_foto = $korlap->foto;
             } else {
-                $nama_foto = $this->nama.'_'.'.'.$this->foto->extension();
-                $file_foto = $this->foto->storeAs('foto_jukir', $nama_foto, 'public');
+                PrivateDocumentController::deleteStoredFile($korlap->foto);
+                $file_foto = $this->foto->store('foto_korlap', 'public');
             }
 
             $korlap->update([

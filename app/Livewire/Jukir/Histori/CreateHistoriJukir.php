@@ -88,6 +88,8 @@ class CreateHistoriJukir extends Component
 
     public function addHistori()
     {
+        abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
+
         $this->validate();
 
         if ($this->jenis_histori != 'Jukir Libur' && $this->jenis_histori != 'Kompensasi PKH') {

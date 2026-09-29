@@ -11,7 +11,6 @@ use App\Models\Target;
 use App\Models\TransNonTunai;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Str;
 
 class WelcomeController extends Controller
 {
@@ -27,7 +26,9 @@ class WelcomeController extends Controller
                     $query->where('ket_jukir', '!=', 'Non Active');
                 })->orderBy('titik_parkir')->get()->toArray();
 
-            $pajakParkir = PajakParkir::all()->toArray();
+            $pajakParkir = PajakParkir::select('id', 'nama_objek', 'alamat_objek', 'kecamatan', 'latitude', 'longitude')
+                ->get()
+                ->toArray();
 
             $jukirStats = Jukir::where('tgl_perjanjian', '<=', $endOfYear)
                 ->where('ket_jukir', '!=', 'Non Active')
@@ -96,7 +97,15 @@ class WelcomeController extends Controller
 
     public function detail($slug)
     {
-        $data = Lokasi::with(['jukir', 'kelurahan', 'area'])
+        $data = Lokasi::with([
+            'jukir' => function ($query) {
+                $query->select('id', 'lokasi_id', 'nama_jukir', 'ket_jukir', 'tgl_perjanjian', 'jml_hari_kerja', 'hari_libur', 'waktu_kerja', 'foto')
+                    ->where('ket_jukir', '!=', 'Non Active')
+                    ->with('jukir_pembantu:id,jukir_id,nama,foto');
+            },
+            'kelurahan:id,kelurahan,area_id',
+            'area:id,Kecamatan',
+        ])
             ->whereHas('jukir', function ($query) {
                 $query->where('ket_jukir', '!=', 'Non Active');
             })
@@ -114,6 +123,11 @@ class WelcomeController extends Controller
         return view('guest.detail', ['data' => $data, 'kordinat' => $kordinat]);
     }
 
+    public function privacyPolicy()
+    {
+        return view('guest.privacy-policy');
+    }
+
     public function addPengaduan(Request $request)
     {
         $request->validate([
@@ -124,15 +138,15 @@ class WelcomeController extends Controller
             'jenis' => 'required|string|max:100',
             'pesan' => 'required|string|max:2000',
             'foto' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
+            'persetujuan_pdp' => 'accepted',
+        ], [
+            'persetujuan_pdp.accepted' => 'Anda wajib menyetujui Kebijakan Privasi & Pelindungan Data Pribadi sebelum mengirim pengaduan.',
         ]);
 
         $fotoPath = '-';
 
         if ($request->hasFile('foto') && $request->file('foto')->isValid()) {
-            $extension = $request->file('foto')->getClientOriginalExtension();
-            $safeTitik = Str::slug($request->titik) ?: 'titik';
-            $fileName = $safeTitik.'_'.time().'_'.Str::random(8).'.'.$extension;
-            $fotoPath = $request->file('foto')->storeAs('foto_pengaduan', $fileName, 'public');
+            $fotoPath = $request->file('foto')->store('foto_pengaduan', 'local');
         }
 
         Pengaduan::create([
@@ -143,6 +157,7 @@ class WelcomeController extends Controller
             'jenis' => $request->jenis,
             'pesan' => $request->pesan,
             'foto' => $fotoPath,
+            'consent_at' => now(),
         ]);
 
         return redirect()->back()->with('success', 'Pengaduan anda berhasil dikirimkan!');

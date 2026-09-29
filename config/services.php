@@ -35,4 +35,8 @@ return [
         ],
     ],
 
+    'qris' => [
+        'secret' => env('QRIS_NOTIF_SECRET', 'QrisNotifDishub%^&!'),
+    ],
+
 ];
