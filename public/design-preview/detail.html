@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="id" x-data="detailPage()" :class="{ 'dark': dark }">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Toko Suara Mas — Detail Titik Parkir | SIJUKIR Kota Mataram</title>
+    <link rel="icon" href="/img/favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="shared.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+
+<body class="bg-white font-sans text-slate-700 antialiased selection:bg-blue-600 selection:text-white dark:bg-slate-950 dark:text-slate-300"
+      @keydown.escape.window="reportOpen = false; mobileOpen = false; imageModal = false">
+
+    <!-- Header injected by Shell -->
+    <div id="site-header"></div>
+
+    <main class="pt-24 pb-20 sm:pt-28 sm:pb-28">
+        <!-- Breadcrumbs & Header Section -->
+        <section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <nav class="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
+                <a href="landing.html" class="hover:text-blue-600 dark:hover:text-blue-400">Beranda</a>
+                <svg class="size-3.5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 5 7 7-7 7" /></svg>
+                <a href="landing.html#area" class="hover:text-blue-600 dark:hover:text-blue-400">Titik Parkir</a>
+                <svg class="size-3.5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 5 7 7-7 7" /></svg>
+                <span class="text-slate-900 font-semibold dark:text-white" x-text="data.titik_parkir"></span>
+            </nav>
+
+            <div class="mt-4 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between border-b border-slate-200 pb-8 dark:border-slate-800">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <span class="eyebrow">
+                            <span class="size-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                            Titik Parkir Resmi Terdaftar
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-400">
+                            <svg class="size-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" /></svg>
+                            Metode QRIS Aktif
+                        </span>
+                    </div>
+                    <h1 class="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white" x-text="data.titik_parkir"></h1>
+                    <p class="mt-2 flex items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+                        <svg class="size-4 shrink-0 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" /></svg>
+                        <span x-text="`${data.lokasi_parkir}, Kelurahan ${data.kelurahan}, Kecamatan ${data.kecamatan}`"></span>
+                    </p>
+                </div>
+
+                <!-- CTA Action Button: Adukan Jukir di Lokasi Ini -->
+                <div class="flex flex-wrap items-center gap-3">
+                    <button type="button" @click="openReportThisLocation()"
+                            class="inline-flex items-center gap-2.5 rounded-full bg-rose-600 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-rose-600/25 transition hover:bg-rose-700 hover:shadow-rose-600/35">
+                        <svg class="size-4.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" />
+                        </svg>
+                        Adukan Jukir di Lokasi Ini
+                    </button>
+                    <a href="landing.html#area" class="inline-flex items-center gap-2 rounded-full border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700">
+                        <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" /></svg>
+                        Kembali ke Peta
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Details Grid (Photo + Info + Map) -->
+        <section class="mx-auto mt-10 max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="grid gap-8 lg:grid-cols-12">
+                <!-- Left: Foto & Spesifikasi Tarif -->
+                <div class="space-y-6 lg:col-span-6 xl:col-span-5">
+                    <!-- Photo Card with zoom indicator -->
+                    <div class="card overflow-hidden group relative">
+                        <div class="aspect-4/3 w-full bg-slate-100 overflow-hidden relative cursor-pointer dark:bg-slate-800"
+                             @click="imageModal = true">
+                            <img src="/assets/img/bg-parking.webp"
+                                 alt="Foto Lokasi Parkir"
+                                 class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent opacity-80"></div>
+                            <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between text-white">
+                                <span class="rounded-lg bg-slate-900/80 px-2.5 py-1 text-xs font-semibold backdrop-blur">
+                                    Dokumentasi Lokasi
+                                </span>
+                                <span class="flex items-center gap-1.5 text-xs font-medium text-slate-200 group-hover:text-white">
+                                    <svg class="size-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607ZM10.5 7.5v6m3-3h-6" /></svg>
+                                    Klik untuk perbesar
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Specification Cards -->
+                    <div class="card p-6">
+                        <h3 class="text-base font-bold text-slate-900 dark:text-white">Informasi &amp; Ketentuan Parkir</h3>
+                        <p class="mt-1 text-xs text-slate-500">Berdasarkan ketetapan resmi Dinas Perhubungan Kota Mataram</p>
+
+                        <div class="mt-5 grid grid-cols-2 gap-3">
+                            <!-- Tarif Motor -->
+                            <div class="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-800/50">
+                                <span class="text-xs font-medium text-slate-500 dark:text-slate-400">Tarif Roda 2 (Motor)</span>
+                                <p class="mt-1 text-2xl font-black text-slate-900 dark:text-white">Rp1.000<span class="text-xs font-normal text-slate-400"> / kali</span></p>
+                                <span class="mt-2 inline-block rounded bg-blue-100 px-2 py-0.5 text-[10px] font-bold text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">Wajib Karcis / QRIS</span>
+                            </div>
+                            <!-- Tarif Mobil -->
+                            <div class="rounded-2xl border border-blue-200 bg-blue-50/70 p-4 dark:border-blue-900/60 dark:bg-blue-950/30">
+                                <span class="text-xs font-medium text-blue-700 dark:text-blue-300">Tarif Roda 4 (Mobil)</span>
+                                <p class="mt-1 text-2xl font-black text-blue-700 dark:text-blue-300">Rp2.000<span class="text-xs font-normal text-blue-500/70"> / kali</span></p>
+                                <span class="mt-2 inline-block rounded bg-blue-200 px-2 py-0.5 text-[10px] font-bold text-blue-800 dark:bg-blue-900 dark:text-blue-200">Wajib Karcis / QRIS</span>
+                            </div>
+                        </div>
+
+                        <dl class="mt-5 divide-y divide-slate-100 text-sm dark:divide-slate-800">
+                            <div class="flex justify-between py-2.5">
+                                <dt class="text-slate-500">Jenis Lokasi</dt>
+                                <dd class="font-semibold text-slate-900 dark:text-white">Tepi Jalan Umum (TJU)</dd>
+                            </div>
+                            <div class="flex justify-between py-2.5">
+                                <dt class="text-slate-500">Waktu Pelayanan</dt>
+                                <dd class="font-semibold text-slate-900 dark:text-white">08:00 - 22:00 WITA</dd>
+                            </div>
+                            <div class="flex justify-between py-2.5">
+                                <dt class="text-slate-500">Status Pembayaran</dt>
+                                <dd class="font-semibold text-emerald-600 dark:text-emerald-400">Non-Tunai (QRIS) &amp; Tunai</dd>
+                            </div>
+                            <div class="flex justify-between py-2.5">
+                                <dt class="text-slate-500">Dasar Regulasi</dt>
+                                <dd class="font-medium text-slate-700 dark:text-slate-300">Perda Kota Mataram No. 1/2024</dd>
+                            </div>
+                        </dl>
+                    </div>
+                </div>
+
+                <!-- Right: Map View Card -->
+                <div class="space-y-6 lg:col-span-6 xl:col-span-7">
+                    <div class="card overflow-hidden flex flex-col h-full min-h-[460px]">
+                        <div class="flex items-center justify-between border-b border-slate-200 p-4 sm:px-6 dark:border-slate-800">
+                            <div>
+                                <h3 class="text-sm font-bold text-slate-900 dark:text-white">Peta Lokasi Titik Parkir</h3>
+                                <p class="text-xs text-slate-500">Koordinat akurat titik pelayanan parkir resmi</p>
+                            </div>
+                            <a :href="`https://maps.google.com/?q=${data.lat},${data.lng}`"
+                               target="_blank" rel="noopener noreferrer"
+                               class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-blue-600 transition hover:bg-slate-100 hover:text-blue-700 dark:border-slate-700 dark:bg-slate-800 dark:text-blue-400 dark:hover:bg-slate-700">
+                                <span>Buka Google Maps</span>
+                                <svg class="size-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" /></svg>
+                            </a>
+                        </div>
+                        <div class="relative flex-1 min-h-[380px]">
+                            <div id="map-detail" class="h-full w-full"></div>
+                        </div>
+                        <div class="border-t border-slate-200 bg-slate-50 px-6 py-3 text-xs text-slate-500 flex items-center justify-between dark:border-slate-800 dark:bg-slate-800/40">
+                            <span>Lat: <strong class="font-mono text-slate-700 dark:text-slate-300" x-text="data.lat"></strong>, Long: <strong class="font-mono text-slate-700 dark:text-slate-300" x-text="data.lng"></strong></span>
+                            <span class="text-emerald-600 font-semibold flex items-center gap-1 dark:text-emerald-400">
+                                <span class="size-2 rounded-full bg-emerald-500"></span> Titik Terverifikasi
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Official Parking Attendants Section (Juru Parkir Resmi) -->
+        <section class="mx-auto mt-14 max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="card p-6 sm:p-8">
+                <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between border-b border-slate-200 pb-5 dark:border-slate-800">
+                    <div>
+                        <span class="eyebrow">Pengawas Lapangan</span>
+                        <h2 class="mt-2 text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Daftar Juru Parkir Resmi di Titik Ini</h2>
+                        <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">Setiap juru parkir wajib mengenakan atribut resmi: Rompi SIJUKIR dan Tanda Pengenal / QRIS</p>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 self-start rounded-full bg-blue-50 px-3.5 py-1.5 text-xs font-semibold text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">
+                        Total Jukir: <strong>2 Petugas</strong>
+                    </span>
+                </div>
+
+                <!-- Juru Parkir Cards Grid -->
+                <div class="mt-6 space-y-6">
+                    <template x-for="(jukir, idx) in jukirList" :key="jukir.id">
+                        <div class="rounded-2xl border border-slate-200 bg-slate-50/50 p-5 sm:p-6 transition hover:border-blue-300 dark:border-slate-800 dark:bg-slate-800/40 dark:hover:border-blue-900">
+                            <div class="flex flex-col gap-6 md:flex-row md:items-start">
+                                <!-- Photo & Badge -->
+                                <div class="flex flex-row items-center gap-4 md:flex-col md:items-center md:gap-3 md:w-44 shrink-0">
+                                    <div class="relative size-24 md:size-28 rounded-2xl overflow-hidden border-2 border-white shadow-md ring-2 ring-slate-200 dark:ring-slate-700">
+                                        <img :src="jukir.foto" :alt="jukir.nama" class="size-full object-cover">
+                                        <span class="absolute bottom-1 right-1 size-3.5 rounded-full border-2 border-white bg-emerald-500" title="Aktif"></span>
+                                    </div>
+                                    <div class="text-center">
+                                        <span class="rounded-full bg-emerald-100 px-3 py-1 text-[11px] font-bold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-400" x-text="jukir.status"></span>
+                                        <span class="block text-[11px] text-slate-400 mt-1 font-mono" x-text="jukir.id_jukir"></span>
+                                    </div>
+                                </div>
+
+                                <!-- Detail Information Table -->
+                                <div class="flex-1 space-y-4">
+                                    <div class="flex flex-wrap items-baseline justify-between gap-2">
+                                        <div>
+                                            <span class="text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400" x-text="jukir.peran"></span>
+                                            <h3 class="text-xl font-bold text-slate-900 dark:text-white" x-text="jukir.nama"></h3>
+                                        </div>
+                                        <span class="rounded-xl bg-white px-3 py-1 text-xs font-medium text-slate-600 shadow-sm border border-slate-200 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-300">
+                                            Terdaftar: <strong x-text="jukir.tgl_terdaftar"></strong>
+                                        </span>
+                                    </div>
+
+                                    <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3 text-sm">
+                                        <div class="rounded-xl bg-white p-3 border border-slate-200/80 dark:bg-slate-800 dark:border-slate-700">
+                                            <span class="text-xs text-slate-400 block">Waktu / Shift Kerja</span>
+                                            <strong class="font-semibold text-slate-800 dark:text-slate-100" x-text="jukir.jam_kerja"></strong>
+                                        </div>
+                                        <div class="rounded-xl bg-white p-3 border border-slate-200/80 dark:bg-slate-800 dark:border-slate-700">
+                                            <span class="text-xs text-slate-400 block">Hari Kerja Mingguan</span>
+                                            <strong class="font-semibold text-slate-800 dark:text-slate-100" x-text="`${jukir.hari_kerja} Hari (${jukir.libur})`"></strong>
+                                        </div>
+                                        <div class="rounded-xl bg-white p-3 border border-slate-200/80 dark:bg-slate-800 dark:border-slate-700">
+                                            <span class="text-xs text-slate-400 block">Kategori Pembayaran</span>
+                                            <strong class="font-semibold text-emerald-600 dark:text-emerald-400">QRIS Dinamis &amp; Karcis</strong>
+                                        </div>
+                                    </div>
+
+                                    <!-- Collapsible Jukir Pembantu (if any) -->
+                                    <template x-if="jukir.pembantu && jukir.pembantu.length">
+                                        <div class="pt-2" x-data="{ openPembantu: false }">
+                                            <button type="button" @click="openPembantu = !openPembantu"
+                                                    class="inline-flex items-center gap-2 text-xs font-bold text-blue-600 hover:text-blue-700 dark:text-blue-400">
+                                                <span x-text="openPembantu ? 'Tutup Daftar Jukir Pembantu' : `Lihat Jukir Pembantu (${jukir.pembantu.length})`"></span>
+                                                <svg class="size-3.5 transition-transform duration-200" :class="openPembantu && 'rotate-180'" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" /></svg>
+                                            </button>
+
+                                            <div x-show="openPembantu" x-cloak x-transition.opacity class="mt-3 grid gap-3 sm:grid-cols-2">
+                                                <template x-for="p in jukir.pembantu" :key="p.nama">
+                                                    <div class="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+                                                        <img :src="p.foto" :alt="p.nama" class="size-10 rounded-lg object-cover ring-1 ring-slate-200 dark:ring-slate-700">
+                                                        <div>
+                                                            <p class="text-sm font-bold text-slate-900 dark:text-white" x-text="p.nama"></p>
+                                                            <p class="text-xs text-slate-500" x-text="`Shift: ${p.shift}`"></p>
+                                                        </div>
+                                                        <span class="ml-auto rounded bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:bg-emerald-950 dark:text-emerald-400">Aktif</span>
+                                                    </div>
+                                                </template>
+                                            </div>
+                                        </div>
+                                    </template>
+                                </div>
+                            </div>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </section>
+
+        <!-- Help Banner & Call to action -->
+        <section class="mx-auto mt-12 max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="rounded-3xl border border-slate-200 bg-slate-900 p-8 text-white shadow-xl dark:border-slate-800">
+                <div class="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+                    <div class="space-y-1 max-w-2xl">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">Pengawasan Bersama Masyarakat</span>
+                        <h3 class="text-xl font-bold text-white sm:text-2xl">Juru parkir tidak memberikan karcis atau menagih di luar tarif resmi?</h3>
+                        <p class="text-sm text-slate-300">Laporan Anda langsung masuk ke Command Center Dinas Perhubungan Kota Mataram untuk ditindaklanjuti.</p>
+                    </div>
+                    <button type="button" @click="openReportThisLocation()"
+                            class="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-rose-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg transition hover:bg-rose-700">
+                        Laporkan Titik Ini
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Image Lightbox Modal -->
+    <div x-show="imageModal" x-cloak class="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-4 backdrop-blur"
+         @click="imageModal = false">
+        <div class="relative max-w-3xl overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-slate-900" @click.stop>
+            <div class="flex items-center justify-between border-b border-slate-200 p-4 dark:border-slate-800">
+                <p class="text-sm font-bold text-slate-900 dark:text-white" x-text="data.titik_parkir"></p>
+                <button type="button" @click="imageModal = false" class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800">
+                    <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+            <img src="/assets/img/bg-parking.webp" alt="Foto Lokasi Full" class="max-h-[75vh] w-full object-cover">
+        </div>
+    </div>
+
+    <!-- Footer & Report Modal injected by Shell -->
+    <div id="site-footer"></div>
+    <div id="site-modal"></div>
+
+    <script>
+        function detailPage() {
+            return {
+                ...shellState(),
+                imageModal: false,
+                data: {
+                    titik_parkir: 'Toko Suara Mas',
+                    lokasi_parkir: 'Jl. Pejanggik No. 45',
+                    kelurahan: 'Cakranegara Barat',
+                    kecamatan: 'Cakranegara',
+                    jenis_lokasi: 'TJU',
+                    waktu_pelayanan: '08:00 - 22:00 WITA',
+                    status: 'Non-Tunai',
+                    lat: -8.58412,
+                    lng: 116.12645,
+                },
+                jukirList: [
+                    {
+                        id: 1,
+                        id_jukir: 'JUKIR-CKR-042',
+                        nama: 'Ahmad Zulkarnain',
+                        peran: 'Juru Parkir Utama',
+                        foto: '/assets/img/kadishub.jpeg',
+                        status: 'Active',
+                        tgl_terdaftar: '12 Jan 2023',
+                        jam_kerja: '08:00 - 16:00 WITA',
+                        hari_kerja: 6,
+                        libur: 'Minggu Libur',
+                        pembantu: [
+                            { nama: 'Budi Santoso', shift: '16:00 - 22:00 WITA', foto: '/assets/img/kadishub.jpeg' }
+                        ]
+                    }
+                ],
+                map: null,
+                tiles: null,
+
+                init() {
+                    Shell.mount({ active: 'area', reportLabel: 'Adukan Titik Ini' });
+                    this.shellInit();
+                    this.$nextTick(() => this.initDetailMap());
+                },
+
+                onThemeChange() {
+                    this.setTiles();
+                },
+
+                openReportThisLocation() {
+                    this.report.titik = this.data.titik_parkir;
+                    this.report.lokasi = `${this.data.lokasi_parkir}, ${this.data.kelurahan}, ${this.data.kecamatan}`;
+                    this.reportOpen = true;
+                },
+
+                initDetailMap() {
+                    const el = document.getElementById('map-detail');
+                    if (!el || typeof L === 'undefined') return;
+
+                    this.map = L.map('map-detail', { zoomControl: true }).setView([this.data.lat, this.data.lng], 16);
+                    this.setTiles();
+
+                    const icon = L.divIcon({
+                        className: '',
+                        html: `<span class="relative flex size-9 items-center justify-center rounded-full rounded-br-none rotate-45 bg-blue-600 shadow-xl shadow-blue-600/40 ring-4 ring-white"><span class="-rotate-45 text-xs font-black text-white">P</span></span>`,
+                        iconSize: [36, 36],
+                        iconAnchor: [18, 36],
+                        popupAnchor: [0, -32]
+                    });
+
+                    const popupHtml = `
+                        <div class="space-y-1 p-1 font-sans">
+                            <span class="rounded bg-blue-100 px-2 py-0.5 text-[10px] font-bold text-blue-700">TITIK PARKIR RESMI</span>
+                            <p class="!m-0 text-sm font-bold text-slate-900">${this.data.titik_parkir}</p>
+                            <p class="!m-0 text-xs text-slate-500">${this.data.lokasi_parkir}</p>
+                        </div>
+                    `;
+
+                    L.marker([this.data.lat, this.data.lng], { icon })
+                        .addTo(this.map)
+                        .bindPopup(popupHtml)
+                        .openPopup();
+                },
+
+                setTiles() {
+                    if (!this.map) return;
+                    if (this.tiles) this.map.removeLayer(this.tiles);
+                    this.tiles = L.tileLayer(`https://{s}.basemaps.cartocdn.com/${this.dark ? 'dark_all' : 'rastertiles/voyager'}/{z}/{x}/{y}{r}.png`, {
+                        maxZoom: 19,
+                        attribution: '&copy; OpenStreetMap &copy; CARTO'
+                    }).addTo(this.map);
+                }
+            };
+        }
+    </script>
+</body>
+
+</html>

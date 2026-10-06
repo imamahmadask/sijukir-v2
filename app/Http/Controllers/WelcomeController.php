@@ -2,8 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Area;
 use App\Models\Jukir;
+use App\Models\Korlap;
 use App\Models\Lokasi;
+use App\Models\Merchant;
 use App\Models\PajakParkir;
 use App\Models\Pengaduan;
 use App\Models\SummaryMonth;
@@ -35,9 +38,13 @@ class WelcomeController extends Controller
                 ->selectRaw('COUNT(id) as total_jukir, COALESCE(SUM(IF(uji_petik > 0, uji_petik, potensi_harian)), 0) as total_potensi')
                 ->first();
 
-            $lokasiCount = Lokasi::whereHas('jukir', function ($query) {
-                $query->where('ket_jukir', '!=', 'Non Active');
-            })->where('tgl_registrasi', '<=', $endOfYear)->count('id');
+            $lokasiCount = Lokasi::count('id');
+            $tjuCount = Lokasi::where('jenis_lokasi', 'TJU')->count('id');
+            $tkpCount = Lokasi::where('jenis_lokasi', 'TKP')->count('id');
+            $korlapCount = Korlap::count('id');
+            $merchantCount = Merchant::count('id');
+            $kecamatanCount = Area::count('id');
+            $kecamatanList = Area::orderBy('Kecamatan')->pluck('Kecamatan')->toArray();
 
             $nonTunaiCount = TransNonTunai::where('tahun', '<=', $tahun)
                 ->where('status', 'SUCCEED')
@@ -47,43 +54,73 @@ class WelcomeController extends Controller
                 'non_tunai' => $nonTunaiCount,
                 'jukir' => (int) ($jukirStats->total_jukir ?? 0),
                 'lokasi' => $lokasiCount,
+                'tju' => $tjuCount,
+                'tkp' => $tkpCount,
+                'tju_percent' => $lokasiCount > 0 ? round(($tjuCount / $lokasiCount) * 100, 1) : 0,
+                'tkp_percent' => $lokasiCount > 0 ? round(($tkpCount / $lokasiCount) * 100, 1) : 0,
+                'korlap' => $korlapCount,
+                'merchant' => $merchantCount,
                 'potensi' => (float) ($jukirStats->total_potensi ?? 0),
+                'kecamatan' => $kecamatanCount,
+                'kecamatan_list' => $kecamatanList,
             ];
 
-            $targets = Target::where('tahun', $tahun)->first();
-            if ($targets) {
-                $ditangguhkan_sebelum = $targets->penangguhan_year_before ?? 0;
-                $ditangguhkan_setelah = $targets->penangguhan_year_after ?? 0;
-                $total = $targets->pencapaian + $ditangguhkan_sebelum - $ditangguhkan_setelah;
-                $targetVal = $targets->target ?: 1;
+            $targetModel = Target::where('tahun', $tahun)->first();
+            if ($targetModel) {
+                $ditangguhkan_sebelum = (float) ($targetModel->penangguhan_year_before ?? 0);
+                $ditangguhkan_setelah = (float) ($targetModel->penangguhan_year_after ?? 0);
+                $total = (float) $targetModel->pencapaian + $ditangguhkan_sebelum - $ditangguhkan_setelah;
+                $targetVal = (float) ($targetModel->target ?: 1);
                 $persentase = ($total / $targetVal) * 100;
+                $targetNominal = (float) $targetModel->target;
+                $pencapaianNominal = (float) $targetModel->pencapaian;
             } else {
                 $ditangguhkan_sebelum = 0;
                 $ditangguhkan_setelah = 0;
                 $total = 0;
                 $persentase = 0;
-                $targets = (object) [
-                    'target' => 0,
-                    'pencapaian' => 0,
-                    'penangguhan_year_before' => 0,
-                    'penangguhan_year_after' => 0,
-                    'potensi' => 0,
-                    'selisih' => 0,
-                    'persentase' => 0,
-                ];
+                $targetNominal = 0;
+                $pencapaianNominal = 0;
             }
 
-            $pendapatan = SummaryMonth::select('tahun', 'bulan', 'total', 'max_createdAt')
+            $pendapatanRows = SummaryMonth::select('tahun', 'bulan', 'total', 'max_createdAt')
                 ->where('tahun', $tahun)
+                ->orderBy('bulan')
                 ->get();
             $max_update = SummaryMonth::orderBy('max_createdAt', 'DESC')->value('max_createdAt');
+
+            $namaBulan = [
+                1 => 'Januari', 2 => 'Februari', 3 => 'Maret', 4 => 'April',
+                5 => 'Mei', 6 => 'Juni', 7 => 'Juli', 8 => 'Agustus',
+                9 => 'September', 10 => 'Oktober', 11 => 'November', 12 => 'Desember',
+            ];
+
+            $monthlyChart = $pendapatanRows->map(function ($item) use ($namaBulan) {
+                $bulanNum = (int) $item->bulan;
+
+                return [
+                    'name' => $namaBulan[$bulanNum] ?? "Bulan {$bulanNum}",
+                    'total' => (float) $item->total,
+                ];
+            })->values()->toArray();
+
+            $pendapatanData = $pendapatanRows->map(function ($item) {
+                return [
+                    'tahun' => (int) $item->tahun,
+                    'bulan' => (string) $item->bulan,
+                    'total' => (float) $item->total,
+                    'max_createdAt' => $item->max_createdAt,
+                ];
+            })->values()->toArray();
 
             return [
                 'loc' => $loc,
                 'pajakParkir' => $pajakParkir,
                 'dashboard' => $dashboard,
-                'pendapatan' => $pendapatan,
-                'targets' => $targets,
+                'pendapatan' => $pendapatanData,
+                'monthlyChart' => $monthlyChart,
+                'targetNominal' => $targetNominal,
+                'targetPencapaian' => $pencapaianNominal,
                 'ditangguhkan_sebelum' => $ditangguhkan_sebelum,
                 'ditangguhkan_setelah' => $ditangguhkan_setelah,
                 'total' => $total,
@@ -91,6 +128,17 @@ class WelcomeController extends Controller
                 'max_update' => $max_update,
             ];
         });
+
+        $data['targets'] = (object) [
+            'target' => $data['targetNominal'] ?? 0,
+            'pencapaian' => $data['targetPencapaian'] ?? 0,
+            'penangguhan_year_before' => $data['ditangguhkan_sebelum'] ?? 0,
+            'penangguhan_year_after' => $data['ditangguhkan_setelah'] ?? 0,
+            'total' => $data['total'] ?? 0,
+            'persentase' => $data['persentase'] ?? 0,
+        ];
+
+        $data['pendapatan'] = collect($data['pendapatan'] ?? [])->map(fn ($p) => (object) $p);
 
         return view('layouts.welcome', $data);
     }
