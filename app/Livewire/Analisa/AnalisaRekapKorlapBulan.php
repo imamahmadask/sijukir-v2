@@ -134,12 +134,7 @@ class AnalisaRekapKorlapBulan extends Component
             ->where('summary_jukir_month.tahun', $year)
             ->where('summary_jukir_month.bulan', $month)
             ->where('summary_jukir_month.ket_jukir', 'Active')
-            ->where(function ($query) {
-                $query->where('korlaps.nama', 'like', '%'.$this->search.'%');
-            })
-            ->where(function ($query) {
-                $query->orWhere('areas.kode', 'like', '%'.$this->filterKecamatan.'%');
-            })
+            ->where('jukirs.status', 'Non-Tunai')
             ->groupBy('korlaps.id')
             ->groupBy('areas.Kecamatan')
             ->orderBy('PersentaseHijau', 'Desc')

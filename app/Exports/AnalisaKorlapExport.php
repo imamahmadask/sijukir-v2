@@ -77,7 +77,8 @@ class AnalisaKorlapExport implements FromCollection, WithHeadings, WithMapping
             ->where(function ($query) {
                 $query->where('korlaps.id', $this->korlap);
             })
-            ->where('jukirs.ket_jukir', '!=', 'Non Active')
+            ->where('summary_jukir_month.ket_jukir', 'Active')
+            ->where('jukirs.status', 'Non-Tunai')
                     // ->orderBy('Total', 'Desc')
             ->orderBy('jukirs.nama_jukir', 'Asc')
             ->orderBy('summary_jukir_month.bulan', 'Asc')

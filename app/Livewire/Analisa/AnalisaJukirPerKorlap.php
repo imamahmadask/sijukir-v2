@@ -202,7 +202,7 @@ class AnalisaJukirPerKorlap extends Component
                 $query->where('korlaps.id', $this->filterKorlap);
             })
             ->where('jukirs.status', 'Non-Tunai')
-            ->where('jukirs.ket_jukir', 'Active');
+            ->where('summary_jukir_month.ket_jukir', 'Active');
 
         $direction = strtolower($this->sortDirection) === 'asc' ? 'asc' : 'desc';
 

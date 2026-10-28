@@ -14,7 +14,7 @@ class WidgetChartQrisMasyarakat extends Component
 {
     public $periode = '7_hari'; // '7_hari', '1_bulan', '1_tahun', 'kustom'
 
-    public $filterSender = 'semua'; // 'semua' (Semua transaksi nominal parkir 1k & 2k), 'disensor' (Hanya nama disensor * / X)
+    public $filterSender = 'semua'; // 'semua', 'disensor'
 
     public $chartType = 'bar';  // 'bar' atau 'line'
 
@@ -45,16 +45,14 @@ class WidgetChartQrisMasyarakat extends Component
 
     public function mount($tahun = null): void
     {
-        // Temukan tanggal transaksi terakhir
+        // Temukan tanggal transaksi terakhir dari semua transaksi SUCCEED
         $latestRecord = TransNonTunai::where('status', 'SUCCEED')
-            ->whereIn('total_nilai', [1000, 2000])
             ->max('tgl_transaksi');
 
         $this->maxAvailableDate = $latestRecord ? Carbon::parse($latestRecord)->format('Y-m-d') : Carbon::today()->format('Y-m-d');
 
         // Cek apakah ada data dalam 7 hari terakhir dari hari ini
         $hasRecentData = TransNonTunai::where('status', 'SUCCEED')
-            ->whereIn('total_nilai', [1000, 2000])
             ->where('tgl_transaksi', '>=', Carbon::today()->subDays(7)->startOfDay())
             ->exists();
 
@@ -68,7 +66,6 @@ class WidgetChartQrisMasyarakat extends Component
 
         // Ambil daftar tahun yang memiliki transaksi
         $years = TransNonTunai::where('status', 'SUCCEED')
-            ->whereIn('total_nilai', [1000, 2000])
             ->selectRaw('DISTINCT YEAR(tgl_transaksi) as yr')
             ->orderBy('yr', 'desc')
             ->pluck('yr')
@@ -84,7 +81,7 @@ class WidgetChartQrisMasyarakat extends Component
         $this->tahunPembanding = ! empty($years[1]) ? (int) $years[1] : (int) $this->tahun - 1;
     }
 
-    public function setPeriode($periode): void
+    public function setPeriode(string $periode): void
     {
         $this->periode = $periode;
         if ($periode === '1_tahun') {
@@ -96,14 +93,14 @@ class WidgetChartQrisMasyarakat extends Component
         $this->emitChartUpdate();
     }
 
-    public function setFilterSender($filter): void
+    public function setFilterSender(string $filter): void
     {
         $this->filterSender = $filter;
         $this->cachedCalculatedData = null;
         $this->emitChartUpdate();
     }
 
-    public function setChartType($type): void
+    public function setChartType(string $type): void
     {
         $this->chartType = $type;
         $this->cachedCalculatedData = null;
@@ -193,19 +190,20 @@ class WidgetChartQrisMasyarakat extends Component
         $labels = [];
         $motorTrx = [];
         $mobilTrx = [];
+        $dinamisTrx = [];
         $motorRp = [];
         $mobilRp = [];
+        $dinamisRp = [];
 
         $notice = null;
         $applySenderFilter = function ($q, $targetYear = null) use (&$notice) {
             if ($this->filterSender === 'disensor') {
-                // Untuk tahun 2024 ke bawah, nama pengirim belum dicatat oleh bank (kolom sender_name 100% NULL)
+                // Untuk tahun 2024 ke bawah, nama pengirim belum dicatat oleh perbankan
                 if ($targetYear !== null && (int) $targetYear <= 2024) {
-                    $notice = 'Catatan: Data identitas pengirim dari perbankan belum tersedia untuk tahun 2024 ke bawah. Menampilkan seluruh transaksi nominal Rp 1.000 & Rp 2.000.';
+                    $notice = 'Catatan: Data identitas pengirim dari perbankan belum tersedia untuk tahun 2024 ke bawah. Menampilkan seluruh data transaksi.';
 
                     return;
                 }
-                // Dukung sensor tanda bintang (*) maupun huruf X berulang (XXX / xxx)
                 $q->where(function ($sub) {
                     $sub->where('sender_name', 'LIKE', '%*%')
                         ->orWhere('sender_name', 'LIKE', '%XXX%')
@@ -228,30 +226,39 @@ class WidgetChartQrisMasyarakat extends Component
 
             // Query Tahun 1
             $q1 = DB::table('trans_non_tunai')
-                ->selectRaw('MONTH(tgl_transaksi) as m_key, total_nilai, COUNT(*) as cnt, SUM(total_nilai) as rp')
+                ->selectRaw('
+                    MONTH(tgl_transaksi) as m_key,
+                    SUM(CASE WHEN total_nilai = 1000 THEN 1 ELSE 0 END) as motor_cnt,
+                    SUM(CASE WHEN total_nilai = 1000 THEN total_nilai ELSE 0 END) as motor_rp,
+                    SUM(CASE WHEN total_nilai = 2000 THEN 1 ELSE 0 END) as mobil_cnt,
+                    SUM(CASE WHEN total_nilai = 2000 THEN total_nilai ELSE 0 END) as mobil_rp,
+                    SUM(CASE WHEN total_nilai NOT IN (1000, 2000) THEN 1 ELSE 0 END) as dinamis_cnt,
+                    SUM(CASE WHEN total_nilai NOT IN (1000, 2000) THEN total_nilai ELSE 0 END) as dinamis_rp,
+                    COUNT(*) as total_cnt,
+                    SUM(total_nilai) as total_rp
+                ')
                 ->where('status', 'SUCCEED')
-                ->whereIn('total_nilai', [1000, 2000])
                 ->whereBetween('tgl_transaksi', [$start1, $end1]);
             $applySenderFilter($q1, $year1);
-            $rows1 = $q1->groupBy('m_key', 'total_nilai')->get();
+            $rows1 = $q1->groupBy('m_key')->get()->keyBy('m_key');
 
             // Query Tahun 2
             $q2 = DB::table('trans_non_tunai')
-                ->selectRaw('MONTH(tgl_transaksi) as m_key, total_nilai, COUNT(*) as cnt, SUM(total_nilai) as rp')
+                ->selectRaw('
+                    MONTH(tgl_transaksi) as m_key,
+                    SUM(CASE WHEN total_nilai = 1000 THEN 1 ELSE 0 END) as motor_cnt,
+                    SUM(CASE WHEN total_nilai = 1000 THEN total_nilai ELSE 0 END) as motor_rp,
+                    SUM(CASE WHEN total_nilai = 2000 THEN 1 ELSE 0 END) as mobil_cnt,
+                    SUM(CASE WHEN total_nilai = 2000 THEN total_nilai ELSE 0 END) as mobil_rp,
+                    SUM(CASE WHEN total_nilai NOT IN (1000, 2000) THEN 1 ELSE 0 END) as dinamis_cnt,
+                    SUM(CASE WHEN total_nilai NOT IN (1000, 2000) THEN total_nilai ELSE 0 END) as dinamis_rp,
+                    COUNT(*) as total_cnt,
+                    SUM(total_nilai) as total_rp
+                ')
                 ->where('status', 'SUCCEED')
-                ->whereIn('total_nilai', [1000, 2000])
                 ->whereBetween('tgl_transaksi', [$start2, $end2]);
             $applySenderFilter($q2, $year2);
-            $rows2 = $q2->groupBy('m_key', 'total_nilai')->get();
-
-            $grouped1 = [];
-            foreach ($rows1 as $r) {
-                $grouped1[(int) $r->m_key][$r->total_nilai] = ['cnt' => (int) $r->cnt, 'rp' => (int) $r->rp];
-            }
-            $grouped2 = [];
-            foreach ($rows2 as $r) {
-                $grouped2[(int) $r->m_key][$r->total_nilai] = ['cnt' => (int) $r->cnt, 'rp' => (int) $r->rp];
-            }
+            $rows2 = $q2->groupBy('m_key')->get()->keyBy('m_key');
 
             $monthNames = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
             $y1Trx = [];
@@ -262,28 +269,38 @@ class WidgetChartQrisMasyarakat extends Component
             $y1MotorRp = [];
             $y1MobilTrx = [];
             $y1MobilRp = [];
+            $y1DinamisTrx = [];
+            $y1DinamisRp = [];
             $y2MotorTrx = [];
             $y2MotorRp = [];
             $y2MobilTrx = [];
             $y2MobilRp = [];
+            $y2DinamisTrx = [];
+            $y2DinamisRp = [];
             $comparisonMonthly = [];
 
             for ($m = 1; $m <= 12; $m++) {
                 $labels[] = $monthNames[$m - 1];
 
-                $m1Trx = $grouped1[$m][1000]['cnt'] ?? 0;
-                $m1Rp = $grouped1[$m][1000]['rp'] ?? 0;
-                $c1Trx = $grouped1[$m][2000]['cnt'] ?? 0;
-                $c1Rp = $grouped1[$m][2000]['rp'] ?? 0;
-                $tot1MTrx = $m1Trx + $c1Trx;
-                $tot1MRp = $m1Rp + $c1Rp;
+                $r1 = $rows1[$m] ?? null;
+                $m1Trx = (int) ($r1->motor_cnt ?? 0);
+                $m1Rp = (int) ($r1->motor_rp ?? 0);
+                $c1Trx = (int) ($r1->mobil_cnt ?? 0);
+                $c1Rp = (int) ($r1->mobil_rp ?? 0);
+                $d1Trx = (int) ($r1->dinamis_cnt ?? 0);
+                $d1Rp = (int) ($r1->dinamis_rp ?? 0);
+                $tot1MTrx = $m1Trx + $c1Trx + $d1Trx;
+                $tot1MRp = $m1Rp + $c1Rp + $d1Rp;
 
-                $m2Trx = $grouped2[$m][1000]['cnt'] ?? 0;
-                $m2Rp = $grouped2[$m][1000]['rp'] ?? 0;
-                $c2Trx = $grouped2[$m][2000]['cnt'] ?? 0;
-                $c2Rp = $grouped2[$m][2000]['rp'] ?? 0;
-                $tot2MTrx = $m2Trx + $c2Trx;
-                $tot2MRp = $m2Rp + $c2Rp;
+                $r2 = $rows2[$m] ?? null;
+                $m2Trx = (int) ($r2->motor_cnt ?? 0);
+                $m2Rp = (int) ($r2->motor_rp ?? 0);
+                $c2Trx = (int) ($r2->mobil_cnt ?? 0);
+                $c2Rp = (int) ($r2->mobil_rp ?? 0);
+                $d2Trx = (int) ($r2->dinamis_cnt ?? 0);
+                $d2Rp = (int) ($r2->dinamis_rp ?? 0);
+                $tot2MTrx = $m2Trx + $c2Trx + $d2Trx;
+                $tot2MRp = $m2Rp + $c2Rp + $d2Rp;
 
                 $y1Trx[] = $tot1MTrx;
                 $y1Rp[] = $tot1MRp;
@@ -294,11 +311,15 @@ class WidgetChartQrisMasyarakat extends Component
                 $y1MotorRp[] = $m1Rp;
                 $y1MobilTrx[] = $c1Trx;
                 $y1MobilRp[] = $c1Rp;
+                $y1DinamisTrx[] = $d1Trx;
+                $y1DinamisRp[] = $d1Rp;
 
                 $y2MotorTrx[] = $m2Trx;
                 $y2MotorRp[] = $m2Rp;
                 $y2MobilTrx[] = $c2Trx;
                 $y2MobilRp[] = $c2Rp;
+                $y2DinamisTrx[] = $d2Trx;
+                $y2DinamisRp[] = $d2Rp;
 
                 $diffMTrx = $tot1MTrx - $tot2MTrx;
                 $growthMTrx = $tot2MTrx > 0 ? round(($diffMTrx / $tot2MTrx) * 100, 1) : ($tot1MTrx > 0 ? 100 : 0);
@@ -317,9 +338,17 @@ class WidgetChartQrisMasyarakat extends Component
                     'diffRp' => $diffMRp,
                     'growthRp' => $growthMRp,
                     'y1MotorTrx' => $m1Trx,
+                    'y1MotorRp' => $m1Rp,
                     'y1MobilTrx' => $c1Trx,
+                    'y1MobilRp' => $c1Rp,
+                    'y1DinamisTrx' => $d1Trx,
+                    'y1DinamisRp' => $d1Rp,
                     'y2MotorTrx' => $m2Trx,
+                    'y2MotorRp' => $m2Rp,
                     'y2MobilTrx' => $c2Trx,
+                    'y2MobilRp' => $c2Rp,
+                    'y2DinamisTrx' => $d2Trx,
+                    'y2DinamisRp' => $d2Rp,
                 ];
             }
 
@@ -338,17 +367,24 @@ class WidgetChartQrisMasyarakat extends Component
             $tot1MotorRp = array_sum($y1MotorRp);
             $tot1MobilTrx = array_sum($y1MobilTrx);
             $tot1MobilRp = array_sum($y1MobilRp);
+            $tot1DinamisTrx = array_sum($y1DinamisTrx);
+            $tot1DinamisRp = array_sum($y1DinamisRp);
 
             $tot2MotorTrx = array_sum($y2MotorTrx);
             $tot2MotorRp = array_sum($y2MotorRp);
             $tot2MobilTrx = array_sum($y2MobilTrx);
             $tot2MobilRp = array_sum($y2MobilRp);
+            $tot2DinamisTrx = array_sum($y2DinamisTrx);
+            $tot2DinamisRp = array_sum($y2DinamisRp);
 
             $diffMotorTrx = $tot1MotorTrx - $tot2MotorTrx;
             $growthMotorTrx = $tot2MotorTrx > 0 ? round(($diffMotorTrx / $tot2MotorTrx) * 100, 1) : ($tot1MotorTrx > 0 ? 100 : 0);
 
             $diffMobilTrx = $tot1MobilTrx - $tot2MobilTrx;
             $growthMobilTrx = $tot2MobilTrx > 0 ? round(($diffMobilTrx / $tot2MobilTrx) * 100, 1) : ($tot1MobilTrx > 0 ? 100 : 0);
+
+            $diffDinamisTrx = $tot1DinamisTrx - $tot2DinamisTrx;
+            $growthDinamisTrx = $tot2DinamisTrx > 0 ? round(($diffDinamisTrx / $tot2DinamisTrx) * 100, 1) : ($tot1DinamisTrx > 0 ? 100 : 0);
 
             // Total All non-tunai di masing-masing tahun
             $totAll1Rp = (int) DB::table('trans_non_tunai')->where('status', 'SUCCEED')->whereBetween('tgl_transaksi', [$start1, $end1])->sum('total_nilai');
@@ -377,14 +413,20 @@ class WidgetChartQrisMasyarakat extends Component
                 'tot1MotorRp' => $tot1MotorRp,
                 'tot1MobilTrx' => $tot1MobilTrx,
                 'tot1MobilRp' => $tot1MobilRp,
+                'tot1DinamisTrx' => $tot1DinamisTrx,
+                'tot1DinamisRp' => $tot1DinamisRp,
                 'tot2MotorTrx' => $tot2MotorTrx,
                 'tot2MotorRp' => $tot2MotorRp,
                 'tot2MobilTrx' => $tot2MobilTrx,
                 'tot2MobilRp' => $tot2MobilRp,
+                'tot2DinamisTrx' => $tot2DinamisTrx,
+                'tot2DinamisRp' => $tot2DinamisRp,
                 'diffMotorTrx' => $diffMotorTrx,
                 'growthMotorTrx' => $growthMotorTrx,
                 'diffMobilTrx' => $diffMobilTrx,
                 'growthMobilTrx' => $growthMobilTrx,
+                'diffDinamisTrx' => $diffDinamisTrx,
+                'growthDinamisTrx' => $growthDinamisTrx,
                 'totAll1Rp' => $totAll1Rp,
                 'totAll1Trx' => $totAll1Trx,
                 'totAll2Rp' => $totAll2Rp,
@@ -397,15 +439,18 @@ class WidgetChartQrisMasyarakat extends Component
                 'notice' => $notice,
                 'periodeLabel' => "Perbandingan Tahun {$year1} vs {$year2}",
 
-                // Kunci fallback kompatibilitas
+                // Kunci fallback
                 'totTrx' => $tot1Trx,
                 'totRp' => $tot1Rp,
                 'totMotor' => $tot1MotorTrx,
                 'totMobil' => $tot1MobilTrx,
+                'totDinamis' => $tot1DinamisTrx,
                 'totMotorRp' => $tot1MotorRp,
                 'totMobilRp' => $tot1MobilRp,
+                'totDinamisRp' => $tot1DinamisRp,
                 'pctMotor' => $tot1Trx > 0 ? round(($tot1MotorTrx / $tot1Trx) * 100, 1) : 0,
                 'pctMobil' => $tot1Trx > 0 ? round(($tot1MobilTrx / $tot1Trx) * 100, 1) : 0,
+                'pctDinamis' => $tot1Trx > 0 ? round(($tot1DinamisTrx / $tot1Trx) * 100, 1) : 0,
                 'totAllRp' => $totAll1Rp,
                 'totAllTrx' => $totAll1Trx,
                 'pctKontribusiRp' => $pct1KontribusiRp,
@@ -414,6 +459,8 @@ class WidgetChartQrisMasyarakat extends Component
                 'pctMotorKontribusiTrx' => $totAll1Trx > 0 ? round(($tot1MotorTrx / $totAll1Trx) * 100, 2) : 0,
                 'pctMobilKontribusiRp' => $totAll1Rp > 0 ? round(($tot1MobilRp / $totAll1Rp) * 100, 2) : 0,
                 'pctMobilKontribusiTrx' => $totAll1Trx > 0 ? round(($tot1MobilTrx / $totAll1Trx) * 100, 2) : 0,
+                'pctDinamisKontribusiRp' => $totAll1Rp > 0 ? round(($tot1DinamisRp / $totAll1Rp) * 100, 2) : 0,
+                'pctDinamisKontribusiTrx' => $totAll1Trx > 0 ? round(($tot1DinamisTrx / $totAll1Trx) * 100, 2) : 0,
             ];
 
             $chartData = [
@@ -474,51 +521,57 @@ class WidgetChartQrisMasyarakat extends Component
             if ($diffDays <= 60) {
                 // Pengelompokan harian
                 $query = DB::table('trans_non_tunai')
-                    ->selectRaw('DATE(tgl_transaksi) as d_key, total_nilai, COUNT(*) as cnt, SUM(total_nilai) as rp')
+                    ->selectRaw('
+                        DATE(tgl_transaksi) as d_key,
+                        SUM(CASE WHEN total_nilai = 1000 THEN 1 ELSE 0 END) as motor_cnt,
+                        SUM(CASE WHEN total_nilai = 1000 THEN total_nilai ELSE 0 END) as motor_rp,
+                        SUM(CASE WHEN total_nilai = 2000 THEN 1 ELSE 0 END) as mobil_cnt,
+                        SUM(CASE WHEN total_nilai = 2000 THEN total_nilai ELSE 0 END) as mobil_rp,
+                        SUM(CASE WHEN total_nilai NOT IN (1000, 2000) THEN 1 ELSE 0 END) as dinamis_cnt,
+                        SUM(CASE WHEN total_nilai NOT IN (1000, 2000) THEN total_nilai ELSE 0 END) as dinamis_rp,
+                        COUNT(*) as total_cnt,
+                        SUM(total_nilai) as total_rp
+                    ')
                     ->where('status', 'SUCCEED')
-                    ->whereIn('total_nilai', [1000, 2000])
                     ->whereBetween('tgl_transaksi', [$start, $end]);
 
                 $applySenderFilter($query, $targetYear);
-                $rows = $query->groupBy('d_key', 'total_nilai')->get();
-
-                $grouped = [];
-                foreach ($rows as $r) {
-                    $grouped[$r->d_key][$r->total_nilai] = ['cnt' => (int) $r->cnt, 'rp' => (int) $r->rp];
-                }
+                $rows = $query->groupBy('d_key')->get()->keyBy('d_key');
 
                 $curr = $start->copy();
                 while ($curr <= $end) {
                     $key = $curr->format('Y-m-d');
                     $labels[] = $curr->isoFormat('D MMM');
 
-                    $mTrx = $grouped[$key][1000]['cnt'] ?? 0;
-                    $mRp = $grouped[$key][1000]['rp'] ?? 0;
-                    $cTrx = $grouped[$key][2000]['cnt'] ?? 0;
-                    $cRp = $grouped[$key][2000]['rp'] ?? 0;
-
-                    $motorTrx[] = $mTrx;
-                    $motorRp[] = $mRp;
-                    $mobilTrx[] = $cTrx;
-                    $mobilRp[] = $cRp;
+                    $r = $rows[$key] ?? null;
+                    $motorTrx[] = (int) ($r->motor_cnt ?? 0);
+                    $motorRp[] = (int) ($r->motor_rp ?? 0);
+                    $mobilTrx[] = (int) ($r->mobil_cnt ?? 0);
+                    $mobilRp[] = (int) ($r->mobil_rp ?? 0);
+                    $dinamisTrx[] = (int) ($r->dinamis_cnt ?? 0);
+                    $dinamisRp[] = (int) ($r->dinamis_rp ?? 0);
 
                     $curr->addDay();
                 }
             } else {
                 // Pengelompokan bulanan jika rentang > 60 hari
                 $query = DB::table('trans_non_tunai')
-                    ->selectRaw("DATE_FORMAT(tgl_transaksi, '%Y-%m') as m_key, total_nilai, COUNT(*) as cnt, SUM(total_nilai) as rp")
+                    ->selectRaw("
+                        DATE_FORMAT(tgl_transaksi, '%Y-%m') as m_key,
+                        SUM(CASE WHEN total_nilai = 1000 THEN 1 ELSE 0 END) as motor_cnt,
+                        SUM(CASE WHEN total_nilai = 1000 THEN total_nilai ELSE 0 END) as motor_rp,
+                        SUM(CASE WHEN total_nilai = 2000 THEN 1 ELSE 0 END) as mobil_cnt,
+                        SUM(CASE WHEN total_nilai = 2000 THEN total_nilai ELSE 0 END) as mobil_rp,
+                        SUM(CASE WHEN total_nilai NOT IN (1000, 2000) THEN 1 ELSE 0 END) as dinamis_cnt,
+                        SUM(CASE WHEN total_nilai NOT IN (1000, 2000) THEN total_nilai ELSE 0 END) as dinamis_rp,
+                        COUNT(*) as total_cnt,
+                        SUM(total_nilai) as total_rp
+                    ")
                     ->where('status', 'SUCCEED')
-                    ->whereIn('total_nilai', [1000, 2000])
                     ->whereBetween('tgl_transaksi', [$start, $end]);
 
                 $applySenderFilter($query, $targetYear);
-                $rows = $query->groupBy('m_key', 'total_nilai')->get();
-
-                $grouped = [];
-                foreach ($rows as $r) {
-                    $grouped[$r->m_key][$r->total_nilai] = ['cnt' => (int) $r->cnt, 'rp' => (int) $r->rp];
-                }
+                $rows = $query->groupBy('m_key')->get()->keyBy('m_key');
 
                 $curr = $start->copy()->startOfMonth();
                 $endMonth = $end->copy()->startOfMonth();
@@ -526,15 +579,13 @@ class WidgetChartQrisMasyarakat extends Component
                     $key = $curr->format('Y-m');
                     $labels[] = $curr->isoFormat('MMM YYYY');
 
-                    $mTrx = $grouped[$key][1000]['cnt'] ?? 0;
-                    $mRp = $grouped[$key][1000]['rp'] ?? 0;
-                    $cTrx = $grouped[$key][2000]['cnt'] ?? 0;
-                    $cRp = $grouped[$key][2000]['rp'] ?? 0;
-
-                    $motorTrx[] = $mTrx;
-                    $motorRp[] = $mRp;
-                    $mobilTrx[] = $cTrx;
-                    $mobilRp[] = $cRp;
+                    $r = $rows[$key] ?? null;
+                    $motorTrx[] = (int) ($r->motor_cnt ?? 0);
+                    $motorRp[] = (int) ($r->motor_rp ?? 0);
+                    $mobilTrx[] = (int) ($r->mobil_cnt ?? 0);
+                    $mobilRp[] = (int) ($r->mobil_rp ?? 0);
+                    $dinamisTrx[] = (int) ($r->dinamis_cnt ?? 0);
+                    $dinamisRp[] = (int) ($r->dinamis_rp ?? 0);
 
                     $curr->addMonth();
                 }
@@ -551,34 +602,35 @@ class WidgetChartQrisMasyarakat extends Component
             $targetYear = Carbon::parse($this->referenceDate)->year;
 
             $query = DB::table('trans_non_tunai')
-                ->selectRaw('DATE(tgl_transaksi) as d_key, total_nilai, COUNT(*) as cnt, SUM(total_nilai) as rp')
+                ->selectRaw('
+                    DATE(tgl_transaksi) as d_key,
+                    SUM(CASE WHEN total_nilai = 1000 THEN 1 ELSE 0 END) as motor_cnt,
+                    SUM(CASE WHEN total_nilai = 1000 THEN total_nilai ELSE 0 END) as motor_rp,
+                    SUM(CASE WHEN total_nilai = 2000 THEN 1 ELSE 0 END) as mobil_cnt,
+                    SUM(CASE WHEN total_nilai = 2000 THEN total_nilai ELSE 0 END) as mobil_rp,
+                    SUM(CASE WHEN total_nilai NOT IN (1000, 2000) THEN 1 ELSE 0 END) as dinamis_cnt,
+                    SUM(CASE WHEN total_nilai NOT IN (1000, 2000) THEN total_nilai ELSE 0 END) as dinamis_rp,
+                    COUNT(*) as total_cnt,
+                    SUM(total_nilai) as total_rp
+                ')
                 ->where('status', 'SUCCEED')
-                ->whereIn('total_nilai', [1000, 2000])
                 ->whereBetween('tgl_transaksi', [$start, $end]);
 
             $applySenderFilter($query, $targetYear);
-
-            $rows = $query->groupBy('d_key', 'total_nilai')->get();
-
-            $grouped = [];
-            foreach ($rows as $r) {
-                $grouped[$r->d_key][$r->total_nilai] = ['cnt' => (int) $r->cnt, 'rp' => (int) $r->rp];
-            }
+            $rows = $query->groupBy('d_key')->get()->keyBy('d_key');
 
             $curr = $start->copy();
             while ($curr <= $end) {
                 $key = $curr->format('Y-m-d');
                 $labels[] = $curr->isoFormat('D MMM');
 
-                $mTrx = $grouped[$key][1000]['cnt'] ?? 0;
-                $mRp = $grouped[$key][1000]['rp'] ?? 0;
-                $cTrx = $grouped[$key][2000]['cnt'] ?? 0;
-                $cRp = $grouped[$key][2000]['rp'] ?? 0;
-
-                $motorTrx[] = $mTrx;
-                $motorRp[] = $mRp;
-                $mobilTrx[] = $cTrx;
-                $mobilRp[] = $cRp;
+                $r = $rows[$key] ?? null;
+                $motorTrx[] = (int) ($r->motor_cnt ?? 0);
+                $motorRp[] = (int) ($r->motor_rp ?? 0);
+                $mobilTrx[] = (int) ($r->mobil_cnt ?? 0);
+                $mobilRp[] = (int) ($r->mobil_rp ?? 0);
+                $dinamisTrx[] = (int) ($r->dinamis_cnt ?? 0);
+                $dinamisRp[] = (int) ($r->dinamis_rp ?? 0);
 
                 $curr->addDay();
             }
@@ -594,34 +646,35 @@ class WidgetChartQrisMasyarakat extends Component
             $targetYear = Carbon::parse($this->referenceDate)->year;
 
             $query = DB::table('trans_non_tunai')
-                ->selectRaw('DATE(tgl_transaksi) as d_key, total_nilai, COUNT(*) as cnt, SUM(total_nilai) as rp')
+                ->selectRaw('
+                    DATE(tgl_transaksi) as d_key,
+                    SUM(CASE WHEN total_nilai = 1000 THEN 1 ELSE 0 END) as motor_cnt,
+                    SUM(CASE WHEN total_nilai = 1000 THEN total_nilai ELSE 0 END) as motor_rp,
+                    SUM(CASE WHEN total_nilai = 2000 THEN 1 ELSE 0 END) as mobil_cnt,
+                    SUM(CASE WHEN total_nilai = 2000 THEN total_nilai ELSE 0 END) as mobil_rp,
+                    SUM(CASE WHEN total_nilai NOT IN (1000, 2000) THEN 1 ELSE 0 END) as dinamis_cnt,
+                    SUM(CASE WHEN total_nilai NOT IN (1000, 2000) THEN total_nilai ELSE 0 END) as dinamis_rp,
+                    COUNT(*) as total_cnt,
+                    SUM(total_nilai) as total_rp
+                ')
                 ->where('status', 'SUCCEED')
-                ->whereIn('total_nilai', [1000, 2000])
                 ->whereBetween('tgl_transaksi', [$start, $end]);
 
             $applySenderFilter($query, $targetYear);
-
-            $rows = $query->groupBy('d_key', 'total_nilai')->get();
-
-            $grouped = [];
-            foreach ($rows as $r) {
-                $grouped[$r->d_key][$r->total_nilai] = ['cnt' => (int) $r->cnt, 'rp' => (int) $r->rp];
-            }
+            $rows = $query->groupBy('d_key')->get()->keyBy('d_key');
 
             $curr = $start->copy();
             while ($curr <= $end) {
                 $key = $curr->format('Y-m-d');
                 $labels[] = $curr->format('d/m');
 
-                $mTrx = $grouped[$key][1000]['cnt'] ?? 0;
-                $mRp = $grouped[$key][1000]['rp'] ?? 0;
-                $cTrx = $grouped[$key][2000]['cnt'] ?? 0;
-                $cRp = $grouped[$key][2000]['rp'] ?? 0;
-
-                $motorTrx[] = $mTrx;
-                $motorRp[] = $mRp;
-                $mobilTrx[] = $cTrx;
-                $mobilRp[] = $cRp;
+                $r = $rows[$key] ?? null;
+                $motorTrx[] = (int) ($r->motor_cnt ?? 0);
+                $motorRp[] = (int) ($r->motor_rp ?? 0);
+                $mobilTrx[] = (int) ($r->mobil_cnt ?? 0);
+                $mobilRp[] = (int) ($r->mobil_rp ?? 0);
+                $dinamisTrx[] = (int) ($r->dinamis_cnt ?? 0);
+                $dinamisRp[] = (int) ($r->dinamis_rp ?? 0);
 
                 $curr->addDay();
             }
@@ -637,33 +690,34 @@ class WidgetChartQrisMasyarakat extends Component
             $end = "$year-12-31 23:59:59";
 
             $query = DB::table('trans_non_tunai')
-                ->selectRaw('MONTH(tgl_transaksi) as m_key, total_nilai, COUNT(*) as cnt, SUM(total_nilai) as rp')
+                ->selectRaw('
+                    MONTH(tgl_transaksi) as m_key,
+                    SUM(CASE WHEN total_nilai = 1000 THEN 1 ELSE 0 END) as motor_cnt,
+                    SUM(CASE WHEN total_nilai = 1000 THEN total_nilai ELSE 0 END) as motor_rp,
+                    SUM(CASE WHEN total_nilai = 2000 THEN 1 ELSE 0 END) as mobil_cnt,
+                    SUM(CASE WHEN total_nilai = 2000 THEN total_nilai ELSE 0 END) as mobil_rp,
+                    SUM(CASE WHEN total_nilai NOT IN (1000, 2000) THEN 1 ELSE 0 END) as dinamis_cnt,
+                    SUM(CASE WHEN total_nilai NOT IN (1000, 2000) THEN total_nilai ELSE 0 END) as dinamis_rp,
+                    COUNT(*) as total_cnt,
+                    SUM(total_nilai) as total_rp
+                ')
                 ->where('status', 'SUCCEED')
-                ->whereIn('total_nilai', [1000, 2000])
                 ->whereBetween('tgl_transaksi', [$start, $end]);
 
             $applySenderFilter($query, $year);
-
-            $rows = $query->groupBy('m_key', 'total_nilai')->get();
-
-            $grouped = [];
-            foreach ($rows as $r) {
-                $grouped[(int) $r->m_key][$r->total_nilai] = ['cnt' => (int) $r->cnt, 'rp' => (int) $r->rp];
-            }
+            $rows = $query->groupBy('m_key')->get()->keyBy('m_key');
 
             $monthNames = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
             for ($m = 1; $m <= 12; $m++) {
                 $labels[] = $monthNames[$m - 1];
 
-                $mTrx = $grouped[$m][1000]['cnt'] ?? 0;
-                $mRp = $grouped[$m][1000]['rp'] ?? 0;
-                $cTrx = $grouped[$m][2000]['cnt'] ?? 0;
-                $cRp = $grouped[$m][2000]['rp'] ?? 0;
-
-                $motorTrx[] = $mTrx;
-                $motorRp[] = $mRp;
-                $mobilTrx[] = $cTrx;
-                $mobilRp[] = $cRp;
+                $r = $rows[$m] ?? null;
+                $motorTrx[] = (int) ($r->motor_cnt ?? 0);
+                $motorRp[] = (int) ($r->motor_rp ?? 0);
+                $mobilTrx[] = (int) ($r->mobil_cnt ?? 0);
+                $mobilRp[] = (int) ($r->mobil_rp ?? 0);
+                $dinamisTrx[] = (int) ($r->dinamis_cnt ?? 0);
+                $dinamisRp[] = (int) ($r->dinamis_rp ?? 0);
             }
 
             $periodeLabel = 'Tahun '.$year;
@@ -671,15 +725,23 @@ class WidgetChartQrisMasyarakat extends Component
 
         $totMotor = array_sum($motorTrx);
         $totMobil = array_sum($mobilTrx);
-        $totTrx = $totMotor + $totMobil;
+        $totDinamis = array_sum($dinamisTrx);
+        $totTrx = $totMotor + $totMobil + $totDinamis;
+
         $totMotorRp = array_sum($motorRp);
         $totMobilRp = array_sum($mobilRp);
-        $totRp = $totMotorRp + $totMobilRp;
+        $totDinamisRp = array_sum($dinamisRp);
+        $totRp = $totMotorRp + $totMobilRp + $totDinamisRp;
 
         $pctMotor = $totTrx > 0 ? round(($totMotor / $totTrx) * 100, 1) : 0;
         $pctMobil = $totTrx > 0 ? round(($totMobil / $totTrx) * 100, 1) : 0;
+        $pctDinamis = $totTrx > 0 ? round(($totDinamis / $totTrx) * 100, 1) : 0;
 
-        // ── Query total pendapatan semua nominal di periode yang sama ────────
+        $pctMotorRp = $totRp > 0 ? round(($totMotorRp / $totRp) * 100, 1) : 0;
+        $pctMobilRp = $totRp > 0 ? round(($totMobilRp / $totRp) * 100, 1) : 0;
+        $pctDinamisRp = $totRp > 0 ? round(($totDinamisRp / $totRp) * 100, 1) : 0;
+
+        // ── Query total pendapatan semua transaksi non-tunai di periode yang sama ────────
         $totAllRp = (int) DB::table('trans_non_tunai')
             ->where('status', 'SUCCEED')
             ->whereBetween('tgl_transaksi', [$start, $end])
@@ -690,28 +752,34 @@ class WidgetChartQrisMasyarakat extends Component
             ->whereBetween('tgl_transaksi', [$start, $end])
             ->count();
 
-        // Kontribusi gabungan (1k + 2k)
+        // Kontribusi gabungan
         $pctKontribusiRp = $totAllRp > 0 ? round(($totRp / $totAllRp) * 100, 2) : 0;
         $pctKontribusiTrx = $totAllTrx > 0 ? round(($totTrx / $totAllTrx) * 100, 2) : 0;
 
-        // Kontribusi terpisah: Motor (Rp 1.000)
+        // Kontribusi terpisah
         $pctMotorKontribusiRp = $totAllRp > 0 ? round(($totMotorRp / $totAllRp) * 100, 2) : 0;
         $pctMotorKontribusiTrx = $totAllTrx > 0 ? round(($totMotor / $totAllTrx) * 100, 2) : 0;
-
-        // Kontribusi terpisah: Mobil (Rp 2.000)
         $pctMobilKontribusiRp = $totAllRp > 0 ? round(($totMobilRp / $totAllRp) * 100, 2) : 0;
         $pctMobilKontribusiTrx = $totAllTrx > 0 ? round(($totMobil / $totAllTrx) * 100, 2) : 0;
+        $pctDinamisKontribusiRp = $totAllRp > 0 ? round(($totDinamisRp / $totAllRp) * 100, 2) : 0;
+        $pctDinamisKontribusiTrx = $totAllTrx > 0 ? round(($totDinamis / $totAllTrx) * 100, 2) : 0;
 
         $summary = [
             'isComparing' => false,
             'totMotor' => $totMotor,
             'totMobil' => $totMobil,
+            'totDinamis' => $totDinamis,
             'totTrx' => $totTrx,
             'totMotorRp' => $totMotorRp,
             'totMobilRp' => $totMobilRp,
+            'totDinamisRp' => $totDinamisRp,
             'totRp' => $totRp,
             'pctMotor' => $pctMotor,
             'pctMobil' => $pctMobil,
+            'pctDinamis' => $pctDinamis,
+            'pctMotorRp' => $pctMotorRp,
+            'pctMobilRp' => $pctMobilRp,
+            'pctDinamisRp' => $pctDinamisRp,
             'periodeLabel' => $periodeLabel,
             'totAllRp' => $totAllRp,
             'totAllTrx' => $totAllTrx,
@@ -721,6 +789,8 @@ class WidgetChartQrisMasyarakat extends Component
             'pctMotorKontribusiTrx' => $pctMotorKontribusiTrx,
             'pctMobilKontribusiRp' => $pctMobilKontribusiRp,
             'pctMobilKontribusiTrx' => $pctMobilKontribusiTrx,
+            'pctDinamisKontribusiRp' => $pctDinamisKontribusiRp,
+            'pctDinamisKontribusiTrx' => $pctDinamisKontribusiTrx,
             'notice' => $notice,
         ];
 
@@ -752,6 +822,19 @@ class WidgetChartQrisMasyarakat extends Component
                     'pointRadius' => 3,
                     'pointHoverRadius' => 5,
                     'pointBackgroundColor' => '#8b5cf6',
+                ],
+                [
+                    'label' => 'QRIS Dinamis',
+                    'data' => $dinamisTrx,
+                    'rupiahData' => $dinamisRp,
+                    'borderColor' => '#f59e0b', // Amber-500
+                    'backgroundColor' => $this->chartType === 'line' ? 'rgba(245, 158, 11, 0.15)' : '#f59e0b',
+                    'borderWidth' => 2,
+                    'tension' => 0.35,
+                    'fill' => $this->chartType === 'line',
+                    'pointRadius' => 3,
+                    'pointHoverRadius' => 5,
+                    'pointBackgroundColor' => '#f59e0b',
                 ],
             ],
         ];

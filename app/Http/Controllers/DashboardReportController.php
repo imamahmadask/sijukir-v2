@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\Jukir;
 use App\Models\Korlap;
-use App\Models\Lokasi;
 use App\Models\ParkirBerlangganan;
 use App\Models\SummaryArea;
 use App\Models\SummaryDay;
@@ -40,11 +39,9 @@ class DashboardReportController extends Controller
         $target = $targets->target;
         $nonTunai = TransNonTunai::whereBetween('tahun', [$tahun, $tahunAkhir])->where('status', 'SUCCEED')->sum('total_nilai');
         $tunai = TransaksiTunai::whereBetween('tgl_transaksi', [$date, $dateAkhir])->sum('jumlah_transaksi');
-        $countJukir = Jukir::whereYear('tgl_perjanjian', '<=', $tahun)->where('ket_jukir', '!=', 'Non Active')->count();
-        // $countLokasi =  Lokasi::where('is_active', 1)->whereYear('tgl_registrasi', '<=', $tahun)->count();
-        $countLokasi = Lokasi::select('id')->whereHas('jukir', function ($query) {
-            $query->where('ket_jukir', '!=', 'Non Active');
-        })->whereYear('tgl_registrasi', '<=', $tahun)->count('id');
+        $summaryTahun = DB::table('summary_jukir_titik_tahun')->where('tahun', $tahun)->first();
+        $countJukir = $summaryTahun ? $summaryTahun->jukir_aktif : 0;
+        $countLokasi = $summaryTahun ? $summaryTahun->titik_aktif : 0;
 
         $countTrx = TransNonTunai::whereBetween('tahun', [$tahun, $tahunAkhir])->where('status', 'SUCCEED')->count('total_nilai');
         $countKorlap = Korlap::count();

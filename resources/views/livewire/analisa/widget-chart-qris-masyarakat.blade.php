@@ -7,11 +7,10 @@
                 <span>Analisa Data QRIS</span>
             </div>
             <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-                Analisa QRIS Statis
+                Analisa QRIS
             </h2>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                Monitoring tren dan volume transaksi pembayaran parkir non-tunai berbasis QRIS Statis (Rp 1.000 Motor
-                &amp; Rp 2.000 Mobil).
+                Monitoring tren dan volume transaksi pembayaran parkir non-tunai berbasis QRIS (Motor Rp 1.000, Mobil Rp 2.000, &amp; QRIS Dinamis).
             </p>
         </div>
     </div>
@@ -209,7 +208,7 @@
         {{-- ─── KPI Cards ───────────────────────────────────────────────── --}}
         <div class="p-4 sm:p-6">
             @if (!empty($summary['isComparing']))
-                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
                     {{-- Card 1: Total Transaksi YoY --}}
                     <div
                         class="rounded-2xl border border-purple-200/80 dark:border-purple-900/50 bg-purple-50/40 dark:bg-slate-800/60 p-4 relative overflow-hidden">
@@ -387,6 +386,50 @@
                                 trx</strong>
                         </p>
                     </div>
+
+                    {{-- Card 5: QRIS Dinamis YoY --}}
+                    <div
+                        class="rounded-2xl border border-amber-200/80 dark:border-amber-900/50 bg-amber-50/40 dark:bg-slate-800/60 p-4 relative overflow-hidden">
+                        <div class="flex items-center justify-between">
+                            <span
+                                class="text-xs font-bold text-amber-700 dark:text-amber-300 uppercase tracking-wider">QRIS Dinamis</span>
+                            @if (($summary['diffDinamisTrx'] ?? 0) >= 0)
+                                <span
+                                    class="inline-flex items-center text-xs font-extrabold text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-950/60 px-2 py-0.5 rounded-full">
+                                    +{{ $summary['growthDinamisTrx'] ?? 0 }}% &uarr;
+                                </span>
+                            @else
+                                <span
+                                    class="inline-flex items-center text-xs font-extrabold text-rose-700 dark:text-rose-300 bg-rose-100 dark:bg-rose-950/60 px-2 py-0.5 rounded-full">
+                                    {{ $summary['growthDinamisTrx'] ?? 0 }}% &darr;
+                                </span>
+                            @endif
+                        </div>
+                        <div class="mt-3 space-y-1.5">
+                            <div class="flex items-baseline justify-between">
+                                <span
+                                    class="text-xs font-semibold text-purple-600 dark:text-purple-400">{{ $summary['year1'] }}:</span>
+                                <span class="text-base font-black text-slate-900 dark:text-white font-mono-num">
+                                    {{ number_format($summary['tot1DinamisTrx'] ?? 0) }} <span
+                                        class="text-xs font-normal text-slate-500">trx</span>
+                                </span>
+                            </div>
+                            <div
+                                class="flex items-baseline justify-between border-t border-amber-100 dark:border-slate-700/80 pt-1.5">
+                                <span
+                                    class="text-xs font-semibold text-amber-600 dark:text-amber-400">{{ $summary['year2'] }}:</span>
+                                <span class="text-sm font-semibold text-slate-700 dark:text-slate-300 font-mono-num">
+                                    {{ number_format($summary['tot2DinamisTrx'] ?? 0) }} <span
+                                        class="text-xs font-normal text-slate-500">trx</span>
+                                </span>
+                            </div>
+                        </div>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-2 font-medium">
+                            Selisih: <strong
+                                class="{{ ($summary['diffDinamisTrx'] ?? 0) >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400' }} font-mono-num">{{ ($summary['diffDinamisTrx'] ?? 0) >= 0 ? '+' : '' }}{{ number_format($summary['diffDinamisTrx'] ?? 0) }}
+                                trx</strong>
+                        </p>
+                    </div>
                 </div>
             @else
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -441,6 +484,7 @@
                             </div>
                             <p class="text-xs font-bold text-cyan-600 dark:text-cyan-400 mt-1 font-mono-num">
                                 Rp {{ number_format($summary['totMotorRp']) }}
+                                <span class="text-slate-400 font-normal">({{ $summary['pctMotorRp'] }}%)</span>
                             </p>
                         </div>
                     </div>
@@ -466,37 +510,74 @@
                             </div>
                             <p class="text-xs font-bold text-purple-600 dark:text-purple-400 mt-1 font-mono-num">
                                 Rp {{ number_format($summary['totMobilRp']) }}
+                                <span class="text-slate-400 font-normal">({{ $summary['pctMobilRp'] }}%)</span>
                             </p>
                         </div>
                     </div>
 
-                    {{-- Card 4: Rasio Motor & Mobil --}}
+                    {{-- Card 4: QRIS Dinamis --}}
                     <div
                         class="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-xs relative overflow-hidden">
-                        <div class="absolute top-0 left-0 right-0 h-1 bg-slate-400"></div>
-                        <span
-                            class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider block mb-2">Rasio
-                            Kendaraan</span>
-                        <div class="w-full rounded-full overflow-hidden flex bg-slate-100 dark:bg-slate-800 h-2.5">
-                            <div class="transition-all rounded-l-full"
-                                style="width:{{ $summary['pctMotor'] }}%; background:#06b6d4;"
-                                title="Motor {{ $summary['pctMotor'] }}%"></div>
-                            <div class="transition-all rounded-r-full"
-                                style="width:{{ $summary['pctMobil'] }}%; background:#a855f7;"
-                                title="Mobil {{ $summary['pctMobil'] }}%"></div>
-                        </div>
-                        <div class="flex items-center justify-between mt-2.5">
+                        <div class="absolute top-0 left-0 right-0 h-1 bg-amber-500"
+                            style="background-color: #f59e0b;"></div>
+                        <div class="flex items-center justify-between">
                             <span
-                                class="text-xs font-extrabold text-cyan-600 dark:text-cyan-400 font-mono-num">{{ $summary['pctMotor'] }}%
-                                Motor</span>
+                                class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">QRIS Dinamis</span>
                             <span
-                                class="text-xs font-extrabold text-purple-600 dark:text-purple-400 font-mono-num">{{ $summary['pctMobil'] }}%
-                                Mobil</span>
+                                class="text-xs font-extrabold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60 px-2 py-0.5 rounded-full font-mono-num">
+                                {{ $summary['pctDinamis'] }}%
+                            </span>
                         </div>
-                        <p class="text-[11px] text-slate-400 dark:text-slate-500 mt-1 truncate"
-                            title="{{ $summary['periodeLabel'] }}">
+                        <div class="mt-3">
+                            <div class="text-xl font-extrabold text-slate-900 dark:text-white font-mono-num">
+                                {{ number_format($summary['totDinamis']) }} <span
+                                    class="text-xs font-normal text-slate-500">trx</span>
+                            </div>
+                            <p class="text-xs font-bold text-amber-600 dark:text-amber-400 mt-1 font-mono-num">
+                                Rp {{ number_format($summary['totDinamisRp']) }}
+                                <span class="text-slate-400 font-normal">({{ $summary['pctDinamisRp'] }}%)</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                {{-- Rasio Bar 3 Kategori --}}
+                <div class="mt-4 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/40">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                            Rasio Komparasi: Motor (1k) vs Mobil (2k) vs QRIS Dinamis
+                        </span>
+                        <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">
                             {{ $summary['periodeLabel'] }}
-                        </p>
+                        </span>
+                    </div>
+                    <div class="w-full rounded-full overflow-hidden flex bg-slate-200 dark:bg-slate-800 h-2.5">
+                        <div class="transition-all rounded-l-full"
+                            style="width:{{ $summary['pctMotor'] }}%; background:#06b6d4;"
+                            title="Motor (1k): {{ $summary['pctMotor'] }}% Trx"></div>
+                        <div class="transition-all"
+                            style="width:{{ $summary['pctMobil'] }}%; background:#8b5cf6;"
+                            title="Mobil (2k): {{ $summary['pctMobil'] }}% Trx"></div>
+                        <div class="transition-all rounded-r-full"
+                            style="width:{{ $summary['pctDinamis'] }}%; background:#f59e0b;"
+                            title="QRIS Dinamis: {{ $summary['pctDinamis'] }}% Trx"></div>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between gap-3 mt-3 text-xs">
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-cyan-500 inline-block"></span>
+                            <span class="font-bold text-cyan-600 dark:text-cyan-400">Motor (1k): {{ $summary['pctMotor'] }}% Trx</span>
+                            <span class="text-slate-400 text-xs">({{ $summary['pctMotorRp'] }}% Rp)</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-purple-500 inline-block"></span>
+                            <span class="font-bold text-purple-600 dark:text-purple-400">Mobil (2k): {{ $summary['pctMobil'] }}% Trx</span>
+                            <span class="text-slate-400 text-xs">({{ $summary['pctMobilRp'] }}% Rp)</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span>
+                            <span class="font-bold text-amber-600 dark:text-amber-400">QRIS Dinamis: {{ $summary['pctDinamis'] }}% Trx</span>
+                            <span class="text-slate-400 text-xs">({{ $summary['pctDinamisRp'] }}% Rp)</span>
+                        </div>
                     </div>
                 </div>
             @endif
@@ -605,19 +686,22 @@
                             </div>
                         </div>
 
-                        {{-- Breakdown Bar Motor & Mobil --}}
+                        {{-- Breakdown Bar Motor, Mobil & Dinamis --}}
                         @php
-                            $maxRpPct = max($summary['pctMotorKontribusiRp'], $summary['pctMobilKontribusiRp'], 0.01);
+                            $maxRpPct = max($summary['pctMotorKontribusiRp'], $summary['pctMobilKontribusiRp'], $summary['pctDinamisKontribusiRp'] ?? 0, 0.01);
                             $motorRpBarW = round(($summary['pctMotorKontribusiRp'] / $maxRpPct) * 100);
                             $mobilRpBarW = round(($summary['pctMobilKontribusiRp'] / $maxRpPct) * 100);
+                            $dinamisRpBarW = round((($summary['pctDinamisKontribusiRp'] ?? 0) / $maxRpPct) * 100);
 
                             $maxTrxPct = max(
                                 $summary['pctMotorKontribusiTrx'],
                                 $summary['pctMobilKontribusiTrx'],
+                                $summary['pctDinamisKontribusiTrx'] ?? 0,
                                 0.01,
                             );
                             $motorTrxBarW = round(($summary['pctMotorKontribusiTrx'] / $maxTrxPct) * 100);
                             $mobilTrxBarW = round(($summary['pctMobilKontribusiTrx'] / $maxTrxPct) * 100);
+                            $dinamisTrxBarW = round((($summary['pctDinamisKontribusiTrx'] ?? 0) / $maxTrxPct) * 100);
                         @endphp
 
                         <div>
@@ -625,7 +709,7 @@
                                 class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">
                                 Kontribusi Nominal (Rp)
                             </p>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                                 {{-- Motor Rp --}}
                                 <div>
                                     <div class="flex items-center justify-between mb-1 text-xs">
@@ -656,6 +740,21 @@
                                             style="width:{{ $mobilRpBarW }}%; background:#a855f7;"></div>
                                     </div>
                                 </div>
+                                {{-- Dinamis Rp --}}
+                                <div>
+                                    <div class="flex items-center justify-between mb-1 text-xs">
+                                        <span
+                                            class="font-medium text-slate-600 dark:text-slate-400 font-mono-num">Dinamis:
+                                            Rp {{ number_format($summary['totDinamisRp'] ?? 0) }}</span>
+                                        <span
+                                            class="font-bold text-amber-600 dark:text-amber-400 font-mono-num">{{ $summary['pctDinamisKontribusiRp'] ?? 0 }}%</span>
+                                    </div>
+                                    <div
+                                        class="w-full rounded-full overflow-hidden bg-slate-100 dark:bg-slate-800 h-2">
+                                        <div class="h-2 rounded-full transition-all"
+                                            style="width:{{ $dinamisRpBarW }}%; background:#f59e0b;"></div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
@@ -664,7 +763,7 @@
                                 class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">
                                 Kontribusi Frekuensi (Trx)
                             </p>
-                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                                 {{-- Motor Trx --}}
                                 <div>
                                     <div class="flex items-center justify-between mb-1 text-xs">
@@ -695,14 +794,28 @@
                                             style="width:{{ $mobilTrxBarW }}%; background:#a855f7;"></div>
                                     </div>
                                 </div>
+                                {{-- Dinamis Trx --}}
+                                <div>
+                                    <div class="flex items-center justify-between mb-1 text-xs">
+                                        <span
+                                            class="font-medium text-slate-600 dark:text-slate-400 font-mono-num">Dinamis:
+                                            {{ number_format($summary['totDinamis'] ?? 0) }} trx</span>
+                                        <span
+                                            class="font-bold text-amber-600 dark:text-amber-400 font-mono-num">{{ $summary['pctDinamisKontribusiTrx'] ?? 0 }}%</span>
+                                    </div>
+                                    <div
+                                        class="w-full rounded-full overflow-hidden bg-slate-100 dark:bg-slate-800 h-2">
+                                        <div class="h-2 rounded-full transition-all"
+                                            style="width:{{ $dinamisTrxBarW }}%; background:#f59e0b;"></div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
 
                         {{-- Ringkasan Gabungan --}}
                         <div
                             class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
-                            <span class="font-semibold text-slate-600 dark:text-slate-400">Total QRIS Parkir (1k +
-                                2k):</span>
+                            <span class="font-semibold text-slate-600 dark:text-slate-400">Total QRIS Parkir (Motor + Mobil + Dinamis):</span>
                             <div class="font-bold text-slate-900 dark:text-white font-mono-num">
                                 Rp {{ number_format($summary['totRp']) }}
                                 <span
@@ -866,6 +979,12 @@
                                     class="px-4 py-3 text-right text-purple-600 dark:text-purple-400 whitespace-nowrap">
                                     Mobil (Rp)</th>
                                 <th
+                                    class="px-4 py-3 text-right text-amber-600 dark:text-amber-400 whitespace-nowrap">
+                                    Dinamis Trx</th>
+                                <th
+                                    class="px-4 py-3 text-right text-amber-600 dark:text-amber-400 whitespace-nowrap">
+                                    Dinamis (Rp)</th>
+                                <th
                                     class="px-4 py-3 text-right font-bold text-slate-800 dark:text-white whitespace-nowrap">
                                     Total Trx</th>
                                 <th
@@ -880,8 +999,10 @@
                                     $mRp = $chartData['datasets'][0]['rupiahData'][$idx] ?? 0;
                                     $cCnt = $chartData['datasets'][1]['data'][$idx] ?? 0;
                                     $cRp = $chartData['datasets'][1]['rupiahData'][$idx] ?? 0;
-                                    $rowTotCnt = $mCnt + $cCnt;
-                                    $rowTotRp = $mRp + $cRp;
+                                    $dCnt = $chartData['datasets'][2]['data'][$idx] ?? 0;
+                                    $dRp = $chartData['datasets'][2]['rupiahData'][$idx] ?? 0;
+                                    $rowTotCnt = $mCnt + $cCnt + $dCnt;
+                                    $rowTotRp = $mRp + $cRp + $dRp;
                                 @endphp
                                 <tr class="hover:bg-blue-50/20 dark:hover:bg-slate-800/40 transition-colors">
                                     <td
@@ -899,6 +1020,12 @@
                                     <td
                                         class="px-4 py-2.5 text-right whitespace-nowrap text-slate-700 dark:text-slate-300">
                                         Rp {{ number_format($cRp) }}</td>
+                                    <td
+                                        class="px-4 py-2.5 text-right font-semibold text-amber-600 dark:text-amber-400">
+                                        {{ number_format($dCnt) }}</td>
+                                    <td
+                                        class="px-4 py-2.5 text-right whitespace-nowrap text-slate-700 dark:text-slate-300">
+                                        Rp {{ number_format($dRp) }}</td>
                                     <td class="px-4 py-2.5 text-right font-bold text-slate-800 dark:text-white">
                                         {{ number_format($rowTotCnt) }}</td>
                                     <td
@@ -921,6 +1048,10 @@
                                     {{ number_format($summary['totMobil']) }}</td>
                                 <td class="px-4 py-3 text-right whitespace-nowrap">Rp
                                     {{ number_format($summary['totMobilRp']) }}</td>
+                                <td class="px-4 py-3 text-right text-amber-600 dark:text-amber-400">
+                                    {{ number_format($summary['totDinamis'] ?? 0) }}</td>
+                                <td class="px-4 py-3 text-right whitespace-nowrap">Rp
+                                    {{ number_format($summary['totDinamisRp'] ?? 0) }}</td>
                                 <td class="px-4 py-3 text-right">{{ number_format($summary['totTrx']) }}</td>
                                 <td class="px-4 py-3 text-right whitespace-nowrap">Rp
                                     {{ number_format($summary['totRp']) }}</td>
@@ -986,10 +1117,13 @@
                     const isLine = type === 'line';
                     let bg = ds.backgroundColor;
                     if (!bg) {
-                        bg = isLine ?
-                            (ds.label.includes('Motor') ? 'rgba(6, 182, 212, 0.15)' :
-                                'rgba(168, 85, 247, 0.15)') :
-                            ds.borderColor;
+                        if (isLine) {
+                            if (ds.label.includes('Motor')) bg = 'rgba(6, 182, 212, 0.15)';
+                            else if (ds.label.includes('Mobil')) bg = 'rgba(168, 85, 247, 0.15)';
+                            else bg = 'rgba(245, 158, 11, 0.15)';
+                        } else {
+                            bg = ds.borderColor;
+                        }
                     }
                     return {
                         label: ds.label,
@@ -1057,7 +1191,7 @@
                                         const rpVal = (ds.rupiahData && ds.rupiahData[ctx.dataIndex] !==
                                                 undefined) ?
                                             ds.rupiahData[ctx.dataIndex] :
-                                            (ds.label.includes('Motor') ? val * 1000 : val * 2000);
+                                            (ds.label.includes('Motor') ? val * 1000 : (ds.label.includes('Mobil') ? val * 2000 : 0));
                                         return ` ${ds.label}: ${val.toLocaleString('id-ID')} Trx (Rp ${rpVal.toLocaleString('id-ID')})`;
                                     }
                                 }

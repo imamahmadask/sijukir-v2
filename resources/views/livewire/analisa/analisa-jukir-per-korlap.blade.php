@@ -285,9 +285,9 @@
                                 Rp {{ number_format($jukir->potensi) }}
                             </td>
                             <td class="py-3 px-4 text-right font-mono-num font-semibold whitespace-nowrap">
-                                @if ($jukir->Total == null || $jukir->Total == 0)
-                                    <span class="text-rose-600 dark:text-rose-400">Rp 0</span>
-                                @elseif ($jukir->Total < $jukir->potensi)
+                                @if (($jukir->Total + $jukir->kompensasi) == 0)
+                                    <span class="text-rose-600 dark:text-rose-400">Rp {{ number_format($jukir->Total) }}</span>
+                                @elseif (($jukir->Total + $jukir->kompensasi) < $jukir->potensi)
                                     <span class="text-amber-600 dark:text-amber-400">Rp
                                         {{ number_format($jukir->Total) }}</span>
                                 @else

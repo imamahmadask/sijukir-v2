@@ -2,87 +2,111 @@
 
 namespace App\Livewire\Analisa;
 
+use App\Jobs\UpdateSummaryJukirTitikTahun;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
-#[Title('Analisa Data Historis')]
+#[Title('Analisa Data Historis & Capaian')]
 class AnalisaDataHistoris extends Component
 {
-    public function forceSync()
+    public const START_YEAR_HIST = 2022;
+
+    public const START_YEAR_MOM = 2024;
+
+    public const NAMA_BULAN = [
+        1 => 'Jan', 2 => 'Feb', 3 => 'Mar', 4 => 'Apr', 5 => 'Mei', 6 => 'Jun',
+        7 => 'Jul', 8 => 'Agu', 9 => 'Sep', 10 => 'Okt', 11 => 'Nov', 12 => 'Des',
+    ];
+
+    public const JENIS = [
+        'total' => 'Total Pendapatan',
+        'tunai' => 'Tunai',
+        'non_tunai' => 'Non Tunai (QRIS)',
+        'berlangganan' => 'Berlangganan',
+        'insidentil' => 'Insidentil',
+    ];
+
+    /** Komponen pendapatan yang dianalisa pada Tab Capaian */
+    public string $jenis = 'total';
+
+    public function mount(): void
     {
-        if (auth()->user()->role !== 'admin') {
-            abort(403, 'Unauthorized action.');
+        // Sinkronisasi otomatis tahun berjalan maksimal 1x setiap 30 menit agar halaman cepat dibuka
+        $this->syncData(false);
+    }
+
+    public function updatedJenis(): void
+    {
+        if (! array_key_exists($this->jenis, self::JENIS)) {
+            $this->jenis = 'total';
         }
 
         $currentYear = (int) date('Y');
-        $years = range(2022, max(2026, $currentYear));
+        $yearsHist = range(self::START_YEAR_HIST, max(2026, $currentYear));
+        $targetRows = $this->getTargetRows($yearsHist);
+        $capaian = $this->buildCapaianData($targetRows);
+
+        $this->dispatch('capaian-parkir-updated', $capaian);
+    }
+
+    public function forceSync(): void
+    {
+        if (! auth()->check() || auth()->user()->role !== 'admin') {
+            abort(403, 'Unauthorized action.');
+        }
 
         $this->syncData(true);
 
         session()->flash('message', 'Sinkronisasi ulang seluruh data historis berhasil dilakukan!');
 
-        // Fetch fresh data for client-side chart update
-        $summaryData = DB::table('summary_jukir_titik_tahun')
-            ->whereIn('tahun', $years)
-            ->orderBy('tahun')
-            ->get();
-
-        $growthData = [];
-        $jukirStats = [];
-        $titikStats = [];
-
-        foreach ($summaryData as $row) {
-            $growthData[] = [
-                'tahun' => $row->tahun,
-                'jukir_aktif' => $row->jukir_aktif,
-                'titik_aktif' => $row->titik_aktif,
-            ];
-            $jukirStats[] = [
-                'tahun' => $row->tahun,
-                'reg' => $row->jukir_terdaftar,
-                'nonactive' => $row->jukir_non_aktif,
-            ];
-            $titikStats[] = [
-                'tahun' => $row->tahun,
-                'baru' => $row->titik_baru,
-                'dinonaktifkan' => $row->titik_non_aktif,
-            ];
-        }
-
-        $targetData = DB::table('target')
-            ->whereIn('tahun', $years)
-            ->orderBy('tahun')
-            ->get()
-            ->map(function ($item) {
-                $arr = (array) $item;
-                $pencapaian = (int) $arr['pencapaian'];
-                $sebelum = (int) ($arr['penangguhan_year_before'] ?? 0);
-                $setelah = (int) ($arr['penangguhan_year_after'] ?? 0);
-                $arr['pencapaian'] = ($pencapaian + $sebelum) - $setelah;
-                $targetVal = $arr['target'] ?: 1;
-                $arr['persentase'] = round(($arr['pencapaian'] / $targetVal) * 100, 2);
-
-                return $arr;
-            })
-            ->toArray();
+        $allData = $this->buildAllData();
 
         $this->dispatch('updateHistorisCharts', [
-            'growthData' => $growthData,
-            'targetData' => $targetData,
-            'jukirStats' => $jukirStats,
-            'titikStats' => $titikStats,
+            'growthData' => $allData['growthData'],
+            'targetData' => $allData['targetData'],
+            'jukirStats' => $allData['jukirStats'],
+            'titikStats' => $allData['titikStats'],
+            'capaian' => $allData['capaianPayload'],
         ]);
     }
 
-    public function syncData($force = false)
+    public function syncData($force = false): void
+    {
+        if ($force && ! app()->runningInConsole() && (! auth()->check() || auth()->user()->role !== 'admin')) {
+            abort(403, 'Unauthorized action.');
+        }
+
+        $this->doSyncData((bool) $force);
+    }
+
+    private function doSyncData(bool $force = false): void
     {
         $currentYear = (int) date('Y');
-        $years = range(2022, max(2026, $currentYear));
+        $cacheKey = 'analisa_historis_synced_'.$currentYear;
+
+        if (! $force && Cache::has($cacheKey)) {
+            return;
+        }
+
+        $years = range(self::START_YEAR_HIST, max(2026, $currentYear));
 
         foreach ($years as $year) {
             if (! $force && $year != $currentYear) {
                 continue;
+            }
+
+            // Jika bukan force sync, cek apakah baris tahun berjalan sudah di-update dalam 30 menit terakhir
+            if (! $force) {
+                $lastUpd = DB::table('summary_jukir_titik_tahun')
+                    ->where('tahun', $year)
+                    ->value('updated_at');
+                if ($lastUpd && strtotime($lastUpd) >= (time() - 1800)) {
+                    Cache::put($cacheKey, true, now()->addMinutes(30));
+
+                    continue;
+                }
             }
 
             $endOfYear = "$year-12-31";
@@ -96,9 +120,9 @@ class AnalisaDataHistoris extends Component
                         ->orWhere('tgl_nonactive', '>', $endOfYear);
                 })
                 ->selectRaw('SUM(
-                    CASE WHEN potensi_bulanan_upl IS NOT NULL AND potensi_bulanan_upl > 0 
-                          THEN potensi_bulanan_upl 
-                          ELSE potensi_bulanan 
+                    CASE WHEN potensi_bulanan_upl IS NOT NULL AND potensi_bulanan_upl > 0
+                          THEN potensi_bulanan_upl
+                          ELSE potensi_bulanan
                     END
                 ) * 12 as total')
                 ->value('total') ?? 0;
@@ -135,87 +159,202 @@ class AnalisaDataHistoris extends Component
                 ]);
             }
 
-            // Recalculate summary_jukir_titik_tahun values
-            $jukirTerdaftar = DB::table('jukirs')
-                ->whereNotNull('tgl_perjanjian')
-                ->whereYear('tgl_perjanjian', $year)
-                ->count();
-
-            $jukirNonAktif = DB::table('jukirs')
-                ->whereNotNull('tgl_nonactive')
-                ->whereYear('tgl_nonactive', $year)
-                ->count();
-
-            $jukirAktif = DB::table('jukirs')
-                ->whereNotNull('tgl_perjanjian')
-                ->where('tgl_perjanjian', '<=', $endOfYear)
-                ->where(function ($q) use ($endOfYear) {
-                    $q->whereNull('tgl_nonactive')
-                        ->orWhere('tgl_nonactive', '>', $endOfYear);
-                })
-                ->count();
-
-            $titikBaru = DB::table('lokasis')
-                ->whereNotNull('tgl_registrasi')
-                ->whereYear('tgl_registrasi', $year)
-                ->count();
-
-            $titikAktif = DB::table('lokasis')
-                ->whereExists(function ($q) use ($endOfYear) {
-                    $q->select(DB::raw(1))
-                        ->from('jukirs')
-                        ->whereColumn('jukirs.lokasi_id', 'lokasis.id')
-                        ->whereNotNull('jukirs.tgl_perjanjian')
-                        ->where('jukirs.tgl_perjanjian', '<=', $endOfYear)
-                        ->where(function ($sq) use ($endOfYear) {
-                            $sq->whereNull('jukirs.tgl_nonactive')
-                                ->orWhere('jukirs.tgl_nonactive', '>', $endOfYear);
-                        });
-                })
-                ->count();
-
-            $titikNonRaw = DB::select("
-                SELECT COUNT(*) as jumlah
-                FROM (
-                    SELECT l.id, MAX(j.tgl_nonactive) as max_nonactive
-                    FROM lokasis l
-                    INNER JOIN jukirs j ON j.lokasi_id = l.id
-                    WHERE NOT EXISTS (
-                        SELECT 1 FROM jukirs j2 
-                        WHERE j2.lokasi_id = l.id 
-                        AND j2.ket_jukir != 'Non Active'
-                    )
-                    AND j.tgl_nonactive IS NOT NULL
-                    GROUP BY l.id
-                ) as deactivated_lokasi
-                WHERE YEAR(max_nonactive) = ?
-            ", [$year]);
-
-            $titikNonAktif = $titikNonRaw[0]->jumlah ?? 0;
-
-            DB::table('summary_jukir_titik_tahun')->updateOrInsert(
-                ['tahun' => $year],
-                [
-                    'jukir_terdaftar' => $jukirTerdaftar,
-                    'jukir_aktif' => $jukirAktif,
-                    'jukir_non_aktif' => $jukirNonAktif,
-                    'titik_baru' => $titikBaru,
-                    'titik_aktif' => $titikAktif,
-                    'titik_non_aktif' => $titikNonAktif,
-                    'updated_at' => now(),
-                ]
-            );
+            // Recalculate summary_jukir_titik_tahun values via unified job
+            (new UpdateSummaryJukirTitikTahun($year))->handle();
         }
+
+        Cache::put($cacheKey, true, now()->addMinutes(30));
     }
 
-    public function render()
+    private function getTargetRows(array $years): array
+    {
+        return DB::table('target')
+            ->whereIn('tahun', $years)
+            ->orderBy('tahun')
+            ->get()
+            ->map(function ($item) {
+                $arr = (array) $item;
+                $pencapaian = (int) $arr['pencapaian'];
+                $sebelum = (int) ($arr['penangguhan_year_before'] ?? 0);
+                $setelah = (int) ($arr['penangguhan_year_after'] ?? 0);
+
+                $arr['pencapaian_raw'] = $pencapaian;
+                // Rumus adjusted: pencapaian = (pencapaian + ditangguhkan_sebelum) - ditangguhkan_setelah
+                $arr['pencapaian'] = ($pencapaian + $sebelum) - $setelah;
+                $targetVal = $arr['target'] ?: 1;
+                $arr['persentase'] = round(($arr['pencapaian'] / $targetVal) * 100, 2);
+
+                return $arr;
+            })
+            ->toArray();
+    }
+
+    private function getMonthlyRows(): array
     {
         $currentYear = (int) date('Y');
-        $years = range(2022, max(2026, $currentYear));
 
-        $this->syncData(false);
+        $rows = DB::table('summary_by_month')
+            ->selectRaw('tahun, CAST(bulan AS UNSIGNED) as bln,
+                SUM(tunai) as tunai, SUM(non_tunai) as non_tunai,
+                SUM(berlangganan) as berlangganan, SUM(COALESCE(insidentil,0)) as insidentil,
+                SUM(total) as total')
+            ->whereBetween('tahun', [self::START_YEAR_HIST, $currentYear])
+            ->groupBy('tahun', DB::raw('CAST(bulan AS UNSIGNED)'))
+            ->orderBy('tahun')
+            ->orderBy('bln')
+            ->get();
 
-        // Fetch data from summary_jukir_titik_tahun
+        $data = [];
+        foreach ($rows as $r) {
+            $bln = (int) $r->bln;
+            if ($bln < 1 || $bln > 12) {
+                continue;
+            }
+            $data[(int) $r->tahun][$bln] = [
+                'tunai' => (int) $r->tunai,
+                'non_tunai' => (int) $r->non_tunai,
+                'berlangganan' => (int) $r->berlangganan,
+                'insidentil' => (int) $r->insidentil,
+                'total' => (int) $r->total,
+            ];
+        }
+
+        return $data;
+    }
+
+    private static function growth($current, $previous): ?float
+    {
+        if ($current === null || $previous === null || (float) $previous == 0.0) {
+            return null;
+        }
+
+        return round((($current - $previous) / $previous) * 100, 2);
+    }
+
+    private function buildCapaianData(array $targetData): array
+    {
+        $jenis = array_key_exists($this->jenis, self::JENIS) ? $this->jenis : 'total';
+        $monthly = $this->getMonthlyRows();
+        $currentYear = (int) date('Y');
+        $currentMonth = (int) date('n');
+        $yearsMom = range(self::START_YEAR_MOM, $currentYear);
+        $yearsAll = range(self::START_YEAR_HIST, $currentYear);
+
+        $val = function ($y, $m) use ($monthly, $jenis) {
+            return isset($monthly[$y][$m]) ? $monthly[$y][$m][$jenis] : null;
+        };
+
+        // 1. Month to Month (mulai Jan 2024)
+        $mom = [];
+        foreach ($yearsMom as $y) {
+            $lastMonth = $y == $currentYear ? $currentMonth : 12;
+            for ($m = 1; $m <= $lastMonth; $m++) {
+                $nilai = $val($y, $m);
+                if ($nilai === null) {
+                    continue;
+                }
+                $prevY = $m == 1 ? $y - 1 : $y;
+                $prevM = $m == 1 ? 12 : $m - 1;
+                $prevNilai = $val($prevY, $prevM);
+                $lastYearNilai = $val($y - 1, $m);
+
+                $mom[] = [
+                    'label' => self::NAMA_BULAN[$m].' '.$y,
+                    'tahun' => $y,
+                    'bulan' => $m,
+                    'nilai' => $nilai,
+                    'sebelumnya' => $prevNilai,
+                    'mom' => self::growth($nilai, $prevNilai),
+                    'tahun_lalu' => $lastYearNilai,
+                    'yoy' => self::growth($nilai, $lastYearNilai),
+                    'berjalan' => ($y == $currentYear && $m == $currentMonth),
+                ];
+            }
+        }
+
+        // 2. Year on Year per bulan (2024 s.d. tahun berjalan)
+        $yoyMonthly = [];
+        foreach ($yearsMom as $y) {
+            $series = [];
+            for ($m = 1; $m <= 12; $m++) {
+                $series[] = $val($y, $m);
+            }
+            $yoyMonthly[$y] = $series;
+        }
+
+        // 3. Year to Year (2022 s.d. tahun berjalan, menyatukan data target & potensi historis)
+        $targetByYear = [];
+        foreach ($targetData as $t) {
+            $targetByYear[(int) $t['tahun']] = $t;
+        }
+
+        $ytdMonth = ! empty($monthly[$currentYear]) ? max(array_keys($monthly[$currentYear])) : $currentMonth;
+
+        $sumYear = function ($y, $upToMonth = 12) use ($monthly, $jenis) {
+            if (empty($monthly[$y])) {
+                return null;
+            }
+            $sum = 0;
+            foreach ($monthly[$y] as $m => $row) {
+                if ($m <= $upToMonth) {
+                    $sum += $row[$jenis];
+                }
+            }
+
+            return $sum;
+        };
+
+        $yearly = [];
+        foreach ($yearsAll as $y) {
+            $total = $sumYear($y);
+            $prevTotal = $sumYear($y - 1);
+            $ytd = $sumYear($y, $ytdMonth);
+            $prevYtd = $sumYear($y - 1, $ytdMonth);
+            $tRow = $targetByYear[$y] ?? null;
+            $target = $tRow ? (int) $tRow['target'] : null;
+            $potensi = $tRow ? (int) ($tRow['potensi'] ?? 0) : null;
+            $pencapaianAdj = $tRow ? (int) $tRow['pencapaian'] : $total;
+            $persentaseAdj = $tRow ? (float) $tRow['persentase'] : null;
+            $jumlahBulan = ! empty($monthly[$y]) ? count($monthly[$y]) : 0;
+
+            $yearly[] = [
+                'tahun' => $y,
+                'total' => $total,
+                'pencapaian_adjusted' => $pencapaianAdj,
+                'tahun_lalu' => $prevTotal,
+                'yoy' => self::growth($total, $prevTotal),
+                'ytd' => $ytd,
+                'ytd_tahun_lalu' => $prevYtd,
+                'yoy_ytd' => self::growth($ytd, $prevYtd),
+                'target' => $target,
+                'potensi' => $potensi,
+                'capaian_target' => ($jenis === 'total' && $target) ? round($total / $target * 100, 2) : null,
+                'capaian_adjusted' => ($jenis === 'total' && $target) ? $persentaseAdj : null,
+                'rata_bulanan' => $jumlahBulan ? (int) round($total / $jumlahBulan) : null,
+                'jumlah_bulan' => $jumlahBulan,
+                'berjalan' => $y == $currentYear,
+            ];
+        }
+
+        return [
+            'jenis' => $jenis,
+            'jenisLabel' => self::JENIS[$jenis],
+            'years' => $yearsMom,
+            'yearsAll' => $yearsAll,
+            'bulanLabels' => array_values(self::NAMA_BULAN),
+            'mom' => $mom,
+            'yoyMonthly' => $yoyMonthly,
+            'yearly' => $yearly,
+            'ytdMonth' => $ytdMonth,
+            'ytdLabel' => 'Jan - '.self::NAMA_BULAN[$ytdMonth],
+        ];
+    }
+
+    private function buildAllData(): array
+    {
+        $currentYear = (int) date('Y');
+        $years = range(self::START_YEAR_HIST, max(2026, $currentYear));
+
         $summaryData = DB::table('summary_jukir_titik_tahun')
             ->whereIn('tahun', $years)
             ->orderBy('tahun')
@@ -243,31 +382,21 @@ class AnalisaDataHistoris extends Component
             ];
         }
 
-        // 2. Data Target, Pencapaian, Potensi dari tabel target
-        $targetData = DB::table('target')
-            ->whereIn('tahun', $years)
-            ->orderBy('tahun')
-            ->get()
-            ->map(function ($item) {
-                $arr = (array) $item;
-                $pencapaian = (int) $arr['pencapaian'];
-                $sebelum = (int) ($arr['penangguhan_year_before'] ?? 0);
-                $setelah = (int) ($arr['penangguhan_year_after'] ?? 0);
+        $targetData = $this->getTargetRows($years);
+        $capaian = $this->buildCapaianData($targetData);
 
-                // Rumus: pencapaian = (pencapaian + ditangguhkan_sebelum) - ditangguhkan_setelah
-                $arr['pencapaian'] = ($pencapaian + $sebelum) - $setelah;
-                $targetVal = $arr['target'] ?: 1;
-                $arr['persentase'] = round(($arr['pencapaian'] / $targetVal) * 100, 2);
+        return array_merge($capaian, [
+            'growthData' => $growthData,
+            'targetData' => $targetData,
+            'jukirStats' => $jukirStats,
+            'titikStats' => $titikStats,
+            'capaianPayload' => $capaian,
+            'jenisOptions' => self::JENIS,
+        ]);
+    }
 
-                return $arr;
-            })
-            ->toArray();
-
-        return view('livewire.analisa.analisa-data-historis', compact(
-            'growthData',
-            'targetData',
-            'jukirStats',
-            'titikStats'
-        ));
+    public function render()
+    {
+        return view('livewire.analisa.analisa-data-historis', $this->buildAllData());
     }
 }
