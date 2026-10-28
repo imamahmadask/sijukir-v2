@@ -355,6 +355,26 @@ class DashboardIndex extends Component
             ->groupBy('sk2.tahun', 'sk2.kategori')
             ->get();
 
+        if ($result2->isEmpty()) {
+            $latestMonth = DB::table('summary_kategori_2')
+                ->where('tahun', $tahun)
+                ->max('bulan');
+
+            if ($latestMonth) {
+                $result2 = DB::table('summary_kategori_2 as sk2')
+                    ->select(
+                        'sk2.tahun',
+                        'sk2.kategori',
+                        DB::raw('SUM(sk2.jml_jukir) as jml_jukir'),
+                        DB::raw('SUM(sk2.jml_titik) as jml_titik')
+                    )
+                    ->where('sk2.tahun', $tahun)
+                    ->where('sk2.bulan', $latestMonth)
+                    ->groupBy('sk2.tahun', 'sk2.kategori')
+                    ->get();
+            }
+        }
+
         $result3 = DB::table('target_kategoris as sk3')
             ->select(
                 'sk3.tahun',
@@ -462,6 +482,40 @@ class DashboardIndex extends Component
                 END
             "))
             ->get();
+
+        if ($result2->isEmpty()) {
+            $latestMonth = DB::table('summary_kategori_2')
+                ->where('tahun', $tahun)
+                ->where('kategori', 'TKP')
+                ->max('bulan');
+
+            if ($latestMonth) {
+                $result2 = DB::table('summary_kategori_2 as sk2')
+                    ->select(
+                        'sk2.tahun',
+                        DB::raw("
+                            CASE
+                                WHEN sk2.sub_kategori = 'Pasar-TKP' THEN 'Pasar-TKP'
+                                WHEN sk2.sub_kategori = 'Taman-TKP' THEN 'Taman-TKP'
+                                ELSE 'Pelataran Toko'
+                            END as sub_kategori
+                        "),
+                        DB::raw('SUM(sk2.jml_jukir) as jml_jukir'),
+                        DB::raw('SUM(sk2.jml_titik) as jml_titik')
+                    )
+                    ->where('sk2.tahun', $tahun)
+                    ->where('sk2.bulan', $latestMonth)
+                    ->where('sk2.kategori', 'TKP')
+                    ->groupBy('sk2.tahun', DB::raw("
+                        CASE
+                            WHEN sk2.sub_kategori = 'Pasar-TKP' THEN 'Pasar-TKP'
+                            WHEN sk2.sub_kategori = 'Taman-TKP' THEN 'Taman-TKP'
+                            ELSE 'Pelataran Toko'
+                        END
+                    "))
+                    ->get();
+            }
+        }
 
         return $result1->map(function ($item) use ($result2) {
             $matchingItem = $result2->where('tahun', $item->tahun)->where('sub_kategori', $item->sub_kategori)->first();
