@@ -12,9 +12,12 @@ class NotifikasiIndexTest extends TestCase
     /**
      * Test NotifikasiIndex renders TJU, TKP, and Total revenue cards.
      */
-    public function test_notifikasi_index_renders_tju_and_tkp_cards()
+    public function test_notifikasi_index_renders_tju_and_tkp_cards(): void
     {
-        Livewire::test(NotifikasiIndex::class)
+        $user = User::factory()->make(['role' => 'admin']);
+
+        Livewire::actingAs($user)
+            ->test(NotifikasiIndex::class)
             ->assertStatus(200)
             ->assertSee('Pendapatan TJU')
             ->assertSee('Pendapatan TKP')

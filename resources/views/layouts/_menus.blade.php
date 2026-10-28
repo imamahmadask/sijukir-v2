@@ -3,7 +3,9 @@
     <div class="flex items-center gap-3 px-6 h-16 border-b border-slate-200/80 dark:border-slate-800/80">
         <a class="flex items-center gap-2.5 font-bold text-slate-800 dark:text-white group" href="{{ url('/') }}" target="_blank">
             <div class="flex items-center justify-center w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-sky-500 text-white shadow-md shadow-blue-500/20 group-hover:scale-105 transition-transform">
-                <span class="text-sm font-black tracking-wider">SJ</span>
+                <svg class="size-5 text-white" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M6 3h6.5a5.5 5.5 0 0 1 3.889 9.389A5.474 5.474 0 0 1 12.5 14H9v7H6V3zm3 3v5h3.5a2.5 2.5 0 0 0 0-5H9z"/>
+                </svg>
             </div>
             <div>
                 <span class="text-base font-extrabold tracking-tight text-slate-900 dark:text-white">SIJUKIR</span>
@@ -63,15 +65,16 @@
                          x-transition:leave-end="opacity-0 -translate-y-1"
                          class="pl-7 pr-2 py-1.5 mt-1 space-y-1 border-l-2 border-slate-200 dark:border-slate-800 ml-4">
                         <x-sidebar-sublink :href="route('analisa.jukir')" :active="request()->routeIs('analisa.jukir')">Analisa Jukir</x-sidebar-sublink>
+                        <x-sidebar-sublink :href="route('analisa.harian')" :active="request()->routeIs('analisa.harian')">Analisa Harian</x-sidebar-sublink>
                         <x-sidebar-sublink :href="route('analisa.minggu')" :active="request()->routeIs('analisa.minggu')">Analisa Mingguan</x-sidebar-sublink>
                         <x-sidebar-sublink :href="route('analisa.bulan')" :active="request()->routeIs('analisa.bulan')">Analisa Bulanan</x-sidebar-sublink>
                         <x-sidebar-sublink :href="route('analisa.tahun')" :active="request()->routeIs('analisa.tahun')">Analisa Tahunan</x-sidebar-sublink>
                         <x-sidebar-sublink :href="route('analisa.potensi')" :active="request()->routeIs('analisa.potensi')">Analisa Potensi</x-sidebar-sublink>
                         <x-sidebar-sublink :href="route('analisa.titik')" :active="request()->routeIs('analisa.titik')">Analisa Titik</x-sidebar-sublink>
                         <x-sidebar-sublink :href="route('analisa.kategori')" :active="request()->routeIs('analisa.kategori')">Analisa Kategori</x-sidebar-sublink>
-                        <x-sidebar-sublink :href="route('analisa.historis')" :active="request()->routeIs('analisa.historis')">Analisa Historis</x-sidebar-sublink>
+                        <x-sidebar-sublink :href="route('analisa.historis')" :active="request()->routeIs('analisa.historis*')">Analisa Historis</x-sidebar-sublink>
                         <x-sidebar-sublink :href="route('analisa.total-jukir')" :active="request()->routeIs('analisa.total-jukir')">Analisa Total Jukir</x-sidebar-sublink>
-                        <x-sidebar-sublink :href="route('analisa.qris-masyarakat')" :active="request()->routeIs('analisa.qris-masyarakat')">Analisa QRIS</x-sidebar-sublink>
+                        <x-sidebar-sublink :href="route('analisa.qris')" :active="request()->routeIs('analisa.qris*')">Analisa QRIS</x-sidebar-sublink>
                     </div>
                 </div>
             </div>

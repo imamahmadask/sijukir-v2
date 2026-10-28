@@ -3,13 +3,24 @@
 namespace App\Livewire\Jukir;
 
 use App\Http\Controllers\PrivateDocumentController;
+use App\Jobs\UpdateSummaryArea;
+use App\Jobs\UpdateSummaryJukir;
+use App\Jobs\UpdateSummaryJukirTitikTahun;
+use App\Jobs\UpdateSummaryKategori;
+use App\Jobs\UpdateSummaryKorlap;
+use App\Jobs\UpdateSummaryKorlap2;
+use App\Jobs\UpdateSummaryKorlapWeekly;
+use App\Models\HistoriJukir;
 use App\Models\HistoriMerchant;
 use App\Models\Jukir;
+use App\Models\KurangSetor;
 use App\Models\Lokasi;
 use App\Models\Merchant;
 use App\Models\SummaryArea;
 use App\Models\SummaryJukir;
 use App\Models\SummaryJukirMonth;
+use App\Models\TransaksiTunai;
+use App\Models\TransNonTunai;
 use Carbon\Carbon;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Collection;
@@ -106,6 +117,18 @@ class EditJukir extends Component
     public bool $to_active = false;
 
     public ?string $old_ket_jukir = null;
+
+    public ?string $last_trx_date = null;
+
+    public int $zero_months_count = 0;
+
+    public ?string $zero_months_range_label = null;
+
+    public ?string $suggested_bulan_nonactive = null;
+
+    public ?string $bulan_mulai_nonactive = null;
+
+    public bool $hapus_kurang_setor_bulan_kosong = true;
 
     #[Computed]
     public function lokasis(): Collection
@@ -214,6 +237,23 @@ class EditJukir extends Component
             $this->tgl_migrasi_qr = $histori?->tanggal_perubahan;
             // dd($this->merchant_lama);
         }
+
+        $this->detectNonActiveInfo($jukir);
+        if ($this->ket_jukir == 'Non Active') {
+            if (! empty($this->tgl_nonactive)) {
+                $existingYm = Carbon::parse($this->tgl_nonactive)->format('Y-m');
+                $this->bulan_mulai_nonactive = ($this->zero_months_count > 0 && $this->suggested_bulan_nonactive < $existingYm)
+                    ? $this->suggested_bulan_nonactive
+                    : $existingYm;
+            } else {
+                $this->bulan_mulai_nonactive = $this->suggested_bulan_nonactive ?: Carbon::now()->format('Y-m');
+                $this->syncTglNonactiveFromBulan($this->bulan_mulai_nonactive);
+            }
+            $this->hapus_kurang_setor_bulan_kosong = ($this->zero_months_count > 0 && $this->bulan_mulai_nonactive <= $this->suggested_bulan_nonactive);
+        } else {
+            $this->bulan_mulai_nonactive = $this->suggested_bulan_nonactive ?: Carbon::now()->format('Y-m');
+            $this->hapus_kurang_setor_bulan_kosong = true;
+        }
         // $this->areas = Area::select('*')->where('Kecamatan', $this->selectedKecamatan)->get();
     }
 
@@ -234,6 +274,15 @@ class EditJukir extends Component
     public function editJukir()
     {
         abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
+
+        if ($this->ket_jukir == 'Non Active') {
+            $effectiveYm = $this->bulan_mulai_nonactive ?: Carbon::now()->format('Y-m');
+            if (empty($this->tgl_nonactive) || Carbon::parse($this->tgl_nonactive)->format('Y-m') > $effectiveYm) {
+                $this->syncTglNonactiveFromBulan($effectiveYm);
+            }
+        } else {
+            $this->tgl_nonactive = null;
+        }
 
         $this->validate();
 
@@ -347,6 +396,10 @@ class EditJukir extends Component
                 $this->updateJukirsByArea($jukir->id);
             }
 
+            if ($this->ket_jukir == 'Non Active' || $this->ket_jukir != $this->old_ket_jukir) {
+                $this->syncSummaryAfterStatusChange($jukir);
+            }
+
             $this->dispatch('jukirEdited');
 
             $this->clearForm();
@@ -396,25 +449,267 @@ class EditJukir extends Component
     {
         $jukir = Jukir::find($id);
 
-        $area_id = $jukir->lokasi->area->id;
+        if ($jukir && $jukir->lokasi && $jukir->lokasi->area) {
+            $area_id = $jukir->lokasi->area->id;
 
-        $summaryArea = SummaryArea::where('area_id', $area_id)
-            ->where('tahun', date('Y'));
+            $summaryArea = SummaryArea::where('area_id', $area_id)
+                ->where('tahun', date('Y'));
 
-        if ($this->to_active) {
-            $summaryArea->increment('jukirs');
-        } else {
-            $summaryArea->decrement('jukirs');
+            if ($this->to_active) {
+                $summaryArea->increment('jukirs');
+            } else {
+                $summaryArea->decrement('jukirs');
+            }
         }
+
+        $tahun = $this->year ?: date('Y');
+        $bulan = $this->bulan ?: date('m');
+        UpdateSummaryArea::dispatch($tahun, $bulan);
+        UpdateSummaryJukirTitikTahun::dispatch($tahun);
+        UpdateSummaryKategori::dispatch($bulan, $tahun);
     }
 
     public function updatedKetJukir($value)
     {
         if ($value == 'Active') {
             $this->to_active = true;
+            $this->tgl_nonactive = null;
         } elseif ($value == 'Non Active') {
             $this->to_active = false;
+            $this->detectNonActiveInfo();
+            $this->hapus_kurang_setor_bulan_kosong = true;
+            $this->bulan_mulai_nonactive = $this->suggested_bulan_nonactive ?: Carbon::now()->format('Y-m');
+            $this->syncTglNonactiveFromBulan($this->bulan_mulai_nonactive);
         }
+    }
+
+    public function updatedHapusKurangSetorBulanKosong($value): void
+    {
+        if ($value) {
+            $this->bulan_mulai_nonactive = $this->suggested_bulan_nonactive ?: Carbon::now()->format('Y-m');
+        } else {
+            $this->bulan_mulai_nonactive = Carbon::now()->format('Y-m');
+        }
+        $this->syncTglNonactiveFromBulan($this->bulan_mulai_nonactive);
+    }
+
+    public function updatedBulanMulaiNonactive($value): void
+    {
+        if (! empty($value)) {
+            $this->hapus_kurang_setor_bulan_kosong = (bool) ($this->suggested_bulan_nonactive && $value <= $this->suggested_bulan_nonactive);
+            $this->syncTglNonactiveFromBulan($value);
+        }
+    }
+
+    protected function syncTglNonactiveFromBulan(?string $ym): void
+    {
+        if (empty($ym)) {
+            $ym = Carbon::now()->format('Y-m');
+        }
+        $currentYm = Carbon::now()->format('Y-m');
+        if ($ym < $currentYm) {
+            if (! empty($this->last_trx_date) && Carbon::parse($this->last_trx_date)->format('Y-m') === $ym) {
+                $this->tgl_nonactive = Carbon::parse($this->last_trx_date)->format('Y-m-d');
+            } else {
+                $this->tgl_nonactive = $ym.'-01';
+            }
+        } else {
+            if (empty($this->tgl_nonactive) || Carbon::parse($this->tgl_nonactive)->format('Y-m') !== $ym) {
+                $this->tgl_nonactive = Carbon::now()->format('Y-m-d');
+            }
+        }
+    }
+
+    protected function detectNonActiveInfo($jukirData = null): void
+    {
+        $this->last_trx_date = null;
+        $this->zero_months_count = 0;
+        $this->zero_months_range_label = null;
+        $this->suggested_bulan_nonactive = Carbon::now()->format('Y-m');
+
+        if (! $this->jukirId) {
+            return;
+        }
+
+        $merchantIds = array_unique(array_filter([
+            $this->merchant_id,
+            $this->old_merchant_id,
+            $jukirData['merchant_id'] ?? null,
+            $jukirData['old_merchant_id'] ?? null,
+        ], fn ($id) => ! empty($id) && (int) $id > 1000));
+
+        $lastNonTunai = null;
+        if (! empty($merchantIds)) {
+            $lastNonTunai = TransNonTunai::whereIn('merchant_id', $merchantIds)
+                ->where('status', 'SUCCEED')
+                ->max('tgl_transaksi');
+        }
+
+        $lastTunai = TransaksiTunai::where('jukir_id', $this->jukirId)->max('tgl_transaksi');
+
+        if ($lastNonTunai && $lastTunai) {
+            $this->last_trx_date = ($lastNonTunai >= $lastTunai) ? $lastNonTunai : $lastTunai;
+        } else {
+            $this->last_trx_date = $lastNonTunai ?: $lastTunai;
+        }
+
+        // Deteksi bulan tanpa setoran (Rp 0) berturut-turut dari bulan terbaru ke belakang
+        $summaries = SummaryJukirMonth::where('jukir_id', $this->jukirId)
+            ->orderBy('tahun', 'desc')
+            ->orderBy('bulan', 'desc')
+            ->get();
+
+        $zeroMonths = [];
+        foreach ($summaries as $row) {
+            if (($row->non_tunai + $row->tunai) <= 0) {
+                $zeroMonths[] = sprintf('%04d-%02d', $row->tahun, $row->bulan);
+            } else {
+                break;
+            }
+        }
+
+        if (! empty($zeroMonths)) {
+            $earliestZeroYm = end($zeroMonths);
+            $latestZeroYm = reset($zeroMonths);
+            $this->zero_months_count = count($zeroMonths);
+            $this->suggested_bulan_nonactive = $earliestZeroYm;
+
+            $startFormatted = Carbon::createFromFormat('Y-m', $earliestZeroYm)->translatedFormat('F Y');
+            $endFormatted = Carbon::createFromFormat('Y-m', $latestZeroYm)->translatedFormat('F Y');
+            $this->zero_months_range_label = ($earliestZeroYm === $latestZeroYm)
+                ? $startFormatted
+                : "{$startFormatted} s/d {$endFormatted}";
+        }
+    }
+
+    protected function syncSummaryAfterStatusChange(Jukir $jukir): void
+    {
+        $nowYm = Carbon::now()->format('Y-m');
+        $nowYear = (int) date('Y');
+        $nowMonth = (int) date('m');
+
+        if ($this->ket_jukir == 'Non Active') {
+            $effectiveYm = $this->bulan_mulai_nonactive
+                ?: ($this->tgl_nonactive ? Carbon::parse($this->tgl_nonactive)->format('Y-m') : $nowYm);
+
+            [$startYear, $startMonth] = array_map('intval', explode('-', $effectiveYm));
+
+            // 1. Update seluruh baris summary_jukir_month sejak bulan efektif non-aktif
+            SummaryJukirMonth::where('jukir_id', $jukir->id)
+                ->where(function ($q) use ($startYear, $startMonth) {
+                    $q->where('tahun', '>', $startYear)
+                        ->orWhere(function ($sq) use ($startYear, $startMonth) {
+                            $sq->where('tahun', $startYear)
+                                ->where('bulan', '>=', $startMonth);
+                        });
+                })
+                ->update([
+                    'potensi' => 0,
+                    'kurang_setor' => 0,
+                    'ket_jukir' => 'Non Active',
+                ]);
+
+            // 2. Rekalkulasi SummaryJukir tahunan untuk setiap tahun yang terdampak
+            for ($y = $startYear; $y <= $nowYear; $y++) {
+                $this->recalculateSummaryJukirYear($jukir->id, $y);
+                UpdateSummaryJukirTitikTahun::dispatch($y);
+            }
+
+            // 3. Rekalkulasi SummaryKorlap, SummaryKorlap2, Weekly, Area, dan Kategori untuk periode terdampak
+            $cursor = Carbon::createFromDate($startYear, $startMonth, 1)->startOfMonth();
+            $endCursor = Carbon::createFromDate($nowYear, $nowMonth, 1)->startOfMonth();
+
+            while ($cursor->lte($endCursor)) {
+                $m = (int) $cursor->format('n');
+                $y = (int) $cursor->format('Y');
+
+                (new UpdateSummaryKorlap($m, $y))->handle();
+                (new UpdateSummaryKorlap2($m, $y))->handle();
+                UpdateSummaryKorlapWeekly::dispatch($m, $y);
+                UpdateSummaryArea::dispatch($y, $m);
+                UpdateSummaryKategori::dispatch($m, $y);
+
+                $cursor->addMonth();
+            }
+        } elseif ($this->ket_jukir == 'Active' && $this->old_ket_jukir == 'Non Active') {
+            $potensi = ($jukir->potensi_bulanan_upl > 0) ? $jukir->potensi_bulanan_upl : $jukir->potensi_bulanan;
+
+            $currentSummary = SummaryJukirMonth::where('jukir_id', $jukir->id)
+                ->where('bulan', $nowMonth)
+                ->where('tahun', $nowYear)
+                ->first();
+
+            if ($currentSummary) {
+                $currentSummary->update([
+                    'potensi' => $potensi,
+                    'kurang_setor' => ($currentSummary->non_tunai + $currentSummary->kompensasi) - $potensi,
+                    'ket_jukir' => 'Active',
+                ]);
+            }
+
+            (new UpdateSummaryJukir($jukir->id, $nowMonth, $nowYear))->handle();
+            $this->recalculateSummaryJukirYear($jukir->id, $nowYear);
+
+            (new UpdateSummaryKorlap($nowMonth, $nowYear))->handle();
+            (new UpdateSummaryKorlap2($nowMonth, $nowYear))->handle();
+            UpdateSummaryKorlapWeekly::dispatch($nowMonth, $nowYear);
+            UpdateSummaryArea::dispatch($nowYear, $nowMonth);
+            UpdateSummaryKategori::dispatch($nowMonth, $nowYear);
+            UpdateSummaryJukirTitikTahun::dispatch($nowYear);
+        }
+    }
+
+    protected function recalculateSummaryJukirYear($jukirId, $tahun): void
+    {
+        $summaryAll = SummaryJukirMonth::selectRaw('
+                SUM(tunai) as tunai,
+                SUM(non_tunai) as non_tunai,
+                SUM(jml_trx) as jml_trx,
+                SUM(potensi) as potensi,
+                SUM(kurang_setor) as kurang_setor
+            ')
+            ->where('jukir_id', $jukirId)
+            ->where('tahun', $tahun)
+            ->first();
+
+        if (! $summaryAll) {
+            return;
+        }
+
+        $potensiYear = (int) ($summaryAll->potensi ?? 0);
+        $nonTunaiYear = (int) ($summaryAll->non_tunai ?? 0);
+        $tunaiYear = (int) ($summaryAll->tunai ?? 0);
+        $jmlTrxYear = (int) ($summaryAll->jml_trx ?? 0);
+
+        $bayarKurangSetor = (int) KurangSetor::where('jukir_id', $jukirId)->where('tahun', $tahun)->sum('jumlah');
+        $setoranHarian = $nonTunaiYear - $bayarKurangSetor;
+        $kompensasiTotal = (int) HistoriJukir::where('jukir_id', $jukirId)->where('tahun_libur', $tahun)->sum('kompensasi');
+
+        $kurangSetorYear = (int) ($summaryAll->kurang_setor ?? 0);
+        if ($kurangSetorYear > 0) {
+            $kurangSetorYear = 0;
+        }
+
+        $persentaseSetoran = ($potensiYear > 0) ? ($nonTunaiYear / $potensiYear) * 100 : 0;
+
+        SummaryJukir::updateOrCreate(
+            [
+                'jukir_id' => $jukirId,
+                'tahun' => $tahun,
+            ],
+            [
+                'potensi' => $potensiYear,
+                'tunai' => $tunaiYear,
+                'non_tunai' => $nonTunaiYear,
+                'setoran_harian' => $setoranHarian,
+                'bayar_kurang_setor' => $bayarKurangSetor,
+                'kompensasi' => $kompensasiTotal,
+                'jml_transaksi' => $jmlTrxYear,
+                'total' => $tunaiYear + $nonTunaiYear,
+                'kurang_setor' => $kurangSetorYear,
+                'persentase' => round($persentaseSetoran, 2),
+            ]
+        );
     }
 
     // clear form
@@ -455,6 +750,12 @@ class EditJukir extends Component
         $this->lokasi_id_lama = null;
         $this->old_merchant_id = null;
         $this->foto_asli = null;
+        $this->last_trx_date = null;
+        $this->zero_months_count = 0;
+        $this->zero_months_range_label = null;
+        $this->suggested_bulan_nonactive = null;
+        $this->bulan_mulai_nonactive = null;
+        $this->hapus_kurang_setor_bulan_kosong = true;
     }
 
     public function changeIsJukirLokasiLama($id)

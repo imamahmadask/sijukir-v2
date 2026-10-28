@@ -3,8 +3,10 @@
         <div class="w-full max-w-md">
             <!-- Header Branding -->
             <div class="text-center mb-8">
-                <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-600 to-violet-500 text-white shadow-lg shadow-indigo-500/25 mb-4">
-                    <span class="text-xl font-black tracking-wider">SJ</span>
+                <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-tr from-blue-600 to-sky-500 text-white shadow-lg shadow-blue-500/25 mb-4">
+                    <svg class="size-6 text-white" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M6 3h6.5a5.5 5.5 0 0 1 3.889 9.389A5.474 5.474 0 0 1 12.5 14H9v7H6V3zm3 3v5h3.5a2.5 2.5 0 0 0 0-5H9z"/>
+                    </svg>
                 </div>
                 <h1 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">SIJUKIR Kota Mataram</h1>
                 <p class="mt-1.5 text-xs text-slate-500 dark:text-slate-400">Sistem Informasi Pengelolaan Retribusi & Juru Parkir</p>
@@ -92,4 +94,12 @@
             </p>
         </div>
     </div>
+
+    <script>
+        window.addEventListener('pageshow', function (event) {
+            if (event.persisted) {
+                window.location.reload();
+            }
+        });
+    </script>
 </x-guest-layout>

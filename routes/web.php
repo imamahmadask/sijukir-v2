@@ -5,6 +5,8 @@ use App\Http\Controllers\DashboardReportController;
 use App\Http\Controllers\PrivateDocumentController;
 use App\Http\Controllers\WelcomeController;
 use App\Livewire\Analisa\AnalisaDataHistoris;
+use App\Livewire\Analisa\AnalisaDataHistorisDetail;
+use App\Livewire\Analisa\AnalisaHarian;
 use App\Livewire\Analisa\AnalisaJukirPerKorlap;
 use App\Livewire\Analisa\AnalisaKorlapMingguan;
 use App\Livewire\Analisa\AnalisaKorlapWithPotensi;
@@ -93,6 +95,7 @@ Route::group(['middleware' => ['auth', 'role:admin,user,korlap']], function () {
     Route::get('admin/pengaduan', PengaduanIndex::class)->name('pengaduan');
 
     Route::get('admin/analisa', AnalisaJukirPerKorlap::class)->name('analisa.jukir');
+    Route::get('admin/analisa/harian', AnalisaHarian::class)->name('analisa.harian');
     Route::get('admin/analisa/rekap-bulan', AnalisaRekapKorlapBulan::class)->name('analisa.bulan');
     Route::get('admin/analisa/rekap-minggu', AnalisaKorlapMingguan::class)->name('analisa.minggu');
     Route::get('admin/analisa/rekap-tahun', AnalisaRekapKorlapTahun::class)->name('analisa.tahun');
@@ -100,13 +103,18 @@ Route::group(['middleware' => ['auth', 'role:admin,user,korlap']], function () {
     Route::get('admin/analisa/rekap-potensi', AnalisaKorlapWithPotensi::class)->name('analisa.potensi');
     Route::get('admin/analisa/rekap-kategori', AnalisaRekapKategori::class)->name('analisa.kategori');
     Route::get('admin/analisa/data-historis', AnalisaDataHistoris::class)->name('analisa.historis');
+    Route::get('admin/analisa/data-historis/detail', AnalisaDataHistorisDetail::class)->name('analisa.historis.detail');
+    Route::redirect('admin/analisa/capaian-parkir', '/admin/analisa/data-historis')->name('analisa.capaian');
     Route::get('admin/analisa/total-jukir', AnalisaTotalJukir::class)->name('analisa.total-jukir');
+    Route::get('admin/analisa/qris', WidgetChartQrisMasyarakat::class)->name('analisa.qris');
     Route::get('admin/analisa/qris-masyarakat', WidgetChartQrisMasyarakat::class)->name('analisa.qris-masyarakat');
 
     Route::get('admin/gallery', GalleryIndex::class)->name('gallery');
     Route::get('admin/lomba', LombaDashboard::class)->name('lomba');
     Route::get('admin/peringatan', KlarifikasiIndex::class)->name('peringatan.index');
     Route::get('admin/peringatan/{suratKlarifikasi}', KlarifikasiDetail::class)->name('peringatan.detail');
+    Route::get('admin/peringatan/word/{suratPeringatan}', [KlarifikasiIndex::class, 'downloadPeringatanDocx'])->name('peringatan.word');
+    Route::get('admin/peringatan/template/{tipe?}', [KlarifikasiIndex::class, 'downloadTemplate'])->name('peringatan.template');
     Route::get('admin/peringatan/print/{suratKlarifikasi}', [KlarifikasiIndex::class, 'printklarifikasi']);
     Route::get('admin/klarifikasi/print/{suratKlarifikasi}', [KlarifikasiIndex::class, 'printklarifikasi']);
 

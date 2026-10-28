@@ -83,7 +83,7 @@
                                 <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
                                     Status Keaktifan Jukir
                                 </label>
-                                <select name="ket_jukir" wire:model="ket_jukir" class="form-select text-xs">
+                                <select name="ket_jukir" wire:model.live="ket_jukir" class="form-select text-xs">
                                     <option value="Active">Aktif</option>
                                     <option value="Non Active">Non-Aktif</option>
                                 </select>
@@ -93,14 +93,72 @@
                             </div>
 
                             @if ($ket_jukir == 'Non Active')
-                                <div class="sm:col-span-2">
-                                    <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
-                                        Tanggal Mulai Non-Aktif
-                                    </label>
-                                    <input wire:model="tgl_nonactive" type="date" class="form-input text-xs" />
-                                    @error('tgl_nonactive')
-                                        <span class="text-[11px] text-rose-500 mt-1 block"> {{ $message }} </span>
-                                    @enderror
+                                <div class="sm:col-span-2 p-3.5 rounded-xl border border-amber-200/80 dark:border-amber-900/50 bg-amber-50/50 dark:bg-amber-950/30 space-y-3">
+                                    <div>
+                                        <div class="font-bold text-amber-800 dark:text-amber-300 mb-1 flex items-center gap-1.5">
+                                            <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" />
+                                            </svg>
+                                            <span>Deteksi Otomatis Aktivitas Jukir</span>
+                                        </div>
+                                        <div class="text-[11px] text-slate-700 dark:text-slate-300 space-y-1">
+                                            <p>
+                                                &bull; Transaksi Terakhir:
+                                                <span class="font-bold text-slate-900 dark:text-white">
+                                                    {{ $last_trx_date ? date('d F Y', strtotime($last_trx_date)) : 'Belum pernah tercatat transaksi' }}
+                                                </span>
+                                            </p>
+                                            @if ($zero_months_count > 0)
+                                                <p class="text-rose-600 dark:text-rose-400">
+                                                    &bull; Terdeteksi <strong>{{ $zero_months_count }} bulan</strong> berturut-turut tanpa setoran (Rp 0 / Merah):
+                                                    <strong>{{ $zero_months_range_label }}</strong>
+                                                </p>
+                                            @else
+                                                <p class="text-emerald-600 dark:text-emerald-400">
+                                                    &bull; Tidak ada tunggakan bulan kosong (Rp 0) berturut-turut.
+                                                </p>
+                                            @endif
+                                        </div>
+
+                                        @if ($zero_months_count > 1)
+                                            <div class="mt-2.5 pt-2.5 border-t border-amber-200/70 dark:border-amber-900/50">
+                                                <label class="inline-flex items-center gap-2 cursor-pointer text-[11px] font-medium text-slate-800 dark:text-slate-200">
+                                                    <input type="checkbox" wire:model.live="hapus_kurang_setor_bulan_kosong"
+                                                        class="rounded text-blue-600 focus:ring-blue-500" />
+                                                    <span>
+                                                        Bebaskan kurang setor &amp; non-aktifkan sejak awal bulan kosong (<strong>{{ $zero_months_range_label }}</strong>)
+                                                    </span>
+                                                </label>
+                                            </div>
+                                        @endif
+                                    </div>
+
+                                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                                        <div>
+                                            <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1">
+                                                Bulan Mulai Efektif Non-Aktif
+                                            </label>
+                                            <input wire:model.live="bulan_mulai_nonactive" type="month" name="bulan_mulai_nonactive"
+                                                class="form-input text-xs" />
+                                            <span class="text-[10px] italic text-slate-500 dark:text-slate-400 mt-0.5 block">
+                                                Kurang setor &amp; potensi dinolkan mulai bulan ini s/d bulan berjalan.
+                                            </span>
+                                        </div>
+
+                                        <div>
+                                            <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1">
+                                                Tanggal Non-Aktif (Otomatis / Opsional)
+                                            </label>
+                                            <input wire:model="tgl_nonactive" type="date" name="tgl_nonactive"
+                                                class="form-input text-xs" />
+                                            <span class="text-[10px] italic text-slate-500 dark:text-slate-400 mt-0.5 block">
+                                                Terisi otomatis sesuai bulan mulai non-aktif.
+                                            </span>
+                                            @error('tgl_nonactive')
+                                                <span class="text-[11px] text-rose-500 mt-1 block"> {{ $message }} </span>
+                                            @enderror
+                                        </div>
+                                    </div>
                                 </div>
                             @endif
 

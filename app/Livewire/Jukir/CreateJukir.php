@@ -2,6 +2,9 @@
 
 namespace App\Livewire\Jukir;
 
+use App\Jobs\UpdateSummaryArea;
+use App\Jobs\UpdateSummaryJukirTitikTahun;
+use App\Jobs\UpdateSummaryKategori;
 use App\Models\Jukir;
 use App\Models\Lokasi;
 use App\Models\SummaryArea;
@@ -383,10 +386,15 @@ class CreateJukir extends Component
     {
         $jukir = Jukir::find($id);
 
-        $area = $jukir->lokasi->area->Kecamatan;
+        if ($jukir && $jukir->lokasi && $jukir->lokasi->area) {
+            $area = $jukir->lokasi->area->Kecamatan;
+            SummaryArea::where('area', $area)
+                ->where('tahun', $this->year)
+                ->increment('jukirs');
+        }
 
-        SummaryArea::where('area', $area)
-            ->where('tahun', $this->year)
-            ->increment('jukirs');
+        UpdateSummaryArea::dispatch($this->year, $this->bulan);
+        UpdateSummaryJukirTitikTahun::dispatch($this->year);
+        UpdateSummaryKategori::dispatch($this->bulan, $this->year);
     }
 }

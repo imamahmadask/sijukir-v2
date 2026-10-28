@@ -94,10 +94,14 @@ class CreateNonTunai extends Component
                     ->toArray();
 
                 $periodJukirIds = ! empty($periodMerchantIds)
-                    ? Jukir::where(function ($query) use ($periodMerchantIds) {
-                        $query->whereIn('merchant_id', $periodMerchantIds)
-                            ->orWhereIn('old_merchant_id', $periodMerchantIds);
-                    })->pluck('id')->toArray()
+                    ? Jukir::withWhereHas('merchant', function ($query) {
+                        $query->where('vendor', 'BNTBS');
+                    })
+                        ->where('ket_jukir', '!=', 'Non Active')
+                        ->where(function ($query) use ($periodMerchantIds) {
+                            $query->whereIn('merchant_id', $periodMerchantIds)
+                                ->orWhereIn('old_merchant_id', $periodMerchantIds);
+                        })->pluck('id')->toArray()
                     : [];
 
                 // 1. Queue update summary independen (membaca langsung dari data transaksi non-tunai)
