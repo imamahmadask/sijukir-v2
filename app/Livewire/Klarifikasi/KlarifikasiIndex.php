@@ -6,10 +6,12 @@ use App\Imports\importPeringatan;
 use App\Models\Korlap;
 use App\Models\SuratKlarifikasi;
 use App\Models\SuratPeringatan;
+use App\Services\SuratWordService;
 use App\Support\AuditLogger;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
+use Livewire\Attributes\On;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 use Livewire\WithFileUploads;
@@ -46,6 +48,8 @@ class KlarifikasiIndex extends Component
 
     public $klarifikasiId;
 
+    public $selectedPeringatanId = null;
+
     public $nama_jukir;
 
     public $korlaps;
@@ -55,6 +59,12 @@ class KlarifikasiIndex extends Component
     public $peringatan_id;
 
     public $tahun_sp;
+
+    public $showInject = false;
+
+    public $initialTipePeringatan = 'SP 1';
+
+    public $initialJukirPeringatan = '';
 
     protected $rules = [
         'start_date' => 'date|before_or_equal:finish_date',
@@ -99,6 +109,7 @@ class KlarifikasiIndex extends Component
             'lokasis.titik_parkir',
             'lokasis.lokasi_parkir',
             'surat_klarifikasi.jml_kurang_setor',
+            'surat_klarifikasi.is_lunas',
             'surat_klarifikasi.id as klarifikasi_id',
             'korlaps.nama'
         )
@@ -124,6 +135,26 @@ class KlarifikasiIndex extends Component
             ->orderBy('surat_peringatan.no_sp', 'Asc')
             ->paginate($this->perPage);
 
+        // Kumpulkan daftar surat yang sudah dimiliki masing-masing jukir pada halaman ini
+        $jukirIds = collect($peringatans->items())->pluck('jukir_id')->filter()->unique()->values()->toArray();
+        $riwayatTipePerJukir = [];
+        $riwayatDetailPerJukir = [];
+        if (! empty($jukirIds)) {
+            $existingSps = SuratPeringatan::whereIn('jukir_id', $jukirIds)
+                ->select('id', 'jukir_id', 'tipe', 'tanggal_sp')
+                ->orderBy('tanggal_sp', 'asc')
+                ->orderBy('id', 'asc')
+                ->get();
+            foreach ($existingSps as $item) {
+                $riwayatTipePerJukir[$item->jukir_id][] = $item->tipe;
+                $riwayatDetailPerJukir[$item->jukir_id][] = [
+                    'id' => $item->id,
+                    'tipe' => $item->tipe,
+                    'tanggal_sp' => $item->tanggal_sp ? $item->tanggal_sp->format('Y-m-d') : '',
+                ];
+            }
+        }
+
         $stats = [
             'total' => SuratPeringatan::count(),
             'belum' => SuratPeringatan::where('is_confirmed', 0)->count(),
@@ -134,6 +165,8 @@ class KlarifikasiIndex extends Component
         return view('livewire.klarifikasi.klarifikasi-index', [
             'peringatans' => $peringatans,
             'stats' => $stats,
+            'riwayatTipePerJukir' => $riwayatTipePerJukir,
+            'riwayatDetailPerJukir' => $riwayatDetailPerJukir,
         ]);
     }
 
@@ -144,41 +177,76 @@ class KlarifikasiIndex extends Component
         $this->korlaps = Korlap::select('id', 'nama')->orderBy('nama', 'asc')->get();
     }
 
-    protected $listeners = [
-        'peringatanDeleted',
-        'klarifikasiAdded',
-        'klarifikasiPeringatanAdded',
-    ];
+    public function closeModal(): void
+    {
+        $this->klarifikasiAdd = false;
+        $this->klarifikasiPeringatanAdd = false;
+        $this->peringatanDelete = false;
+        $this->selectedPeringatanId = null;
+    }
 
-    public function klarifikasiAdded() {}
+    #[On('closeModal')]
+    public function handleCloseModal(): void
+    {
+        $this->closeModal();
+    }
 
-    public function klarifikasiPeringatanAdded() {}
+    #[On('klarifikasiAdded')]
+    #[On('klarifikasi-added')]
+    public function klarifikasiAdded(): void
+    {
+        $this->closeModal();
+        $this->resetPage();
+    }
 
-    public function peringatanDeleted() {}
+    #[On('klarifikasiPeringatanAdded')]
+    #[On('peringatanAdded')]
+    #[On('peringatan-added')]
+    public function peringatanAdded(): void
+    {
+        $this->closeModal();
+        $this->resetPage();
+    }
 
-    public function createKlarifikasi($id)
+    #[On('peringatanDeleted')]
+    #[On('peringatan-deleted')]
+    public function peringatanDeleted(): void
+    {
+        $this->closeModal();
+        $this->resetPage();
+    }
+
+    public function createKlarifikasi($id): void
     {
         abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
 
+        $this->selectedPeringatanId = $id;
         $this->klarifikasiAdd = true;
         $this->peringatanDelete = false;
         $this->klarifikasiPeringatanAdd = false;
 
-        $peringatan = SuratPeringatan::find($id);
-        $this->dispatch('getPeringatan', $peringatan);
+        $peringatan = SuratPeringatan::with(['jukir.summaryJukirMonth', 'jukir.lokasi'])->find($id);
+        if ($peringatan) {
+            $this->dispatch('getPeringatan', $peringatan->toArray());
+        }
     }
 
-    public function createKlarifikasiPeringatan()
+    public function createKlarifikasiPeringatan($tipe = 'SP 1', $jukirId = ''): void
     {
         abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
 
+        $this->initialTipePeringatan = $tipe ?: 'SP 1';
+        $this->initialJukirPeringatan = $jukirId ?: '';
+
+        $this->selectedPeringatanId = null;
         $this->klarifikasiAdd = false;
         $this->peringatanDelete = false;
         $this->klarifikasiPeringatanAdd = true;
 
+        $this->dispatch('presetPeringatan', $this->initialTipePeringatan, $this->initialJukirPeringatan);
     }
 
-    public function deletePeringatan($id)
+    public function deletePeringatan($id): void
     {
         abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
 
@@ -188,33 +256,27 @@ class KlarifikasiIndex extends Component
 
         $this->peringatan_id = $id;
 
-        $jukir = SuratPeringatan::find($id);
+        $sp = SuratPeringatan::with('jukir')->find($id);
 
-        $this->nama_jukir = $jukir->jukir->nama_jukir;
+        $this->nama_jukir = $sp?->jukir?->nama_jukir ?? 'Juru Parkir';
     }
 
-    public function destroy($id)
+    public function destroy($id): void
     {
         abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
 
         if ($id) {
-            // Temukan peringatan yang akan dihapus
             $peringatan = SuratPeringatan::find($id);
-
-            // Periksa apakah peringatan ditemukan
             if ($peringatan) {
-                // Jika ditemukan, hapus klarifikasi yang terkait (jika ada)
-                $klarifikasi = $peringatan->surat_klarifikasi;
-                if ($klarifikasi) {
-                    $klarifikasi->delete();
-                }
-
-                // Setelah itu, hapus peringatan itu sendiri
+                $peringatan->surat_klarifikasi?->delete();
                 $peringatan->delete();
             }
         }
 
+        $this->closeModal();
         $this->dispatch('peringatan-deleted');
+        $this->dispatch('notify', type: 'success', message: 'Surat Peringatan berhasil dihapus.');
+        session()->flash('message', 'Surat Peringatan berhasil dihapus.');
     }
 
     // Generate PDF
@@ -236,6 +298,36 @@ class KlarifikasiIndex extends Component
         return $pdf->download('Surat-Klarifikasi-'.$data['jukir']['nama_jukir'].'.pdf');
 
         // return view('print_peringatan');
+    }
+
+    // Download Dokumen Word (.docx) Hasil Mail Merge
+    public function downloadPeringatanDocx($id)
+    {
+        abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
+
+        $sp = SuratPeringatan::findOrFail($id);
+
+        return SuratWordService::downloadDocx($sp);
+    }
+
+    // Download Master Template Word (.docx)
+    public function downloadTemplate($tipe = 'sp1')
+    {
+        abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
+
+        $path = SuratWordService::getTemplatePath($tipe);
+        if (! file_exists($path)) {
+            abort(404, 'File template tidak ditemukan.');
+        }
+
+        return response()->download($path, basename($path));
+    }
+
+    public function toggleInject(): void
+    {
+        abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
+
+        $this->showInject = ! $this->showInject;
     }
 
     public function injectPeringatan()

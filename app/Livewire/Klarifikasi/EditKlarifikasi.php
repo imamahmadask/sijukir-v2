@@ -106,6 +106,10 @@ class EditKlarifikasi extends Component
 
     public function editKlarifikasi()
     {
+        if (! Auth::check() || ! in_array(Auth::user()->role, ['admin', 'user'])) {
+            abort(403, 'Akses ditolak. Fitur ini hanya untuk Admin dan User.');
+        }
+
         $this->validate();
 
         if ($this->klarifikasiId) {

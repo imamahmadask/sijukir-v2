@@ -15,17 +15,74 @@
         </div>
 
         @if (Auth::user()->role == 'admin' || Auth::user()->role == 'user')
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+                <!-- Master Template Dropdown -->
+                <div x-data="{ openTemplate: false }" class="relative">
+                    <button @click="openTemplate = !openTemplate" type="button"
+                        class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200 hover:bg-slate-50 dark:bg-slate-900 dark:text-slate-200 dark:border-slate-800 rounded-xl shadow-xs transition-colors cursor-pointer">
+                        <svg class="w-4 h-4 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                        </svg>
+                        <span>Template Word</span>
+                        <svg class="w-3 h-3 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                        </svg>
+                    </button>
+                    <div x-show="openTemplate" @click.away="openTemplate = false" x-cloak
+                        class="absolute right-0 z-30 mt-1 w-52 py-1 bg-white border border-slate-200 rounded-xl shadow-lg dark:bg-slate-900 dark:border-slate-800 text-xs">
+                        <div class="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">Download Master (.docx)</div>
+                        <a href="{{ route('peringatan.template', 'sp1') }}" class="block px-3 py-1.5 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium">📄 Template SP 1</a>
+                        <a href="{{ route('peringatan.template', 'sp2') }}" class="block px-3 py-1.5 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium">📄 Template SP 2</a>
+                        <a href="{{ route('peringatan.template', 'panggilan') }}" class="block px-3 py-1.5 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium">📄 Template Surat Panggilan</a>
+                        <a href="{{ route('peringatan.template', 'kurang_setor') }}" class="block px-3 py-1.5 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium">📄 Template Kurang Setor</a>
+                        <a href="{{ route('peringatan.template', 'pemberhentian') }}" class="block px-3 py-1.5 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-medium">📄 Template Pemberhentian</a>
+                    </div>
+                </div>
+
+                <!-- Toggle Inject -->
+                <button wire:click="toggleInject" type="button"
+                    class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl border shadow-xs transition-colors cursor-pointer {{ $showInject ? 'bg-indigo-50 text-indigo-700 border-indigo-300 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800' : 'text-slate-700 bg-white border-slate-200 hover:bg-slate-50 dark:bg-slate-900 dark:text-slate-200 dark:border-slate-800' }}"
+                    title="Import Data Excel SP">
+                    <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
+                    </svg>
+                    <span>Inject Excel</span>
+                </button>
+
                 <button @click="openModal" wire:click="createKlarifikasiPeringatan"
                     class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 rounded-xl shadow-xs shadow-blue-500/20 transition-all cursor-pointer">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
                     </svg>
-                    <span>Tambah Peringatan Manual</span>
+                    <span>Tambah Peringatan</span>
                 </button>
             </div>
         @endif
     </div>
+
+    @if ($showInject && (Auth::user()->role == 'admin' || Auth::user()->role == 'user'))
+        <div class="p-4 bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-900/60 rounded-2xl shadow-xs">
+            <form wire:submit.prevent="injectPeringatan">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+                    <div class="flex-1">
+                        <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
+                            Upload File Surat Peringatan <span class="font-normal text-slate-400">(.xlsx, .csv, .xls - Maks 5MB)</span>
+                        </label>
+                        <input type="file" wire:model="filePeringatan"
+                            class="block w-full text-xs text-slate-600 dark:text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 dark:file:bg-slate-800 dark:file:text-slate-200 border border-slate-200 dark:border-slate-800 rounded-xl cursor-pointer" />
+                        @error('filePeringatan')
+                            <span class="text-xs text-rose-500 mt-1 block">{{ $message }}</span>
+                        @enderror
+                    </div>
+                    <button type="submit" wire:loading.attr="disabled"
+                        class="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-xs transition-colors cursor-pointer sm:self-end">
+                        <span wire:loading.remove wire:target="injectPeringatan">Upload Data</span>
+                        <span wire:loading wire:target="injectPeringatan">Mengunggah...</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    @endif
 
     <!-- Alert Notifikasi -->
     @if (session()->has('message'))
@@ -127,60 +184,6 @@
         </div>
     </div>
 
-    <!-- Upload Inject Card -->
-    @if (Auth::user()->role == 'admin' || Auth::user()->role == 'user')
-        <div
-            class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs">
-            <form wire:submit.prevent="injectPeringatan">
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                    <div>
-                        <h4
-                            class="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white flex items-center gap-2">
-                            <svg class="w-4 h-4 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24"
-                                stroke-width="2" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
-                            </svg>
-                            <span>Import / Inject Data Surat Peringatan</span>
-                        </h4>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                            Unggah berkas rekap SP dalam format <span
-                                class="font-mono text-slate-700 dark:text-slate-300">.xlsx, .csv, .xls</span>
-                        </p>
-                    </div>
-
-                    <div class="w-full md:w-auto flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-                        <div class="relative flex-1 sm:w-80">
-                            <input type="file" name="filePeringatan" wire:model="filePeringatan"
-                                class="form-input text-xs file:mr-3 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 dark:file:bg-blue-950/50 dark:file:text-blue-300 cursor-pointer" />
-                        </div>
-                        <button type="submit" wire:loading.attr="disabled"
-                            class="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 disabled:opacity-50 rounded-xl shadow-xs shadow-blue-500/20 transition-all cursor-pointer shrink-0">
-                            <svg wire:loading wire:target="injectPeringatan" class="w-3.5 h-3.5 animate-spin"
-                                fill="none" viewBox="0 0 24 24">
-                                <circle class="opacity-25" cx="12" cy="12" r="10"
-                                    stroke="currentColor" stroke-width="4"></circle>
-                                <path class="opacity-75" fill="currentColor"
-                                    d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z">
-                                </path>
-                            </svg>
-                            <span>Upload File</span>
-                        </button>
-                    </div>
-                </div>
-
-                @error('filePeringatan')
-                    <span class="text-xs text-rose-500 mt-2 block"> {{ $message }} </span>
-                @enderror
-
-                <div wire:loading wire:target="injectPeringatan"
-                    class="mt-2 text-xs font-medium text-blue-600 dark:text-blue-400">
-                    Sedang memproses dan mengimpor data surat peringatan, mohon tunggu...
-                </div>
-            </form>
-        </div>
-    @endif
-
     <!-- Filter Bar Card -->
     <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
@@ -278,11 +281,91 @@
                     @forelse ($peringatans as $peringatan)
                         <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
                             <td class="py-3 px-4">
-                                <span
-                                    class="inline-flex items-center px-2 py-0.5 text-[11px] font-semibold rounded-md {{ str_contains($peringatan->tipe, 'SP') ? 'bg-amber-50 text-amber-700 border border-amber-200/60 dark:bg-amber-950/40 dark:border-amber-800/60 dark:text-amber-300' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300' }}">
-                                    {{ $peringatan->tipe }}
-                                </span>
-                                <p class="text-[11px] font-mono text-slate-500 dark:text-slate-400 mt-1">
+                                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                                    <span
+                                        class="inline-flex items-center px-2 py-0.5 text-[11px] font-semibold rounded-md {{ str_contains($peringatan->tipe, 'SP') ? 'bg-amber-50 text-amber-700 border border-amber-200/60 dark:bg-amber-950/40 dark:border-amber-800/60 dark:text-amber-300' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300' }}">
+                                        {{ $peringatan->tipe }}
+                                    </span>
+                                    @php
+                                        $tglRow = \Carbon\Carbon::parse($peringatan->tanggal_sp)->format('Y-m-d');
+                                        $diffHari = \Carbon\Carbon::parse($peringatan->tanggal_sp)->startOfDay()->diffInDays(now()->startOfDay(), false);
+                                        $detailJukir = collect($riwayatDetailPerJukir[$peringatan->jukir_id] ?? []);
+
+                                        $hasNewerSp1 = $detailJukir->contains(function ($r) use ($peringatan, $tglRow) {
+                                            return $r['tipe'] === 'SP 1' && $r['id'] > $peringatan->peringatan_id && $r['tanggal_sp'] >= $tglRow;
+                                        });
+
+                                        $riwayatSetelahBarisIni = $detailJukir->filter(function ($r) use ($peringatan, $tglRow) {
+                                            return $r['id'] > $peringatan->peringatan_id && $r['tanggal_sp'] >= $tglRow;
+                                        })->pluck('tipe')->toArray();
+
+                                        $belumLunas = ($peringatan->is_confirmed == 0 || (int) ($peringatan->is_lunas ?? 0) === 0);
+                                        $canManage = Auth::user()->role == 'admin' || Auth::user()->role == 'user';
+                                    @endphp
+                                    @if ($hasNewerSp1)
+                                        <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400" title="Terdapat SP 1 baru setelah surat ini (Riwayat Jukir Lama)">
+                                            🔄 Riwayat Lama
+                                        </span>
+                                    @elseif ($peringatan->tipe === 'SP 1' && $belumLunas && !in_array('SP 2', $riwayatSetelahBarisIni) && !in_array('Surat Panggilan', $riwayatSetelahBarisIni) && !in_array('Surat Pemberhentian', $riwayatSetelahBarisIni))
+                                        @if ($diffHari < 14)
+                                            <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800/60" title="Masa berlaku SP 1 (minimal 14 hari sebelum SP 2)">
+                                                ⏳ sisa {{ 14 - $diffHari }} hr
+                                            </span>
+                                        @else
+                                            @if ($canManage)
+                                                <button type="button" @click="openModal" wire:click="createKlarifikasiPeringatan('SP 2', {{ $peringatan->jukir_id }})"
+                                                    class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800 hover:bg-amber-200 dark:bg-amber-900/50 dark:text-amber-200 border border-amber-300 dark:border-amber-700 cursor-pointer transition-colors"
+                                                    title="Klik untuk langsung membuat SP 2 bagi {{ $peringatan->nama_jukir }}">
+                                                    ✓ Siap SP 2
+                                                </button>
+                                            @else
+                                                <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-200" title="Sudah lewat 14 hari sejak SP 1">
+                                                    ✓ Siap SP 2
+                                                </span>
+                                            @endif
+                                        @endif
+                                    @elseif ($peringatan->tipe === 'SP 2' && $belumLunas && !in_array('Surat Panggilan', $riwayatSetelahBarisIni) && !in_array('Surat Pemberhentian', $riwayatSetelahBarisIni))
+                                        @if ($diffHari < 14)
+                                            <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200/60 dark:border-amber-800/60" title="Masa berlaku SP 2 (minimal 14 hari sebelum Surat Panggilan)">
+                                                ⏳ sisa {{ 14 - $diffHari }} hr
+                                            </span>
+                                        @else
+                                            @if ($canManage)
+                                                <button type="button" @click="openModal" wire:click="createKlarifikasiPeringatan('Surat Panggilan', {{ $peringatan->jukir_id }})"
+                                                    class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-orange-100 text-orange-800 hover:bg-orange-200 dark:bg-orange-900/50 dark:text-orange-200 border border-orange-300 dark:border-orange-700 cursor-pointer transition-colors"
+                                                    title="Klik untuk langsung membuat Surat Panggilan">
+                                                    ⚠️ Siap Panggilan
+                                                </button>
+                                            @else
+                                                <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-orange-100 text-orange-800 dark:bg-orange-900/50 dark:text-orange-200">
+                                                    ⚠️ Siap Panggilan
+                                                </span>
+                                            @endif
+                                        @endif
+                                    @elseif ($peringatan->tipe === 'Surat Panggilan' && $belumLunas && !in_array('Surat Pemberhentian', $riwayatSetelahBarisIni))
+                                        @if ($diffHari < 14)
+                                            <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-orange-50 text-orange-700 dark:bg-orange-950/60 dark:text-orange-300 border border-orange-200/60 dark:border-orange-800/60">
+                                                ⏳ sisa {{ 14 - $diffHari }} hr
+                                            </span>
+                                        @else
+                                            @if ($canManage)
+                                                <button type="button" @click="openModal" wire:click="createKlarifikasiPeringatan('Surat Pemberhentian', {{ $peringatan->jukir_id }})"
+                                                    class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-800 hover:bg-rose-200 dark:bg-rose-900/50 dark:text-rose-200 border border-rose-300 dark:border-rose-700 cursor-pointer transition-colors">
+                                                    🛑 Siap Pemberhentian
+                                                </button>
+                                            @else
+                                                <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-100 text-rose-800 dark:bg-rose-900/50 dark:text-rose-200">
+                                                    🛑 Siap Pemberhentian
+                                                </span>
+                                            @endif
+                                        @endif
+                                    @elseif ($peringatan->tipe === 'Surat Pemberhentian')
+                                        <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-700 text-white" title="Surat Pemberhentian">
+                                            ⛔ Diberhentikan
+                                        </span>
+                                    @endif
+                                </div>
+                                <p class="text-[11px] font-mono text-slate-500 dark:text-slate-400">
                                     {{ $peringatan->no_sp }}
                                 </p>
                             </td>
@@ -365,6 +448,16 @@
                                     @endif
 
                                     @if (Auth::user()->role == 'admin' || Auth::user()->role == 'user')
+                                        <a href="{{ route('peringatan.word', $peringatan->peringatan_id) }}"
+                                            class="p-1.5 text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 dark:text-slate-400 dark:hover:text-indigo-400 dark:hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
+                                            title="Download Dokumen Word (.docx)">
+                                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24"
+                                                stroke-width="1.8" stroke="currentColor">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                                            </svg>
+                                        </a>
+
                                         <button @click="openModal"
                                             wire:click="deletePeringatan({{ $peringatan->peringatan_id }})"
                                             class="p-1.5 text-slate-500 hover:text-rose-600 hover:bg-rose-50 dark:text-slate-400 dark:hover:text-rose-400 dark:hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
@@ -410,25 +503,25 @@
     </div>
 
     <!-- Modals -->
-    @if ($klarifikasiAdd)
-        @livewire('klarifikasi.create-klarifikasi')
+    @if ($klarifikasiAdd && $selectedPeringatanId)
+        @livewire('klarifikasi.create-klarifikasi', ['peringatanId' => $selectedPeringatanId], key('create-klarifikasi-modal-'.$selectedPeringatanId))
     @elseif ($klarifikasiPeringatanAdd)
-        @livewire('klarifikasi.create-klarifikasi-with-peringatan')
+        @livewire('klarifikasi.create-peringatan', ['initialTipe' => $initialTipePeringatan, 'initialJukirId' => $initialJukirPeringatan], key('create-peringatan-modal-'.($initialJukirPeringatan ?: 'new').'-'.$initialTipePeringatan))
     @elseif ($peringatanDelete)
         <div x-show="isModalOpen" x-transition:enter="transition ease-out duration-200"
             x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
             x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100"
             x-transition:leave-end="opacity-0"
-            class="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4 sm:p-0 bg-slate-900/60 backdrop-blur-xs">
+            class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs">
             <!-- Modal Dialog -->
             <div @peringatan-deleted.window="closeModal" x-show="isModalOpen"
                 x-transition:enter="transition ease-out duration-200"
-                x-transition:enter-start="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
-                x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
+                x-transition:enter-start="opacity-0 scale-95"
+                x-transition:enter-end="opacity-100 scale-100"
                 x-transition:leave="transition ease-in duration-150"
-                x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
-                x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
-                @keydown.escape="closeModal"
+                x-transition:leave-start="opacity-100 scale-100"
+                x-transition:leave-end="opacity-0 scale-95"
+                @keydown.escape="closeModal; $wire.closeModal()"
                 class="w-full max-w-lg bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200/80 dark:border-slate-800 overflow-hidden"
                 role="dialog" id="modal">
                 <form wire:submit.prevent="destroy({{ $peringatan_id }})">
@@ -460,7 +553,7 @@
 
                     <div
                         class="flex items-center justify-end gap-2.5 px-6 py-4 bg-slate-50/80 dark:bg-slate-900/80 border-t border-slate-100 dark:border-slate-800">
-                        <button type="button" @click="closeModal"
+                        <button type="button" @click="closeModal; $wire.closeModal()"
                             class="px-4 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-all cursor-pointer">
                             Batal
                         </button>

@@ -5,6 +5,7 @@ namespace App\Livewire\Klarifikasi;
 use App\Models\HistoriKlarifikasi;
 use App\Models\SuratKlarifikasi;
 use App\Models\SuratPeringatan;
+use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Title;
 use Livewire\Component;
 
@@ -51,6 +52,10 @@ class KlarifikasiDetail extends Component
 
     public function createHistoryKlarifikasi()
     {
+        if (! Auth::check() || ! in_array(Auth::user()->role, ['admin', 'user'])) {
+            return;
+        }
+
         $this->historyAdd = true;
         $this->historyUpdate = false;
     }
@@ -61,6 +66,10 @@ class KlarifikasiDetail extends Component
 
     public function getKlarifikasi($id)
     {
+        if (! Auth::check() || ! in_array(Auth::user()->role, ['admin', 'user'])) {
+            return;
+        }
+
         $this->klarifikasiUpdate = true;
         $this->klarifikasiDelete = false;
 
@@ -70,6 +79,10 @@ class KlarifikasiDetail extends Component
 
     public function deleteKlarifikasi($id)
     {
+        if (! Auth::check() || ! in_array(Auth::user()->role, ['admin', 'user'])) {
+            return;
+        }
+
         $this->klarifikasiUpdate = false;
         $this->klarifikasiDelete = true;
 
@@ -82,6 +95,10 @@ class KlarifikasiDetail extends Component
 
     public function destroy($id)
     {
+        if (! Auth::check() || ! in_array(Auth::user()->role, ['admin', 'user'])) {
+            abort(403, 'Akses ditolak. Fitur ini hanya untuk Admin dan User.');
+        }
+
         if ($id) {
             $data = SuratKlarifikasi::find($id);
 
@@ -100,6 +117,10 @@ class KlarifikasiDetail extends Component
 
     public function getHistory($id)
     {
+        if (! Auth::check() || ! in_array(Auth::user()->role, ['admin', 'user'])) {
+            return;
+        }
+
         $this->historyUpdate = true;
         $this->historyAdd = false;
 

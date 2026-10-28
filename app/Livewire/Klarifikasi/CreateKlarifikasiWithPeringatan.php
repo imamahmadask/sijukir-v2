@@ -119,13 +119,16 @@ class CreateKlarifikasiWithPeringatan extends Component
             ->orderBy('kode_jukir', 'Asc')
             ->get();
 
-        $this->no_surat = '000/UPTDP/KRGSTR/'.date('M').'/'.date('Y');
-
         $this->tipe = 'Surat Kurang Setor';
+        $this->no_surat = SuratPeringatan::generateNextNoSurat($this->tipe);
     }
 
     public function addKlarifikasiPeringatan()
     {
+        if (! Auth::check() || ! in_array(Auth::user()->role, ['admin', 'user'])) {
+            abort(403, 'Akses ditolak. Fitur ini hanya untuk Admin dan User.');
+        }
+
         $this->validate();
 
         foreach ($this->tahun as $tahun) {
@@ -148,7 +151,7 @@ class CreateKlarifikasiWithPeringatan extends Component
             $this->is_lunas = 0;
         }
 
-        $this->kode = $this->selectedJukir.'SKRGSTR';
+        $this->kode = $this->selectedJukir.'SKRS';
 
         $peringatan = SuratPeringatan::create([
             'kode' => $this->kode,
