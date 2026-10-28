@@ -1,6 +1,6 @@
 @extends('layouts.guest-layout')
 
-@section('title', 'Galleries')
+@section('title', 'Galeri Kegiatan')
 
 @section('content')
     @livewire('guest.gallery-index')

@@ -10,11 +10,37 @@
 
         <div class="mx-auto grid max-w-7xl items-center gap-16 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
             <div class="lg:col-span-7">
+                <!-- Logos Instansi Resmi: Pemerintah Kota Mataram & Dinas Perhubungan -->
+                <div class="reveal mb-5 flex flex-wrap items-center gap-3">
+                    <div
+                        class="inline-flex items-center gap-3 rounded-2xl border border-slate-200/90 bg-white/80 p-2 pr-4 shadow-xs backdrop-blur-md transition-all hover:border-blue-500/40 dark:border-slate-800 dark:bg-slate-900/80">
+                        <div class="flex items-center gap-2.5">
+                            <img src="{{ asset('img/logo-kota-mataram.webp') }}"
+                                onerror="this.onerror=null; this.src='{{ asset('img/logo-kota-mataram.png') }}';"
+                                alt="Logo Pemerintah Kota Mataram" class="h-10 sm:h-11 w-auto object-contain shrink-0">
+                            <div class="h-7 w-px bg-slate-200 dark:bg-slate-700"></div>
+                            <img src="{{ asset('img/logo-dishub.webp') }}"
+                                onerror="this.onerror=null; this.src='{{ asset('img/logo-dishub.png') }}';"
+                                alt="Logo Dinas Perhubungan Kota Mataram"
+                                class="h-10 sm:h-11 w-auto object-contain shrink-0">
+                        </div>
+                        <div class="flex flex-col text-left pl-0.5">
+                            <span
+                                class="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white leading-tight">
+                                Pemerintah Kota Mataram
+                            </span>
+                            <span class="text-[11px] font-semibold text-blue-600 dark:text-blue-400">
+                                Dinas Perhubungan
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
                 <span class="eyebrow reveal">
                     <span class="relative flex size-2"><span
                             class="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75"></span><span
                             class="relative inline-flex size-2 rounded-full bg-emerald-500"></span></span>
-                    Parkir Non-Tunai dengan QRIS · Kota Mataram
+                    Parkir Non-Tunai dengan QRIS
                 </span>
 
                 <h1
@@ -97,8 +123,8 @@
                             <div id="hero-qr"
                                 class="mx-auto grid aspect-square w-full grid-cols-[repeat(21,minmax(0,1fr))] gap-px">
                             </div>
-                            <p class="mt-3 text-center text-[10px] font-semibold tracking-[0.3em] text-slate-400">QRIS ·
-                                JUKIR RESMI</p>
+                            <p class="mt-3 text-center text-[10px] font-semibold tracking-[0.3em] text-slate-400">
+                                JUKIR DISHUB 001 MTR</p>
                         </div>
 
                         <div class="mt-4 grid grid-cols-2 gap-2 text-center">
@@ -205,21 +231,22 @@
                                 </svg>
                             </span>
 
-                            <!-- Foto & Atribut Juru Parkir Resmi -->
+                            <!-- Ilustrasi Wajah Juru Parkir Resmi (Vector/Kartun) -->
                             <div
-                                class="flex items-center gap-3 rounded-2xl bg-white/10 p-2 pr-3.5 ring-1 ring-white/20 backdrop-blur">
+                                class="flex items-center gap-3 rounded-2xl bg-white/10 p-2 pr-3.5 ring-1 ring-white/20 backdrop-blur transition hover:bg-white/15">
                                 <div
-                                    class="relative size-12 sm:size-14 overflow-hidden rounded-xl bg-blue-900/40 shadow-inner">
-                                    <img src="{{ asset('img/lomba jukir.webp') }}" alt="Foto Juru Parkir Resmi"
-                                        class="size-full object-cover">
+                                    class="relative size-12 sm:size-14 overflow-hidden rounded-xl bg-blue-900/40 shadow-inner ring-1 ring-white/30">
+                                    <img src="{{ asset('img/jukir-avatar.webp') }}"
+                                        onerror="this.onerror=null; this.src='{{ asset('img/jukir-avatar.png') }}';"
+                                        alt="Ilustrasi Juru Parkir Resmi" class="size-full object-cover">
                                 </div>
                                 <div class="text-left">
                                     <span
-                                        class="inline-flex items-center gap-1 rounded-full bg-emerald-400/90 px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-slate-950">
+                                        class="inline-flex items-center gap-1 rounded-full bg-emerald-400 px-2 py-0.5 text-[9px] font-black uppercase tracking-wider text-slate-950">
                                         <span class="size-1.5 rounded-full bg-white animate-pulse"></span>
-                                        Rompi Resmi
+                                        Petugas Resmi
                                     </span>
-                                    <p class="mt-0.5 text-[11px] font-bold text-white">Atribut SIJUKIR</p>
+                                    <p class="mt-0.5 text-[11px] font-bold text-white">Juru Parkir Terdaftar</p>
                                 </div>
                             </div>
                         </div>
@@ -875,7 +902,8 @@
                 </div>
 
                 <div class="mt-8 grid gap-3 sm:grid-cols-2">
-                    <div class="flex gap-3 rounded-2xl border border-slate-200 p-4 sm:col-span-2 dark:border-slate-800">
+                    <div
+                        class="flex gap-3 rounded-2xl border border-slate-200 p-4 sm:col-span-2 dark:border-slate-800">
                         <span
                             class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
                             <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8"

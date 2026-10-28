@@ -4,7 +4,9 @@
         <div class="max-w-sm">
             <div class="flex items-center gap-2.5">
                 <span class="flex size-9 items-center justify-center rounded-xl bg-gradient-to-tr from-blue-600 to-sky-500 text-white shadow-md shadow-blue-500/20">
-                    <span class="text-sm font-black tracking-wider">SJ</span>
+                    <svg class="size-5 text-white" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M6 3h6.5a5.5 5.5 0 0 1 3.889 9.389A5.474 5.474 0 0 1 12.5 14H9v7H6V3zm3 3v5h3.5a2.5 2.5 0 0 0 0-5H9z"/>
+                    </svg>
                 </span>
                 <div class="flex flex-col">
                     <span class="text-base font-extrabold tracking-tight text-slate-900 dark:text-white leading-none">SIJUKIR</span>

@@ -11,26 +11,36 @@ class GalleryIndex extends Component
 {
     use WithPagination;
 
-    public $judul;
+    public $judul = '';
 
-    public $deskripsi;
+    public $deskripsi = '';
 
-    public $kategori;
+    public $kategori = '';
 
-    public $tanggal;
+    public $tanggal = '';
 
     public $gambars = [];
 
-    public $filter;
+    public $filter = '';
+
+    public $search = '';
 
     public $perPage = 12;
 
-    protected $paginationTheme = 'bootstrap';
+    protected $paginationTheme = 'tailwind';
 
     public function render()
     {
-        $galleries = Gallery::select('id', 'judul', 'deskripsi', 'tanggal', 'gambar')
-            ->where('kategori', 'like', '%'.$this->filter.'%')
+        $galleries = Gallery::select('id', 'judul', 'deskripsi', 'tanggal', 'kategori', 'gambar')
+            ->when($this->filter, function ($query) {
+                $query->where('kategori', $this->filter);
+            })
+            ->when($this->search, function ($query) {
+                $query->where(function ($q) {
+                    $q->where('judul', 'like', '%'.$this->search.'%')
+                        ->orWhere('deskripsi', 'like', '%'.$this->search.'%');
+                });
+            })
             ->orderBy('tanggal', 'DESC')
             ->paginate($this->perPage);
 
@@ -41,7 +51,10 @@ class GalleryIndex extends Component
 
     public function getQueryString()
     {
-        return [];
+        return [
+            'filter' => ['except' => ''],
+            'search' => ['except' => ''],
+        ];
     }
 
     public function updatingFilter()
@@ -49,15 +62,37 @@ class GalleryIndex extends Component
         $this->resetPage();
     }
 
+    public function updatingSearch()
+    {
+        $this->resetPage();
+    }
+
+    public function setFilter(string $category = '')
+    {
+        $this->filter = $category;
+        $this->resetPage();
+    }
+
+    public function resetFilter()
+    {
+        $this->filter = '';
+        $this->search = '';
+        $this->resetPage();
+    }
+
     public function detailGallery($id)
     {
         $gallery = Gallery::find($id);
 
+        if (! $gallery) {
+            return;
+        }
+
         $this->judul = $gallery->judul;
         $this->deskripsi = $gallery->deskripsi;
         $this->kategori = $gallery->kategori;
-        $this->tanggal = Carbon::parse($gallery->tanggal)->format('d F Y');
-        $this->gambars = $gallery->gambar;
+        $this->tanggal = Carbon::parse($gallery->tanggal)->translatedFormat('d F Y');
+        $this->gambars = is_array($gallery->gambar) ? $gallery->gambar : (json_decode($gallery->gambar, true) ?? []);
 
         $this->dispatch('show-view-gallery-modal');
     }

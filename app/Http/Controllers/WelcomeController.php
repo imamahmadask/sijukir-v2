@@ -38,9 +38,13 @@ class WelcomeController extends Controller
                 ->selectRaw('COUNT(id) as total_jukir, COALESCE(SUM(IF(uji_petik > 0, uji_petik, potensi_harian)), 0) as total_potensi')
                 ->first();
 
-            $lokasiCount = Lokasi::count('id');
-            $tjuCount = Lokasi::where('jenis_lokasi', 'TJU')->count('id');
-            $tkpCount = Lokasi::where('jenis_lokasi', 'TKP')->count('id');
+            $lokasiQuery = Lokasi::whereHas('jukir', function ($query) {
+                $query->where('ket_jukir', '!=', 'Non Active');
+            })->where('tgl_registrasi', '<=', $endOfYear);
+
+            $lokasiCount = (clone $lokasiQuery)->count('id');
+            $tjuCount = (clone $lokasiQuery)->where('jenis_lokasi', 'TJU')->count('id');
+            $tkpCount = (clone $lokasiQuery)->where('jenis_lokasi', 'TKP')->count('id');
             $korlapCount = Korlap::count('id');
             $merchantCount = Merchant::count('id');
             $kecamatanCount = Area::count('id');
