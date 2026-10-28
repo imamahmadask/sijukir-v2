@@ -63,6 +63,9 @@ class UpdatePotensiJukirPerMonth implements ShouldQueue
             return;
         }
 
+        $targetVendor = ! empty($this->vendor) ? $this->vendor : 'BNTBS';
+
+        // Proses jukir dengan merchant vendor terkait (default BNTBS, exclude QREN)
         $jukirQuery = Jukir::query()
             ->select([
                 'id',
@@ -72,15 +75,15 @@ class UpdatePotensiJukirPerMonth implements ShouldQueue
                 'potensi_bulanan_upl',
                 'ket_jukir',
                 'tgl_terbit_qr',
+                'tgl_nonactive',
                 'status',
-            ]);
+            ])
+            ->whereHas('merchant', function ($query) use ($targetVendor) {
+                $query->where('vendor', $targetVendor);
+            });
 
         if (! empty($this->affectedJukirIds)) {
             $jukirQuery->whereIn('id', $this->affectedJukirIds);
-        } elseif ($this->vendor) {
-            $jukirQuery->whereHas('merchant', function ($query) {
-                $query->where('vendor', $this->vendor);
-            });
         }
 
         $jukirs = $jukirQuery->get();
@@ -90,6 +93,12 @@ class UpdatePotensiJukirPerMonth implements ShouldQueue
         }
 
         $allJukirIds = $jukirs->pluck('id')->all();
+
+        $existingSummaryBulan = SummaryJukirMonth::where('bulan', $this->bulan)
+            ->where('tahun', $this->tahun)
+            ->whereIn('jukir_id', $allJukirIds)
+            ->get()
+            ->keyBy('jukir_id');
 
         // 1. Bulk Aggregasi Non-Tunai per merchant_id
         $nonTunaiAggregates = TransNonTunai::selectRaw('merchant_id, SUM(total_nilai) as total, COUNT(total_nilai) as jumlah')
@@ -130,6 +139,16 @@ class UpdatePotensiJukirPerMonth implements ShouldQueue
                 }
             }
 
+            $isNonActiveInMonth = false;
+            if ($jukir->ket_jukir === 'Non Active') {
+                if (! empty($jukir->tgl_nonactive)) {
+                    $nonactiveYm = Carbon::parse($jukir->tgl_nonactive)->format('Y-m');
+                    $isNonActiveInMonth = ($monthNow >= $nonactiveYm);
+                } else {
+                    $isNonActiveInMonth = true;
+                }
+            }
+
             // Ambil non-tunai dari merchant_id utama dan old_merchant_id (jika ada)
             $ntCurrent = $nonTunaiAggregates->get($jukir->merchant_id);
             $ntOld = $jukir->old_merchant_id ? $nonTunaiAggregates->get($jukir->old_merchant_id) : null;
@@ -139,16 +158,19 @@ class UpdatePotensiJukirPerMonth implements ShouldQueue
             $totalTunai = (int) ($tunaiAggregates->get($jukir->id) ?? 0);
             $kompensasiBulan = (int) ($kompensasiMonthAggregates->get($jukir->id) ?? 0);
 
-            // Abaikan jukir Non Active jika tidak memiliki transaksi di periode tersebut
-            $isNonActive = ($jukir->ket_jukir === 'Non Active');
             $hasTransactions = ($totalNonTunai > 0 || $totalTunai > 0);
+            $hasExistingSummary = $existingSummaryBulan->has($jukir->id);
 
-            if ($isNonActive && ! $hasTransactions) {
+            // Jika Non Active pada bulan ini dan tidak memiliki record bulanan maupun transaksi, lewati
+            if ($isNonActiveInMonth && ! $hasExistingSummary && ! $hasTransactions) {
                 continue;
             }
 
             $potensiBulanan = ($jukir->potensi_bulanan_upl > 0) ? $jukir->potensi_bulanan_upl : ($jukir->potensi_bulanan ?? 0);
-            $potensi = $isNonActive ? 0 : $potensiBulanan;
+            $potensi = $isNonActiveInMonth ? 0 : $potensiBulanan;
+            $ketJukirInMonth = $isNonActiveInMonth
+                ? 'Non Active'
+                : ($jukir->ket_jukir === 'Non Active' ? 'Active' : ($jukir->ket_jukir ?? 'Active'));
 
             $processedJukirIds[] = $jukir->id;
 
@@ -162,8 +184,8 @@ class UpdatePotensiJukirPerMonth implements ShouldQueue
                 'non_tunai' => $totalNonTunai,
                 'total' => $totalTunai + $totalNonTunai,
                 'kompensasi' => $kompensasiBulan,
-                'kurang_setor' => $totalNonTunai + $kompensasiBulan - $potensi,
-                'ket_jukir' => $jukir->ket_jukir ?? 'Active',
+                'kurang_setor' => $isNonActiveInMonth ? 0 : ($totalNonTunai + $kompensasiBulan - $potensi),
+                'ket_jukir' => $ketJukirInMonth,
             ];
         }
 
@@ -172,11 +194,7 @@ class UpdatePotensiJukirPerMonth implements ShouldQueue
         }
 
         // 4. Batch update ke summary_jukir_month
-        $existingSummaryMonths = SummaryJukirMonth::where('bulan', $this->bulan)
-            ->where('tahun', $this->tahun)
-            ->whereIn('jukir_id', $processedJukirIds)
-            ->get()
-            ->keyBy('jukir_id');
+        $existingSummaryMonths = $existingSummaryBulan;
 
         $now = now();
         $toUpdateMonth = [];
@@ -211,7 +229,7 @@ class UpdatePotensiJukirPerMonth implements ShouldQueue
         }
 
         // 5. Batch update ke summary_jukir (tahunan)
-        $summaryYearAggregates = SummaryJukirMonth::selectRaw('jukir_id, SUM(tunai) as tunai, SUM(non_tunai) as non_tunai, SUM(jml_trx) as jml_trx, SUM(potensi) as potensi')
+        $summaryYearAggregates = SummaryJukirMonth::selectRaw('jukir_id, SUM(tunai) as tunai, SUM(non_tunai) as non_tunai, SUM(jml_trx) as jml_trx, SUM(potensi) as potensi, SUM(kurang_setor) as kurang_setor')
             ->whereIn('jukir_id', $processedJukirIds)
             ->where('tahun', $this->tahun)
             ->groupBy('jukir_id')
@@ -248,7 +266,7 @@ class UpdatePotensiJukirPerMonth implements ShouldQueue
             $setoranHarian = $nonTunaiYear - $bayarKurangSetor;
             $kompensasiAll = (int) ($kompensasiAllAggregates->get($jukirId) ?? 0);
 
-            $kurangSetorYear = $nonTunaiYear - $potensiYear + $kompensasiAll;
+            $kurangSetorYear = (int) ($sy?->kurang_setor ?? ($nonTunaiYear - $potensiYear + $kompensasiAll));
             if ($kurangSetorYear > 0) {
                 $kurangSetorYear = 0;
             }

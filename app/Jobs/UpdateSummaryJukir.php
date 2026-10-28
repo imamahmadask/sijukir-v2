@@ -49,27 +49,41 @@ class UpdateSummaryJukir implements ShouldQueue
      */
     public function handle()
     {
-        $jukir = Jukir::find($this->jukirId);
+        $jukir = Jukir::with('merchant')->find($this->jukirId);
         if (! $jukir) {
             return;
         }
 
+        // QREN sudah tidak digunakan lagi, hanya jukir dengan merchant BNTBS yang diupdate bulanan
+        if (! $jukir->merchant || $jukir->merchant->vendor !== 'BNTBS') {
+            return;
+        }
+
         $month_now = Carbon::createFromDate($this->tahun, $this->bulan, 1)->format('Y-m');
+        $month_nonactive = ! empty($jukir->tgl_nonactive) ? Carbon::parse($jukir->tgl_nonactive)->format('Y-m') : null;
+        $isNonActiveInMonth = ($jukir->ket_jukir === 'Non Active') && (! $month_nonactive || $month_now >= $month_nonactive);
+
         $month_awal_tap = ! empty($jukir->tgl_terbit_qr) ? Carbon::parse($jukir->tgl_terbit_qr)->format('Y-m') : null;
 
         // Cek jika awal tappingnya lebih kecil dari bulan update (atau tgl_terbit_qr null)
         if (! $month_awal_tap || $month_awal_tap <= $month_now) {
             $summary_bulan = $this->getSummaryBulan();
+
+            // Jika jukir sudah Non Active pada bulan ini dan belum ada record bulanan, lewati pembuatan record baru
+            if ($isNonActiveInMonth && ! $summary_bulan) {
+                return;
+            }
+
             $non_tunai_data = $this->getNonTunaiData($jukir);
             $tunai = $this->getTunaiData();
-            $potensi = $this->calculatePotensi($jukir);
+            $potensi = $isNonActiveInMonth ? 0 : $this->calculatePotensi($jukir);
 
             $kompensasiBulan = HistoriJukir::where('jukir_id', $this->jukirId)
                 ->where('bulan_libur', $this->bulan)
                 ->where('tahun_libur', $this->tahun)
                 ->sum('kompensasi');
 
-            $summaryData = $this->prepareSummaryData($non_tunai_data, $tunai, $potensi, $kompensasiBulan, $jukir->ket_jukir);
+            $summaryData = $this->prepareSummaryData($non_tunai_data, $tunai, $potensi, $kompensasiBulan, $jukir->ket_jukir, $isNonActiveInMonth);
 
             if ($summary_bulan) {
                 $summary_bulan->update($summaryData);
@@ -87,7 +101,7 @@ class UpdateSummaryJukir implements ShouldQueue
             $bayarKurangSetor = $this->getBayarKurangSetor() ?? 0;
             $setoranHarian = $non_tunai - $bayarKurangSetor;
             $kompensasi = $this->getKompensasi($this->jukirId) ?? 0;
-            $kurang_setor = $non_tunai - $potensi + $kompensasi;
+            $kurang_setor = $summaryAll->kurang_setor ?? ($non_tunai - $potensi + $kompensasi);
             if ($kurang_setor > 0) {
                 $kurang_setor = 0;
             }
@@ -151,12 +165,10 @@ class UpdateSummaryJukir implements ShouldQueue
 
     private function calculatePotensi($jukir)
     {
-        $potensi_bulanan = ($jukir->potensi_bulanan_upl > 0) ? $jukir->potensi_bulanan_upl : $jukir->potensi_bulanan;
-
-        return ($jukir->ket_jukir == 'Non Active') ? 0 : $potensi_bulanan;
+        return ($jukir->potensi_bulanan_upl > 0) ? $jukir->potensi_bulanan_upl : $jukir->potensi_bulanan;
     }
 
-    private function prepareSummaryData($non_tunai_data, $tunai, $potensi, $kompensasiBulan, $ketJukir = 'Active')
+    private function prepareSummaryData($non_tunai_data, $tunai, $potensi, $kompensasiBulan, $ketJukir = 'Active', bool $isNonActiveInMonth = false)
     {
         $total_non_tunai = $non_tunai_data->total ?? 0;
         $jumlah_non_tunai = $non_tunai_data->jumlah ?? 0;
@@ -165,14 +177,14 @@ class UpdateSummaryJukir implements ShouldQueue
             'jukir_id' => $this->jukirId,
             'bulan' => $this->bulan,
             'tahun' => $this->tahun,
-            'potensi' => $potensi,
+            'potensi' => $isNonActiveInMonth ? 0 : $potensi,
             'jml_trx' => $jumlah_non_tunai,
             'tunai' => $tunai,
             'non_tunai' => $total_non_tunai,
             'total' => $tunai + $total_non_tunai,
             'kompensasi' => $kompensasiBulan,
-            'kurang_setor' => $total_non_tunai + $kompensasiBulan - $potensi,
-            'ket_jukir' => $ketJukir,
+            'kurang_setor' => $isNonActiveInMonth ? 0 : ($total_non_tunai + $kompensasiBulan - $potensi),
+            'ket_jukir' => $isNonActiveInMonth ? 'Non Active' : ($ketJukir === 'Non Active' ? 'Active' : ($ketJukir ?? 'Active')),
         ];
     }
 

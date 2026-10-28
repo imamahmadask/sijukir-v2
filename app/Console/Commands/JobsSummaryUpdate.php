@@ -5,6 +5,7 @@ namespace App\Console\Commands;
 use App\Jobs\UpdatePotensiJukirPerMonth;
 use App\Jobs\UpdateSummaryArea;
 use App\Jobs\UpdateSummaryDay;
+use App\Jobs\UpdateSummaryJukirTitikTahun;
 use App\Jobs\UpdateSummaryKorlap;
 use App\Jobs\UpdateSummaryLombaKorlap;
 use App\Jobs\UpdateSummaryMonth;
@@ -40,6 +41,7 @@ class JobsSummaryUpdate extends Command
         UpdateSummaryMonth::dispatch($tahun, $bulan);
         UpdateSummaryDay::dispatch($tahun, $bulan);
         UpdateTarget::dispatch($tahun);
+        UpdateSummaryJukirTitikTahun::dispatch($tahun);
         UpdatePotensiJukirPerMonth::dispatch('BNTBS', $bulan, $tahun);
         // UpdateSummaryLombaKorlap::dispatch($tahun, $bulan);
         // UpdateSummaryKorlap::dispatch($bulan, $tahun);

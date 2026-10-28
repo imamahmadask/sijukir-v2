@@ -35,7 +35,32 @@ class InitSummaryMonth extends Command
 
         $targetDate = Carbon::createFromDate($tahun, $bulan, 1)->endOfMonth()->toDateString();
 
-        $activeJukirs = Jukir::where('ket_jukir', 'Active')
+        // Sinkronkan terlebih dahulu jukir yang sudah Non Active pada bulan ini namun record summary_jukir_month-nya masih 'Active'
+        $nonActiveJukirIds = Jukir::where('ket_jukir', 'Non Active')
+            ->where(function ($q) use ($targetDate) {
+                $q->whereNull('tgl_nonactive')
+                    ->orWhere('tgl_nonactive', '<=', $targetDate);
+            })
+            ->pluck('id')
+            ->toArray();
+
+        if (! empty($nonActiveJukirIds)) {
+            SummaryJukirMonth::where('bulan', $bulan)
+                ->where('tahun', $tahun)
+                ->whereIn('jukir_id', $nonActiveJukirIds)
+                ->where('ket_jukir', '!=', 'Non Active')
+                ->update([
+                    'potensi' => 0,
+                    'kurang_setor' => 0,
+                    'ket_jukir' => 'Non Active',
+                ]);
+        }
+
+        // Ambil semua jukir aktif khusus vendor BNTBS (QREN sudah tidak digunakan)
+        $activeJukirs = Jukir::withWhereHas('merchant', function ($query) {
+            $query->where('vendor', 'BNTBS');
+        })
+            ->where('ket_jukir', '!=', 'Non Active')
             ->where(function ($q) use ($targetDate) {
                 $q->whereNull('tgl_terbit_qr')
                     ->orWhere('tgl_terbit_qr', '<=', $targetDate);
