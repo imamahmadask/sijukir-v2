@@ -47,6 +47,7 @@ use Illuminate\Support\Facades\Route;
 
 // Public / Guest Routes
 Route::get('/', [WelcomeController::class, 'index'])->name('home');
+Route::get('guest/map-data', [WelcomeController::class, 'mapData'])->name('guest.map-data');
 Route::get('guest/titik/{slug}', [WelcomeController::class, 'detail'])->name('detailTitik');
 Route::post('add-pengaduan', [WelcomeController::class, 'addPengaduan'])->middleware('throttle:pengaduan')->name('addPengaduan');
 Route::view('guest/gallery', 'guest.gallery')->name('guestGallery');

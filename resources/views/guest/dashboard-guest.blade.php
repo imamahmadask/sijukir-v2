@@ -11,16 +11,14 @@
         <div class="mx-auto grid max-w-7xl items-center gap-16 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
             <div class="lg:col-span-7">
                 <!-- Logos Instansi Resmi: Pemerintah Kota Mataram & Dinas Perhubungan -->
-                <div class="reveal mb-5 flex flex-wrap items-center gap-3">
+                <div class="reveal is-visible mb-5 flex flex-wrap items-center gap-3">
                     <div
                         class="inline-flex items-center gap-3 rounded-2xl border border-slate-200/90 bg-white/80 p-2 pr-4 shadow-xs backdrop-blur-md transition-all hover:border-blue-500/40 dark:border-slate-800 dark:bg-slate-900/80">
                         <div class="flex items-center gap-2.5">
-                            <img src="{{ asset('img/logo-kota-mataram.webp') }}"
-                                onerror="this.onerror=null; this.src='{{ asset('img/logo-kota-mataram.png') }}';"
+                            <img src="{{ asset('img/logo-kota-mataram.webp') }}" width="34" height="44" fetchpriority="high"
                                 alt="Logo Pemerintah Kota Mataram" class="h-10 sm:h-11 w-auto object-contain shrink-0">
                             <div class="h-7 w-px bg-slate-200 dark:bg-slate-700"></div>
-                            <img src="{{ asset('img/logo-dishub.webp') }}"
-                                onerror="this.onerror=null; this.src='{{ asset('img/logo-dishub.png') }}';"
+                            <img src="{{ asset('img/logo-dishub.webp') }}" width="38" height="44" fetchpriority="high"
                                 alt="Logo Dinas Perhubungan Kota Mataram"
                                 class="h-10 sm:h-11 w-auto object-contain shrink-0">
                         </div>
@@ -36,7 +34,7 @@
                     </div>
                 </div>
 
-                <span class="eyebrow reveal">
+                <span class="eyebrow reveal is-visible">
                     <span class="relative flex size-2"><span
                             class="absolute inline-flex size-full animate-ping rounded-full bg-emerald-400 opacity-75"></span><span
                             class="relative inline-flex size-2 rounded-full bg-emerald-500"></span></span>
@@ -44,20 +42,20 @@
                 </span>
 
                 <h1
-                    class="reveal mt-6 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl dark:text-white">
+                    class="reveal is-visible mt-6 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl lg:text-6xl dark:text-white">
                     Parkir resmi, <br class="hidden sm:block">
                     <span
                         class="bg-gradient-to-r from-blue-600 via-sky-500 to-emerald-500 bg-clip-text text-transparent">transparan
                         &amp; terdata.</span>
                 </h1>
 
-                <p class="reveal mt-6 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-400">
+                <p class="reveal is-visible mt-6 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-400">
                     <strong class="font-semibold text-slate-900 dark:text-white">SIJUKIR</strong> (Sistem Informasi Juru
                     Parkir) membantu pencatatan dan monitoring pengelolaan perparkiran di Kota Mataram — dari titik
                     parkir, juru parkir resmi, hingga retribusi non-tunai.
                 </p>
 
-                <div class="reveal mt-8 flex flex-col gap-3 sm:flex-row">
+                <div class="reveal is-visible mt-8 flex flex-col gap-3 sm:flex-row">
                     <a href="#area"
                         class="group inline-flex items-center justify-center gap-2 rounded-full bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition hover:bg-blue-700 cursor-pointer">
                         <svg class="size-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
@@ -78,7 +76,7 @@
                 </div>
 
                 <dl
-                    class="reveal mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-slate-200 pt-6 dark:border-slate-800">
+                    class="reveal is-visible mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-slate-200 pt-6 dark:border-slate-800">
                     <div>
                         <dt class="text-xs font-medium text-slate-500 dark:text-slate-400">Juru Parkir</dt>
                         <dd class="mt-1 text-2xl font-extrabold tabular-nums text-slate-900 dark:text-white"
@@ -120,8 +118,7 @@
                         </div>
 
                         <div class="mt-5 rounded-2xl bg-slate-50 p-4 dark:bg-slate-800/60">
-                            <div id="hero-qr"
-                                class="mx-auto grid aspect-square w-full grid-cols-[repeat(21,minmax(0,1fr))] gap-px">
+                            <div id="hero-qr" class="mx-auto aspect-square w-full">
                             </div>
                             <p class="mt-3 text-center text-[10px] font-semibold tracking-[0.3em] text-slate-400">
                                 JUKIR DISHUB 001 MTR</p>
@@ -189,7 +186,8 @@
                     terpercaya dan transparan.”
                 </blockquote>
                 <figcaption class="relative mt-10 flex items-center gap-4">
-                    <img src="{{ asset('assets/img/kadishub.jpeg') }}" alt="Kepala Dinas Perhubungan Kota Mataram"
+                    <img src="{{ asset('assets/img/kadishub.webp') }}" width="56" height="56" loading="lazy" decoding="async"
+                        alt="Kepala Dinas Perhubungan Kota Mataram"
                         class="size-14 rounded-full object-cover ring-4 ring-white/20">
                     <div>
                         <p class="font-bold">Zulkarwin, S.S.T.P., M.M., MGPP</p>
@@ -236,8 +234,7 @@
                                 class="flex items-center gap-3 rounded-2xl bg-white/10 p-2 pr-3.5 ring-1 ring-white/20 backdrop-blur transition hover:bg-white/15">
                                 <div
                                     class="relative size-12 sm:size-14 overflow-hidden rounded-xl bg-blue-900/40 shadow-inner ring-1 ring-white/30">
-                                    <img src="{{ asset('img/jukir-avatar.webp') }}"
-                                        onerror="this.onerror=null; this.src='{{ asset('img/jukir-avatar.png') }}';"
+                                    <img src="{{ asset('img/jukir-avatar.webp') }}" width="56" height="56" loading="lazy" decoding="async"
                                         alt="Ilustrasi Juru Parkir Resmi" class="size-full object-cover">
                                 </div>
                                 <div class="text-left">
@@ -584,7 +581,7 @@
                                 <button type="button" @click="playing = true"
                                     class="group relative block size-full text-left focus:outline-none cursor-pointer">
                                     <!-- Thumbnail Image (Absolute Inset-0) -->
-                                    <img src="https://i.ytimg.com/vi/QVCUXjB5mpo/hqdefault.jpg"
+                                    <img src="https://i.ytimg.com/vi/QVCUXjB5mpo/hqdefault.jpg" width="480" height="360" decoding="async"
                                         alt="Parkir Digital Menggunakan QRIS di Kota Mataram"
                                         class="absolute inset-0 size-full object-cover opacity-80 transition duration-500 group-hover:scale-105 group-hover:opacity-90"
                                         loading="lazy">
@@ -994,13 +991,52 @@
 
 @push('scripts')
     <script>
-        document.addEventListener('DOMContentLoaded', initLeafletMap);
-
         let markerGroup;
         let leafletMap;
+        let mapBooted = false;
         const allMarkers = [];
-        const locationsData = @json($loc ?? []);
-        const pajakParkirData = @json($pajakParkir ?? []);
+        let locationsData = @json($loc ?? []);
+        let pajakParkirData = @json($pajakParkir ?? []);
+
+        function bootLandingMap() {
+            if (!window.loadLeaflet) {
+                setTimeout(bootLandingMap, 50);
+                return;
+            }
+            if (mapBooted) return;
+            const mapElement = document.getElementById('map');
+            if (!mapElement) return;
+            mapBooted = true;
+
+            const dataPromise = (locationsData.length || pajakParkirData.length)
+                ? Promise.resolve({ loc: locationsData, pajakParkir: pajakParkirData })
+                : fetch(@json(route('guest.map-data'))).then(r => r.json()).catch(() => ({ loc: [], pajakParkir: [] }));
+
+            Promise.all([
+                window.loadLeaflet({ fullscreen: true }),
+                dataPromise,
+            ]).then(([, payload]) => {
+                locationsData = payload.loc || [];
+                pajakParkirData = payload.pajakParkir || [];
+                initLeafletMap();
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const areaSection = document.getElementById('area');
+            if (!areaSection) return;
+            if (window.location.hash === '#area') {
+                bootLandingMap();
+                return;
+            }
+            const io = new IntersectionObserver((entries) => {
+                if (entries.some(e => e.isIntersecting)) {
+                    io.disconnect();
+                    bootLandingMap();
+                }
+            }, { rootMargin: '350px 0px' });
+            io.observe(areaSection);
+        });
 
         function initLeafletMap() {
             const mapElement = document.getElementById('map');

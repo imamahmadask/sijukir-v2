@@ -46,14 +46,8 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
         rel="stylesheet" />
 
-    <!-- Leaflet CSS & FullScreen Plugin -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet.fullscreen@3.0.0/Control.FullScreen.css" />
-
     <!-- Vite Assets (Tailwind CSS v4 & App JS) -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
-
-    @livewireStyles
 </head>
 
 <body
@@ -201,10 +195,6 @@
             <p class="text-xs text-slate-500 dark:text-slate-400">Petugas Dishub akan memverifikasi laporan Anda.</p>
         </div>
     </div>
-
-    <!-- Leaflet Map JS & Fullscreen Plugin -->
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="https://unpkg.com/leaflet.fullscreen@3.0.0/Control.FullScreen.js"></script>
 
     <!-- Alpine Root Component for Landing Page -->
     <script>
@@ -385,21 +375,19 @@
                             dy <= 4);
                     });
                     const inFinderZone = (x, y) => (x < 8 && y < 8) || (x > 12 && y < 8) || (x < 8 && y > 12);
-                    let html = '';
+                    let d = '';
                     for (let y = 0; y < 21; y++) {
                         for (let x = 0; x < 21; x++) {
                             const on = inFinderZone(x, y) ? finder(x, y) : r() > 0.52;
-                            html +=
-                                `<span class="aspect-square rounded-[1px] ${on ? 'bg-slate-900 dark:bg-white' : ''}"></span>`;
+                            if (on) d += `M${x} ${y}h1v1h-1z`;
                         }
                     }
-                    el.innerHTML = html;
+                    el.innerHTML = `<svg viewBox="0 0 21 21" class="size-full text-slate-900 dark:text-white" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="${d}"/></svg>`;
                 }
             };
         }
     </script>
 
-    @livewireScripts
     @stack('scripts')
 </body>
 

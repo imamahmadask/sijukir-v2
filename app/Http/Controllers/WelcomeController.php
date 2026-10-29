@@ -12,6 +12,7 @@ use App\Models\Pengaduan;
 use App\Models\SummaryMonth;
 use App\Models\Target;
 use App\Models\TransNonTunai;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 
@@ -22,17 +23,7 @@ class WelcomeController extends Controller
         $tahun = date('Y');
         $endOfYear = $tahun.'-12-31';
 
-        $data = Cache::remember("welcome_homepage_data_{$tahun}", now()->addMinutes(30), function () use ($tahun, $endOfYear) {
-            $loc = Lokasi::with(['kelurahan:id,kelurahan,area_id', 'area:id,Kecamatan'])
-                ->select('id', 'slug', 'titik_parkir', 'kord_lat', 'kord_long', 'lokasi_parkir', 'jenis_lokasi', 'waktu_pelayanan', 'status', 'kelurahan_id', 'area_id')
-                ->whereHas('jukir', function ($query) {
-                    $query->where('ket_jukir', '!=', 'Non Active');
-                })->orderBy('titik_parkir')->get()->toArray();
-
-            $pajakParkir = PajakParkir::select('id', 'nama_objek', 'alamat_objek', 'kecamatan', 'latitude', 'longitude')
-                ->get()
-                ->toArray();
-
+        $data = Cache::remember("welcome_homepage_v2_{$tahun}", now()->addMinutes(30), function () use ($tahun, $endOfYear) {
             $jukirStats = Jukir::where('tgl_perjanjian', '<=', $endOfYear)
                 ->where('ket_jukir', '!=', 'Non Active')
                 ->selectRaw('COUNT(id) as total_jukir, COALESCE(SUM(IF(uji_petik > 0, uji_petik, potensi_harian)), 0) as total_potensi')
@@ -118,8 +109,6 @@ class WelcomeController extends Controller
             })->values()->toArray();
 
             return [
-                'loc' => $loc,
-                'pajakParkir' => $pajakParkir,
                 'dashboard' => $dashboard,
                 'pendapatan' => $pendapatanData,
                 'monthlyChart' => $monthlyChart,
@@ -145,6 +134,45 @@ class WelcomeController extends Controller
         $data['pendapatan'] = collect($data['pendapatan'] ?? [])->map(fn ($p) => (object) $p);
 
         return view('layouts.welcome', $data);
+    }
+
+    public function mapData(): JsonResponse
+    {
+        $tahun = date('Y');
+        $payload = Cache::remember("welcome_map_data_{$tahun}", now()->addMinutes(30), function (): array {
+            $loc = Lokasi::with(['kelurahan:id,kelurahan', 'area:id,Kecamatan'])
+                ->select('id', 'slug', 'titik_parkir', 'kord_lat', 'kord_long', 'lokasi_parkir', 'jenis_lokasi', 'waktu_pelayanan', 'status', 'kelurahan_id', 'area_id')
+                ->whereHas('jukir', function ($query) {
+                    $query->where('ket_jukir', '!=', 'Non Active');
+                })
+                ->orderBy('titik_parkir')
+                ->get()
+                ->map(fn (Lokasi $l): array => [
+                    'slug' => $l->slug,
+                    'titik_parkir' => $l->titik_parkir,
+                    'kord_lat' => is_numeric($l->kord_lat) ? round((float) $l->kord_lat, 6) : $l->kord_lat,
+                    'kord_long' => is_numeric($l->kord_long) ? round((float) $l->kord_long, 6) : $l->kord_long,
+                    'lokasi_parkir' => $l->lokasi_parkir,
+                    'jenis_lokasi' => $l->jenis_lokasi,
+                    'waktu_pelayanan' => $l->waktu_pelayanan,
+                    'status' => $l->status,
+                    'kelurahan' => ['kelurahan' => $l->kelurahan->kelurahan ?? '-'],
+                    'area' => ['Kecamatan' => $l->area->Kecamatan ?? '-'],
+                ])
+                ->values()
+                ->all();
+
+            $pajakParkir = PajakParkir::select('nama_objek', 'alamat_objek', 'kecamatan', 'latitude', 'longitude')
+                ->get()
+                ->toArray();
+
+            return [
+                'loc' => $loc,
+                'pajakParkir' => $pajakParkir,
+            ];
+        });
+
+        return response()->json($payload);
     }
 
     public function detail($slug)
