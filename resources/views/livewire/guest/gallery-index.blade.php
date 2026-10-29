@@ -72,6 +72,9 @@
                 @foreach ($galleries as $data)
                     @php
                         $firstImg = !empty($data->gambar) && is_array($data->gambar) ? $data->gambar[0] ?? null : null;
+                        $firstImgUrl = $firstImg && file_exists(public_path('storage/' . $firstImg))
+                            ? asset('storage/' . $firstImg)
+                            : asset('assets/img/bg-parking-sm.webp');
                         $imgCount = !empty($data->gambar) && is_array($data->gambar) ? count($data->gambar) : 0;
                     @endphp
                     <div wire:key="gallery-card-{{ $data->id }}">
@@ -79,9 +82,10 @@
                             class="card group flex h-full flex-col overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-1.5 hover:shadow-xl hover:shadow-slate-200/60 dark:hover:shadow-black/40">
                             <!-- Image Container with category chip -->
                             <div class="relative aspect-[16/10] w-full overflow-hidden bg-slate-100 dark:bg-slate-800">
-                                <img src="{{ $firstImg ? asset('storage/' . $firstImg) : asset('assets/img/bg-parking.webp') }}"
-                                    onerror="this.onerror=null; this.src='{{ asset('assets/img/bg-parking.webp') }}';"
-                                    alt="{{ $data->judul }}" loading="lazy"
+                                <img src="{{ $firstImgUrl }}"
+                                    alt="{{ $data->judul }}" width="640" height="400"
+                                    @if ($loop->index < 3) fetchpriority="high" @else loading="lazy" @endif
+                                    decoding="async"
                                     class="size-full object-cover transition-transform duration-500 group-hover:scale-105">
                                 <div
                                     class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent opacity-0 transition-opacity group-hover:opacity-100">
@@ -211,7 +215,7 @@
                         @foreach ($gambars as $idx => $img)
                             <div x-show="currentSlide === {{ $idx }}" x-transition.opacity.duration.300ms
                                 class="size-full flex items-center justify-center">
-                                <img src="{{ asset('storage/' . $img) }}"
+                                <img src="{{ asset('storage/' . $img) }}" loading="lazy" decoding="async"
                                     onerror="this.onerror=null; this.src='{{ asset('assets/img/bg-parking.webp') }}';"
                                     alt="{{ $judul }}" class="size-full object-contain">
                             </div>
@@ -252,7 +256,7 @@
                         @endif
                     @else
                         <div class="size-full flex items-center justify-center">
-                            <img src="{{ asset('assets/img/bg-parking.webp') }}" alt="{{ $judul }}"
+                            <img src="{{ asset('assets/img/bg-parking.webp') }}" alt="{{ $judul }}" loading="lazy" decoding="async"
                                 class="size-full object-contain">
                         </div>
                     @endif

@@ -37,7 +37,16 @@
     $yearlyReversed = array_values(array_reverse($yearly));
 @endphp
 
-<div x-data="{ activeTab: window.__historisActiveTab || 'capaian' }"
+<div x-data="{
+        activeTab: window.__historisActiveTab || 'capaian',
+        switchTab(tab) {
+            this.activeTab = tab;
+            window.__historisActiveTab = tab;
+            this.$nextTick(() => {
+                window.dispatchEvent(new CustomEvent('historis-tab-changed', { detail: tab }));
+            });
+        }
+    }"
     class="w-full min-w-0 pb-6 space-y-6 overflow-hidden">
     <style>
         [x-cloak] { display: none !important; }
@@ -116,7 +125,7 @@
     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div class="grid grid-cols-2 sm:inline-flex p-1 bg-slate-100 dark:bg-slate-800/80 rounded-xl border border-slate-200/80 dark:border-slate-700">
             <button type="button"
-                @click="activeTab = 'capaian'; window.__historisActiveTab = 'capaian'; window.dispatchEvent(new CustomEvent('historis-tab-changed', { detail: 'capaian' }))"
+                @click="switchTab('capaian')"
                 :class="{ 'bg-blue-600 text-white shadow-xs': activeTab === 'capaian', 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white': activeTab !== 'capaian' }"
                 class="flex items-center justify-center px-3 sm:px-4 py-2 text-xs sm:text-sm font-bold rounded-lg transition-colors duration-150 focus:outline-none cursor-pointer">
                 <svg class="w-4 h-4 mr-1.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -125,7 +134,7 @@
                 <span>Capaian Pendapatan</span>
             </button>
             <button type="button"
-                @click="activeTab = 'operasional'; window.__historisActiveTab = 'operasional'; window.dispatchEvent(new CustomEvent('historis-tab-changed', { detail: 'operasional' }))"
+                @click="switchTab('operasional')"
                 :class="{ 'bg-blue-600 text-white shadow-xs': activeTab === 'operasional', 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white': activeTab !== 'operasional' }"
                 class="flex items-center justify-center px-3 sm:px-4 py-2 text-xs sm:text-sm font-bold rounded-lg transition-colors duration-150 focus:outline-none cursor-pointer">
                 <svg class="w-4 h-4 mr-1.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -141,7 +150,7 @@
     <!-- =================================================================== -->
     <div x-show="activeTab === 'capaian'" class="space-y-6">
         <!-- Filter Komponen Pendapatan -->
-        <div class="p-4 bg-white dark:bg-slate-900 rounded-2xl shadow-xs border border-slate-200/80 dark:border-slate-800">
+        <x-card class="p-4">
             <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
                 <div class="flex items-center justify-between gap-2">
                     <div>
@@ -181,12 +190,12 @@
                     @endforeach
                 </div>
             </div>
-        </div>
+        </x-card>
 
         <!-- Stat Cards Capaian (2x2 di Mobile, 4 kolom di Desktop) -->
         <div class="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
             <!-- Card 1: YTD Tahun Berjalan -->
-            <div class="p-4 min-w-0 bg-white dark:bg-slate-900 rounded-2xl shadow-xs border border-slate-200/80 dark:border-slate-800">
+            <x-card class="p-4 min-w-0">
                 <p class="mb-1 text-xs font-semibold text-slate-500 dark:text-slate-400 leading-tight">
                     {{ $jenisLabel }} {{ $currentYearRow['tahun'] ?? '' }}
                     <span class="block text-slate-400 text-[10px]">Periode {{ $ytdLabel }}</span>
@@ -197,10 +206,10 @@
                 <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">
                     Total {{ $currentYearRow['jumlah_bulan'] ?? 0 }} bulan berjalan
                 </p>
-            </div>
+            </x-card>
 
             <!-- Card 2: YoY YTD -->
-            <div class="p-4 min-w-0 bg-white dark:bg-slate-900 rounded-2xl shadow-xs border border-slate-200/80 dark:border-slate-800">
+            <x-card class="p-4 min-w-0">
                 <p class="mb-1 text-xs font-semibold text-slate-500 dark:text-slate-400 leading-tight">
                     YoY YTD vs {{ ($currentYearRow['tahun'] ?? 0) - 1 }}
                     <span class="block text-slate-400 text-[10px]">Periode {{ $ytdLabel }}</span>
@@ -211,10 +220,10 @@
                 <p class="mt-1 text-xs font-mono-num text-slate-500 dark:text-slate-400 break-words">
                     {{ ($currentYearRow['tahun'] ?? 0) - 1 }}: {{ $fmtRp($currentYearRow['ytd_tahun_lalu'] ?? null) }}
                 </p>
-            </div>
+            </x-card>
 
             <!-- Card 3: MoM Bulan Terakhir -->
-            <div class="p-4 min-w-0 bg-white dark:bg-slate-900 rounded-2xl shadow-xs border border-slate-200/80 dark:border-slate-800">
+            <x-card class="p-4 min-w-0">
                 <p class="mb-1 text-xs font-semibold text-slate-500 dark:text-slate-400 leading-tight">
                     MoM {{ $lastMom['label'] ?? '-' }}
                     <span class="block text-slate-400 text-[10px]">
@@ -227,10 +236,10 @@
                 <p class="mt-1 text-xs font-mono-num text-slate-500 dark:text-slate-400 break-words">
                     {{ $fmtRp($lastMom['nilai'] ?? null) }}
                 </p>
-            </div>
+            </x-card>
 
             <!-- Card 4: Capaian Target -->
-            <div class="p-4 min-w-0 bg-white dark:bg-slate-900 rounded-2xl shadow-xs border border-slate-200/80 dark:border-slate-800">
+            <x-card class="p-4 min-w-0">
                 <p class="mb-1 text-xs font-semibold text-slate-500 dark:text-slate-400 leading-tight">
                     Capaian Target {{ $currentYearRow['tahun'] ?? '' }}
                     <span class="block text-slate-400 text-[10px]">Terhadap target tahunan</span>
@@ -247,11 +256,11 @@
                         Hanya untuk Total Pendapatan
                     </p>
                 @endif
-            </div>
+            </x-card>
         </div>
 
         <!-- 1. Grafik Month to Month -->
-        <div class="p-4 sm:p-6 min-w-0 overflow-hidden bg-white dark:bg-slate-900 rounded-2xl shadow-xs border border-slate-200/80 dark:border-slate-800">
+        <x-card class="p-4 sm:p-6 min-w-0 overflow-hidden">
             <div class="flex flex-col gap-2 mb-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                     <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-snug">
@@ -278,11 +287,11 @@
             <div class="capaian-chart-lg" wire:ignore>
                 <canvas id="chartCapaianMoM"></canvas>
             </div>
-        </div>
+        </x-card>
 
         <!-- 2. YoY per Bulan -->
         <div class="grid gap-4 sm:gap-6 md:grid-cols-2">
-            <div class="p-4 sm:p-6 min-w-0 overflow-hidden bg-white dark:bg-slate-900 rounded-2xl shadow-xs border border-slate-200/80 dark:border-slate-800">
+            <x-card class="p-4 sm:p-6 min-w-0 overflow-hidden">
                 <h3 class="mb-1 text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                     Perbandingan Bulanan Year on Year
                 </h3>
@@ -292,8 +301,8 @@
                 <div class="capaian-chart-md" wire:ignore>
                     <canvas id="chartCapaianYoYMonthly"></canvas>
                 </div>
-            </div>
-            <div class="p-4 sm:p-6 min-w-0 overflow-hidden bg-white dark:bg-slate-900 rounded-2xl shadow-xs border border-slate-200/80 dark:border-slate-800">
+            </x-card>
+            <x-card class="p-4 sm:p-6 min-w-0 overflow-hidden">
                 <h3 class="mb-1 text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                     Pertumbuhan YoY per Bulan (%)
                 </h3>
@@ -303,11 +312,11 @@
                 <div class="capaian-chart-md" wire:ignore>
                     <canvas id="chartCapaianYoYGrowth"></canvas>
                 </div>
-            </div>
+            </x-card>
         </div>
 
         <!-- 3. Year to Year (Grafik & Rekap Tahunan 2022 - Sekarang) -->
-        <div class="p-4 sm:p-6 min-w-0 overflow-hidden bg-white dark:bg-slate-900 rounded-2xl shadow-xs border border-slate-200/80 dark:border-slate-800">
+        <x-card class="p-4 sm:p-6 min-w-0 overflow-hidden">
             <h3 class="mb-1 text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Tren Tahunan: Capaian Year to Year{{ $jenis === 'total' ? ', Target & Potensi' : '' }} ({{ $yearsAll[0] }} &ndash; {{ end($yearsAll) }})
             </h3>
@@ -435,11 +444,10 @@
                     </tbody>
                 </table>
             </div>
-        </div>
+        </x-card>
 
         <!-- 4. Rincian Month to Month (Kartu di Mobile, Tabel di Desktop + Filter Tahun) -->
-        <div x-data="{ filterTahun: 'all', showAllMobile: false }"
-            class="p-4 sm:p-6 min-w-0 overflow-hidden bg-white dark:bg-slate-900 rounded-2xl shadow-xs border border-slate-200/80 dark:border-slate-800">
+        <x-card class="p-4 sm:p-6 min-w-0 overflow-hidden" x-data="{ filterTahun: 'all', showAllMobile: false }">
             <div class="flex flex-col gap-3 mb-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                     <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
@@ -552,7 +560,7 @@
                     </tbody>
                 </table>
             </div>
-        </div>
+        </x-card>
     </div>
 
     <!-- =================================================================== -->
@@ -562,7 +570,7 @@
         <!-- Stat Cards Operasional (3 Kartu: Jukir Aktif, Titik Aktif, Net Growth Titik) -->
         <div class="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-3">
             <!-- Card 1: Jukir Aktif -->
-            <div class="flex items-center p-4 min-w-0 bg-white dark:bg-slate-900 rounded-2xl shadow-xs border border-slate-200/80 dark:border-slate-800">
+            <x-card class="flex items-center p-4 min-w-0">
                 <div class="p-3 mr-3.5 text-amber-600 bg-amber-50 rounded-xl dark:text-amber-400 dark:bg-amber-950/60 shrink-0">
                     <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                         <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z"></path>
@@ -577,10 +585,10 @@
                         <span class="text-xs font-sans font-normal text-slate-400">Jukir</span>
                     </p>
                 </div>
-            </div>
+            </x-card>
 
             <!-- Card 2: Titik Aktif -->
-            <div class="flex items-center p-4 min-w-0 bg-white dark:bg-slate-900 rounded-2xl shadow-xs border border-slate-200/80 dark:border-slate-800">
+            <x-card class="flex items-center p-4 min-w-0">
                 <div class="p-3 mr-3.5 text-emerald-600 bg-emerald-50 rounded-xl dark:text-emerald-400 dark:bg-emerald-950/60 shrink-0">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
@@ -596,10 +604,10 @@
                         <span class="text-xs font-sans font-normal text-slate-400">Lokasi</span>
                     </p>
                 </div>
-            </div>
+            </x-card>
 
             <!-- Card 3: Net Growth Titik -->
-            <div class="flex items-center p-4 min-w-0 bg-white dark:bg-slate-900 rounded-2xl shadow-xs border border-slate-200/80 dark:border-slate-800">
+            <x-card class="flex items-center p-4 min-w-0">
                 <div class="p-3 mr-3.5 text-indigo-600 bg-indigo-50 rounded-xl dark:text-indigo-400 dark:bg-indigo-950/60 shrink-0">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
@@ -615,11 +623,11 @@
                         <span class="text-xs font-sans font-normal text-slate-400">Titik</span>
                     </p>
                 </div>
-            </div>
+            </x-card>
         </div>
 
         <!-- 1. Tren Pertumbuhan Jukir & Titik Aktif -->
-        <div class="p-4 sm:p-6 min-w-0 overflow-hidden bg-white dark:bg-slate-900 rounded-2xl shadow-xs border border-slate-200/80 dark:border-slate-800">
+        <x-card class="p-4 sm:p-6 min-w-0 overflow-hidden">
             <h3 class="mb-3 text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                 Tren Pertumbuhan Jukir &amp; Titik Aktif ({{ $yearsAll[0] }} &ndash; {{ end($yearsAll) }})
             </h3>
@@ -654,12 +662,12 @@
                     </tbody>
                 </table>
             </div>
-        </div>
+        </x-card>
 
         <!-- 2 & 3. Aktivitas Jukir & Dinamika Titik Parkir -->
         <div class="grid gap-4 sm:gap-6 md:grid-cols-2">
             <!-- Tren Registrasi & Non-Aktif Juru Parkir -->
-            <div class="p-4 sm:p-6 min-w-0 overflow-hidden bg-white dark:bg-slate-900 rounded-2xl shadow-xs border border-slate-200/80 dark:border-slate-800">
+            <x-card class="p-4 sm:p-6 min-w-0 overflow-hidden">
                 <h3 class="mb-1 text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                     Tren Registrasi &amp; Non-Aktif Juru Parkir
                 </h3>
@@ -701,10 +709,10 @@
                         </tbody>
                     </table>
                 </div>
-            </div>
+            </x-card>
 
             <!-- Perbandingan Titik Baru vs Titik Dinonaktifkan -->
-            <div class="p-4 sm:p-6 min-w-0 overflow-hidden bg-white dark:bg-slate-900 rounded-2xl shadow-xs border border-slate-200/80 dark:border-slate-800">
+            <x-card class="p-4 sm:p-6 min-w-0 overflow-hidden">
                 <h3 class="mb-1 text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                     Perbandingan Titik Baru vs Dinonaktifkan
                 </h3>
@@ -758,17 +766,21 @@
                         </tbody>
                     </table>
                 </div>
-            </div>
+            </x-card>
         </div>
     </div>
 
     <!-- Chart.js dengan Lazy Initialization per Tab -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
     <script>
         (function() {
+            window.loadChartJs && window.loadChartJs();
             function bootHistorisCharts() {
                 if (typeof Chart === 'undefined') {
-                    setTimeout(bootHistorisCharts, 60);
+                    if (window.loadChartJs) {
+                        window.loadChartJs().then(bootHistorisCharts);
+                    } else {
+                        setTimeout(bootHistorisCharts, 50);
+                    }
                     return;
                 }
                 initAllHistorisCharts();
@@ -1153,18 +1165,58 @@
                 }
                 bindMomYearButtons();
 
-                window.addEventListener('historis-tab-changed', (e) => {
-                    const tab = e.detail;
-                    requestAnimationFrame(() => {
+                function activateTab(tab) {
+                    const runTab = () => {
                         if (tab === 'capaian') {
-                            if (!capaianRendered) renderCapaian(currentCapaian);
-                            else capaianCharts.forEach(c => c.resize());
+                            if (!capaianRendered) {
+                                renderCapaian(currentCapaian);
+                            }
+                            capaianCharts.forEach(c => {
+                                c.resize();
+                                c.update('none');
+                            });
                         } else if (tab === 'operasional') {
-                            if (!operasionalRendered) renderOperasional(currentOperasional);
-                            else operasionalCharts.forEach(c => c.resize());
+                            if (!operasionalRendered) {
+                                renderOperasional(currentOperasional);
+                            }
+                            operasionalCharts.forEach(c => {
+                                c.resize();
+                                c.update('none');
+                            });
+                        }
+                    };
+
+                    requestAnimationFrame(() => {
+                        requestAnimationFrame(() => {
+                            runTab();
+                            setTimeout(runTab, 60);
+                        });
+                    });
+                }
+
+                window.addEventListener('historis-tab-changed', (e) => {
+                    activateTab(e.detail);
+                });
+
+                if (window.ResizeObserver) {
+                    const chartObserver = new ResizeObserver((entries) => {
+                        for (const entry of entries) {
+                            if (entry.contentRect && entry.contentRect.width > 0) {
+                                const canvas = entry.target.querySelector('canvas');
+                                if (canvas) {
+                                    const chart = window.Chart?.getChart?.(canvas);
+                                    if (chart && (chart.width === 0 || chart.height === 0)) {
+                                        chart.resize();
+                                        chart.update('none');
+                                    }
+                                }
+                            }
                         }
                     });
-                });
+                    document.querySelectorAll('.capaian-chart-lg, .capaian-chart-md').forEach(el => {
+                        chartObserver.observe(el);
+                    });
+                }
 
                 const handleCapaianUpdated = (payload) => {
                     const data = Array.isArray(payload) ? (payload[0] || {}) : payload;

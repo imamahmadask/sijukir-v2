@@ -16,8 +16,7 @@
     </div>
 
     <!-- Main Card Container -->
-    <div
-        class="bg-white dark:bg-slate-900 rounded-2xl shadow-xs border border-slate-200/80 dark:border-slate-800 overflow-hidden">
+    <x-card class="overflow-hidden">
         {{-- ─── Filter Bar ─────────────────────────────────────────────── --}}
         <div class="p-4 sm:p-5 border-b border-slate-100 dark:border-slate-800/80 bg-slate-50/50 dark:bg-slate-900/50">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -434,8 +433,7 @@
             @else
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     {{-- Card 1: Total Transaksi --}}
-                    <div
-                        class="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-xs relative overflow-hidden">
+                    <x-card class="p-4 relative overflow-hidden">
                         <div class="absolute top-0 left-0 right-0 h-1 bg-purple-600"
                             style="background-color: #9333ea;"></div>
                         <div class="flex items-center justify-between">
@@ -461,11 +459,10 @@
                                 Rp {{ number_format($summary['totRp']) }}
                             </p>
                         </div>
-                    </div>
+                    </x-card>
 
                     {{-- Card 2: Motor (1k) --}}
-                    <div
-                        class="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-xs relative overflow-hidden">
+                    <x-card class="p-4 relative overflow-hidden">
                         <div class="absolute top-0 left-0 right-0 h-1 bg-cyan-500" style="background-color: #06b6d4;">
                         </div>
                         <div class="flex items-center justify-between">
@@ -487,11 +484,10 @@
                                 <span class="text-slate-400 font-normal">({{ $summary['pctMotorRp'] }}%)</span>
                             </p>
                         </div>
-                    </div>
+                    </x-card>
 
                     {{-- Card 3: Mobil (2k) --}}
-                    <div
-                        class="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-xs relative overflow-hidden">
+                    <x-card class="p-4 relative overflow-hidden">
                         <div class="absolute top-0 left-0 right-0 h-1 bg-purple-500"
                             style="background-color: #a855f7;"></div>
                         <div class="flex items-center justify-between">
@@ -513,11 +509,10 @@
                                 <span class="text-slate-400 font-normal">({{ $summary['pctMobilRp'] }}%)</span>
                             </p>
                         </div>
-                    </div>
+                    </x-card>
 
                     {{-- Card 4: QRIS Dinamis --}}
-                    <div
-                        class="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-xs relative overflow-hidden">
+                    <x-card class="p-4 relative overflow-hidden">
                         <div class="absolute top-0 left-0 right-0 h-1 bg-amber-500"
                             style="background-color: #f59e0b;"></div>
                         <div class="flex items-center justify-between">
@@ -538,7 +533,7 @@
                                 <span class="text-slate-400 font-normal">({{ $summary['pctDinamisRp'] }}%)</span>
                             </p>
                         </div>
-                    </div>
+                    </x-card>
                 </div>
 
                 {{-- Rasio Bar 3 Kategori --}}
@@ -1061,13 +1056,13 @@
                 @endif
             </div>
         </div>
-    </div>
+    </x-card>
 </div>
 
 @push('scripts')
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
     <script>
         (function() {
+            window.loadChartJs && window.loadChartJs();
             'use strict';
 
             let chartInstance = null;
@@ -1239,7 +1234,11 @@
 
             function initWhenReady() {
                 if (typeof Chart === 'undefined') {
-                    setTimeout(initWhenReady, 60);
+                    if (window.loadChartJs) {
+                        window.loadChartJs().then(initWhenReady);
+                    } else {
+                        setTimeout(initWhenReady, 50);
+                    }
                     return;
                 }
                 renderChart(@json($chartData), '{{ $chartType }}');
@@ -1261,7 +1260,11 @@
                 const chartData = data?.chartData ?? data?.[0]?.chartData;
                 const chartType = data?.chartType ?? data?.[0]?.chartType ?? '{{ $chartType }}';
                 if (chartData) {
-                    renderChart(chartData, chartType);
+                    if (typeof Chart === 'undefined' && window.loadChartJs) {
+                        window.loadChartJs().then(() => renderChart(chartData, chartType));
+                    } else {
+                        renderChart(chartData, chartType);
+                    }
                 }
             };
 

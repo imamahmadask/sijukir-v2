@@ -16,7 +16,7 @@
     </div>
 
     <!-- Filter Bar Card -->
-    <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+    <x-card class="p-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
             <!-- Tahun -->
             <div>
@@ -71,12 +71,12 @@
                 </select>
             </div>
         </div>
-    </div>
+    </x-card>
 
     <!-- Charts Container -->
     <div wire:ignore>
         <!-- Single Chart (Default / Single Korlap) -->
-        <div id="chart-single" class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-xs" style="display: block;">
+        <x-card class="p-5" id="chart-single" style="display: block;">
             <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100 dark:border-slate-800">
                 <p id="chart-single-title" class="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">
                     {{ $chartMetadata['title'] ?? '' }}
@@ -85,36 +85,36 @@
             <div class="relative h-72">
                 <canvas id="chartSingle"></canvas>
             </div>
-        </div>
+        </x-card>
 
         <!-- Multi Chart (Kecamatan Mode - 3 Cards) -->
         <div id="chart-multi" class="grid grid-cols-1 gap-4 lg:grid-cols-3" style="display: none;">
-            <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+            <x-card class="p-4">
                 <div class="flex items-center gap-2 mb-3 pb-2 border-b border-slate-100 dark:border-slate-800">
                     <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
                     <p class="text-xs font-bold text-emerald-700 dark:text-emerald-400 uppercase">Jukir Hijau (Tercapai)</p>
                 </div>
                 <div class="relative h-60"><canvas id="chartHijau"></canvas></div>
-            </div>
-            <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+            </x-card>
+            <x-card class="p-4">
                 <div class="flex items-center gap-2 mb-3 pb-2 border-b border-slate-100 dark:border-slate-800">
                     <span class="inline-block w-2.5 h-2.5 rounded-full bg-amber-500"></span>
                     <p class="text-xs font-bold text-amber-700 dark:text-amber-400 uppercase">Jukir Kuning (Kurang Setor)</p>
                 </div>
                 <div class="relative h-60"><canvas id="chartKuning"></canvas></div>
-            </div>
-            <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+            </x-card>
+            <x-card class="p-4">
                 <div class="flex items-center gap-2 mb-3 pb-2 border-b border-slate-100 dark:border-slate-800">
                     <span class="inline-block w-2.5 h-2.5 rounded-full bg-rose-500"></span>
                     <p class="text-xs font-bold text-rose-700 dark:text-rose-400 uppercase">Jukir Merah (Belum Setor)</p>
                 </div>
                 <div class="relative h-60"><canvas id="chartMerah"></canvas></div>
-            </div>
+            </x-card>
         </div>
     </div>
 
     <!-- Data Table Card -->
-    <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
+    <x-card class="overflow-hidden">
         <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-slate-800">
             <div>
                 <h3 class="text-sm font-bold text-slate-900 dark:text-white">
@@ -220,13 +220,13 @@
         <div class="p-4 border-t border-slate-100 dark:border-slate-800">
             {{ $data->links() }}
         </div>
-    </div>
+    </x-card>
 
     {{-- ─── Chart.js ───────────────────────────────────────────────────── --}}
-    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
     <script>
         (function () {
             'use strict';
+            window.loadChartJs && window.loadChartJs();
 
             // ── Helpers ─────────────────────────────────────────────────────
             const isDark = () => document.documentElement.classList.contains('dark');
@@ -330,7 +330,11 @@
             // ── Boot & Event Listeners ───────────────────────────────────────
             function runInit(chartData, metadata) {
                 if (typeof Chart === 'undefined') {
-                    setTimeout(() => runInit(chartData, metadata), 60);
+                    if (window.loadChartJs) {
+                        window.loadChartJs().then(() => runInit(chartData, metadata));
+                    } else {
+                        setTimeout(() => runInit(chartData, metadata), 50);
+                    }
                     return;
                 }
                 initChart(chartData, metadata);

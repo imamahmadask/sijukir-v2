@@ -34,6 +34,62 @@ function safeFocusTrap(element) {
     return () => element.removeEventListener('keydown', handleKey);
 }
 
+// On-demand Vite chunk loaders (replaces external CDN script/style tags)
+let chartJsPromise = null;
+window.loadChartJs = function () {
+    if (window.Chart) {
+        return Promise.resolve(window.Chart);
+    }
+    if (!chartJsPromise) {
+        chartJsPromise = import('chart.js/auto').then((mod) => {
+            window.Chart = mod.Chart || mod.default;
+            return window.Chart;
+        });
+    }
+    return chartJsPromise;
+};
+
+let leafletPromise = null;
+let leafletFullscreenPromise = null;
+window.loadLeaflet = function ({ fullscreen = false } = {}) {
+    if (!leafletPromise) {
+        leafletPromise = Promise.all([
+            import('leaflet'),
+            import('leaflet/dist/leaflet.css'),
+        ]).then(([mod]) => {
+            window.L = mod.default || mod;
+            return window.L;
+        });
+    }
+    if (!fullscreen) {
+        return leafletPromise;
+    }
+    if (!leafletFullscreenPromise) {
+        leafletFullscreenPromise = leafletPromise.then(async (L) => {
+            await Promise.all([
+                import('leaflet.fullscreen'),
+                import('leaflet.fullscreen/Control.FullScreen.css'),
+            ]);
+            return L;
+        });
+    }
+    return leafletFullscreenPromise;
+};
+
+let pusherPromise = null;
+window.loadPusher = function () {
+    if (window.Pusher) {
+        return Promise.resolve(window.Pusher);
+    }
+    if (!pusherPromise) {
+        pusherPromise = import('pusher-js').then((mod) => {
+            window.Pusher = mod.default || mod;
+            return window.Pusher;
+        });
+    }
+    return pusherPromise;
+};
+
 // Global Alpine Data Provider for Sijukir Layout
 window.data = function () {
     const getInitialTheme = () => {
@@ -49,7 +105,6 @@ window.data = function () {
     };
 
     const initialDark = getInitialTheme();
-    // Apply dark class immediately to documentElement
     if (initialDark) {
         document.documentElement.classList.add('dark', 'theme-dark');
     } else {
@@ -79,7 +134,7 @@ window.data = function () {
         },
 
         // Desktop Sidebar collapse/expand state
-        isDesktopSidebarOpen: (function() {
+        isDesktopSidebarOpen: (function () {
             const saved = window.localStorage.getItem('desktopSidebar');
             return saved !== null ? JSON.parse(saved) : true;
         })(),
@@ -134,8 +189,8 @@ window.data = function () {
     };
 };
 
-// Make sure theme class stays in sync on initial page load
-document.addEventListener('DOMContentLoaded', () => {
+// Sync theme class, pre-warm on-demand chunks if needed, and start standalone Alpine when Livewire is not on the page
+function initPageRuntime() {
     const savedDark = window.localStorage.getItem('dark');
     const isDark = savedDark !== null ? JSON.parse(savedDark) : (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
     if (isDark) {
@@ -143,4 +198,28 @@ document.addEventListener('DOMContentLoaded', () => {
     } else {
         document.documentElement.classList.remove('dark', 'theme-dark');
     }
-});
+
+    if (document.querySelector('canvas')) {
+        window.loadChartJs();
+    }
+
+    const hasLivewire = Boolean(
+        window.Livewire ||
+        document.querySelector('[wire\\:id], [wire\\:snapshot], script[src*="livewire"]')
+    );
+
+    if (!hasLivewire && !window.Alpine) {
+        import('alpinejs').then(({ default: Alpine }) => {
+            if (!window.Livewire && !window.Alpine) {
+                window.Alpine = Alpine;
+                Alpine.start();
+            }
+        });
+    }
+}
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initPageRuntime);
+} else {
+    initPageRuntime();
+}

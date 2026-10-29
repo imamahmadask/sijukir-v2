@@ -95,6 +95,9 @@
                     @php
                         $lokasiFotoExists =
                             !empty($data->gambar) && file_exists(public_path('storage/' . $data->gambar));
+                        $lokasiFotoCardUrl = $lokasiFotoExists
+                            ? asset('storage/' . $data->gambar)
+                            : asset('assets/img/bg-parking-sm.webp');
                         $lokasiFotoUrl = $lokasiFotoExists
                             ? asset('storage/' . $data->gambar)
                             : asset('assets/img/bg-parking.webp');
@@ -104,7 +107,7 @@
                     <div class="card overflow-hidden group relative">
                         <div class="aspect-[4/3] w-full bg-slate-100 overflow-hidden relative cursor-pointer dark:bg-slate-800"
                             @click="imageModal = true">
-                            <img src="{{ $lokasiFotoUrl }}" alt="{{ $data->titik_parkir }}"
+                            <img src="{{ $lokasiFotoCardUrl }}" alt="{{ $data->titik_parkir }}" width="640" height="427" fetchpriority="high" decoding="async"
                                 class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105">
                             <div
                                 class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent opacity-80">
@@ -274,7 +277,7 @@
                                                 file_exists(public_path('storage/' . $jukir->foto));
                                         @endphp
                                         @if ($jukirFotoExists)
-                                            <img src="/storage/{{ $jukir->foto }}" alt="{{ $jukir->nama_jukir }}"
+                                            <img src="/storage/{{ $jukir->foto }}" alt="{{ $jukir->nama_jukir }}" width="112" height="112" loading="lazy" decoding="async"
                                                 class="size-full object-cover">
                                         @else
                                             <div
@@ -382,7 +385,7 @@
                                                                 file_exists(public_path('storage/' . $pembantu->foto));
                                                         @endphp
                                                         @if ($pembantuFotoExists)
-                                                            <img src="/storage/{{ $pembantu->foto }}"
+                                                            <img src="/storage/{{ $pembantu->foto }}" width="44" height="44" loading="lazy" decoding="async"
                                                                 alt="{{ $pembantu->nama }}"
                                                                 class="size-11 rounded-lg object-cover ring-1 ring-slate-200 dark:ring-slate-700">
                                                         @else
@@ -454,19 +457,27 @@
                         </svg>
                     </button>
                 </div>
-                <img src="{{ $lokasiFotoUrl }}" alt="{{ $data->titik_parkir }}"
+                <img src="{{ $lokasiFotoUrl }}" alt="{{ $data->titik_parkir }}" loading="lazy" decoding="async"
                     class="max-h-[75vh] w-full object-contain">
             </div>
         </div>
 @endsection
 
 @push('scripts')
-    <!-- Leaflet Map CSS & JS -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-
     <script>
-        document.addEventListener('DOMContentLoaded', initDetailMap);
+        function bootDetailMap() {
+            if (!window.loadLeaflet) {
+                setTimeout(bootDetailMap, 50);
+                return;
+            }
+            window.loadLeaflet().then(initDetailMap);
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', bootDetailMap);
+        } else {
+            bootDetailMap();
+        }
 
         function initDetailMap() {
             const mapElement = document.getElementById('map-detail');

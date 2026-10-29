@@ -63,8 +63,7 @@
     </div>
 
     {{-- ─── Main Container Card ──────────────────────────────────────── --}}
-    <div
-        class="bg-white dark:bg-slate-900 rounded-2xl shadow-xs border border-slate-200/80 dark:border-slate-800 overflow-hidden">
+    <x-card class="overflow-hidden">
 
         {{-- ─── 2. Unified Filter & Control Toolbar ──────────────────── --}}
         <div
@@ -598,13 +597,13 @@
                 </table>
             </div>
         </div>
-    </div>
+    </x-card>
 
     {{-- ─── 6. Client Chart.js Logic (Livewire 4 & Sijukir Theme) ────── --}}
     @push('scripts')
-        <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
         <script>
             (function() {
+                window.loadChartJs && window.loadChartJs();
                 let chartInstance = null;
                 let themeObserver = null;
 
@@ -778,7 +777,11 @@
 
                 function initWhenReady() {
                     if (typeof Chart === 'undefined') {
-                        setTimeout(initWhenReady, 60);
+                        if (window.loadChartJs) {
+                            window.loadChartJs().then(initWhenReady);
+                        } else {
+                            setTimeout(initWhenReady, 50);
+                        }
                         return;
                     }
                     renderChart(@json($chartData), '{{ $chartType }}', '{{ $chartMetric }}');
@@ -801,7 +804,11 @@
                     const chartType = data?.chartType ?? data?.[0]?.chartType ?? '{{ $chartType }}';
                     const chartMetric = data?.chartMetric ?? data?.[0]?.chartMetric ?? '{{ $chartMetric }}';
                     if (chartData) {
-                        renderChart(chartData, chartType, chartMetric);
+                        if (typeof Chart === 'undefined' && window.loadChartJs) {
+                            window.loadChartJs().then(() => renderChart(chartData, chartType, chartMetric));
+                        } else {
+                            renderChart(chartData, chartType, chartMetric);
+                        }
                     }
                 };
 
