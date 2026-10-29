@@ -13,7 +13,7 @@
             </div>
         @endif
 
-        @if (Auth::user()->role == 'admin' || Auth::user()->role == 'user')
+        @if (Gate::allows('manage-data'))
             <div class="mb-5">
                 <button @click="openModal" wire:click="createPotensi"
                     class="flex items-center justify-between px-4 py-2 text-sm font-medium leading-5 text-white transition-colors duration-150 bg-purple-600 border border-transparent rounded-lg active:bg-purple-600 hover:bg-purple-700 focus:outline-none focus:shadow-outline-purple">
@@ -90,7 +90,7 @@
                             <th class="px-4 py-3">Status</th>
                             <th class="px-4 py-3">Hari Ujicoba</th>
                             <th class="px-4 py-3">Is Register?</th>
-                            @if (Auth::user()->role == 'admin' || Auth::user()->role == 'user')
+                            @if (Gate::allows('manage-data'))
                                 <th class="px-4 py-3">Actions</th>
                             @endif
                         </tr>
@@ -163,7 +163,7 @@
                                 </td>
                                 <td class="px-4 py-3">
                                     <div class="flex items-center text-sm">
-                                        @if (Auth::user()->role == 'admin' || Auth::user()->role == 'user')
+                                        @if (Gate::allows('manage-data'))
                                             <button @click="openModal" wire:click="getPotensi({{ $data->id }})"
                                                 class="flex items-center justify-between px-2 py-2 text-sm font-medium leading-5 text-purple-600 rounded-lg dark:text-gray-400 focus:outline-none focus:shadow-outline-gray"
                                                 aria-label="Edit">

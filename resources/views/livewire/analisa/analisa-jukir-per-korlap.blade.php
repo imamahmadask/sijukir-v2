@@ -25,21 +25,8 @@
 
     <div class="space-y-6">
         <!-- Header Page -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-            <div class="flex items-center gap-2 text-xs font-semibold text-blue-600 dark:text-blue-400 mb-1">
-                <span class="inline-block w-2 h-2 rounded-full bg-blue-600 dark:bg-blue-400"></span>
-                <span>Analisa Data Retribusi</span>
-            </div>
-            <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-                Analisa Jukir per Korlap
-            </h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                Monitoring capaian target setoran jukir binaan koordinator lapangan (Korlap) setiap bulan.
-            </p>
-        </div>
-
-        <div class="flex items-center gap-2">
+    <x-page-header eyebrow="Analisa Data Retribusi" title="Analisa Jukir per Korlap"
+        description="Monitoring capaian target setoran jukir binaan koordinator lapangan (Korlap) setiap bulan.">
             <button type="button" wire:click="exportAnalisaKorlap"
                 class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 rounded-xl shadow-xs shadow-emerald-500/20 transition-all cursor-pointer">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
@@ -48,14 +35,12 @@
                 </svg>
                 <span>Export Data Excel</span>
             </button>
-        </div>
-    </div>
+    </x-page-header>
 
     <!-- Metric Status Cards -->
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <!-- Hijau (Tercapai / Surplus) -->
-        <div
-            class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs relative overflow-hidden">
+        <x-card class="p-4 relative overflow-hidden">
             <div class="absolute top-0 left-0 right-0 h-1 bg-emerald-500"></div>
             <div class="flex items-center justify-between">
                 <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Target Tercapai (Hijau)</span>
@@ -69,11 +54,10 @@
                     {{ $this->ach_hijau }}% dari total jukir
                 </p>
             </div>
-        </div>
+        </x-card>
 
         <!-- Kuning (Kurang Setor Ringan) -->
-        <div
-            class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs relative overflow-hidden">
+        <x-card class="p-4 relative overflow-hidden">
             <div class="absolute top-0 left-0 right-0 h-1 bg-amber-500"></div>
             <div class="flex items-center justify-between">
                 <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Kurang Setor (Kuning)</span>
@@ -87,11 +71,10 @@
                     {{ $this->ach_kuning }}% dari total jukir
                 </p>
             </div>
-        </div>
+        </x-card>
 
         <!-- Merah (Nol / Belum Setor) -->
-        <div
-            class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs relative overflow-hidden">
+        <x-card class="p-4 relative overflow-hidden">
             <div class="absolute top-0 left-0 right-0 h-1 bg-rose-500"></div>
             <div class="flex items-center justify-between">
                 <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Belum Setor (Merah)</span>
@@ -105,11 +88,10 @@
                     {{ $this->ach_merah }}% dari total jukir
                 </p>
             </div>
-        </div>
+        </x-card>
 
         <!-- Total Jukir -->
-        <div
-            class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs relative overflow-hidden">
+        <x-card class="p-4 relative overflow-hidden">
             <div class="absolute top-0 left-0 right-0 h-1 bg-blue-600"></div>
             <div class="flex items-center justify-between">
                 <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Total Jukir Binaan</span>
@@ -123,11 +105,11 @@
                     Korlap: {{ $this->namaKorlap }}
                 </p>
             </div>
-        </div>
+        </x-card>
     </div>
 
     <!-- Filter Bar Modern -->
-    <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+    <x-card class="p-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-center">
             <!-- Search -->
             <div class="lg:col-span-2 relative">
@@ -194,11 +176,10 @@
                 data jukir
             </div>
         </div>
-    </div>
+    </x-card>
 
     <!-- Data Table Card -->
-    <div
-        class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
+    <x-card class="overflow-hidden">
         <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
                 <thead>
@@ -355,6 +336,6 @@
                     </tfoot>
                 </table>
             </div>
-        </div>
+        </x-card>
     </div>
 </div>

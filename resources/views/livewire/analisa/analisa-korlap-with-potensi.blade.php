@@ -16,7 +16,7 @@
     </div>
 
     <!-- Filter Bar Card -->
-    <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+    <x-card class="p-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <!-- Tahun -->
             <div>
@@ -82,10 +82,10 @@
                 Total Korlap: <span class="font-bold text-slate-800 dark:text-slate-200">{{ $korlaps->count() }}</span>
             </div>
         </div>
-    </div>
+    </x-card>
 
     <!-- Data Table Card -->
-    <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
+    <x-card class="overflow-hidden">
         <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
                 <thead>
@@ -171,5 +171,5 @@
                 </tfoot>
             </table>
         </div>
-    </div>
+    </x-card>
 </div>

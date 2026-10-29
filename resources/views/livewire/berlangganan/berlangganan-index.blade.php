@@ -1,20 +1,7 @@
 <div class="space-y-6">
     <!-- Header Page -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-            <div class="flex items-center gap-2 text-xs font-semibold text-blue-600 dark:text-blue-400 mb-1">
-                <span class="inline-block w-2 h-2 rounded-full bg-blue-600 dark:bg-blue-400"></span>
-                <span>Penerimaan Retribusi Parkir</span>
-            </div>
-            <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-                Parkir Berlangganan
-            </h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                Pengelolaan dan penerbitan stiker parkir berlangganan kendaraan bermotor (Mobil & Truk).
-            </p>
-        </div>
-
-        <div class="flex items-center gap-2">
+    <x-page-header eyebrow="Penerimaan Retribusi Parkir" title="Parkir Berlangganan"
+        description="Pengelolaan dan penerbitan stiker parkir berlangganan kendaraan bermotor (Mobil & Truk).">
             <button @click="openModal" wire:click="createBerlangganan"
                 class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 rounded-xl shadow-xs shadow-blue-500/20 transition-all cursor-pointer">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
@@ -22,23 +9,15 @@
                 </svg>
                 <span>Daftar Berlangganan Baru</span>
             </button>
-        </div>
-    </div>
+    </x-page-header>
 
     <!-- Alert Notifikasi -->
-    @if (session()->has('message'))
-        <div class="flex items-center gap-3 p-3.5 rounded-xl text-xs font-medium bg-emerald-50 border border-emerald-200 text-emerald-800 dark:bg-emerald-950/60 dark:border-emerald-800 dark:text-emerald-300">
-            <svg class="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-            </svg>
-            <span>{{ session('message') }}</span>
-        </div>
-    @endif
+    <x-flash-message />
 
     <!-- Kartu Metrik Ringkas -->
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <!-- Total Keseluruhan -->
-        <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs relative overflow-hidden">
+        <x-card class="p-4 relative overflow-hidden">
             <div class="absolute top-0 left-0 right-0 h-1 bg-blue-600"></div>
             <div class="flex items-center justify-between">
                 <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Total Penerimaan</span>
@@ -54,10 +33,10 @@
                 </div>
                 <p class="text-[11px] text-blue-600 dark:text-blue-400 font-medium mt-0.5">Total retribusi terbayar</p>
             </div>
-        </div>
+        </x-card>
 
         <!-- Kendaraan Mobil -->
-        <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+        <x-card class="p-4">
             <div class="flex items-center justify-between">
                 <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Kategori Mobil</span>
                 <span class="p-1.5 rounded-lg bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400">
@@ -72,10 +51,10 @@
                 </div>
                 <p class="text-[11px] text-slate-400 mt-0.5">Retribusi mobil pribadi/dinas</p>
             </div>
-        </div>
+        </x-card>
 
         <!-- Kendaraan Truk -->
-        <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+        <x-card class="p-4">
             <div class="flex items-center justify-between">
                 <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Kategori Truk</span>
                 <span class="p-1.5 rounded-lg bg-amber-50 text-amber-600 dark:bg-amber-950/60 dark:text-amber-400">
@@ -90,11 +69,11 @@
                 </div>
                 <p class="text-[11px] text-slate-400 mt-0.5">Retribusi truk/angkutan barang</p>
             </div>
-        </div>
+        </x-card>
     </div>
 
     <!-- Filter Bar Modern -->
-    <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+    <x-card class="p-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <!-- Search -->
             <div class="lg:col-span-2 relative">
@@ -142,10 +121,10 @@
                 Menampilkan {{ $berlangganan->count() }} dari {{ $berlangganan->total() }} pelanggan
             </div>
         </div>
-    </div>
+    </x-card>
 
     <!-- Data Table Card -->
-    <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
+    <x-card class="overflow-hidden">
         <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
                 <thead>
@@ -243,7 +222,7 @@
                 {{ $berlangganan->links() }}
             </div>
         @endif
-    </div>
+    </x-card>
 
     <!-- Modals (Add / Edit / Detail / Delete) -->
     @if ($berlanggananAdd)

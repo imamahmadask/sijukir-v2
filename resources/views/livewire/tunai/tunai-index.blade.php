@@ -14,7 +14,7 @@
             </p>
         </div>
 
-        @if (Auth::user()->role == 'admin' || Auth::user()->role == 'user')
+        @if (Gate::allows('manage-data'))
             <div class="flex items-center gap-2">
                 <button @click="openModal" wire:click="createTransTunai"
                     class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 rounded-xl shadow-xs shadow-blue-500/20 transition-all cursor-pointer">
@@ -28,23 +28,12 @@
     </div>
 
     <!-- Alert Notifikasi Flash Message -->
-    @if (session()->has('message'))
-        <div
-            class="flex items-center gap-3 p-3.5 rounded-xl text-xs font-medium bg-emerald-50 border border-emerald-200 text-emerald-800 dark:bg-emerald-950/60 dark:border-emerald-800 dark:text-emerald-300">
-            <svg class="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24"
-                stroke-width="2" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                    d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-            </svg>
-            <span>{{ session('message') }}</span>
-        </div>
-    @endif
+    <x-flash-message />
 
     <!-- Kartu Metrik Ringkas -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <!-- Total Transaksi -->
-        <div
-            class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs relative overflow-hidden">
+        <x-card class="p-4 relative overflow-hidden">
             <div class="absolute top-0 left-0 right-0 h-1 bg-blue-600"></div>
             <div class="flex items-center justify-between">
                 <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Total Transaksi</span>
@@ -61,11 +50,10 @@
                 <p class="text-[11px] text-blue-600 dark:text-blue-400 font-medium mt-0.5">Kwitansi pembayaran tercatat
                 </p>
             </div>
-        </div>
+        </x-card>
 
         <!-- Total Setoran Terfilter -->
-        <div
-            class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+        <x-card class="p-4">
             <div class="flex items-center justify-between">
                 <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Total Setoran Periode Ini</span>
                 <span
@@ -82,11 +70,10 @@
                 </div>
                 <p class="text-[11px] text-slate-400 mt-0.5">Akumulasi halaman ini</p>
             </div>
-        </div>
+        </x-card>
 
         <!-- Rentang Tanggal Aktif -->
-        <div
-            class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+        <x-card class="p-4">
             <div class="flex items-center justify-between">
                 <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Periode Tanggal</span>
                 <span class="p-1.5 rounded-lg bg-sky-50 text-sky-600 dark:bg-sky-950/60 dark:text-sky-400">
@@ -102,11 +89,11 @@
                 </div>
                 <p class="text-[11px] text-slate-400 mt-1">Gunakan filter untuk ubah rentang</p>
             </div>
-        </div>
+        </x-card>
     </div>
 
     <!-- Filter Bar Modern -->
-    <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+    <x-card class="p-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
             <!-- Search -->
             <div class="lg:col-span-2 relative">
@@ -174,11 +161,10 @@
                 Menampilkan {{ $trans_tunais->count() }} dari {{ $trans_tunais->total() }} data
             </div>
         </div>
-    </div>
+    </x-card>
 
     <!-- Data Table Card -->
-    <div
-        class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
+    <x-card class="overflow-hidden">
         <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
                 <thead>
@@ -191,7 +177,7 @@
                         <th class="py-3 px-4">Kategori</th>
                         <th class="py-3 px-4 text-right">Nominal Setor</th>
                         <th class="py-3 px-4 text-center">Status</th>
-                        @if (Auth::user()->role == 'admin' || Auth::user()->role == 'user')
+                        @if (Gate::allows('manage-data'))
                             <th class="py-3 px-4 text-center">Aksi</th>
                         @endif
                     </tr>
@@ -254,7 +240,7 @@
                                     Lunas
                                 </span>
                             </td>
-                            @if (Auth::user()->role == 'admin' || Auth::user()->role == 'user')
+                            @if (Gate::allows('manage-data'))
                                 <td class="py-3.5 px-4 text-center whitespace-nowrap">
                                     <div class="inline-flex items-center gap-1">
                                         @if ($tt->dokumen)
@@ -292,7 +278,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="{{ Auth::user()->role == 'admin' || Auth::user()->role == 'user' ? '8' : '7' }}"
+                            <td colspan="{{ Gate::allows('manage-data') ? '8' : '7' }}"
                                 class="py-10 text-center text-slate-400">
                                 <svg class="w-10 h-10 mx-auto mb-2 opacity-30" fill="none" viewBox="0 0 24 24"
                                     stroke="currentColor">
@@ -313,7 +299,7 @@
                         <td class="py-3 px-4 text-right font-mono-num text-emerald-600 dark:text-emerald-400">
                             Rp {{ number_format($trans_tunais->sum('jumlah_transaksi')) }}
                         </td>
-                        <td colspan="{{ Auth::user()->role == 'admin' || Auth::user()->role == 'user' ? '2' : '1' }}">
+                        <td colspan="{{ Gate::allows('manage-data') ? '2' : '1' }}">
                         </td>
                     </tr>
                 </tfoot>
@@ -325,7 +311,7 @@
                 {{ $trans_tunais->links() }}
             </div>
         @endif
-    </div>
+    </x-card>
 
     <!-- Modal Form Tambah / Edit / Delete -->
     @if ($transTunaiUpdate)

@@ -15,7 +15,7 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-            @if (Auth::user()->role == 'admin' || Auth::user()->role == 'user')
+            @if (Gate::allows('manage-data'))
                 @livewire('non-tunai.create-non-tunai')
             @endif
 
@@ -43,8 +43,7 @@
     <!-- Kartu Metrik Ringkas -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         <!-- Total Akumulasi Nilai Non-Tunai -->
-        <div
-            class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs relative overflow-hidden">
+        <x-card class="p-4 relative overflow-hidden">
             <div class="absolute top-0 left-0 right-0 h-1 bg-blue-600"></div>
             <div class="flex items-center justify-between">
                 <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Total Nominal Non-Tunai</span>
@@ -61,11 +60,10 @@
                 </div>
                 <p class="text-[11px] text-slate-400 mt-0.5">Akumulasi pada halaman ini</p>
             </div>
-        </div>
+        </x-card>
 
         <!-- Total Kuantitas Transaksi Scan QRIS -->
-        <div
-            class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+        <x-card class="p-4">
             <div class="flex items-center justify-between">
                 <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Total Scan Transaksi</span>
                 <span
@@ -82,11 +80,10 @@
                 </div>
                 <p class="text-[11px] text-slate-400 mt-0.5">Kali transaksi digital berhasil</p>
             </div>
-        </div>
+        </x-card>
 
         <!-- Rentang Waktu Aktif -->
-        <div
-            class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+        <x-card class="p-4">
             <div class="flex items-center justify-between">
                 <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Periode Waktu</span>
                 <span class="p-1.5 rounded-lg bg-sky-50 text-sky-600 dark:bg-sky-950/60 dark:text-sky-400">
@@ -102,11 +99,11 @@
                 </div>
                 <p class="text-[11px] text-slate-400 mt-1">Dapat difilter sesuai tanggal</p>
             </div>
-        </div>
+        </x-card>
     </div>
 
     <!-- Filter Bar Modern -->
-    <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+    <x-card class="p-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
             <!-- Search Input -->
             <div class="lg:col-span-2 relative">
@@ -164,11 +161,10 @@
                 Menampilkan {{ $non_tunais->count() }} data
             </div>
         </div>
-    </div>
+    </x-card>
 
     <!-- Data Table Card -->
-    <div
-        class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
+    <x-card class="overflow-hidden">
         <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
                 <thead>
@@ -263,5 +259,5 @@
                 {{ $non_tunais->links() }}
             </div>
         @endif
-    </div>
+    </x-card>
 </div>

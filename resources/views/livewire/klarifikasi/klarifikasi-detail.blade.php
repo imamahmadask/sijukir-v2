@@ -58,7 +58,7 @@
                 <span>Cetak Lembar SP</span>
             </a>
 
-            @if (Auth::user()->role == 'admin' || Auth::user()->role == 'user')
+            @if (Gate::allows('manage-data'))
                 <button @click="openModal" wire:click="getKlarifikasi({{ $suratKlarifikasi->id }})"
                     class="p-2 text-slate-500 hover:text-blue-600 hover:bg-blue-50 dark:text-slate-400 dark:hover:text-blue-400 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-xl transition-all cursor-pointer"
                     title="Edit Klarifikasi">
@@ -82,8 +82,7 @@
     <!-- Data Overview Card -->
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <!-- Summary Info Table -->
-        <div
-            class="lg:col-span-2 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
+        <x-card class="lg:col-span-2 overflow-hidden">
             <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
                 <h3 class="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">
                     Informasi Klarifikasi Surat Peringatan
@@ -162,12 +161,11 @@
                     </span>
                 </div>
             </div>
-        </div>
+        </x-card>
 
         <!-- Notes & Metadata Card -->
         <div class="space-y-4">
-            <div
-                class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-xs text-xs space-y-3">
+            <x-card class="p-5 text-xs space-y-3">
                 <h4 class="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white">Keterangan
                     Tambahan</h4>
                 <p
@@ -186,11 +184,10 @@
                             ({{ $suratKlarifikasi->updated_at }})</div>
                     @endif
                 </div>
-            </div>
+            </x-card>
 
             @if ($suratKlarifikasi->cara_bayar == 'Cicil')
-                <div
-                    class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 shadow-xs text-xs space-y-3">
+                <x-card class="p-5 text-xs space-y-3">
                     <h4 class="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white">Jadwal
                         Cicilan
                     </h4>
@@ -211,14 +208,13 @@
                             </div>
                         @endforeach
                     </div>
-                </div>
+                </x-card>
             @endif
         </div>
     </div>
 
     <!-- History Setoran Card -->
-    <div
-        class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
+    <x-card class="overflow-hidden">
         <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
             <div class="flex items-center gap-2">
                 <h3 class="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">
@@ -226,7 +222,7 @@
                 </h3>
             </div>
 
-            @if (Auth::user()->role == 'admin' || Auth::user()->role == 'user')
+            @if (Gate::allows('manage-data'))
                 <button @click="openModal" wire:click="createHistoryKlarifikasi"
                     class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 rounded-xl shadow-xs shadow-blue-500/20 transition-all cursor-pointer">
                     <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2"
@@ -288,7 +284,7 @@
                 </tbody>
             </table>
         </div>
-    </div>
+    </x-card>
 
     <!-- Modals -->
     @if ($historyUpdate)

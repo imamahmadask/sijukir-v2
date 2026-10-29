@@ -14,7 +14,7 @@
             </p>
         </div>
 
-        @if (Auth::user()->role == 'admin' || Auth::user()->role == 'user')
+        @if (Gate::allows('manage-data'))
             <div class="flex flex-wrap items-center gap-2">
                 <!-- Master Template Dropdown -->
                 <div x-data="{ openTemplate: false }" class="relative">
@@ -60,7 +60,7 @@
         @endif
     </div>
 
-    @if ($showInject && (Auth::user()->role == 'admin' || Auth::user()->role == 'user'))
+    @if ($showInject && (Gate::allows('manage-data')))
         <div class="p-4 bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-900/60 rounded-2xl shadow-xs">
             <form wire:submit.prevent="injectPeringatan">
                 <div class="flex flex-col sm:flex-row sm:items-center gap-3">
@@ -85,23 +85,12 @@
     @endif
 
     <!-- Alert Notifikasi -->
-    @if (session()->has('message'))
-        <div
-            class="flex items-center gap-3 p-3.5 rounded-xl text-xs font-medium bg-emerald-50 border border-emerald-200 text-emerald-800 dark:bg-emerald-950/60 dark:border-emerald-800 dark:text-emerald-300">
-            <svg class="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24"
-                stroke-width="2" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                    d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-            </svg>
-            <span>{{ session('message') }}</span>
-        </div>
-    @endif
+    <x-flash-message />
 
     <!-- Executive Stat Cards (Dashboard Pattern) -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <!-- Total SP -->
-        <div
-            class="p-5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs">
+        <x-card class="p-5">
             <div class="flex items-center justify-between">
                 <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total
                     Surat SP</span>
@@ -118,11 +107,10 @@
                     class="text-2xl font-black tracking-tight text-slate-900 dark:text-white font-mono-num">{{ number_format($stats['total']) }}</span>
                 <span class="text-xs text-slate-400 font-medium">Surat Diterbitkan</span>
             </div>
-        </div>
+        </x-card>
 
         <!-- Belum Klarifikasi -->
-        <div
-            class="p-5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs">
+        <x-card class="p-5">
             <div class="flex items-center justify-between">
                 <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Belum
                     Klarifikasi</span>
@@ -139,11 +127,10 @@
                     class="text-2xl font-black tracking-tight text-rose-600 dark:text-rose-400 font-mono-num">{{ number_format($stats['belum']) }}</span>
                 <span class="text-xs text-rose-500 font-medium">Perlu Tindak Lanjut</span>
             </div>
-        </div>
+        </x-card>
 
         <!-- Sudah Klarifikasi -->
-        <div
-            class="p-5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs">
+        <x-card class="p-5">
             <div class="flex items-center justify-between">
                 <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Sudah
                     Klarifikasi</span>
@@ -160,11 +147,10 @@
                     class="text-2xl font-black tracking-tight text-emerald-600 dark:text-emerald-400 font-mono-num">{{ number_format($stats['sudah']) }}</span>
                 <span class="text-xs text-emerald-600 dark:text-emerald-400 font-medium">Terverifikasi</span>
             </div>
-        </div>
+        </x-card>
 
         <!-- Kurang Setor -->
-        <div
-            class="p-5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs">
+        <x-card class="p-5">
             <div class="flex items-center justify-between">
                 <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total
                     Kurang Setor</span>
@@ -181,11 +167,11 @@
                 <span
                     class="text-xl sm:text-2xl font-black tracking-tight text-slate-900 dark:text-white font-mono-num">{{ number_format($stats['kurang_setor']) }}</span>
             </div>
-        </div>
+        </x-card>
     </div>
 
     <!-- Filter Bar Card -->
-    <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+    <x-card class="p-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
             <div>
                 <label
@@ -258,11 +244,10 @@
                 </div>
             </div>
         </div>
-    </div>
+    </x-card>
 
     <!-- Data Table Card -->
-    <div
-        class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
+    <x-card class="overflow-hidden">
         <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
                 <thead>
@@ -300,7 +285,7 @@
                                         })->pluck('tipe')->toArray();
 
                                         $belumLunas = ($peringatan->is_confirmed == 0 || (int) ($peringatan->is_lunas ?? 0) === 0);
-                                        $canManage = Auth::user()->role == 'admin' || Auth::user()->role == 'user';
+                                        $canManage = Gate::allows('manage-data');
                                     @endphp
                                     @if ($hasNewerSp1)
                                         <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400" title="Terdapat SP 1 baru setelah surat ini (Riwayat Jukir Lama)">
@@ -433,7 +418,7 @@
                                             </svg>
                                         </a>
                                     @else
-                                        @if (Auth::user()->role == 'admin' || Auth::user()->role == 'user')
+                                        @if (Gate::allows('manage-data'))
                                             <button @click="openModal"
                                                 wire:click="createKlarifikasi({{ $peringatan->peringatan_id }})"
                                                 class="p-1.5 text-slate-500 hover:text-emerald-600 hover:bg-emerald-50 dark:text-slate-400 dark:hover:text-emerald-400 dark:hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
@@ -447,7 +432,7 @@
                                         @endif
                                     @endif
 
-                                    @if (Auth::user()->role == 'admin' || Auth::user()->role == 'user')
+                                    @if (Gate::allows('manage-data'))
                                         <a href="{{ route('peringatan.word', $peringatan->peringatan_id) }}"
                                             class="p-1.5 text-slate-500 hover:text-indigo-600 hover:bg-indigo-50 dark:text-slate-400 dark:hover:text-indigo-400 dark:hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
                                             title="Download Dokumen Word (.docx)">
@@ -500,7 +485,7 @@
         <div class="p-4 border-t border-slate-100 dark:border-slate-800">
             {{ $peringatans->links() }}
         </div>
-    </div>
+    </x-card>
 
     <!-- Modals -->
     @if ($klarifikasiAdd && $selectedPeringatanId)

@@ -1,20 +1,7 @@
 <div class="space-y-6">
     <!-- Header Page -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-            <div class="flex items-center gap-2 text-xs font-semibold text-blue-600 dark:text-blue-400 mb-1">
-                <span class="inline-block w-2 h-2 rounded-full bg-blue-600 dark:bg-blue-400"></span>
-                <span>Manajemen Personel Lapangan</span>
-            </div>
-            <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-                Data Juru Parkir
-            </h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                Kelola data profil jukir, penempatan titik lokasi, kode identitas, dan kanal pembayaran.
-            </p>
-        </div>
-
-        <div class="flex items-center gap-2">
+    <x-page-header eyebrow="Manajemen Personel Lapangan" title="Data Juru Parkir"
+        description="Kelola data profil jukir, penempatan titik lokasi, kode identitas, dan kanal pembayaran.">
             <!-- Export Excel Button -->
             <button type="button" wire:click="exportJukir"
                 class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200/80 hover:bg-slate-50 dark:bg-slate-900 dark:border-slate-800 dark:text-slate-200 dark:hover:bg-slate-800 rounded-xl shadow-xs transition-all cursor-pointer">
@@ -26,7 +13,7 @@
                 <span>Export Excel</span>
             </button>
 
-            @if (Auth::user()->role == 'admin' || Auth::user()->role == 'user')
+            @if (Gate::allows('manage-data'))
                 <button wire:click="createJukir()" @click="openModal"
                     class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 rounded-xl shadow-xs shadow-blue-500/20 transition-all cursor-pointer">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
@@ -35,90 +22,37 @@
                     <span>Tambah Jukir</span>
                 </button>
             @endif
-        </div>
-    </div>
+    </x-page-header>
 
     <!-- Alert Notifikasi Flash Message -->
-    @if (session()->has('message'))
-        <div
-            class="flex items-center gap-3 p-3.5 rounded-xl text-xs font-medium bg-emerald-50 border border-emerald-200 text-emerald-800 dark:bg-emerald-950/60 dark:border-emerald-800 dark:text-emerald-300">
-            <svg class="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24"
-                stroke-width="2" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round"
-                    d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-            </svg>
-            <span>{{ session('message') }}</span>
-        </div>
-    @endif
+    <x-flash-message />
 
     <!-- 7 Kartu Metrik Jukir (Clean Minimalist White/Blue) -->
     <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3">
         <!-- Total Jukir -->
-        <div
-            class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3.5 shadow-xs">
-            <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 block">Total Jukir</span>
-            <div class="mt-1 text-lg font-bold text-slate-900 dark:text-white font-mono-num">{{ $count['total'] }}</div>
-            <span class="text-[10px] text-blue-600 dark:text-blue-400 font-medium">Terdaftar</span>
-        </div>
+        <x-stat-card label="Total Jukir" :value="$count['total']" hint="Terdaftar" value-class="text-slate-900 dark:text-white" hint-class="text-blue-600 dark:text-blue-400" />
 
         <!-- Aktif -->
-        <div
-            class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3.5 shadow-xs">
-            <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 block">Status Aktif</span>
-            <div class="mt-1 text-lg font-bold text-emerald-600 dark:text-emerald-400 font-mono-num">
-                {{ $count['active'] }}</div>
-            <span class="text-[10px] text-emerald-600 dark:text-emerald-400 font-medium">Bertugas</span>
-        </div>
+        <x-stat-card label="Status Aktif" :value="$count['active']" hint="Bertugas" value-class="text-emerald-600 dark:text-emerald-400" hint-class="text-emerald-600 dark:text-emerald-400" />
 
         <!-- Pending -->
-        <div
-            class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3.5 shadow-xs">
-            <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 block">Pending</span>
-            <div class="mt-1 text-lg font-bold text-amber-600 dark:text-amber-400 font-mono-num">{{ $count['pending'] }}
-            </div>
-            <span class="text-[10px] text-amber-600 dark:text-amber-400 font-medium">Verifikasi</span>
-        </div>
+        <x-stat-card label="Pending" :value="$count['pending']" hint="Verifikasi" value-class="text-amber-600 dark:text-amber-400" hint-class="text-amber-600 dark:text-amber-400" />
 
         <!-- Non-Aktif -->
-        <div
-            class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3.5 shadow-xs">
-            <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 block">Non-Aktif</span>
-            <div class="mt-1 text-lg font-bold text-rose-600 dark:text-rose-400 font-mono-num">
-                {{ $count['non_active'] }}</div>
-            <span class="text-[10px] text-rose-600 dark:text-rose-400 font-medium">Tidak bertugas</span>
-        </div>
+        <x-stat-card label="Non-Aktif" :value="$count['non_active']" hint="Tidak bertugas" value-class="text-rose-600 dark:text-rose-400" hint-class="text-rose-600 dark:text-rose-400" />
 
         <!-- Non-Tunai -->
-        <div
-            class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3.5 shadow-xs">
-            <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 block">Non-Tunai</span>
-            <div class="mt-1 text-lg font-bold text-blue-600 dark:text-blue-400 font-mono-num">{{ $count['non_tunai'] }}
-            </div>
-            <span class="text-[10px] text-blue-600 dark:text-blue-400 font-medium">QRIS Ready</span>
-        </div>
+        <x-stat-card label="Non-Tunai" :value="$count['non_tunai']" hint="QRIS Ready" value-class="text-blue-600 dark:text-blue-400" hint-class="text-blue-600 dark:text-blue-400" />
 
         <!-- Tunai -->
-        <div
-            class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3.5 shadow-xs">
-            <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 block">Tunai</span>
-            <div class="mt-1 text-lg font-bold text-slate-700 dark:text-slate-300 font-mono-num">{{ $count['tunai'] }}
-            </div>
-            <span class="text-[10px] text-slate-500 dark:text-slate-400 font-medium">Pendaftaran Baru</span>
-        </div>
+        <x-stat-card label="Tunai" :value="$count['tunai']" hint="Pendaftaran Baru" value-class="text-slate-700 dark:text-slate-300" hint-class="text-slate-500 dark:text-slate-400" />
 
         <!-- BNTBS -->
-        <div
-            class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-3.5 shadow-xs">
-            <span class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 block">Bank NTB Syariah</span>
-            <div class="mt-1 text-lg font-bold text-slate-900 dark:text-white font-mono-num">
-                {{ $count['bntbs'] }}
-            </div>
-            <span class="text-[10px] text-sky-600 dark:text-sky-400 font-medium">Akun Merchant</span>
-        </div>
+        <x-stat-card label="Bank NTB Syariah" :value="$count['bntbs']" hint="Akun Merchant" value-class="text-slate-900 dark:text-white" hint-class="text-sky-600 dark:text-sky-400" />
     </div>
 
     <!-- Filter Bar Card -->
-    <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+    <x-card class="p-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-center">
             <!-- Search -->
             <div class="lg:col-span-4 relative">
@@ -185,11 +119,10 @@
                 </select>
             </div>
         </div>
-    </div>
+    </x-card>
 
     <!-- Data Table Container -->
-    <div
-        class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl overflow-hidden shadow-xs">
+    <x-card class="overflow-hidden">
         <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
             <div>
                 <h3 class="text-sm font-bold text-slate-900 dark:text-white">Daftar Personel Juru Parkir</h3>
@@ -214,7 +147,7 @@
                         <th class="py-3 px-4">Korlap</th>
                         <th class="py-3 px-3 text-center">Metode</th>
                         <th class="py-3 px-3 text-center">Status</th>
-                        @if (Auth::user()->role == 'admin' || Auth::user()->role == 'user')
+                        @if (Gate::allows('manage-data'))
                             <th class="py-3 px-4 text-center">Aksi</th>
                         @endif
                     </tr>
@@ -258,10 +191,7 @@
                             <!-- Kanal / Metode -->
                             <td class="px-3 py-3 text-center">
                                 @if ($jukir->status == 'Non-Tunai')
-                                    <span
-                                        class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300 border border-blue-200/50 dark:border-blue-800/50">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span> Non-Tunai
-                                    </span>
+                                    <x-badge tone="blue" dot>Non-Tunai</x-badge>
                                 @else
                                     <span
                                         class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-700 dark:bg-amber-950/70 dark:text-amber-300 border border-amber-200/50 dark:border-amber-800/50">
@@ -273,25 +203,16 @@
                             <!-- Status Keaktifan -->
                             <td class="px-3 py-3 text-center">
                                 @if ($jukir->ket_jukir == 'Active')
-                                    <span
-                                        class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200/50 dark:border-emerald-800/50">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Aktif
-                                    </span>
+                                    <x-badge tone="emerald" dot>Aktif</x-badge>
                                 @elseif ($jukir->ket_jukir == 'Pending')
-                                    <span
-                                        class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 dark:bg-amber-950/70 dark:text-amber-300 border border-amber-200/50 dark:border-amber-800/50">
-                                        Pending
-                                    </span>
+                                    <x-badge tone="amber">Pending</x-badge>
                                 @else
-                                    <span
-                                        class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200/50 dark:border-slate-700/50">
-                                        Non-Aktif
-                                    </span>
+                                    <x-badge tone="slate">Non-Aktif</x-badge>
                                 @endif
                             </td>
 
                             <!-- Action -->
-                            @if (Auth::user()->role == 'admin' || Auth::user()->role == 'user')
+                            @if (Gate::allows('manage-data'))
                                 <td class="px-4 py-3 text-center">
                                     <div class="inline-flex items-center gap-1">
                                         <button @click="openModal" wire:click="getJukir({{ $jukir->id }})"
@@ -329,7 +250,7 @@
         <div class="px-4 py-3 border-t border-slate-100 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-900/40">
             {{ $jukirs->links() }}
         </div>
-    </div>
+    </x-card>
 
     <!-- Modals -->
     @if ($jukirUpdate)

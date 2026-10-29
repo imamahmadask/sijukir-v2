@@ -1,20 +1,7 @@
 <div class="space-y-6">
     <!-- Header Page -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-            <div class="flex items-center gap-2 text-xs font-semibold text-blue-600 dark:text-blue-400 mb-1">
-                <span class="inline-block w-2 h-2 rounded-full bg-blue-600 dark:bg-blue-400"></span>
-                <span>Bantuan & Dokumentasi</span>
-            </div>
-            <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-                Buku Panduan Teknis
-            </h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                Petunjuk teknis operasional sistem informasi manajemen juru parkir (SIJUKIR).
-            </p>
-        </div>
-
-        <div class="flex items-center gap-2">
+    <x-page-header eyebrow="Bantuan & Dokumentasi" title="Buku Panduan Teknis"
+        description="Petunjuk teknis operasional sistem informasi manajemen juru parkir (SIJUKIR).">
             <a href="{{ asset('doc/Pedoman Teknis Penggunaan Aplikasi.pdf') }}" download
                 class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 rounded-xl shadow-xs shadow-blue-500/20 transition-all cursor-pointer">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
@@ -22,12 +9,11 @@
                 </svg>
                 <span>Download Dokumen PDF</span>
             </a>
-        </div>
-    </div>
+    </x-page-header>
 
     <!-- Quick Feature Cards (Dashboard Pattern) -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="p-5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs">
+        <x-card class="p-5">
             <div class="flex items-center gap-3">
                 <span class="p-2.5 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 border border-blue-100 dark:border-blue-900/50">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
@@ -39,9 +25,9 @@
                     <p class="text-[11px] text-slate-400 mt-0.5">Pendaftaran, data QRIS, dan penugasan</p>
                 </div>
             </div>
-        </div>
+        </x-card>
 
-        <div class="p-5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs">
+        <x-card class="p-5">
             <div class="flex items-center gap-3">
                 <span class="p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 border border-emerald-100 dark:border-emerald-900/50">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
@@ -53,9 +39,9 @@
                     <p class="text-[11px] text-slate-400 mt-0.5">Monitoring target dan realisasi setoran</p>
                 </div>
             </div>
-        </div>
+        </x-card>
 
-        <div class="p-5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs">
+        <x-card class="p-5">
             <div class="flex items-center gap-3">
                 <span class="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 border border-rose-100 dark:border-rose-900/50">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
@@ -67,9 +53,9 @@
                     <p class="text-[11px] text-slate-400 mt-0.5">Penertiban dan komitmen kurang setor</p>
                 </div>
             </div>
-        </div>
+        </x-card>
 
-        <div class="p-5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs">
+        <x-card class="p-5">
             <div class="flex items-center gap-3">
                 <span class="p-2.5 rounded-xl bg-purple-50 dark:bg-purple-950/50 text-purple-600 dark:text-purple-400 border border-purple-100 dark:border-purple-900/50">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
@@ -81,11 +67,11 @@
                     <p class="text-[11px] text-slate-400 mt-0.5">Penanganan laporan keluhan masyarakat</p>
                 </div>
             </div>
-        </div>
+        </x-card>
     </div>
 
     <!-- Panduan Viewer Component -->
-    <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
+    <x-card class="overflow-hidden">
         <div class="p-3 bg-slate-50/75 dark:bg-slate-900/50 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between text-xs">
             <div class="flex items-center gap-2 text-slate-600 dark:text-slate-300 font-medium">
                 <svg class="w-4 h-4 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
@@ -106,5 +92,5 @@
                 class="w-full h-[780px] rounded-b-2xl">
             </iframe>
         </div>
-    </div>
+    </x-card>
 </div>

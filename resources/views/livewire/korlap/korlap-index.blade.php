@@ -14,7 +14,7 @@
             </p>
         </div>
 
-        @if (Auth::user()->role == 'admin' || Auth::user()->role == 'user')
+        @if (Gate::allows('manage-data'))
             <div class="flex items-center gap-2">
                 <button @click="openModal" wire:click="createKorlap"
                     class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 rounded-xl shadow-xs shadow-blue-500/20 transition-all cursor-pointer">
@@ -28,7 +28,7 @@
     </div>
 
     <!-- Filter & Search Bar -->
-    <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+    <x-card class="p-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="relative w-full sm:w-80">
                 <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
@@ -46,10 +46,10 @@
                 <div>Total Titik Binaan: <span class="font-bold text-blue-600 dark:text-blue-400 font-mono-num">{{ $jml }}</span> Titik</div>
             </div>
         </div>
-    </div>
+    </x-card>
 
     <!-- Data Table Container -->
-    <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl overflow-hidden shadow-xs">
+    <x-card class="overflow-hidden">
         <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
             <h3 class="text-sm font-bold text-slate-900 dark:text-white">Daftar Personel Koordinator Lapangan</h3>
             <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">Kota Mataram</span>
@@ -96,13 +96,9 @@
                             </td>
                             <td class="px-4 py-3 text-center">
                                 @if ($korlap->status == 'Active' || $korlap->status == 'aktif')
-                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200/50 dark:border-emerald-800/50">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Aktif
-                                    </span>
+                                    <x-badge tone="emerald" dot>Aktif</x-badge>
                                 @else
-                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200/50 dark:border-slate-700/50">
-                                        {{ $korlap->status ?? 'Non-Aktif' }}
-                                    </span>
+                                    <x-badge tone="slate">{{ $korlap->status ?? 'Non-Aktif' }}</x-badge>
                                 @endif
                             </td>
                             <td class="px-4 py-3 text-center">
@@ -115,7 +111,7 @@
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
                                         </svg>
                                     </a>
-                                    @if (Auth::user()->role == 'admin' || Auth::user()->role == 'user')
+                                    @if (Gate::allows('manage-data'))
                                         <button @click="openModal" wire:click="getKorlap({{ $korlap->id }})"
                                             class="p-1.5 rounded-lg text-slate-500 hover:text-blue-600 hover:bg-blue-50 dark:text-slate-400 dark:hover:text-blue-400 dark:hover:bg-slate-800 transition-colors cursor-pointer"
                                             title="Edit Korlap">
@@ -144,7 +140,7 @@
                 </tbody>
             </table>
         </div>
-    </div>
+    </x-card>
 
     <!-- Modals -->
     @if ($korlapUpdate)

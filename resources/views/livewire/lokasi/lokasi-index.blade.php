@@ -14,7 +14,7 @@
             </p>
         </div>
 
-        @if (Auth::user()->role == 'admin' || Auth::user()->role == 'user')
+        @if (Gate::allows('manage-data'))
             <div class="flex items-center gap-2">
                 <button wire:click="createLokasi()" @click="openModal"
                     class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 rounded-xl shadow-xs shadow-blue-500/20 transition-all cursor-pointer">
@@ -28,14 +28,7 @@
     </div>
 
     <!-- Alert Notifikasi Flash Message -->
-    @if (session()->has('message'))
-        <div class="flex items-center gap-3 p-3.5 rounded-xl text-xs font-medium bg-emerald-50 border border-emerald-200 text-emerald-800 dark:bg-emerald-950/60 dark:border-emerald-800 dark:text-emerald-300">
-            <svg class="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-            </svg>
-            <span>{{ session('message') }}</span>
-        </div>
-    @endif
+    <x-flash-message />
 
     <!-- Alert Titik Tanpa Jukir -->
     @if ($count['isNoJukir'] > 0)
@@ -55,43 +48,43 @@
     <!-- 5 Kartu Metrik Ringkas Titik Lokasi -->
     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
         <!-- Total Titik -->
-        <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+        <x-card class="p-4">
             <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 block">Total Titik</span>
             <div class="mt-1 text-xl font-bold text-slate-900 dark:text-white font-mono-num">{{ $count['total'] }}</div>
             <span class="text-[10px] text-blue-600 dark:text-blue-400 font-medium">Terdata di sistem</span>
-        </div>
+        </x-card>
 
         <!-- TKP -->
-        <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+        <x-card class="p-4">
             <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 block">TKP (Khusus)</span>
             <div class="mt-1 text-xl font-bold text-slate-900 dark:text-white font-mono-num">{{ $count['tkp'] }}</div>
             <span class="text-[10px] text-slate-500 dark:text-slate-400 font-medium">Tempat khusus</span>
-        </div>
+        </x-card>
 
         <!-- TJU -->
-        <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+        <x-card class="p-4">
             <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 block">TJU (Jalan Umum)</span>
             <div class="mt-1 text-xl font-bold text-slate-900 dark:text-white font-mono-num">{{ $count['tju'] }}</div>
             <span class="text-[10px] text-slate-500 dark:text-slate-400 font-medium">Tepi jalan umum</span>
-        </div>
+        </x-card>
 
         <!-- Active -->
-        <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+        <x-card class="p-4">
             <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 block">Status Aktif</span>
             <div class="mt-1 text-xl font-bold text-emerald-600 dark:text-emerald-400 font-mono-num">{{ $count['active'] }}</div>
             <span class="text-[10px] text-emerald-600 dark:text-emerald-400 font-medium">Beroperasi</span>
-        </div>
+        </x-card>
 
         <!-- Non-Active -->
-        <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+        <x-card class="p-4">
             <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 block">Non-Aktif</span>
             <div class="mt-1 text-xl font-bold text-rose-600 dark:text-rose-400 font-mono-num">{{ $count['non_active'] }}</div>
             <span class="text-[10px] text-rose-600 dark:text-rose-400 font-medium">Ditutup/Peralihan</span>
-        </div>
+        </x-card>
     </div>
 
     <!-- Filter Bar Card -->
-    <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+    <x-card class="p-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-center">
             <!-- Search Input -->
             <div class="lg:col-span-4 relative">
@@ -155,10 +148,10 @@
                 </select>
             </div>
         </div>
-    </div>
+    </x-card>
 
     <!-- Data Table Container -->
-    <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl overflow-hidden shadow-xs">
+    <x-card class="overflow-hidden">
         <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
             <div>
                 <h3 class="text-sm font-bold text-slate-900 dark:text-white">Daftar Titik Lokasi Parkir</h3>
@@ -180,7 +173,7 @@
                         <th class="py-3 px-4">Korlap</th>
                         <th class="py-3 px-3 text-center">Jukir</th>
                         <th class="py-3 px-3 text-center">Status</th>
-                        @if (Auth::user()->role == 'admin' || Auth::user()->role == 'user')
+                        @if (Gate::allows('manage-data'))
                             <th class="py-3 px-4 text-center">Aksi</th>
                         @endif
                     </tr>
@@ -236,18 +229,14 @@
                             <!-- Status -->
                             <td class="px-3 py-3 text-center">
                                 @if ($lokasi->is_active == '1')
-                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200/50 dark:border-emerald-800/50">
-                                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Aktif
-                                    </span>
+                                    <x-badge tone="emerald" dot>Aktif</x-badge>
                                 @else
-                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200/50 dark:border-slate-700/50">
-                                        Non-Aktif
-                                    </span>
+                                    <x-badge tone="slate">Non-Aktif</x-badge>
                                 @endif
                             </td>
 
                             <!-- Action Buttons -->
-                            @if (Auth::user()->role == 'admin' || Auth::user()->role == 'user')
+                            @if (Gate::allows('manage-data'))
                                 <td class="px-4 py-3 text-center">
                                     <div class="inline-flex items-center gap-1">
                                         <button @click="openModal" wire:click="getLokasi({{ $lokasi->id }})"
@@ -289,7 +278,7 @@
         <div class="px-4 py-3 border-t border-slate-100 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-900/40">
             {{ $lokasis->links() }}
         </div>
-    </div>
+    </x-card>
 
     <!-- Modals (Create, Edit & Delete) -->
     @if ($lokasiCreate)

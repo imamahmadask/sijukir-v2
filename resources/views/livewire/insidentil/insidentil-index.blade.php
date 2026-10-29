@@ -1,20 +1,7 @@
 <div class="space-y-6">
     <!-- Header Page -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-            <div class="flex items-center gap-2 text-xs font-semibold text-blue-600 dark:text-blue-400 mb-1">
-                <span class="inline-block w-2 h-2 rounded-full bg-blue-600 dark:bg-blue-400"></span>
-                <span>Penerimaan Retribusi Parkir</span>
-            </div>
-            <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-                Parkir Insidentil
-            </h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                Pengelolaan perizinan dan penerimaan retribusi parkir khusus acara, event, atau kegiatan temporer.
-            </p>
-        </div>
-
-        <div class="flex items-center gap-2">
+    <x-page-header eyebrow="Penerimaan Retribusi Parkir" title="Parkir Insidentil"
+        description="Pengelolaan perizinan dan penerimaan retribusi parkir khusus acara, event, atau kegiatan temporer.">
             <button @click="openModal" wire:click="createInsidentil"
                 class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 rounded-xl shadow-xs shadow-blue-500/20 transition-all cursor-pointer">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
@@ -22,21 +9,13 @@
                 </svg>
                 <span>Daftar Izin Insidentil Baru</span>
             </button>
-        </div>
-    </div>
+    </x-page-header>
 
     <!-- Alert Notifikasi -->
-    @if (session()->has('message'))
-        <div class="flex items-center gap-3 p-3.5 rounded-xl text-xs font-medium bg-emerald-50 border border-emerald-200 text-emerald-800 dark:bg-emerald-950/60 dark:border-emerald-800 dark:text-emerald-300">
-            <svg class="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-            </svg>
-            <span>{{ session('message') }}</span>
-        </div>
-    @endif
+    <x-flash-message />
 
     <!-- Filter Bar Modern -->
-    <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+    <x-card class="p-4">
         <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
             <!-- Search -->
             <div class="w-full sm:max-w-md relative">
@@ -54,10 +33,10 @@
                 Total Acara: <span class="font-bold text-blue-600 dark:text-blue-400 font-mono-num">{{ $insidentils->total() }}</span>
             </div>
         </div>
-    </div>
+    </x-card>
 
     <!-- Data Table Card -->
-    <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
+    <x-card class="overflow-hidden">
         <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
                 <thead>
@@ -168,7 +147,7 @@
                 {{ $insidentils->links() }}
             </div>
         @endif
-    </div>
+    </x-card>
 
     <!-- Modals (Add / Edit / Delete) -->
     @if ($insidentilAdd)

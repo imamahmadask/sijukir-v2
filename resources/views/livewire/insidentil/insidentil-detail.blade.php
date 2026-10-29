@@ -49,7 +49,7 @@
     <!-- Informasi Detail Grid -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <!-- Card Data Pemohon & Perusahaan -->
-        <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 shadow-xs space-y-4">
+        <x-card class="p-6 space-y-4">
             <div class="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
                 <div class="w-7 h-7 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
@@ -107,10 +107,10 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </x-card>
 
         <!-- Card Data Acara & Lokasi Parkir -->
-        <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 shadow-xs space-y-4">
+        <x-card class="p-6 space-y-4">
             <div class="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
                 <div class="w-7 h-7 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
@@ -170,12 +170,12 @@
                     </div>
                 </div>
             @endif
-        </div>
+        </x-card>
     </div>
 
     <!-- Potensi & Setoran Retribusi (Jika Ada) -->
     @if ($insidentil->jenis_izin == 'Retribusi')
-        <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 shadow-xs">
+        <x-card class="p-6">
             <div class="flex items-center gap-2 pb-4 border-b border-slate-100 dark:border-slate-800 mb-4">
                 <div class="w-7 h-7 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
@@ -276,7 +276,7 @@
                     </div>
                 @endif
             </div>
-        </div>
+        </x-card>
     @endif
 
     <!-- Modals Transaksi Insidentil -->

@@ -24,7 +24,7 @@
     </div>
 
     <!-- Filter Bar Periode & Limit -->
-    <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+    <x-card class="p-4">
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center">
             <!-- Tanggal Awal -->
             <div>
@@ -61,10 +61,10 @@
                 </select>
             </div>
         </div>
-    </div>
+    </x-card>
 
     <!-- Tabel Rincian Data Transaksi -->
-    <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
+    <x-card class="overflow-hidden">
         <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
                 <thead>
@@ -136,5 +136,5 @@
                 {{ $this->detailTransNonTunai($merchant_id)->links() }}
             </div>
         @endif
-    </div>
+    </x-card>
 </div>

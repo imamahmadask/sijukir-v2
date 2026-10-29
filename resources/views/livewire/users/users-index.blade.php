@@ -1,20 +1,7 @@
 <div class="space-y-6">
     <!-- Header Page -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-            <div class="flex items-center gap-2 text-xs font-semibold text-blue-600 dark:text-blue-400 mb-1">
-                <span class="inline-block w-2 h-2 rounded-full bg-blue-600 dark:bg-blue-400"></span>
-                <span>Administrasi & Sistem</span>
-            </div>
-            <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-                Manajemen User
-            </h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                Pengelolaan akun pengguna, penetapan peran (role), dan hak akses sistem SIJUKIR.
-            </p>
-        </div>
-
-        <div class="flex items-center gap-2">
+    <x-page-header eyebrow="Administrasi & Sistem" title="Manajemen User"
+        description="Pengelolaan akun pengguna, penetapan peran (role), dan hak akses sistem SIJUKIR.">
             <button wire:click="createUser()" @click="openModal"
                 class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 rounded-xl shadow-xs shadow-blue-500/20 transition-all cursor-pointer">
                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
@@ -22,23 +9,15 @@
                 </svg>
                 <span>Tambah User Baru</span>
             </button>
-        </div>
-    </div>
+    </x-page-header>
 
     <!-- Alert Notifikasi -->
-    @if (session()->has('message'))
-        <div class="flex items-center gap-3 p-3.5 rounded-xl text-xs font-medium bg-emerald-50 border border-emerald-200 text-emerald-800 dark:bg-emerald-950/60 dark:border-emerald-800 dark:text-emerald-300">
-            <svg class="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-            </svg>
-            <span>{{ session('message') }}</span>
-        </div>
-    @endif
+    <x-flash-message />
 
     <!-- Executive Stat Cards (Dashboard Pattern) -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <!-- Total Users -->
-        <div class="p-5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs">
+        <x-card class="p-5">
             <div class="flex items-center justify-between">
                 <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Total Pengguna</span>
                 <span class="p-2 rounded-xl bg-blue-50 dark:bg-blue-950/50 text-blue-600 dark:text-blue-400 border border-blue-100 dark:border-blue-900/50">
@@ -51,10 +30,10 @@
                 <span class="text-2xl font-black tracking-tight text-slate-900 dark:text-white font-mono-num">{{ number_format($stats['total']) }}</span>
                 <span class="text-xs text-slate-400 font-medium">Akun Terdaftar</span>
             </div>
-        </div>
+        </x-card>
 
         <!-- Administrator -->
-        <div class="p-5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs">
+        <x-card class="p-5">
             <div class="flex items-center justify-between">
                 <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Administrator</span>
                 <span class="p-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 border border-indigo-100 dark:border-indigo-900/50">
@@ -67,10 +46,10 @@
                 <span class="text-2xl font-black tracking-tight text-slate-900 dark:text-white font-mono-num">{{ number_format($stats['admin']) }}</span>
                 <span class="text-xs text-indigo-600 dark:text-indigo-400 font-medium">Hak Penuh</span>
             </div>
-        </div>
+        </x-card>
 
         <!-- Staff User -->
-        <div class="p-5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs">
+        <x-card class="p-5">
             <div class="flex items-center justify-between">
                 <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Staff Operasional</span>
                 <span class="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 border border-emerald-100 dark:border-emerald-900/50">
@@ -83,10 +62,10 @@
                 <span class="text-2xl font-black tracking-tight text-slate-900 dark:text-white font-mono-num">{{ number_format($stats['user']) }}</span>
                 <span class="text-xs text-emerald-600 dark:text-emerald-400 font-medium">User Reguler</span>
             </div>
-        </div>
+        </x-card>
 
         <!-- Korlap -->
-        <div class="p-5 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs">
+        <x-card class="p-5">
             <div class="flex items-center justify-between">
                 <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Koordinator Lapangan</span>
                 <span class="p-2 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 border border-amber-100 dark:border-amber-900/50">
@@ -99,11 +78,11 @@
                 <span class="text-2xl font-black tracking-tight text-slate-900 dark:text-white font-mono-num">{{ number_format($stats['korlap']) }}</span>
                 <span class="text-xs text-amber-600 dark:text-amber-400 font-medium">Wilayah Lapangan</span>
             </div>
-        </div>
+        </x-card>
     </div>
 
     <!-- Filter Bar Card (Strictly Horizontal Toolbar) -->
-    <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+    <x-card class="p-4">
         <div class="flex flex-row items-center gap-3 overflow-x-auto">
             <!-- Search Kolom (Horizontal Expand) -->
             <div class="relative flex-1 min-w-[200px]">
@@ -162,10 +141,10 @@
                 Total: <span class="font-bold text-blue-600 dark:text-blue-400 font-mono-num">{{ $users->total() }}</span> Akun
             </div>
         </div>
-    </div>
+    </x-card>
 
     <!-- Data Table Card -->
-    <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
+    <x-card class="overflow-hidden">
         <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50/50 dark:bg-slate-900/50">
             <div class="flex items-center gap-2">
                 <div class="p-1.5 rounded-lg bg-blue-50 dark:bg-blue-950/50 border border-blue-200/60 dark:border-blue-800/60 text-blue-600 dark:text-blue-400">
@@ -269,7 +248,7 @@
                 {{ $users->links() }}
             </div>
         @endif
-    </div>
+    </x-card>
 
     <!-- Modals -->
     @if ($userUpdate)

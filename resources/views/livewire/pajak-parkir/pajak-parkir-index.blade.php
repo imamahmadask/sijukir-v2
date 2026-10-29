@@ -14,7 +14,7 @@
             </p>
         </div>
 
-        @if (Auth::user()->role == 'admin' || Auth::user()->role == 'user')
+        @if (Gate::allows('manage-data'))
             <div class="flex items-center gap-2">
                 <a href="{{ route('pajak-parkir.create') }}"
                     class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 rounded-xl shadow-xs shadow-blue-500/20 transition-all cursor-pointer">
@@ -31,8 +31,7 @@
     <!-- 4 Kartu Metrik Utama Objek Pajak (Clean Minimalist White/Blue) -->
     <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <!-- Total Objek -->
-        <div
-            class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs relative overflow-hidden">
+        <x-card class="p-4 relative overflow-hidden">
             <div class="absolute top-0 left-0 right-0 h-1 bg-blue-600"></div>
             <div class="flex items-center justify-between">
                 <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Total Objek Pajak</span>
@@ -47,11 +46,10 @@
                 <div class="text-2xl font-bold text-slate-900 dark:text-white font-mono-num">{{ $stats['total'] }}</div>
                 <p class="text-[11px] text-blue-600 dark:text-blue-400 font-medium mt-0.5">Titik usaha terdaftar</p>
             </div>
-        </div>
+        </x-card>
 
         <!-- Perorangan -->
-        <div
-            class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+        <x-card class="p-4">
             <div class="flex items-center justify-between">
                 <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Perorangan</span>
                 <span
@@ -67,11 +65,10 @@
                 </div>
                 <p class="text-[11px] text-slate-400 mt-0.5">Pengelolaan pribadi</p>
             </div>
-        </div>
+        </x-card>
 
         <!-- Pihak Ketiga -->
-        <div
-            class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+        <x-card class="p-4">
             <div class="flex items-center justify-between">
                 <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Pihak Ketiga (Vendor)</span>
                 <span class="p-1.5 rounded-lg bg-sky-50 text-sky-600 dark:bg-sky-950/60 dark:text-sky-400">
@@ -86,11 +83,10 @@
                     {{ $stats['pihak_ketiga'] }}</div>
                 <p class="text-[11px] text-slate-400 mt-0.5">Kerjasama operator</p>
             </div>
-        </div>
+        </x-card>
 
         <!-- Pemilik Usaha -->
-        <div
-            class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+        <x-card class="p-4">
             <div class="flex items-center justify-between">
                 <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Pemilik Usaha</span>
                 <span class="p-1.5 rounded-lg bg-amber-50 text-amber-600 dark:bg-amber-950/60 dark:text-amber-400">
@@ -105,11 +101,11 @@
                     {{ $stats['pemilik_usaha'] }}</div>
                 <p class="text-[11px] text-slate-400 mt-0.5">Fasilitas gedung sendiri</p>
             </div>
-        </div>
+        </x-card>
     </div>
 
     <!-- Filter Bar Card -->
-    <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+    <x-card class="p-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-center">
             <!-- Search -->
             <div class="lg:col-span-5 relative">
@@ -151,11 +147,10 @@
                 </select>
             </div>
         </div>
-    </div>
+    </x-card>
 
     <!-- Data Table Container -->
-    <div
-        class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl overflow-hidden shadow-xs">
+    <x-card class="overflow-hidden">
         <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
             <h3 class="text-sm font-bold text-slate-900 dark:text-white">Daftar Objek Pajak Parkir</h3>
             <span class="text-xs text-slate-500 dark:text-slate-400 font-mono-num">Total: <b
@@ -218,10 +213,7 @@
                             <td class="px-3 py-3 text-center">
                                 <div class="inline-flex items-center justify-center gap-1.5">
                                     @if ($data->is_rekomendasi == 1)
-                                        <span
-                                            class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200/50 dark:border-emerald-800/50">
-                                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Ada
-                                        </span>
+                                        <x-badge tone="emerald" dot>Ada</x-badge>
                                         @if ($data->file_rekomendasi)
                                             <a href="{{ Storage::url($data->file_rekomendasi) }}" target="_blank"
                                                 class="p-1 rounded text-blue-600 hover:bg-blue-50 dark:hover:bg-slate-800"
@@ -257,7 +249,7 @@
                                 @endif
                             </td>
                             <td class="px-4 py-3 text-center">
-                                @if (Auth::user()->role == 'admin' || Auth::user()->role == 'user')
+                                @if (Gate::allows('manage-data'))
                                     <div class="inline-flex items-center gap-1">
                                         <a href="{{ route('pajak-parkir.edit', $data->id) }}"
                                             class="p-1.5 rounded-lg text-slate-500 hover:text-blue-600 hover:bg-blue-50 dark:text-slate-400 dark:hover:text-blue-400 dark:hover:bg-slate-800 transition-colors"
@@ -306,5 +298,5 @@
         <div class="px-4 py-3 border-t border-slate-100 dark:border-slate-800 bg-slate-50/40 dark:bg-slate-900/40">
             {{ $pajakParkirs->links() }}
         </div>
-    </div>
+    </x-card>
 </div>

@@ -16,7 +16,7 @@
     </div>
 
     <!-- Filter Bar Card -->
-    <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+    <x-card class="p-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <!-- Filter Tahun -->
             <div>
@@ -66,10 +66,10 @@
                 Tahun: {{ $tahun }}
             </div>
         </div>
-    </div>
+    </x-card>
 
     <!-- Data Matrix Card with Interactive Period Selector -->
-    <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden space-y-0">
+    <x-card class="overflow-hidden space-y-0">
         <!-- Toolbar Navigasi Periode (Kuartal & Pills Bulan) -->
         <div class="p-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 space-y-3">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
@@ -278,5 +278,5 @@
                 </tbody>
             </table>
         </div>
-    </div>
+    </x-card>
 </div>

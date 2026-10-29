@@ -31,49 +31,44 @@
     <!-- Summary Cards -->
     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
         <!-- 1. Total Jukir -->
-        <div
-            class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+        <x-card class="p-4">
             <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Jukir</span>
             <div class="mt-1 text-xl font-bold font-mono-num text-slate-900 dark:text-white">
                 {{ number_format($summary->grand_total_jukir ?? 0) }}
             </div>
             <p class="text-[11px] text-blue-600 dark:text-blue-400 mt-0.5">Jukir Aktif</p>
-        </div>
+        </x-card>
 
         <!-- 2. Total Potensi -->
-        <div
-            class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+        <x-card class="p-4">
             <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Potensi</span>
             <div class="mt-1 text-base sm:text-lg font-bold font-mono-num text-slate-900 dark:text-white truncate">
                 Rp {{ number_format($summary->grand_potensi ?? 0, 0, ',', '.') }}
             </div>
             <p class="text-[11px] text-slate-400 mt-0.5">Kewajiban Setor</p>
-        </div>
+        </x-card>
 
         <!-- 3. Total Non-Tunai -->
-        <div
-            class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+        <x-card class="p-4">
             <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Realisasi Setor</span>
             <div
                 class="mt-1 text-base sm:text-lg font-bold font-mono-num text-emerald-600 dark:text-emerald-400 truncate">
                 Rp {{ number_format($summary->grand_non_tunai ?? 0, 0, ',', '.') }}
             </div>
             <p class="text-[11px] text-emerald-600/80 dark:text-emerald-400/80 mt-0.5">QRIS & Non-Tunai</p>
-        </div>
+        </x-card>
 
         <!-- 4. Total Kompensasi -->
-        <div
-            class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+        <x-card class="p-4">
             <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Kompensasi</span>
             <div class="mt-1 text-base sm:text-lg font-bold font-mono-num text-amber-600 dark:text-amber-400 truncate">
                 Rp {{ number_format($summary->grand_kompensasi ?? 0, 0, ',', '.') }}
             </div>
             <p class="text-[11px] text-slate-400 mt-0.5">Dispensasi</p>
-        </div>
+        </x-card>
 
         <!-- 5. Kurang Setor -->
-        <div
-            class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs col-span-2 sm:col-span-1">
+        <x-card class="p-4 col-span-2 sm:col-span-1">
             <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Selisih Setor</span>
             @php $selisih = $summary->grand_kurang_setor ?? 0; @endphp
             <div
@@ -83,11 +78,11 @@
             <p class="text-[11px] {{ $selisih >= 0 ? 'text-emerald-600' : 'text-rose-600' }} mt-0.5">
                 {{ $selisih >= 0 ? 'Surplus / Klop' : 'Defisit Setoran' }}
             </p>
-        </div>
+        </x-card>
     </div>
 
     <!-- Filter Bar Card -->
-    <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+    <x-card class="p-4">
         <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
             <div class="relative w-full sm:max-w-md">
                 <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
@@ -110,11 +105,10 @@
                 </select>
             </div>
         </div>
-    </div>
+    </x-card>
 
     <!-- Main Table Card -->
-    <div
-        class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
+    <x-card class="overflow-hidden">
         <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse text-xs">
                 <thead>
@@ -219,5 +213,5 @@
         <div class="p-4 border-t border-slate-100 dark:border-slate-800">
             {{ $jukirs->links() }}
         </div>
-    </div>
+    </x-card>
 </div>

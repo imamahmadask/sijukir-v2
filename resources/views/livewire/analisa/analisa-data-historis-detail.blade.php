@@ -116,7 +116,7 @@
         </div>
 
         {{-- Filter Bar --}}
-        <div class="p-4 mb-4 rounded-2xl shadow-xs bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800">
+        <x-card class="p-4 mb-4">
             <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-12">
                 {{-- Search --}}
                 <div class="flex items-center w-full sm:col-span-2 md:col-span-3 lg:col-span-3">
@@ -217,7 +217,7 @@
                     </button>
                 </div>
             @endif
-        </div>
+        </x-card>
 
         {{-- Main Table --}}
         <div class="w-full mb-8 overflow-hidden bg-white rounded-lg shadow-md dark:bg-gray-800">

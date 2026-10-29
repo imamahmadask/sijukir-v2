@@ -55,7 +55,7 @@
                     <span>Kembali ke Daftar</span>
                 </a>
 
-                @if (Auth::user()->role == 'admin' || Auth::user()->role == 'user')
+                @if (Gate::allows('manage-data'))
                     <button @click="openModal" wire:click="getJukir({{ $jukir->id }})"
                         class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 rounded-xl shadow-xs shadow-blue-500/20 transition-all cursor-pointer">
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
@@ -69,8 +69,7 @@
         </div>
 
         <!-- Hero Profile & Key Metrics Card -->
-        <div
-            class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden p-5 sm:p-6">
+        <x-card class="overflow-hidden p-5 sm:p-6">
             <div class="flex flex-col md:flex-row items-center md:items-start gap-6">
                 <!-- Foto Profil Jukir -->
                 <div class="relative shrink-0">
@@ -238,11 +237,10 @@
                     @endif
                 </div>
             </div>
-        </div>
+        </x-card>
 
         <!-- Section Biodata & Kontrak Kerja -->
-        <div
-            class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
+        <x-card class="overflow-hidden">
             <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
                     <div
@@ -258,7 +256,7 @@
                     </h3>
                 </div>
                 <div class="flex items-center gap-2">
-                    @if (Auth::user()->role == 'admin' || Auth::user()->role == 'user')
+                    @if (Gate::allows('manage-data'))
                         <button @click="openModal" wire:click="getPotensi({{ $jukir->id }})"
                             class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-700 bg-white border border-slate-200/80 hover:bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200 transition-all cursor-pointer">
                             <svg class="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" fill="none"
@@ -286,7 +284,7 @@
                         class="flex justify-between items-center py-1 border-t border-slate-100 dark:border-slate-800/60">
                         <span class="text-slate-500 dark:text-slate-400">NIK (KTP)</span>
                         <span class="font-mono font-semibold text-slate-800 dark:text-slate-200">
-                            @if (Auth::user()->role == 'admin' || Auth::user()->role == 'user')
+                            @if (Gate::allows('manage-data'))
                                 {{ $jukir->nik_jukir }}
                             @else
                                 {{ \App\Support\PdpMasker::maskNik($jukir->nik_jukir) }}
@@ -376,13 +374,12 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </x-card>
 
         <!-- Executive Stat Cards (Potensi & Kerja) -->
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
             <!-- Card 1: Hari & Jam Kerja -->
-            <div
-                class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs flex items-center gap-3.5">
+            <x-card class="p-4 flex items-center gap-3.5">
                 <div
                     class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
@@ -400,11 +397,10 @@
                             class="text-xs font-normal text-slate-400">/minggu</span>
                     </h4>
                 </div>
-            </div>
+            </x-card>
 
             <!-- Card 2: Hari Kerja per Bulan -->
-            <div
-                class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs flex items-center gap-3.5">
+            <x-card class="p-4 flex items-center gap-3.5">
                 <div
                     class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
@@ -422,11 +418,10 @@
                             class="text-xs font-normal text-slate-400">/bulan</span>
                     </h4>
                 </div>
-            </div>
+            </x-card>
 
             <!-- Card 3: Waktu Kerja -->
-            <div
-                class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs flex items-center gap-3.5">
+            <x-card class="p-4 flex items-center gap-3.5">
                 <div
                     class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
@@ -442,11 +437,10 @@
                         {{ $jukir->waktu_kerja ?? 'Reguler' }}
                     </h4>
                 </div>
-            </div>
+            </x-card>
 
             <!-- Card 4: Hari Libur -->
-            <div
-                class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs flex items-center gap-3.5">
+            <x-card class="p-4 flex items-center gap-3.5">
                 <div
                     class="w-10 h-10 rounded-xl bg-violet-50 dark:bg-violet-950/60 text-violet-600 dark:text-violet-400 flex items-center justify-center shrink-0">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
@@ -467,11 +461,10 @@
                         <h4 class="text-sm sm:text-base font-bold text-slate-400">Tidak Ada</h4>
                     @endif
                 </div>
-            </div>
+            </x-card>
 
             <!-- Card 5: Potensi Harian -->
-            <div
-                class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs flex items-center gap-3.5">
+            <x-card class="p-4 flex items-center gap-3.5">
                 <div
                     class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
@@ -487,11 +480,10 @@
                         Rp {{ number_format($jukir->potensi_harian) }}
                     </h4>
                 </div>
-            </div>
+            </x-card>
 
             <!-- Card 6: Potensi Bulanan -->
-            <div
-                class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs flex items-center gap-3.5">
+            <x-card class="p-4 flex items-center gap-3.5">
                 <div
                     class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
@@ -507,11 +499,10 @@
                         Rp {{ number_format($jukir->potensi_bulanan) }}
                     </h4>
                 </div>
-            </div>
+            </x-card>
 
             <!-- Card 7: Potensi UPL (Uji Petik) -->
-            <div
-                class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs flex items-center gap-3.5">
+            <x-card class="p-4 flex items-center gap-3.5">
                 <div
                     class="w-10 h-10 rounded-xl bg-violet-50 dark:bg-violet-950/60 text-violet-600 dark:text-violet-400 flex items-center justify-center shrink-0">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
@@ -532,10 +523,9 @@
                         <p class="text-[11px] text-slate-400">Belum ada uji petik</p>
                     @endif
                 </div>
-            </div>
+            </x-card>
 
-            <div
-                class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs flex items-center gap-3.5">
+            <x-card class="p-4 flex items-center gap-3.5">
                 <div
                     class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
@@ -556,14 +546,13 @@
                         <p class="text-[11px] text-slate-400">Belum ada uji petik</p>
                     @endif
                 </div>
-            </div>
+            </x-card>
         </div>
 
         <!-- Grid 2 Kolom: Histori Jukir & Jukir Pembantu -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <!-- Card Histori Jukir -->
-            <div
-                class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden flex flex-col">
+            <x-card class="overflow-hidden flex flex-col">
                 <div
                     class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
                     <div class="flex items-center gap-2">
@@ -581,7 +570,7 @@
                             </h3>
                         </div>
                     </div>
-                    @if (Auth::user()->role == 'admin' || Auth::user()->role == 'user')
+                    @if (Gate::allows('manage-data'))
                         <button @click="openModal" wire:click="createHistori"
                             class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-blue-600 hover:text-blue-700 hover:bg-blue-50 dark:text-blue-400 dark:hover:bg-blue-950/50 transition-colors cursor-pointer">
                             <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2"
@@ -613,7 +602,7 @@
                                                 @endif
                                             </span>
                                         </div>
-                                        @if (Auth::user()->role == 'admin' || Auth::user()->role == 'user')
+                                        @if (Gate::allows('manage-data'))
                                             <div class="flex items-center gap-1 shrink-0">
                                                 <button @click="openModal"
                                                     wire:click="getHistori({{ $data->id }})"
@@ -664,11 +653,10 @@
                         </div>
                     @endif
                 </div>
-            </div>
+            </x-card>
 
             <!-- Card Jukir Pembantu -->
-            <div
-                class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden flex flex-col">
+            <x-card class="overflow-hidden flex flex-col">
                 <div
                     class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
                     <div class="flex items-center gap-2">
@@ -686,7 +674,7 @@
                             </h3>
                         </div>
                     </div>
-                    @if (Auth::user()->role == 'admin' || Auth::user()->role == 'user')
+                    @if (Gate::allows('manage-data'))
                         <button @click="openModal" wire:click="createJukpem"
                             class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-emerald-600 hover:text-emerald-700 hover:bg-emerald-50 dark:text-emerald-400 dark:hover:bg-emerald-950/50 transition-colors cursor-pointer">
                             <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2"
@@ -719,7 +707,7 @@
                                             @endif
                                         </a>
                                         <div class="min-w-0">
-                                            @if (Auth::user()->role == 'admin' || Auth::user()->role == 'user')
+                                            @if (Gate::allows('manage-data'))
                                                 <button @click="openModal" wire:click="getJukpem({{ $data->id }})"
                                                     class="text-xs font-bold text-slate-900 dark:text-white hover:text-blue-600 truncate block text-left">
                                                     {{ $data->nama }}
@@ -733,7 +721,7 @@
                                                 {{ in_array(Auth::user()->role, ['admin', 'user'], true) ? ($data->nik ?? '-') : \App\Support\PdpMasker::maskNik($data->nik) }}</span>
                                         </div>
                                     </div>
-                                    @if (Auth::user()->role == 'admin' || Auth::user()->role == 'user')
+                                    @if (Gate::allows('manage-data'))
                                         <button @click="openModal" wire:click="deleteJukpem({{ $data->id }})"
                                             class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors shrink-0"
                                             title="Hapus">
@@ -763,12 +751,11 @@
                         </div>
                     @endif
                 </div>
-            </div>
+            </x-card>
         </div>
 
         <!-- Riwayat Surat Peringatan (SP) & Klarifikasi -->
-        <div
-            class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
+        <x-card class="overflow-hidden">
             <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
                     <div
@@ -902,11 +889,10 @@
                     </tbody>
                 </table>
             </div>
-        </div>
+        </x-card>
 
         <!-- Rekapitulasi Perolehan Tahunan -->
-        <div
-            class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
+        <x-card class="overflow-hidden">
             <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
                     <div
@@ -1015,11 +1001,10 @@
                 <b>Rp
                     {{ number_format($jukir->totalKompensasi()) }}</b>
             </div>
-        </div>
+        </x-card>
 
         <!-- Rekapitulasi Perolehan Bulanan -->
-        <div
-            class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
+        <x-card class="overflow-hidden">
             <div
                 class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div class="flex items-center gap-2.5">
@@ -1159,7 +1144,7 @@
                         Non-Tunai (QRIS)</p>
                 </div>
             @endif
-        </div>
+        </x-card>
 
         <!-- Transaksi Non-Tunai Livewire Component -->
         @if ($jukir->merchant_id > 1000 && $jukir->status == 'Non-Tunai')

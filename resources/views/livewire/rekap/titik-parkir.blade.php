@@ -18,7 +18,7 @@
     <!-- Stat Cards Per Tahun (2022 - 2026) -->
     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
         @foreach (['2022', '2023', '2024', '2025', '2026'] as $year)
-            <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+            <x-card class="p-4">
                 <div class="flex items-center justify-between">
                     <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Tahun {{ $year }}</span>
                     <div class="w-7 h-7 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center">
@@ -31,12 +31,12 @@
                 <div class="mt-2 text-xl font-bold font-mono-num text-slate-900 dark:text-white">
                     {{ $this->countTitik((int)$year) }} <span class="text-xs font-normal text-slate-400">Titik</span>
                 </div>
-            </div>
+            </x-card>
         @endforeach
     </div>
 
     <!-- Section 1: Rekap Bulanan Titik Parkir -->
-    <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
+    <x-card class="overflow-hidden">
         <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/50 dark:bg-slate-900/50">
             <div class="flex items-center gap-2">
                 <h3 class="text-sm font-bold text-slate-900 dark:text-white">
@@ -93,10 +93,10 @@
                 </tfoot>
             </table>
         </div>
-    </div>
+    </x-card>
 
     <!-- Section 2: Data Titik Baru Per Bulan -->
-    <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
+    <x-card class="overflow-hidden">
         <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/50 dark:bg-slate-900/50">
             <div>
                 <h3 class="text-sm font-bold text-slate-900 dark:text-white">
@@ -197,5 +197,5 @@
                 </tfoot>
             </table>
         </div>
-    </div>
+    </x-card>
 </div>

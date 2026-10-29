@@ -1,20 +1,7 @@
 <div class="space-y-6">
     <!-- Header Page -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-            <div class="flex items-center gap-2 text-xs font-semibold text-blue-600 dark:text-blue-400 mb-1">
-                <span class="inline-block w-2 h-2 rounded-full bg-blue-600 dark:bg-blue-400"></span>
-                <span>Analisa Data Retribusi</span>
-            </div>
-            <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-                Rekap Korlap Bulanan & Ranking Kinerja
-            </h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                Evaluasi dan pemeringkatan kinerja koordinator lapangan berdasarkan proporsi jukir binaan (Hijau / Kuning / Merah).
-            </p>
-        </div>
-
-        <div class="flex items-center gap-2">
+    <x-page-header eyebrow="Analisa Data Retribusi" title="Rekap Korlap Bulanan & Ranking Kinerja"
+        description="Evaluasi dan pemeringkatan kinerja koordinator lapangan berdasarkan proporsi jukir binaan (Hijau / Kuning / Merah).">
             @if ($is_locked)
                 <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 border border-rose-200/80 dark:border-rose-900/50">
                     <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
@@ -28,8 +15,7 @@
                     <span>OPEN DRAFT (V{{ $version }})</span>
                 </span>
             @endif
-        </div>
-    </div>
+    </x-page-header>
 
     <!-- Alert Notifikasi -->
     @if (session()->has('success'))
@@ -51,7 +37,7 @@
 
     <!-- Lock / Revision Management Bar (Khusus Admin) -->
     @if(Auth::check() && Auth::user()->role == 'admin')
-        <div class="p-4 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <x-card class="p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
             <div>
                 <h4 class="text-xs font-bold text-slate-900 dark:text-white flex items-center gap-1.5">
                     <span>Manajemen Kunci Laporan Bulanan</span>
@@ -92,11 +78,11 @@
                     @enderror
                 @endif
             </div>
-        </div>
+        </x-card>
     @endif
 
     <!-- Filter Bar Modern -->
-    <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+    <x-card class="p-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <!-- Bulan -->
             <div>
@@ -145,10 +131,10 @@
                 Total Korlap: {{ count($data) }}
             </div>
         </div>
-    </div>
+    </x-card>
 
     <!-- Data Table Card -->
-    <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
+    <x-card class="overflow-hidden">
         <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
                 <thead>
@@ -218,5 +204,5 @@
                 </tbody>
             </table>
         </div>
-    </div>
+    </x-card>
 </div>

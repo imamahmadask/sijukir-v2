@@ -15,7 +15,7 @@
         </div>
 
         <!-- Filter Periode & Search -->
-        <div class="flex flex-wrap items-center gap-2.5 bg-white dark:bg-slate-900 p-2 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs">
+        <x-card class="flex flex-wrap items-center gap-2.5 p-2">
             <div class="flex items-center gap-2 px-2 border-r border-slate-200 dark:border-slate-800">
                 <span class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Periode:</span>
                 <select wire:model.live="tahun" class="form-select text-xs py-1 px-2 border-none bg-transparent focus:ring-0">
@@ -39,13 +39,13 @@
                 <input type="text" wire:model.live.debounce.300ms="search" placeholder="Cari Jukir / Titik..."
                     class="form-input pl-8 text-xs py-1 w-44 md:w-56 border-none bg-transparent focus:ring-0" />
             </div>
-        </div>
+        </x-card>
     </div>
 
     <!-- Summary Tables View (TKP & TJU) -->
     <div class="grid grid-cols-1 gap-6">
         @foreach (['TKP', 'TJU'] as $jenis)
-            <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden transition-all duration-200 {{ $selectedJenis == $jenis && !$selectedKategori ? 'ring-2 ring-blue-500 shadow-md' : '' }}">
+            <x-card class="overflow-hidden transition-all duration-200 {{ $selectedJenis == $jenis && !$selectedKategori ? 'ring-2 ring-blue-500 shadow-md' : '' }}">
                 <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center bg-slate-50/50 dark:bg-slate-800/40 cursor-pointer hover:bg-slate-100/60 dark:hover:bg-slate-800 transition-colors"
                     wire:click="selectGroup('{{ $jenis }}')">
                     <div class="flex items-center gap-3">
@@ -162,13 +162,13 @@
                         </tfoot>
                     </table>
                 </div>
-            </div>
+            </x-card>
         @endforeach
     </div>
 
     <!-- Detail Table (Conditional saat Jenis / Kategori diklik) -->
     @if ($selectedJenis)
-        <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
+        <x-card class="overflow-hidden">
             <div class="p-5 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/50 dark:bg-slate-900/50">
                 <div class="flex items-center gap-3">
                     <h3 class="text-sm font-bold text-slate-900 dark:text-white">
@@ -279,7 +279,7 @@
                     {{ $details->links() }}
                 </div>
             @endif
-        </div>
+        </x-card>
     @else
         <div class="flex flex-col items-center justify-center py-12 bg-white dark:bg-slate-900 border border-dashed border-slate-200 dark:border-slate-800 rounded-2xl p-6 text-center">
             <svg class="w-12 h-12 text-slate-300 dark:text-slate-600 mb-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">

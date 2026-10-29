@@ -96,8 +96,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
 
                 {{-- Card 1: Target Retribusi --}}
-                <div
-                    class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs relative overflow-hidden transition-all hover:border-slate-300 dark:hover:border-slate-700 flex flex-col justify-between">
+                <x-card class="p-4 sm:p-5 relative overflow-hidden transition-all hover:border-slate-300 dark:hover:border-slate-700 flex flex-col justify-between">
                     <div class="absolute top-0 left-0 right-0 h-1 bg-slate-400 dark:bg-slate-600"></div>
                     <div>
                         <div class="flex items-center justify-between">
@@ -129,11 +128,10 @@
                             TA {{ $this->tahun }}
                         </span>
                     </div>
-                </div>
+                </x-card>
 
                 {{-- Card 2: Realisasi Penerimaan --}}
-                <div x-data="{ isPenangguhanOpen: false }"
-                    class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs relative overflow-hidden transition-all hover:border-blue-500/40 flex flex-col justify-between">
+                <x-card class="p-4 sm:p-5 relative overflow-hidden transition-all hover:border-blue-500/40 flex flex-col justify-between" x-data="{ isPenangguhanOpen: false }">
                     <div class="absolute top-0 left-0 right-0 h-1 bg-blue-600"></div>
                     <div>
                         <div class="flex items-center justify-between">
@@ -288,11 +286,10 @@
                             Total Capaian
                         </span>
                     </div>
-                </div>
+                </x-card>
 
                 {{-- Card 3: Persentase Capaian --}}
-                <div
-                    class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs relative overflow-hidden transition-all hover:border-blue-500/40 flex flex-col justify-between">
+                <x-card class="p-4 sm:p-5 relative overflow-hidden transition-all hover:border-blue-500/40 flex flex-col justify-between">
                     <div class="absolute top-0 left-0 right-0 h-1 bg-blue-600"></div>
                     <div>
                         <div class="flex items-center justify-between">
@@ -337,11 +334,10 @@
                             {{ min(max(number_format($this->persentase, 1), 0), 100) }}% target
                         </span>
                     </div>
-                </div>
+                </x-card>
 
                 {{-- Card 4: Selisih dari Target (Sisa / Surplus) --}}
-                <div
-                    class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs relative overflow-hidden transition-all hover:border-slate-300 dark:hover:border-slate-700 flex flex-col justify-between">
+                <x-card class="p-4 sm:p-5 relative overflow-hidden transition-all hover:border-slate-300 dark:hover:border-slate-700 flex flex-col justify-between">
                     <div
                         class="absolute top-0 left-0 right-0 h-1 {{ $this->dashboard['selisihtarget'] < 0 ? 'bg-rose-500' : 'bg-emerald-500' }}">
                     </div>
@@ -387,7 +383,7 @@
                             {{ $this->persentase < 100 ? number_format(100 - $this->persentase, 1) . '% lagi' : 'Tuntas' }}
                         </span>
                     </div>
-                </div>
+                </x-card>
 
             </div>
 
@@ -395,8 +391,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
 
                 {{-- Card 5: Total Netto (Kas Daerah) --}}
-                <div
-                    class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs relative overflow-hidden transition-all hover:border-sky-500/40 flex flex-col justify-between">
+                <x-card class="p-4 sm:p-5 relative overflow-hidden transition-all hover:border-sky-500/40 flex flex-col justify-between">
                     <div class="absolute top-0 left-0 right-0 h-1 bg-sky-500"></div>
                     <div>
                         <div class="flex items-center justify-between">
@@ -428,11 +423,10 @@
                             bruto
                         </span>
                     </div>
-                </div>
+                </x-card>
 
                 {{-- Card 6: Total Volume Transaksi --}}
-                <div
-                    class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs relative overflow-hidden transition-all hover:border-indigo-500/40 flex flex-col justify-between">
+                <x-card class="p-4 sm:p-5 relative overflow-hidden transition-all hover:border-indigo-500/40 flex flex-col justify-between">
                     <div class="absolute top-0 left-0 right-0 h-1 bg-indigo-500"></div>
                     <div>
                         <div class="flex items-center justify-between">
@@ -466,11 +460,10 @@
                             Terverifikasi
                         </span>
                     </div>
-                </div>
+                </x-card>
 
                 {{-- Card 7: Rata-rata Penerimaan Harian --}}
-                <div
-                    class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs relative overflow-hidden transition-all hover:border-amber-500/40 flex flex-col justify-between">
+                <x-card class="p-4 sm:p-5 relative overflow-hidden transition-all hover:border-amber-500/40 flex flex-col justify-between">
                     <div class="absolute top-0 left-0 right-0 h-1 bg-amber-500"></div>
                     <div>
                         <div class="flex items-center justify-between">
@@ -502,11 +495,10 @@
                             TA {{ $this->tahun }}
                         </span>
                     </div>
-                </div>
+                </x-card>
 
                 {{-- Card 8: Rata-rata Transaksi Harian --}}
-                <div
-                    class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xs relative overflow-hidden transition-all hover:border-emerald-500/40 flex flex-col justify-between">
+                <x-card class="p-4 sm:p-5 relative overflow-hidden transition-all hover:border-emerald-500/40 flex flex-col justify-between">
                     <div class="absolute top-0 left-0 right-0 h-1 bg-emerald-500"></div>
                     <div>
                         <div class="flex items-center justify-between">
@@ -540,7 +532,7 @@
                             Non-Tunai
                         </span>
                     </div>
-                </div>
+                </x-card>
 
             </div>
         </div>
@@ -564,8 +556,7 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <!-- Non-Tunai (QRIS) -->
-                <div
-                    class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs transition-all hover:border-blue-500/30">
+                <x-card class="p-4 transition-all hover:border-blue-500/30">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Non-Tunai</span>
                         <span
@@ -587,11 +578,10 @@
                         <div class="h-full bg-blue-600 rounded-full" style="width: {{ min($pctNonTunai, 100) }}%">
                         </div>
                     </div>
-                </div>
+                </x-card>
 
                 <!-- Setoran Tunai -->
-                <div
-                    class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs transition-all hover:border-emerald-500/30">
+                <x-card class="p-4 transition-all hover:border-emerald-500/30">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Tunai</span>
                         <span
@@ -611,11 +601,10 @@
                         <div class="h-full bg-emerald-500 rounded-full" style="width: {{ min($pctTunai, 100) }}%">
                         </div>
                     </div>
-                </div>
+                </x-card>
 
                 <!-- Parkir Berlangganan -->
-                <div
-                    class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs transition-all hover:border-amber-500/30">
+                <x-card class="p-4 transition-all hover:border-amber-500/30">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Parkir
                             Berlangganan</span>
@@ -636,11 +625,10 @@
                         <div class="h-full bg-amber-500 rounded-full" style="width: {{ min($pctLangganan, 100) }}%">
                         </div>
                     </div>
-                </div>
+                </x-card>
 
                 <!-- Parkir Insidentil -->
-                <div
-                    class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs transition-all hover:border-slate-400/30">
+                <x-card class="p-4 transition-all hover:border-slate-400/30">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Parkir Insidentil</span>
                         <span
@@ -659,13 +647,12 @@
                     <div class="mt-3 w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
                         <div class="h-full bg-slate-400 dark:bg-slate-600 rounded-full" style="width: 0%"></div>
                     </div>
-                </div>
+                </x-card>
             </div>
         </div>
 
         <!-- 3. STRIP OPERASIONAL: Jukir, Titik, Korlap, Aduan -->
-        <div
-            class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+        <x-card class="p-4">
             <div
                 class="grid grid-cols-2 sm:grid-cols-4 gap-4 divide-y sm:divide-y-0 sm:divide-x divide-slate-100 dark:divide-slate-800">
                 <!-- Jukir Aktif -->
@@ -745,7 +732,7 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </x-card>
 
         <!-- 4. POTENSI TOTAL (Harian, Bulanan, Tahunan, Potensi - Pendapatan) -->
         <div>
@@ -760,8 +747,7 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <!-- Potensi Harian -->
-                <div
-                    class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs transition-all hover:border-sky-500/30">
+                <x-card class="p-4 transition-all hover:border-sky-500/30">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Potensi Harian</span>
                         <div
@@ -782,11 +768,10 @@
                             Akumulasi Potensi PKH per hari
                         </p>
                     </div>
-                </div>
+                </x-card>
 
                 <!-- Potensi Bulanan -->
-                <div
-                    class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs transition-all hover:border-blue-500/30">
+                <x-card class="p-4 transition-all hover:border-blue-500/30">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Potensi Bulanan</span>
                         <div
@@ -807,11 +792,10 @@
                             Estimasi 30 hari operasional
                         </p>
                     </div>
-                </div>
+                </x-card>
 
                 <!-- Potensi Tahunan -->
-                <div
-                    class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs transition-all hover:border-indigo-500/30">
+                <x-card class="p-4 transition-all hover:border-indigo-500/30">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Potensi Tahunan</span>
                         <div
@@ -832,15 +816,14 @@
                             Target potensi retribusi {{ $this->tahun }}
                         </p>
                     </div>
-                </div>
+                </x-card>
 
                 <!-- Potensi - Pendapatan -->
                 @php
                     $gapPotensi = $this->dashboard['potensiTidakMasuk'];
                     $isDefisit = $gapPotensi < 0;
                 @endphp
-                <div
-                    class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs transition-all {{ $isDefisit ? 'hover:border-rose-500/30' : 'hover:border-emerald-500/30' }}">
+                <x-card class="p-4 transition-all {{ $isDefisit ? 'hover:border-rose-500/30' : 'hover:border-emerald-500/30' }}">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Potensi -
                             Pendapatan</span>
@@ -858,7 +841,7 @@
                             Realisasi terhadap target potensi
                         </p>
                     </div>
-                </div>
+                </x-card>
             </div>
         </div>
 
@@ -876,8 +859,7 @@
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                 <!-- TJU (Tepi Jalan Umum) -->
-                <div
-                    class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+                <x-card class="p-4">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-bold text-blue-600 dark:text-blue-400">TJU (Tepi Jalan Umum)</span>
                         <span
@@ -903,11 +885,10 @@
                             </span>
                         </div>
                     </div>
-                </div>
+                </x-card>
 
                 <!-- TKP (Tempat Khusus Parkir) -->
-                <div
-                    class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs">
+                <x-card class="p-4">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-bold text-emerald-700 dark:text-emerald-300">TKP (Tempat Khusus
                             Parkir)</span>
@@ -934,11 +915,10 @@
                             </span>
                         </div>
                     </div>
-                </div>
+                </x-card>
 
                 <!-- Rincian Kluster TKP (Pasar, Taman, Pelataran Toko) -->
-                <div
-                    class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-4 shadow-xs flex flex-col justify-between">
+                <x-card class="p-4 flex flex-col justify-between">
                     <div class="flex items-center justify-between mb-2">
                         <span class="text-xs font-bold text-slate-700 dark:text-slate-300">Rincian Kluster TKP</span>
                         <span class="text-[10px] text-blue-600 dark:text-blue-400 font-semibold">3 Kluster</span>
@@ -1175,13 +1155,12 @@
                             </div>
                         </div>
                     </div>
-                </div>
+                </x-card>
             </div>
         </div>
 
         <!-- 6. SEGMENTED INTERACTIVE DATA CENTER (Clean Tabbed Tables) -->
-        <div x-data="{ currentTab: 'kategori' }"
-            class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl overflow-hidden shadow-xs">
+        <x-card class="overflow-hidden" x-data="{ currentTab: 'kategori' }">
             <!-- Tab Navigation Header -->
             <div
                 class="flex flex-col sm:flex-row sm:items-center justify-between px-6 py-4 border-b border-slate-100 dark:border-slate-800 gap-4">
@@ -1849,7 +1828,7 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </x-card>
     </div>
 </div>
 @push('scripts')

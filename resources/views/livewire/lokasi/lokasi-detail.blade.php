@@ -65,8 +65,7 @@
     <!-- Executive Stat Cards (Key Metrics) -->
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <!-- Card 1: Jenis Lokasi -->
-        <div
-            class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs flex items-center gap-3.5">
+        <x-card class="p-4 flex items-center gap-3.5">
             <div
                 class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
@@ -89,11 +88,10 @@
                 </h4>
                 <p class="text-[11px] text-slate-400">Sisi: {{ $lokasi->sisi ?? 'Dua Sisi' }}</p>
             </div>
-        </div>
+        </x-card>
 
         <!-- Card 2: Panjang & Luas -->
-        <div
-            class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs flex items-center gap-3.5">
+        <x-card class="p-4 flex items-center gap-3.5">
             <div
                 class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
@@ -109,11 +107,10 @@
                 </h4>
                 <p class="text-[11px] text-slate-400">Kategori: {{ $lokasi->kategori ?? '-' }}</p>
             </div>
-        </div>
+        </x-card>
 
         <!-- Card 3: Waktu Operasional -->
-        <div
-            class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs flex items-center gap-3.5">
+        <x-card class="p-4 flex items-center gap-3.5">
             <div
                 class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
@@ -129,11 +126,10 @@
                 </h4>
                 <p class="text-[11px] text-slate-400">Daftar: {{ $lokasi->pendaftaran ?? 'Baru' }}</p>
             </div>
-        </div>
+        </x-card>
 
         <!-- Card 4: Koordinator Lapangan -->
-        <div
-            class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-xs flex items-center gap-3.5">
+        <x-card class="p-4 flex items-center gap-3.5">
             <div
                 class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
@@ -156,14 +152,13 @@
                     <p class="text-[11px] text-slate-400">-</p>
                 @endif
             </div>
-        </div>
+        </x-card>
     </div>
 
     <!-- Visualizer: Dokumentasi & Peta Interaktif -->
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <!-- Foto Dokumentasi Titik -->
-        <div
-            class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden flex flex-col">
+        <x-card class="overflow-hidden flex flex-col">
             <div
                 class="px-5 py-3.5 border-b border-slate-100 dark:border-slate-800/80 flex items-center justify-between">
                 <div class="flex items-center gap-2">
@@ -206,11 +201,10 @@
                     </div>
                 @endif
             </div>
-        </div>
+        </x-card>
 
         <!-- Peta Interaktif Leaflet -->
-        <div
-            class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden flex flex-col">
+        <x-card class="overflow-hidden flex flex-col">
             <div
                 class="px-5 py-3.5 border-b border-slate-100 dark:border-slate-800/80 flex items-center justify-between">
                 <div class="flex items-center gap-2">
@@ -228,12 +222,11 @@
                 <div id="map-detail"
                     class="w-full h-[400px] rounded-xl border border-slate-200/80 dark:border-slate-800 z-10"></div>
             </div>
-        </div>
+        </x-card>
     </div>
 
     <!-- Spesifikasi Teknis & Ketetapan Regulasi -->
-    <div
-        class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
+    <x-card class="overflow-hidden">
         <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
             <div class="flex items-center gap-2.5">
                 <div
@@ -327,11 +320,10 @@
                 <span class="text-slate-600 dark:text-slate-400 ml-1">{{ $lokasi->keterangan }}</span>
             </div>
         @endif
-    </div>
+    </x-card>
 
     <!-- Tabel Penugasan Personel Juru Parkir -->
-    <div
-        class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
+    <x-card class="overflow-hidden">
         <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
             <div class="flex items-center gap-2.5">
                 <div
@@ -478,11 +470,9 @@
                 </tbody>
             </table>
         </div>
-    </div>
+    </x-card>
 </div>
 @push('scripts')
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             setTimeout(function() {
@@ -496,7 +486,19 @@
             }, 4000);
         });
 
-        document.addEventListener('DOMContentLoaded', initLeafletMap);
+        function bootLokasiMap() {
+            if (!window.loadLeaflet) {
+                setTimeout(bootLokasiMap, 50);
+                return;
+            }
+            window.loadLeaflet().then(initLeafletMap);
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', bootLokasiMap);
+        } else {
+            bootLokasiMap();
+        }
 
         function initLeafletMap() {
             const mapElement = document.getElementById('map-detail');

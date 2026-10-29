@@ -1,6 +1,6 @@
 <div>
     <!-- Form Card -->
-    <div class="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xs overflow-hidden">
+    <x-card class="overflow-hidden">
         <!-- Form Header -->
         <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50">
             <div class="flex items-center gap-2.5">
@@ -320,5 +320,5 @@
                 </button>
             </div>
         </form>
-    </div>
+    </x-card>
 </div>
