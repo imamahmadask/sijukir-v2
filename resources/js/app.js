@@ -51,7 +51,10 @@ window.loadChartJs = function () {
 
 let leafletPromise = null;
 let leafletFullscreenPromise = null;
-window.loadLeaflet = function ({ fullscreen = false } = {}) {
+let leafletHeatPromise = null;
+let leafletClusterPromise = null;
+
+window.loadLeaflet = function ({ fullscreen = false, heat = false, cluster = false } = {}) {
     if (!leafletPromise) {
         leafletPromise = Promise.all([
             import('leaflet'),
@@ -61,19 +64,47 @@ window.loadLeaflet = function ({ fullscreen = false } = {}) {
             return window.L;
         });
     }
-    if (!fullscreen) {
-        return leafletPromise;
+
+    const loaders = [leafletPromise];
+
+    if (fullscreen) {
+        if (!leafletFullscreenPromise) {
+            leafletFullscreenPromise = leafletPromise.then(async (L) => {
+                await Promise.all([
+                    import('leaflet.fullscreen'),
+                    import('leaflet.fullscreen/Control.FullScreen.css'),
+                ]);
+                return L;
+            });
+        }
+        loaders.push(leafletFullscreenPromise);
     }
-    if (!leafletFullscreenPromise) {
-        leafletFullscreenPromise = leafletPromise.then(async (L) => {
-            await Promise.all([
-                import('leaflet.fullscreen'),
-                import('leaflet.fullscreen/Control.FullScreen.css'),
-            ]);
-            return L;
-        });
+
+    if (heat) {
+        if (!leafletHeatPromise) {
+            leafletHeatPromise = leafletPromise.then(async (L) => {
+                await import('leaflet.heat');
+                return L;
+            });
+        }
+        loaders.push(leafletHeatPromise);
     }
-    return leafletFullscreenPromise;
+
+    if (cluster) {
+        if (!leafletClusterPromise) {
+            leafletClusterPromise = leafletPromise.then(async (L) => {
+                await Promise.all([
+                    import('leaflet.markercluster'),
+                    import('leaflet.markercluster/dist/MarkerCluster.css'),
+                    import('leaflet.markercluster/dist/MarkerCluster.Default.css'),
+                ]);
+                return L;
+            });
+        }
+        loaders.push(leafletClusterPromise);
+    }
+
+    return Promise.all(loaders).then(([L]) => L);
 };
 
 let pusherPromise = null;

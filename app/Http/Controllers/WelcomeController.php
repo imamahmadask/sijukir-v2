@@ -12,9 +12,9 @@ use App\Models\Pengaduan;
 use App\Models\SummaryMonth;
 use App\Models\Target;
 use App\Models\TransNonTunai;
-use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
+use Symfony\Component\HttpFoundation\Response;
 
 class WelcomeController extends Controller
 {
@@ -136,7 +136,7 @@ class WelcomeController extends Controller
         return view('layouts.welcome', $data);
     }
 
-    public function mapData(): JsonResponse
+    public function mapData(Request $request): Response
     {
         $tahun = date('Y');
         $payload = Cache::remember("welcome_map_data_{$tahun}", now()->addMinutes(30), function (): array {
@@ -147,18 +147,39 @@ class WelcomeController extends Controller
                 })
                 ->orderBy('titik_parkir')
                 ->get()
-                ->map(fn (Lokasi $l): array => [
-                    'slug' => $l->slug,
-                    'titik_parkir' => $l->titik_parkir,
-                    'kord_lat' => is_numeric($l->kord_lat) ? round((float) $l->kord_lat, 6) : $l->kord_lat,
-                    'kord_long' => is_numeric($l->kord_long) ? round((float) $l->kord_long, 6) : $l->kord_long,
-                    'lokasi_parkir' => $l->lokasi_parkir,
-                    'jenis_lokasi' => $l->jenis_lokasi,
-                    'waktu_pelayanan' => $l->waktu_pelayanan,
-                    'status' => $l->status,
-                    'kelurahan' => ['kelurahan' => $l->kelurahan->kelurahan ?? '-'],
-                    'area' => ['Kecamatan' => $l->area->Kecamatan ?? '-'],
-                ])
+                ->map(function (Lokasi $l): array {
+                    $nameLower = strtolower(($l->titik_parkir ?? '').' '.($l->lokasi_parkir ?? ''));
+                    $categoryTag = 'Tepi Jalan Umum';
+                    if ($l->jenis_lokasi === 'TKP') {
+                        if (str_contains($nameLower, 'pasar')) {
+                            $categoryTag = 'Pasar (TKP)';
+                        } elseif (str_contains($nameLower, 'taman') || str_contains($nameLower, 'pantai') || str_contains($nameLower, 'lapangan')) {
+                            $categoryTag = 'Taman & Wisata (TKP)';
+                        } else {
+                            $categoryTag = 'TKP Khusus/Pelataran';
+                        }
+                    } else {
+                        if (str_contains($nameLower, 'toko') || str_contains($nameLower, 'mart') || str_contains($nameLower, 'shop') || str_contains($nameLower, 'kios')) {
+                            $categoryTag = 'Pertokoan (TJU)';
+                        } else {
+                            $categoryTag = 'Tepi Jalan Umum';
+                        }
+                    }
+
+                    return [
+                        'slug' => $l->slug,
+                        'titik_parkir' => $l->titik_parkir,
+                        'kord_lat' => is_numeric($l->kord_lat) ? round((float) $l->kord_lat, 6) : $l->kord_lat,
+                        'kord_long' => is_numeric($l->kord_long) ? round((float) $l->kord_long, 6) : $l->kord_long,
+                        'lokasi_parkir' => $l->lokasi_parkir,
+                        'jenis_lokasi' => $l->jenis_lokasi,
+                        'category_tag' => $categoryTag,
+                        'waktu_pelayanan' => $l->waktu_pelayanan,
+                        'status' => $l->status,
+                        'kelurahan' => ['kelurahan' => $l->kelurahan->kelurahan ?? '-'],
+                        'area' => ['Kecamatan' => $l->area->Kecamatan ?? '-'],
+                    ];
+                })
                 ->values()
                 ->all();
 
@@ -172,7 +193,18 @@ class WelcomeController extends Controller
             ];
         });
 
-        return response()->json($payload);
+        $etag = '"'.md5(json_encode($payload)).'"';
+        if ($request->headers->get('If-None-Match') === $etag) {
+            return response()->noContent(304, [
+                'ETag' => $etag,
+                'Cache-Control' => 'public, max-age=1800',
+            ]);
+        }
+
+        return response()->json($payload)
+            ->setEtag($etag)
+            ->setPublic()
+            ->setMaxAge(1800);
     }
 
     public function detail($slug)

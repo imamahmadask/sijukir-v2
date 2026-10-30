@@ -842,14 +842,41 @@
                         </select>
                     </div>
 
+                    <!-- Kategori Filter -->
+                    <div class="flex items-center gap-2">
+                        <label for="filter-kategori"
+                            class="text-xs font-semibold text-slate-500 dark:text-slate-400 whitespace-nowrap">Kategori:</label>
+                        <select id="filter-kategori"
+                            class="field rounded-full py-2.5 px-4 text-xs font-semibold cursor-pointer">
+                            <option value="">Semua Kategori</option>
+                            <option value="Tepi Jalan Umum">Tepi Jalan Umum (TJU)</option>
+                            <option value="Pertokoan (TJU)">Pertokoan (TJU)</option>
+                            <option value="Pasar (TKP)">Pasar (TKP)</option>
+                            <option value="Taman & Wisata (TKP)">Taman &amp; Wisata (TKP)</option>
+                            <option value="TKP Khusus/Pelataran">TKP Khusus/Pelataran</option>
+                        </select>
+                    </div>
+
                     <!-- Kecamatan Filter -->
                     <div class="flex items-center gap-2">
                         <label for="filter-kecamatan"
                             class="text-xs font-semibold text-slate-500 dark:text-slate-400 whitespace-nowrap">Kecamatan:</label>
                         <select id="filter-kecamatan"
-                            class="field rounded-full py-2.5 px-4 text-xs font-semibold cursor-pointer lg:w-56">
+                            class="field rounded-full py-2.5 px-4 text-xs font-semibold cursor-pointer lg:w-48">
                             <option value="">Semua Kecamatan</option>
                         </select>
+                    </div>
+
+                    <!-- View Mode Toggle (Cluster vs Heatmap) -->
+                    <div class="inline-flex p-1 bg-slate-100 dark:bg-slate-800 rounded-full shrink-0">
+                        <button type="button" id="guest-btn-markers"
+                            class="px-3 py-1.5 text-xs font-semibold rounded-full bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs cursor-pointer transition-all">
+                            📌 Cluster
+                        </button>
+                        <button type="button" id="guest-btn-heat"
+                            class="px-3 py-1.5 text-xs font-semibold rounded-full text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer transition-all">
+                            🔥 Heatmap
+                        </button>
                     </div>
                 </div>
 
@@ -993,10 +1020,53 @@
     <script>
         let markerGroup;
         let leafletMap;
+        let guestHeatLayer = null;
+        let guestMapMode = 'cluster';
         let mapBooted = false;
         const allMarkers = [];
         let locationsData = @json($loc ?? []);
         let pajakParkirData = @json($pajakParkir ?? []);
+
+        const GUEST_MAP_CACHE = 'sijukir_guest_map_cache_v2';
+        const GUEST_MAP_ETAG = 'sijukir_guest_map_etag_v2';
+
+        async function fetchGuestMapData() {
+            if (locationsData.length || pajakParkirData.length) {
+                return { loc: locationsData, pajakParkir: pajakParkirData };
+            }
+
+            const cached = localStorage.getItem(GUEST_MAP_CACHE);
+            const etag = localStorage.getItem(GUEST_MAP_ETAG);
+
+            try {
+                const headers = {};
+                if (etag && cached) {
+                    headers['If-None-Match'] = etag;
+                }
+
+                const res = await fetch(@json(route('guest.map-data')), { headers });
+
+                if (res.status === 304 && cached) {
+                    return JSON.parse(cached);
+                }
+
+                if (res.ok) {
+                    const data = await res.json();
+                    const newEtag = res.headers.get('ETag');
+                    if (newEtag) localStorage.setItem(GUEST_MAP_ETAG, newEtag);
+                    try {
+                        localStorage.setItem(GUEST_MAP_CACHE, JSON.stringify(data));
+                    } catch (e) {}
+                    return data;
+                }
+            } catch (err) {
+                if (cached) {
+                    try { return JSON.parse(cached); } catch (e) {}
+                }
+            }
+
+            return { loc: [], pajakParkir: [] };
+        }
 
         function bootLandingMap() {
             if (!window.loadLeaflet) {
@@ -1008,13 +1078,9 @@
             if (!mapElement) return;
             mapBooted = true;
 
-            const dataPromise = (locationsData.length || pajakParkirData.length)
-                ? Promise.resolve({ loc: locationsData, pajakParkir: pajakParkirData })
-                : fetch(@json(route('guest.map-data'))).then(r => r.json()).catch(() => ({ loc: [], pajakParkir: [] }));
-
             Promise.all([
-                window.loadLeaflet({ fullscreen: true }),
-                dataPromise,
+                window.loadLeaflet({ fullscreen: true, heat: true, cluster: true }),
+                fetchGuestMapData(),
             ]).then(([, payload]) => {
                 locationsData = payload.loc || [];
                 pajakParkirData = payload.pajakParkir || [];
@@ -1058,13 +1124,20 @@
                 attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
             }).addTo(map);
 
-            markerGroup = L.layerGroup().addTo(map);
+            markerGroup = L.markerClusterGroup({
+                chunkedLoading: true,
+                maxClusterRadius: 40,
+                spiderfyOnMaxZoom: true,
+                showCoverageOnHover: false
+            }).addTo(map);
 
             addLocationControl(map);
             setMarkers(map);
             initKecamatanFilter(map);
+            initKategoriFilter(map);
             initTypeFilter(map);
             initSearchInput(map);
+            initModeSwitcher(map);
 
             setTimeout(() => {
                 map.invalidateSize();
@@ -1221,6 +1294,7 @@
                 allMarkers.push({
                     type: 'retribusi_parkir',
                     kecamatan: location.area?.Kecamatan ?? '',
+                    category: location.category_tag ?? 'Tepi Jalan Umum',
                     slug: location.slug ?? '',
                     name: location.titik_parkir ?? '',
                     street: location.lokasi_parkir ?? '',
@@ -1254,6 +1328,7 @@
                 allMarkers.push({
                     type: 'pajak_parkir',
                     kecamatan: item.kecamatan ?? '',
+                    category: 'Pajak Parkir',
                     slug: '',
                     name: item.nama_objek ?? '',
                     street: item.alamat_objek ?? '',
@@ -1262,12 +1337,11 @@
                 });
             });
 
-            updateFilteredMarkers(map, '', 'semua');
+            applyAllFilters(map);
         }
 
         function initKecamatanFilter(map) {
             const filterSelect = document.getElementById('filter-kecamatan');
-            const filterTipe = document.getElementById('filter-tipe');
             if (!filterSelect) return;
 
             const kecamatans = new Set();
@@ -1285,28 +1359,59 @@
                 filterSelect.appendChild(opt);
             });
 
-            filterSelect.addEventListener('change', function() {
-                const selTipe = filterTipe ? filterTipe.value : 'semua';
-                updateFilteredMarkers(map, this.value, selTipe);
-            });
+            filterSelect.addEventListener('change', () => applyAllFilters(map));
         }
 
         function initTypeFilter(map) {
             const filterTipe = document.getElementById('filter-tipe');
-            const filterKecamatan = document.getElementById('filter-kecamatan');
             if (!filterTipe) return;
+            filterTipe.addEventListener('change', () => applyAllFilters(map));
+        }
 
-            filterTipe.addEventListener('change', function() {
-                const selKec = filterKecamatan ? filterKecamatan.value : '';
-                updateFilteredMarkers(map, selKec, this.value);
+        function initKategoriFilter(map) {
+            const filterKat = document.getElementById('filter-kategori');
+            if (!filterKat) return;
+            filterKat.addEventListener('change', () => applyAllFilters(map));
+        }
+
+        function initModeSwitcher(map) {
+            const btnMarkers = document.getElementById('guest-btn-markers');
+            const btnHeat = document.getElementById('guest-btn-heat');
+            if (!btnMarkers || !btnHeat) return;
+
+            btnMarkers.addEventListener('click', () => {
+                guestMapMode = 'cluster';
+                btnMarkers.className = 'px-3 py-1.5 text-xs font-semibold rounded-full bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs cursor-pointer transition-all';
+                btnHeat.className = 'px-3 py-1.5 text-xs font-semibold rounded-full text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer transition-all';
+                applyAllFilters(map);
+            });
+
+            btnHeat.addEventListener('click', () => {
+                guestMapMode = 'heat';
+                btnHeat.className = 'px-3 py-1.5 text-xs font-semibold rounded-full bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs cursor-pointer transition-all';
+                btnMarkers.className = 'px-3 py-1.5 text-xs font-semibold rounded-full text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer transition-all';
+                applyAllFilters(map);
             });
         }
 
-        function updateFilteredMarkers(map, selectedKecamatan, selectedTipe = 'semua') {
+        function applyAllFilters(map) {
+            const selKec = document.getElementById('filter-kecamatan')?.value || '';
+            const selTipe = document.getElementById('filter-tipe')?.value || 'semua';
+            const selKat = document.getElementById('filter-kategori')?.value || '';
+            updateFilteredMarkers(map, selKec, selTipe, selKat);
+        }
+
+        function updateFilteredMarkers(map, selectedKecamatan, selectedTipe = 'semua', selectedKategori = '') {
             if (!markerGroup) return;
 
             markerGroup.clearLayers();
+            if (guestHeatLayer) {
+                map.removeLayer(guestHeatLayer);
+                guestHeatLayer = null;
+            }
+
             const bounds = [];
+            const heatPoints = [];
             let count = 0;
 
             allMarkers.forEach(item => {
@@ -1320,13 +1425,21 @@
                 }
 
                 const matchesKecamatan = (!selectedKecamatan || item.kecamatan === selectedKecamatan);
+                const matchesKategori = (!selectedKategori || item.category === selectedKategori);
 
-                if (matchesType && matchesKecamatan) {
-                    item.marker.addTo(markerGroup);
+                if (matchesType && matchesKecamatan && matchesKategori) {
                     bounds.push(item.latLng);
+                    heatPoints.push([item.latLng[0], item.latLng[1], 0.6]);
+                    if (guestMapMode === 'cluster') {
+                        markerGroup.addLayer(item.marker);
+                    }
                     count++;
                 }
             });
+
+            if (guestMapMode === 'heat' && heatPoints.length > 0) {
+                guestHeatLayer = L.heatLayer(heatPoints, { radius: 25, blur: 18, maxZoom: 16 }).addTo(map);
+            }
 
             const badge = document.getElementById('visible-count-badge');
             if (badge) badge.textContent = count;
