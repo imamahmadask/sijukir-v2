@@ -14,6 +14,8 @@ use App\Livewire\Analisa\AnalisaRekapKategori;
 use App\Livewire\Analisa\AnalisaRekapKorlapBulan;
 use App\Livewire\Analisa\AnalisaRekapKorlapTahun;
 use App\Livewire\Analisa\AnalisaTotalJukir;
+use App\Livewire\Analisa\DeteksiAnomali;
+use App\Livewire\Analisa\PetaAnalisa;
 use App\Livewire\Analisa\WidgetChartQrisMasyarakat;
 use App\Livewire\Berlangganan\BerlanggananIndex;
 use App\Livewire\DashboardIndex;
@@ -96,6 +98,9 @@ Route::group(['middleware' => ['auth', 'role:admin,user,korlap']], function () {
     Route::get('admin/pengaduan', PengaduanIndex::class)->name('pengaduan');
 
     Route::get('admin/analisa', AnalisaJukirPerKorlap::class)->name('analisa.jukir');
+    Route::get('admin/analisa/anomali', DeteksiAnomali::class)->name('analisa.anomali');
+    Route::redirect('admin/analisa/skor-jukir', '/admin/analisa/total-jukir')->name('analisa.skor');
+    Route::get('admin/analisa/peta', PetaAnalisa::class)->name('analisa.peta');
     Route::get('admin/analisa/harian', AnalisaHarian::class)->name('analisa.harian');
     Route::get('admin/analisa/rekap-bulan', AnalisaRekapKorlapBulan::class)->name('analisa.bulan');
     Route::get('admin/analisa/rekap-minggu', AnalisaKorlapMingguan::class)->name('analisa.minggu');
