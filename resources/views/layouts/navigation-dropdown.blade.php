@@ -29,6 +29,17 @@
         </div>
 
         <div class="flex items-center gap-3">
+            <!-- Global Command Palette Trigger -->
+            <button type="button"
+                @click="$dispatch('open-global-search')"
+                class="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 text-xs text-slate-500 bg-slate-100/80 hover:bg-slate-200/80 dark:bg-slate-800/80 dark:hover:bg-slate-700/80 dark:text-slate-400 rounded-xl transition-all cursor-pointer border border-slate-200/50 dark:border-slate-700/50 hover:border-slate-300 dark:hover:border-slate-600 shadow-2xs">
+                <svg class="w-3.5 h-3.5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                </svg>
+                <span>Cari jukir, titik, menu...</span>
+                <kbd class="px-1.5 py-0.5 text-[10px] font-semibold text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-900 rounded border border-slate-200 dark:border-slate-700 shadow-2xs font-mono">Ctrl K</kbd>
+            </button>
+
             <!-- Theme toggler -->
             <button class="p-2 text-slate-600 rounded-lg hover:text-slate-900 hover:bg-slate-100 dark:text-slate-300 dark:hover:text-white dark:hover:bg-slate-800 transition-colors cursor-pointer"
                 @click="toggleTheme" aria-label="Toggle color mode" title="Ganti Tema">
@@ -90,3 +101,5 @@
         </div>
     </div>
 </header>
+
+<livewire:global-search />
