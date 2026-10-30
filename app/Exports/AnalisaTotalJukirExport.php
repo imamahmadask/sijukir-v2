@@ -2,6 +2,7 @@
 
 namespace App\Exports;
 
+use App\Support\ComplianceBadge;
 use Illuminate\Support\Enumerable;
 use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Concerns\FromCollection;
@@ -20,16 +21,19 @@ class AnalisaTotalJukirExport implements FromCollection, ShouldAutoSize, WithHea
 
     protected $sortDirection;
 
-    public function __construct($search = '', $sortField = 'nama_jukir', $sortDirection = 'asc')
+    protected $badgeFilter;
+
+    public function __construct($search = '', $sortField = 'nama_jukir', $sortDirection = 'asc', $badgeFilter = '')
     {
         $this->search = $search;
         $this->sortField = $sortField;
         $this->sortDirection = $sortDirection;
+        $this->badgeFilter = $badgeFilter;
     }
 
     public function title(): string
     {
-        return 'Total Jukir Aktif';
+        return 'Total & Kepatuhan Jukir';
     }
 
     public function headings(): array
@@ -48,6 +52,8 @@ class AnalisaTotalJukirExport implements FromCollection, ShouldAutoSize, WithHea
             'Total Non-Tunai (Rp)',
             'Kompensasi (Rp)',
             'Kurang Setor All (Rp)',
+            'Kepatuhan (%)',
+            'Badge Tier',
         ];
     }
 
@@ -55,6 +61,9 @@ class AnalisaTotalJukirExport implements FromCollection, ShouldAutoSize, WithHea
     {
         static $no = 0;
         $no++;
+
+        $score = (float) ($row->score ?? 0);
+        $badge = ComplianceBadge::fromScore($score);
 
         return [
             $no,
@@ -70,6 +79,8 @@ class AnalisaTotalJukirExport implements FromCollection, ShouldAutoSize, WithHea
             $row->total_non_tunai,
             $row->kompensasi_all,
             $row->kurang_setor_all,
+            $score.'%',
+            $badge->icon().' '.$badge->shortLabel(),
         ];
     }
 
@@ -102,6 +113,8 @@ class AnalisaTotalJukirExport implements FromCollection, ShouldAutoSize, WithHea
             )
             ->groupBy('jukir_id');
 
+        $scoreFormula = 'ROUND(CASE WHEN COALESCE(sjm.total_potensi, 0) > 0 THEN ((COALESCE(sjm.total_non_tunai, 0) + COALESCE(hj.total_kompensasi_histori, 0)) / sjm.total_potensi) * 100 ELSE 0 END, 1)';
+
         return DB::table('jukirs')
             ->leftJoin('lokasis', 'jukirs.lokasi_id', '=', 'lokasis.id')
             ->leftJoin('korlaps', 'korlaps.id', '=', 'lokasis.korlap_id')
@@ -119,8 +132,19 @@ class AnalisaTotalJukirExport implements FromCollection, ShouldAutoSize, WithHea
                         ->orWhere('lokasis.titik_parkir', 'like', $search)
                         ->orWhere('lokasis.lokasi_parkir', 'like', $search)
                         ->orWhere('merchant.merchant_name', 'like', $search)
-                        ->orWhere('korlaps.nama', 'like', $search);
+                        ->orWhere('korlaps.nama', 'like', $search)
+                        ->orWhere('areas.Kecamatan', 'like', $search);
                 });
+            })
+            ->when($this->badgeFilter, function ($query) use ($scoreFormula) {
+                match ($this->badgeFilter) {
+                    'platinum' => $query->whereRaw("{$scoreFormula} >= 100.0"),
+                    'gold' => $query->whereRaw("{$scoreFormula} >= 80.0 AND {$scoreFormula} < 100.0"),
+                    'silver' => $query->whereRaw("{$scoreFormula} >= 60.0 AND {$scoreFormula} < 80.0"),
+                    'bronze' => $query->whereRaw("{$scoreFormula} >= 40.0 AND {$scoreFormula} < 60.0"),
+                    'pembinaan' => $query->whereRaw("{$scoreFormula} < 40.0"),
+                    default => null,
+                };
             })
             ->select(
                 'jukirs.id',
@@ -139,10 +163,17 @@ class AnalisaTotalJukirExport implements FromCollection, ShouldAutoSize, WithHea
                 DB::raw('(
                     (COALESCE(sjm.kurang_setor_before_2025, 0) + COALESCE(hj.kompensasi_histori_before_2025, 0))
                     + COALESCE(sjm.kurang_setor_from_2025, 0)
-                ) as kurang_setor_all')
+                ) as kurang_setor_all'),
+                DB::raw("{$scoreFormula} as score")
             )
             ->orderBy(
-                $this->sortField === 'kurang_setor_all' ? 'kurang_setor_all' : 'jukirs.nama_jukir',
+                match ($this->sortField) {
+                    'kurang_setor_all' => 'kurang_setor_all',
+                    'score' => 'score',
+                    'total_potensi' => 'total_potensi',
+                    'total_non_tunai' => 'total_non_tunai',
+                    default => 'jukirs.nama_jukir',
+                },
                 $this->sortDirection
             )
             ->get();

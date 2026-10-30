@@ -6,12 +6,11 @@
                 <span class="inline-block w-2 h-2 rounded-full bg-blue-600 dark:bg-blue-400"></span>
                 <span>Analisa Data Retribusi</span>
             </div>
-            <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-                Akumulasi Total Realisasi Juru Parkir
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
+                <span>Akumulasi Total &amp; Kepatuhan Jukir</span>
             </h2>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                Data rekapitulasi kumulatif potensi, setoran non-tunai, kompensasi, dan selisih kurang setor seluruh
-                jukir aktif.
+                Data rekapitulasi kumulatif potensi, setoran non-tunai, kompensasi, selisih kurang setor, dan tingkat kepatuhan badge jukir aktif.
             </p>
         </div>
 
@@ -82,7 +81,7 @@
     </div>
 
     <!-- Filter Bar Card -->
-    <x-card class="p-4">
+    <x-card class="p-4 space-y-3">
         <div class="flex flex-col sm:flex-row items-center justify-between gap-3">
             <div class="relative w-full sm:max-w-md">
                 <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
@@ -104,6 +103,47 @@
                     <option value="100">100 baris</option>
                 </select>
             </div>
+        </div>
+
+        <!-- Badge Tier Quick Filters (Hanya Icon & Jumlah) -->
+        <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center gap-1.5">
+            <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mr-1">Filter Badge:</span>
+            
+            <button type="button" wire:click="setBadgeFilter('')"
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold transition-all cursor-pointer {{ $badgeFilter === '' ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900 shadow-xs' : 'bg-slate-100 hover:bg-slate-200 text-slate-700 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-300' }}">
+                <span>Semua</span>
+                <span class="text-[10px] opacity-75">({{ number_format($summary->grand_total_jukir ?? 0) }})</span>
+            </button>
+
+            <button type="button" wire:click="setBadgeFilter('platinum')" title="Platinum (&ge;100%)"
+                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border transition-all cursor-pointer {{ $badgeFilter === 'platinum' ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs' : 'bg-indigo-50 text-indigo-700 border-indigo-200/60 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800/60 hover:bg-indigo-100' }}">
+                <span class="text-sm leading-none">💎</span>
+                <span class="text-[10px] font-mono-num font-bold">({{ number_format($summary->count_platinum ?? 0) }})</span>
+            </button>
+
+            <button type="button" wire:click="setBadgeFilter('gold')" title="Gold (80-99%)"
+                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border transition-all cursor-pointer {{ $badgeFilter === 'gold' ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs' : 'bg-emerald-50 text-emerald-700 border-emerald-200/60 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800/60 hover:bg-emerald-100' }}">
+                <span class="text-sm leading-none">🥇</span>
+                <span class="text-[10px] font-mono-num font-bold">({{ number_format($summary->count_gold ?? 0) }})</span>
+            </button>
+
+            <button type="button" wire:click="setBadgeFilter('silver')" title="Silver (60-79%)"
+                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border transition-all cursor-pointer {{ $badgeFilter === 'silver' ? 'bg-sky-600 text-white border-sky-600 shadow-xs' : 'bg-sky-50 text-sky-700 border-sky-200/60 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800/60 hover:bg-sky-100' }}">
+                <span class="text-sm leading-none">🥈</span>
+                <span class="text-[10px] font-mono-num font-bold">({{ number_format($summary->count_silver ?? 0) }})</span>
+            </button>
+
+            <button type="button" wire:click="setBadgeFilter('bronze')" title="Bronze (40-59%)"
+                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border transition-all cursor-pointer {{ $badgeFilter === 'bronze' ? 'bg-amber-600 text-white border-amber-600 shadow-xs' : 'bg-amber-50 text-amber-700 border-amber-200/60 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800/60 hover:bg-amber-100' }}">
+                <span class="text-sm leading-none">🥉</span>
+                <span class="text-[10px] font-mono-num font-bold">({{ number_format($summary->count_bronze ?? 0) }})</span>
+            </button>
+
+            <button type="button" wire:click="setBadgeFilter('pembinaan')" title="Perlu Pembinaan (&lt;40%)"
+                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold border transition-all cursor-pointer {{ $badgeFilter === 'pembinaan' ? 'bg-rose-600 text-white border-rose-600 shadow-xs' : 'bg-rose-50 text-rose-700 border-rose-200/60 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800/60 hover:bg-rose-100' }}">
+                <span class="text-sm leading-none">⚠️</span>
+                <span class="text-[10px] font-mono-num font-bold">({{ number_format($summary->count_pembinaan ?? 0) }})</span>
+            </button>
         </div>
     </x-card>
 
@@ -129,8 +169,28 @@
                         </th>
                         <th class="py-3 px-4">Titik Parkir</th>
                         <th class="py-3 px-4">Korlap</th>
-                        <th class="py-3 px-4 text-right">Total Potensi</th>
-                        <th class="py-3 px-4 text-right">Realisasi Setor</th>
+                        <th wire:click="sortBy('total_potensi')"
+                            class="py-3 px-4 text-right cursor-pointer select-none hover:text-blue-600 transition-colors">
+                            <div class="inline-flex items-center justify-end gap-1 w-full">
+                                <span>Total Potensi</span>
+                                @if ($sortField === 'total_potensi')
+                                    <span class="text-blue-600 dark:text-blue-400 font-bold">{{ $sortDirection === 'asc' ? '↑' : '↓' }}</span>
+                                @else
+                                    <span class="text-slate-300">↕</span>
+                                @endif
+                            </div>
+                        </th>
+                        <th wire:click="sortBy('total_non_tunai')"
+                            class="py-3 px-4 text-right cursor-pointer select-none hover:text-blue-600 transition-colors">
+                            <div class="inline-flex items-center justify-end gap-1 w-full">
+                                <span>Realisasi Setor</span>
+                                @if ($sortField === 'total_non_tunai')
+                                    <span class="text-blue-600 dark:text-blue-400 font-bold">{{ $sortDirection === 'asc' ? '↑' : '↓' }}</span>
+                                @else
+                                    <span class="text-slate-300">↕</span>
+                                @endif
+                            </div>
+                        </th>
                         <th class="py-3 px-4 text-right">Kompensasi</th>
                         <th wire:click="sortBy('kurang_setor_all')"
                             class="py-3 px-4 text-right cursor-pointer select-none hover:text-blue-600 transition-colors">
@@ -139,6 +199,18 @@
                                 @if ($sortField === 'kurang_setor_all')
                                     <span
                                         class="text-blue-600 dark:text-blue-400 font-bold">{{ $sortDirection === 'asc' ? '↑' : '↓' }}</span>
+                                @else
+                                    <span class="text-slate-300">↕</span>
+                                @endif
+                            </div>
+                        </th>
+                        <!-- Kepatuhan & Badge Tier (Hanya Icon) -->
+                        <th wire:click="sortBy('score')"
+                            class="py-3 px-4 text-center cursor-pointer select-none hover:text-blue-600 transition-colors whitespace-nowrap">
+                            <div class="inline-flex items-center justify-center gap-1 w-full">
+                                <span>Kepatuhan</span>
+                                @if ($sortField === 'score')
+                                    <span class="text-blue-600 dark:text-blue-400 font-bold">{{ $sortDirection === 'asc' ? '↑' : '↓' }}</span>
                                 @else
                                     <span class="text-slate-300">↕</span>
                                 @endif
@@ -197,10 +269,26 @@
                                     Rp {{ number_format($jukir->kurang_setor_all, 0, ',', '.') }}
                                 </span>
                             </td>
+                            <!-- Kolom Kepatuhan: Text Tier Cukup Gunakan Icon Saja -->
+                            <td class="py-3 px-4 text-center whitespace-nowrap">
+                                @php
+                                    $badge = \App\Support\ComplianceBadge::fromScore((float) $jukir->score);
+                                @endphp
+                                <div class="inline-flex items-center justify-center gap-1.5"
+                                    title="{{ $badge->label() }} ({{ $jukir->score }}%)">
+                                    <!-- Badge Icon Only (Tanpa Teks Tier) -->
+                                    <span class="inline-flex items-center justify-center w-6 h-6 rounded-md text-xs border {{ $badge->badgeClass() }} shadow-2xs">
+                                        {{ $badge->icon() }}
+                                    </span>
+                                    <span class="font-bold font-mono-num text-xs {{ $jukir->score >= 100 ? 'text-indigo-600 dark:text-indigo-400' : ($jukir->score >= 80 ? 'text-emerald-600 dark:text-emerald-400' : ($jukir->score >= 60 ? 'text-sky-600 dark:text-sky-400' : ($jukir->score >= 40 ? 'text-amber-600 dark:text-amber-400' : 'text-rose-600 dark:text-rose-400'))) }}">
+                                        {{ $jukir->score }}%
+                                    </span>
+                                </div>
+                            </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="7" class="py-12 text-center text-slate-400">
+                            <td colspan="9" class="py-12 text-center text-slate-400">
                                 Tidak ada data jukir aktif ditemukan.
                             </td>
                         </tr>

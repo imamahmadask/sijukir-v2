@@ -9,7 +9,7 @@ use Livewire\Component;
 use Livewire\WithPagination;
 use Maatwebsite\Excel\Facades\Excel;
 
-#[Title('Akumulasi Total Jukir')]
+#[Title('Akumulasi Total & Kepatuhan Jukir')]
 class AnalisaTotalJukir extends Component
 {
     use WithPagination;
@@ -22,9 +22,16 @@ class AnalisaTotalJukir extends Component
 
     public $sortDirection = 'asc';
 
+    public $badgeFilter = '';
+
     public function getQueryString()
     {
-        return [];
+        return [
+            'search' => ['except' => ''],
+            'badgeFilter' => ['except' => ''],
+            'sortField' => ['except' => 'nama_jukir'],
+            'sortDirection' => ['except' => 'asc'],
+        ];
     }
 
     public function updated($propertyName)
@@ -42,13 +49,24 @@ class AnalisaTotalJukir extends Component
         $this->resetPage();
     }
 
+    public function updatingBadgeFilter()
+    {
+        $this->resetPage();
+    }
+
+    public function setBadgeFilter(string $tier): void
+    {
+        $this->badgeFilter = ($this->badgeFilter === $tier) ? '' : $tier;
+        $this->resetPage();
+    }
+
     public function sortBy($field)
     {
         if ($this->sortField === $field) {
             $this->sortDirection = $this->sortDirection === 'asc' ? 'desc' : 'asc';
         } else {
             $this->sortField = $field;
-            $this->sortDirection = 'asc';
+            $this->sortDirection = ($field === 'score' || $field === 'kurang_setor_all' || $field === 'total_potensi' || $field === 'total_non_tunai') ? 'desc' : 'asc';
         }
         $this->resetPage();
     }
@@ -78,6 +96,8 @@ class AnalisaTotalJukir extends Component
             )
             ->groupBy('jukir_id');
 
+        $scoreFormula = 'ROUND(CASE WHEN COALESCE(sjm.total_potensi, 0) > 0 THEN ((COALESCE(sjm.total_non_tunai, 0) + COALESCE(hj.total_kompensasi_histori, 0)) / sjm.total_potensi) * 100 ELSE 0 END, 1)';
+
         return DB::table('jukirs')
             ->leftJoin('lokasis', 'jukirs.lokasi_id', '=', 'lokasis.id')
             ->leftJoin('korlaps', 'korlaps.id', '=', 'lokasis.korlap_id')
@@ -99,6 +119,16 @@ class AnalisaTotalJukir extends Component
                         ->orWhere('areas.Kecamatan', 'like', $search);
                 });
             })
+            ->when($this->badgeFilter, function ($query) use ($scoreFormula) {
+                match ($this->badgeFilter) {
+                    'platinum' => $query->whereRaw("{$scoreFormula} >= 100.0"),
+                    'gold' => $query->whereRaw("{$scoreFormula} >= 80.0 AND {$scoreFormula} < 100.0"),
+                    'silver' => $query->whereRaw("{$scoreFormula} >= 60.0 AND {$scoreFormula} < 80.0"),
+                    'bronze' => $query->whereRaw("{$scoreFormula} >= 40.0 AND {$scoreFormula} < 60.0"),
+                    'pembinaan' => $query->whereRaw("{$scoreFormula} < 40.0"),
+                    default => null,
+                };
+            })
             ->select(
                 'jukirs.id',
                 'jukirs.nama_jukir',
@@ -118,10 +148,17 @@ class AnalisaTotalJukir extends Component
                 DB::raw('(
                     (COALESCE(sjm.kurang_setor_before_2025, 0) + COALESCE(hj.kompensasi_histori_before_2025, 0))
                     + COALESCE(sjm.kurang_setor_from_2025, 0)
-                ) as kurang_setor_all')
+                ) as kurang_setor_all'),
+                DB::raw("{$scoreFormula} as score")
             )
             ->orderBy(
-                $this->sortField === 'kurang_setor_all' ? 'kurang_setor_all' : 'jukirs.nama_jukir',
+                match ($this->sortField) {
+                    'kurang_setor_all' => 'kurang_setor_all',
+                    'score' => 'score',
+                    'total_potensi' => 'total_potensi',
+                    'total_non_tunai' => 'total_non_tunai',
+                    default => 'jukirs.nama_jukir',
+                },
                 $this->sortDirection
             );
     }
@@ -137,7 +174,12 @@ class AnalisaTotalJukir extends Component
             SUM(total_non_tunai) as grand_non_tunai,
             SUM(kompensasi_all) as grand_kompensasi,
             SUM(kurang_setor_all) as grand_kurang_setor,
-            COUNT(*) as grand_total_jukir
+            COUNT(*) as grand_total_jukir,
+            SUM(CASE WHEN score >= 100 THEN 1 ELSE 0 END) as count_platinum,
+            SUM(CASE WHEN score >= 80 AND score < 100 THEN 1 ELSE 0 END) as count_gold,
+            SUM(CASE WHEN score >= 60 AND score < 80 THEN 1 ELSE 0 END) as count_silver,
+            SUM(CASE WHEN score >= 40 AND score < 60 THEN 1 ELSE 0 END) as count_bronze,
+            SUM(CASE WHEN score < 40 THEN 1 ELSE 0 END) as count_pembinaan
         ')->first();
 
         $jukirs = $query->paginate($this->perPage);
@@ -156,7 +198,7 @@ class AnalisaTotalJukir extends Component
     public function exportExcel()
     {
         return Excel::download(
-            new AnalisaTotalJukirExport($this->search, $this->sortField, $this->sortDirection),
+            new AnalisaTotalJukirExport($this->search, $this->sortField, $this->sortDirection, $this->badgeFilter),
             'analisa_total_jukir_'.date('Ymd_His').'.xlsx'
         );
     }
