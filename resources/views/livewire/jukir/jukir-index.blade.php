@@ -147,6 +147,7 @@
                         <th class="py-3 px-4">Korlap</th>
                         <th class="py-3 px-3 text-center">Metode</th>
                         <th class="py-3 px-3 text-center">Status</th>
+                        <th class="py-3 px-3 text-center">Kepatuhan</th>
                         @if (Gate::allows('manage-data'))
                             <th class="py-3 px-4 text-center">Aksi</th>
                         @endif
@@ -211,6 +212,24 @@
                                 @endif
                             </td>
 
+                            <!-- Skor Kepatuhan -->
+                            <td class="px-3 py-3 text-center">
+                                @php
+                                    $badgeInfo = $complianceScores[$jukir->id] ?? null;
+                                    $badge = $badgeInfo['badge'] ?? null;
+                                @endphp
+                                @if ($badge)
+                                    <a href="{{ route('analisa.skor') }}?search={{ urlencode($jukir->nama_jukir) }}"
+                                        class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold border transition-transform hover:scale-105 {{ $badge->badgeClass() }}"
+                                        title="Skor Kepatuhan: {{ $badgeInfo['score'] }}%">
+                                        <span>{{ $badge->icon() }}</span>
+                                        <span>{{ $badge->label() }}</span>
+                                    </a>
+                                @else
+                                    <span class="text-[10px] text-slate-400">-</span>
+                                @endif
+                            </td>
+
                             <!-- Action -->
                             @if (Gate::allows('manage-data'))
                                 <td class="px-4 py-3 text-center">
@@ -230,7 +249,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="7" class="px-4 py-8 text-center text-slate-500 dark:text-slate-400">
+                            <td colspan="8" class="px-4 py-8 text-center text-slate-500 dark:text-slate-400">
                                 <div class="flex flex-col items-center justify-center gap-2">
                                     <svg class="w-8 h-8 text-slate-300 dark:text-slate-600" fill="none"
                                         viewBox="0 0 24 24" stroke="currentColor">

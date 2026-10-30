@@ -143,6 +143,17 @@
                             class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold {{ $jukir->status == 'Non-Tunai' ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-400 border border-blue-200/80 dark:border-blue-800' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700' }}">
                             {{ $jukir->status }}
                         </span>
+
+                        @php
+                            $comp = $this->complianceScore;
+                            $badge = $comp['badge'];
+                        @endphp
+                        <a href="{{ route('analisa.skor') }}?search={{ urlencode($jukir->nama_jukir) }}"
+                            class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-bold border transition-transform hover:scale-105 {{ $badge->badgeClass() }}"
+                            title="Skor Kepatuhan {{ $this->perYear }}: {{ $comp['score'] }}% (Klik untuk melihat leaderboard)">
+                            <span>{{ $badge->icon() }}</span>
+                            <span>{{ $badge->label() }} ({{ $comp['score'] }}%)</span>
+                        </a>
                     </div>
 
                     <!-- Lokasi Penugasan -->

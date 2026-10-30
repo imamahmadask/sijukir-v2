@@ -5,6 +5,7 @@ namespace App\Livewire\Jukir;
 use App\Exports\JukirExport;
 use App\Models\Jukir;
 use App\Models\Korlap;
+use App\Services\JukirComplianceScoreService;
 use App\Support\AuditLogger;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Collection;
@@ -217,10 +218,14 @@ class JukirIndex extends Component
             ->orderBy('merchant.merchant_name', 'asc')
             ->paginate($this->perPage);
 
+        $jukirIds = $jukirs->pluck('id')->toArray();
+        $complianceScores = app(JukirComplianceScoreService::class)->getScoresForJukirIds($jukirIds, (int) date('Y'));
+
         return view('livewire.jukir.jukir-index', [
             'jukirs' => $jukirs,
             'count' => $this->count,
             'korlaps' => $this->korlaps,
+            'complianceScores' => $complianceScores,
         ]);
     }
 }

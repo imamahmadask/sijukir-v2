@@ -78,11 +78,12 @@ class NonTunaiIndex extends Component
 
         $non_tunais = TransNonTunai::selectRaw('merchant_name, merchant_id, count(*) as jumlah, sum(total_nilai) as total, info')
             ->whereBetween('tgl_transaksi', [$start, $finish])
-            ->where(function ($query) {
+            ->when($this->search, function ($query) {
                 $query->where('merchant_name', 'like', '%'.$this->search.'%');
-                // ->orWhere('merchant_id', 'like', '%'.$this->search.'%');
             })
-            ->where('info', 'like', '%'.$this->filter.'%')
+            ->when($this->filter, function ($query) {
+                $query->where('info', 'like', '%'.$this->filter.'%');
+            })
             ->where('status', 'SUCCEED')
             ->orderBy('info', 'Desc')
             ->orderBy('merchant_name', 'Asc')
@@ -97,20 +98,6 @@ class NonTunaiIndex extends Component
     public function exportNonTunai()
     {
         return Excel::download(new NonTunaiExport($this->start_date, $this->finish_date, $this->search, $this->filter), 'nontunai.xlsx', \Maatwebsite\Excel\Excel::XLSX);
-    }
-
-    public function totalNilai()
-    {
-        $total_nilai = TransNonTunai::where('status', 'SUCCEED')->sum('total_nilai');
-
-        return $total_nilai;
-    }
-
-    public function jmlTransNonTunai()
-    {
-        $jmlTransaksi = TransNonTunai::where('status', 'SUCCEED')->count();
-
-        return $jmlTransaksi;
     }
 
     public function mount(): void

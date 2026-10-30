@@ -6,6 +6,7 @@ use App\Models\HistoriJukir;
 use App\Models\Jukir;
 use App\Models\Jukir_Pembantu;
 use App\Models\SummaryJukirMonth;
+use App\Services\JukirComplianceScoreService;
 use Carbon\Carbon;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Collection;
@@ -301,6 +302,15 @@ class JukirDetail extends Component
         }
 
         return $total;
+    }
+
+    #[Computed]
+    public function complianceScore(): array
+    {
+        return app(JukirComplianceScoreService::class)->calculateJukirScore(
+            $this->jukir->id,
+            $this->perYear
+        );
     }
 
     public function render(): View

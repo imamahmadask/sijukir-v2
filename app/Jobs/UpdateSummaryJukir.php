@@ -157,9 +157,11 @@ class UpdateSummaryJukir implements ShouldQueue
 
     private function getTunaiData()
     {
+        $start = Carbon::createFromDate($this->tahun, $this->bulan, 1)->startOfMonth()->toDateString();
+        $end = Carbon::createFromDate($this->tahun, $this->bulan, 1)->endOfMonth()->toDateString();
+
         return TransaksiTunai::where('jukir_id', $this->jukirId)
-            ->whereYear('tgl_transaksi', $this->tahun)
-            ->whereMonth('tgl_transaksi', $this->bulan)
+            ->whereBetween('tgl_transaksi', [$start, $end])
             ->sum('jumlah_transaksi');
     }
 
