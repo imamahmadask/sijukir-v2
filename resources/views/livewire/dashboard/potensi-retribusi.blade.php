@@ -17,10 +17,10 @@
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <!-- Potensi Harian -->
-            <x-card class="p-4 transition-all hover:border-sky-500/30">
+            <x-card class="p-4 transition-all hover:border-blue-500/30">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Potensi Harian</span>
-                    <div class="w-8 h-8 rounded-xl bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Potensi Harian</span>
+                    <div class="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                         </svg>
@@ -39,7 +39,7 @@
             <!-- Potensi Bulanan -->
             <x-card class="p-4 transition-all hover:border-blue-500/30">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Potensi Bulanan</span>
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Potensi Bulanan</span>
                     <div class="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.253M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
@@ -57,10 +57,10 @@
             </x-card>
 
             <!-- Potensi Tahunan -->
-            <x-card class="p-4 transition-all hover:border-indigo-500/30">
+            <x-card class="p-4 transition-all hover:border-blue-500/30">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Potensi Tahunan</span>
-                    <div class="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Potensi Tahunan</span>
+                    <div class="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 0 0-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 0 0 3 15h-.75M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm3 0h.008v.008H18V10.5Zm-12 0h.008v.008H6V10.5Z" />
                         </svg>
@@ -81,15 +81,15 @@
                 $gapPotensi = $d['potensiTidakMasuk'];
                 $isDefisit = $gapPotensi < 0;
             @endphp
-            <x-card class="p-4 transition-all {{ $isDefisit ? 'hover:border-rose-500/30' : 'hover:border-emerald-500/30' }}">
+            <x-card class="p-4 transition-all hover:border-blue-500/30">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Potensi - Pendapatan</span>
-                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold {{ $isDefisit ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/70 dark:text-rose-300 border border-rose-200/40 dark:border-rose-800/40' : 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200/40 dark:border-emerald-800/40' }}">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Potensi - Pendapatan</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300 border border-blue-200/40 dark:border-blue-800/40">
                         {{ $isDefisit ? 'Selisih' : 'Surplus' }}
                     </span>
                 </div>
                 <div class="mt-2">
-                    <div class="text-xl font-extrabold {{ $isDefisit ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400' }} font-mono-num tracking-tight">
+                    <div class="text-xl font-extrabold {{ $isDefisit ? 'text-slate-900 dark:text-white' : 'text-emerald-600 dark:text-emerald-400' }} font-mono-num tracking-tight">
                         Rp. {{ number_format($gapPotensi) }}
                     </div>
                     <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
@@ -115,8 +115,8 @@
             <!-- TJU (Tepi Jalan Umum) -->
             <x-card class="p-4">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold text-blue-600 dark:text-blue-400">TJU (Tepi Jalan Umum)</span>
-                    <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-blue-50 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300 border border-blue-200/40 dark:border-blue-800/40">
+                    <span class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">TJU (Tepi Jalan Umum)</span>
+                    <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-blue-50 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300 border border-blue-200/40 dark:border-blue-800/40 font-mono-num">
                         {{ number_format($d['potensiTJU_Persen'] ?? 0, 1) }}%
                     </span>
                 </div>
@@ -142,8 +142,8 @@
             <!-- TKP (Tempat Khusus Parkir) -->
             <x-card class="p-4">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-bold text-emerald-700 dark:text-emerald-300">TKP (Tempat Khusus Parkir)</span>
-                    <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200/50 dark:border-slate-700/50">
+                    <span class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">TKP (Tempat Khusus Parkir)</span>
+                    <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-blue-50 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300 border border-blue-200/40 dark:border-blue-800/40 font-mono-num">
                         {{ number_format($d['potensiTKP_Persen'] ?? 0, 1) }}%
                     </span>
                 </div>
@@ -169,8 +169,8 @@
             <!-- Rincian Kluster TKP (Pasar, Taman, Pelataran Toko) -->
             <x-card class="p-4 flex flex-col justify-between">
                 <div class="flex items-center justify-between mb-2">
-                    <span class="text-xs font-bold text-slate-700 dark:text-slate-300">Rincian Kluster TKP</span>
-                    <span class="text-[10px] text-blue-600 dark:text-blue-400 font-semibold">3 Kluster</span>
+                    <span class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">Rincian Kluster TKP</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300 border border-blue-200/40 dark:border-blue-800/40">3 Kluster</span>
                 </div>
                 <div class="space-y-2 text-xs">
                     <!-- 1. Pasar Tradisional -->

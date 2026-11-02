@@ -21,14 +21,14 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
 
             {{-- Card 1: Target Retribusi --}}
-            <x-card class="p-4 sm:p-5 relative overflow-hidden transition-all hover:border-slate-300 dark:hover:border-slate-700 flex flex-col justify-between">
-                <div class="absolute top-0 left-0 right-0 h-1 bg-slate-400 dark:bg-slate-600"></div>
+            <x-card class="p-4 sm:p-5 relative overflow-hidden transition-all hover:border-blue-500/40 flex flex-col justify-between">
+                <div class="absolute top-0 left-0 right-0 h-1 bg-blue-600"></div>
                 <div>
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                             Target Retribusi
                         </span>
-                        <div class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 flex items-center justify-center shrink-0">
+                        <div class="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m8.5-3 1 3m0 0 .5 1.5m-.5-1.5h-9.5m0 0-.5 1.5m.75-9 3-3 2.143 2.143L15 7.5" />
                             </svg>
@@ -43,7 +43,7 @@
                 </div>
                 <div class="mt-auto pt-2.5 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
                     <span>Ketetapan APBD</span>
-                    <span class="px-2 py-0.5 rounded-md font-semibold text-[11px] bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                    <span class="px-2 py-0.5 rounded-md font-semibold text-[11px] bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300">
                         TA {{ $t }}
                     </span>
                 </div>
@@ -54,7 +54,7 @@
                 <div class="absolute top-0 left-0 right-0 h-1 bg-blue-600"></div>
                 <div>
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                             Realisasi Penerimaan
                         </span>
                         <div class="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
@@ -193,21 +193,21 @@
                 </div>
                 <div class="mt-auto pt-2.5 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
                     <span>Progress APBD</span>
-                    <span class="font-mono-num font-semibold text-slate-700 dark:text-slate-300 text-[11px]">
+                    <span class="font-mono-num font-semibold text-blue-600 dark:text-blue-400 text-[11px]">
                         {{ min(max(number_format($p, 1), 0), 100) }}% target
                     </span>
                 </div>
             </x-card>
 
             {{-- Card 4: Selisih dari Target (Sisa / Surplus) --}}
-            <x-card class="p-4 sm:p-5 relative overflow-hidden transition-all hover:border-slate-300 dark:hover:border-slate-700 flex flex-col justify-between">
-                <div class="absolute top-0 left-0 right-0 h-1 {{ $d['selisihtarget'] < 0 ? 'bg-rose-500' : 'bg-emerald-500' }}"></div>
+            <x-card class="p-4 sm:p-5 relative overflow-hidden transition-all hover:border-blue-500/40 flex flex-col justify-between">
+                <div class="absolute top-0 left-0 right-0 h-1 {{ $d['selisihtarget'] < 0 ? 'bg-blue-600' : 'bg-emerald-500' }}"></div>
                 <div>
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                             Selisih Target
                         </span>
-                        <div class="w-8 h-8 rounded-xl {{ $d['selisihtarget'] < 0 ? 'bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400' : 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400' }} flex items-center justify-center shrink-0">
+                        <div class="w-8 h-8 rounded-xl {{ $d['selisihtarget'] < 0 ? 'bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400' : 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400' }} flex items-center justify-center shrink-0">
                             @if ($d['selisihtarget'] < 0)
                                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6 9 12.75l4.286-4.286a11.948 11.948 0 0 1 4.306 6.43l.776 2.898m0 0 3.182-5.511m-3.182 5.51-5.511-3.181" />
@@ -220,18 +220,18 @@
                         </div>
                     </div>
                     <div class="mt-3">
-                        <div class="text-xl xl:text-2xl font-extrabold font-mono-num tracking-tight truncate {{ $d['selisihtarget'] < 0 ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400' }}"
+                        <div class="text-xl xl:text-2xl font-extrabold font-mono-num tracking-tight truncate {{ $d['selisihtarget'] < 0 ? 'text-slate-900 dark:text-white' : 'text-emerald-600 dark:text-emerald-400' }}"
                             title="Rp. {{ number_format($d['selisihtarget']) }}">
                             Rp. {{ number_format($d['selisihtarget']) }}
                         </div>
                     </div>
                 </div>
                 <div class="mt-auto pt-2.5 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs">
-                    <span class="font-semibold flex items-center gap-1.5 {{ $d['selisihtarget'] < 0 ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600 dark:text-emerald-400' }}">
-                        <span class="w-1.5 h-1.5 rounded-full {{ $d['selisihtarget'] < 0 ? 'bg-rose-500' : 'bg-emerald-500' }}"></span>
+                    <span class="font-semibold flex items-center gap-1.5 {{ $d['selisihtarget'] < 0 ? 'text-blue-600 dark:text-blue-400' : 'text-emerald-600 dark:text-emerald-400' }}">
+                        <span class="w-1.5 h-1.5 rounded-full {{ $d['selisihtarget'] < 0 ? 'bg-blue-500' : 'bg-emerald-500' }}"></span>
                         {{ $d['selisihtarget'] < 0 ? 'Sisa Target' : 'Surplus' }}
                     </span>
-                    <span class="text-slate-400 dark:text-slate-500 text-[11px] font-mono-num">
+                    <span class="text-blue-600 dark:text-blue-400 font-semibold text-[11px] font-mono-num">
                         {{ $p < 100 ? number_format(100 - $p, 1) . '% lagi' : 'Tuntas' }}
                     </span>
                 </div>
@@ -243,14 +243,14 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
 
             {{-- Card 5: Total Netto (Kas Daerah) --}}
-            <x-card class="p-4 sm:p-5 relative overflow-hidden transition-all hover:border-sky-500/40 flex flex-col justify-between">
-                <div class="absolute top-0 left-0 right-0 h-1 bg-sky-500"></div>
+            <x-card class="p-4 sm:p-5 relative overflow-hidden transition-all hover:border-blue-500/40 flex flex-col justify-between">
+                <div class="absolute top-0 left-0 right-0 h-1 bg-blue-600"></div>
                 <div>
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                             Total Netto Kas
                         </span>
-                        <div class="w-8 h-8 rounded-xl bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-400 flex items-center justify-center shrink-0">
+                        <div class="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18.75a60.07 60.07 0 0115.797 2.101c.727.198 1.453-.342 1.453-1.096V18.75M3.75 4.5v.75A.75.75 0 013 6h-.75m0 0v-.375c0-.621.504-1.125 1.125-1.125H20.25M2.25 6v9m18-10.5v.75c0 .414.336.75.75.75h.75m-1.5-1.5h.375c.621 0 1.125.504 1.125 1.125v9.75c0 .621-.504 1.125-1.125 1.125h-.375m1.5-1.5H21a.75.75 0 0 0-.75.75v.75m0 0H3.75m0 0h-.375a1.125 1.125 0 01-1.125-1.125V15m1.5 1.5v-.75A.75.75 0 0 0 3 15h-.75M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm3 0h.008v.008H18V10.5Zm-12 0h.008v.008H6V10.5Z" />
                             </svg>
@@ -265,21 +265,21 @@
                 </div>
                 <div class="mt-auto pt-2.5 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
                     <span>Masuk Kas Daerah</span>
-                    <span class="font-mono-num font-semibold text-slate-700 dark:text-slate-300 text-[11px]">
+                    <span class="font-mono-num font-semibold text-blue-600 dark:text-blue-400 text-[11px]">
                         {{ $d['total'] > 0 ? number_format(($d['netto'] / $d['total']) * 100, 1) : 0 }}% bruto
                     </span>
                 </div>
             </x-card>
 
             {{-- Card 6: Total Volume Transaksi --}}
-            <x-card class="p-4 sm:p-5 relative overflow-hidden transition-all hover:border-indigo-500/40 flex flex-col justify-between">
-                <div class="absolute top-0 left-0 right-0 h-1 bg-indigo-500"></div>
+            <x-card class="p-4 sm:p-5 relative overflow-hidden transition-all hover:border-blue-500/40 flex flex-col justify-between">
+                <div class="absolute top-0 left-0 right-0 h-1 bg-blue-600"></div>
                 <div>
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                             Volume Transaksi
                         </span>
-                        <div class="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shrink-0">
+                        <div class="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 0 0 2.25-2.25V6.75A2.25 2.25 0 0 0 19.5 4.5h-15A2.25 2.25 0 0 0 2.25 6.75v10.5A2.25 2.25 0 0 0 4.5 19.5Z" />
                             </svg>
@@ -295,22 +295,22 @@
                 </div>
                 <div class="mt-auto pt-2.5 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
                     <span>Non-Tunai (QRIS)</span>
-                    <span class="inline-flex items-center gap-1 font-semibold text-indigo-600 dark:text-indigo-400 font-mono-num text-[11px]">
-                        <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+                    <span class="inline-flex items-center gap-1 font-semibold text-blue-600 dark:text-blue-400 font-mono-num text-[11px]">
+                        <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
                         Terverifikasi
                     </span>
                 </div>
             </x-card>
 
             {{-- Card 7: Rata-rata Penerimaan Harian --}}
-            <x-card class="p-4 sm:p-5 relative overflow-hidden transition-all hover:border-amber-500/40 flex flex-col justify-between">
-                <div class="absolute top-0 left-0 right-0 h-1 bg-amber-500"></div>
+            <x-card class="p-4 sm:p-5 relative overflow-hidden transition-all hover:border-blue-500/40 flex flex-col justify-between">
+                <div class="absolute top-0 left-0 right-0 h-1 bg-blue-600"></div>
                 <div>
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                             Rerata Penerimaan
                         </span>
-                        <div class="w-8 h-8 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                        <div class="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                             </svg>
@@ -326,21 +326,21 @@
                 </div>
                 <div class="mt-auto pt-2.5 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
                     <span>Estimasi Harian</span>
-                    <span class="font-mono-num font-semibold text-slate-700 dark:text-slate-300 text-[11px]">
+                    <span class="px-2 py-0.5 rounded-md font-semibold text-[11px] bg-blue-50 dark:bg-blue-950/70 text-blue-700 dark:text-blue-300 font-mono-num">
                         TA {{ $t }}
                     </span>
                 </div>
             </x-card>
 
             {{-- Card 8: Rata-rata Transaksi Harian --}}
-            <x-card class="p-4 sm:p-5 relative overflow-hidden transition-all hover:border-emerald-500/40 flex flex-col justify-between">
-                <div class="absolute top-0 left-0 right-0 h-1 bg-emerald-500"></div>
+            <x-card class="p-4 sm:p-5 relative overflow-hidden transition-all hover:border-blue-500/40 flex flex-col justify-between">
+                <div class="absolute top-0 left-0 right-0 h-1 bg-blue-600"></div>
                 <div>
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                             Rerata Transaksi
                         </span>
-                        <div class="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                        <div class="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" />
                             </svg>
@@ -356,8 +356,8 @@
                 </div>
                 <div class="mt-auto pt-2.5 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
                     <span>Aktivitas Harian</span>
-                    <span class="inline-flex items-center gap-1 font-semibold text-emerald-600 dark:text-emerald-400 font-mono-num text-[11px]">
-                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                    <span class="inline-flex items-center gap-1 font-semibold text-blue-600 dark:text-blue-400 font-mono-num text-[11px]">
+                        <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
                         Non-Tunai
                     </span>
                 </div>
@@ -386,8 +386,8 @@
             <!-- Non-Tunai (QRIS) -->
             <x-card class="p-4 transition-all hover:border-blue-500/30">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Non-Tunai</span>
-                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300 border border-blue-200/40 dark:border-blue-800/40">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Non-Tunai</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300 border border-blue-200/40 dark:border-blue-800/40 font-mono-num">
                         {{ number_format($pctNonTunai, 1) }}%
                     </span>
                 </div>
@@ -396,7 +396,7 @@
                         Rp. {{ number_format($d['nonTunai']) }}
                     </div>
                     <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
-                        <span class="font-semibold text-slate-700 dark:text-slate-200 font-mono-num">
+                        <span class="font-semibold text-blue-600 dark:text-blue-400 font-mono-num">
                             {{ number_format($d['countTrx']) }}
                         </span> transaksi tercatat
                     </p>
@@ -407,10 +407,10 @@
             </x-card>
 
             <!-- Setoran Tunai -->
-            <x-card class="p-4 transition-all hover:border-emerald-500/30">
+            <x-card class="p-4 transition-all hover:border-blue-500/30">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Tunai</span>
-                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200/40 dark:border-emerald-800/40">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Tunai</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300 border border-blue-200/40 dark:border-blue-800/40 font-mono-num">
                         {{ number_format($pctTunai, 1) }}%
                     </span>
                 </div>
@@ -423,15 +423,15 @@
                     </p>
                 </div>
                 <div class="mt-3 w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-                    <div class="h-full bg-emerald-500 rounded-full" style="width: {{ min($pctTunai, 100) }}%"></div>
+                    <div class="h-full bg-blue-600 dark:bg-blue-500 rounded-full" style="width: {{ min($pctTunai, 100) }}%"></div>
                 </div>
             </x-card>
 
             <!-- Parkir Berlangganan -->
-            <x-card class="p-4 transition-all hover:border-amber-500/30">
+            <x-card class="p-4 transition-all hover:border-blue-500/30">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Parkir Berlangganan</span>
-                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-700 dark:bg-amber-950/70 dark:text-amber-300 border border-amber-200/40 dark:border-amber-800/40">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Parkir Berlangganan</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300 border border-blue-200/40 dark:border-blue-800/40 font-mono-num">
                         {{ number_format($pctLangganan, 1) }}%
                     </span>
                 </div>
@@ -444,15 +444,15 @@
                     </p>
                 </div>
                 <div class="mt-3 w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-                    <div class="h-full bg-amber-500 rounded-full" style="width: {{ min($pctLangganan, 100) }}%"></div>
+                    <div class="h-full bg-blue-600 dark:bg-blue-500 rounded-full" style="width: {{ min($pctLangganan, 100) }}%"></div>
                 </div>
             </x-card>
 
             <!-- Parkir Insidentil -->
-            <x-card class="p-4 transition-all hover:border-slate-400/30">
+            <x-card class="p-4 transition-all hover:border-blue-500/30">
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Parkir Insidentil</span>
-                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200/50 dark:border-slate-700/50">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Parkir Insidentil</span>
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300 border border-blue-200/40 dark:border-blue-800/40 font-mono-num">
                         0.0%
                     </span>
                 </div>
@@ -465,7 +465,7 @@
                     </p>
                 </div>
                 <div class="mt-3 w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-                    <div class="h-full bg-slate-400 dark:bg-slate-600 rounded-full" style="width: 0%"></div>
+                    <div class="h-full bg-blue-600 dark:bg-blue-500 rounded-full" style="width: 0%"></div>
                 </div>
             </x-card>
         </div>

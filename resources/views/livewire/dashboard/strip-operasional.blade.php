@@ -16,7 +16,7 @@
                 <div>
                     <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 block">Juru Parkir (Aktif)</span>
                     <span class="text-lg font-bold text-slate-900 dark:text-white font-mono-num">{{ $d['countJukir'] }}</span>
-                    <span class="text-[10px] text-emerald-600 dark:text-emerald-400 font-medium ml-1">Terdaftar</span>
+                    <span class="text-[10px] text-blue-600 dark:text-blue-400 font-medium ml-1">Terdaftar</span>
                 </div>
             </div>
 
@@ -31,7 +31,7 @@
                 <div>
                     <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 block">Titik Parkir</span>
                     <span class="text-lg font-bold text-slate-900 dark:text-white font-mono-num">{{ $d['countLokasi'] }}</span>
-                    <span class="text-[10px] text-blue-500 dark:text-blue-400 font-medium ml-1">Lokasi aktif</span>
+                    <span class="text-[10px] text-blue-600 dark:text-blue-400 font-medium ml-1">Lokasi aktif</span>
                 </div>
             </div>
 
@@ -45,21 +45,21 @@
                 <div>
                     <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 block">Korlap</span>
                     <span class="text-lg font-bold text-slate-900 dark:text-white font-mono-num">{{ $d['countKorlap'] }}</span>
-                    <span class="text-[10px] text-slate-500 dark:text-slate-400 font-medium ml-1">Personel</span>
+                    <span class="text-[10px] text-blue-600 dark:text-blue-400 font-medium ml-1">Personel</span>
                 </div>
             </div>
 
             <!-- Aduan Pengaduan -->
             <div class="flex items-center gap-3.5 px-2 pt-2 sm:pt-0 sm:pl-4">
-                <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                <div class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M14.857 17.082a23.848 23.848 0 0 0 5.454-1.31A8.967 8.967 0 0 1 18 9.75V9A6 6 0 0 0 6 9v.75a8.967 8.967 0 0 1-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 0 1-5.714 0m5.714 0a3 3 0 1 1-5.714 0" />
                     </svg>
                 </div>
                 <div>
-                    <span class="text-xs text-slate-500 dark:text-slate-400 block">Jumlah Pengaduan</span>
+                    <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 block">Jumlah Pengaduan</span>
                     <span class="text-lg font-bold text-slate-900 dark:text-white font-mono-num">{{ $d['countPengaduan'] }}</span>
-                    <span class="text-[10px] text-amber-600 dark:text-amber-400 font-medium ml-1">Laporan</span>
+                    <span class="text-[10px] text-blue-600 dark:text-blue-400 font-medium ml-1">Laporan</span>
                 </div>
             </div>
         </div>
