@@ -3,7 +3,6 @@
 namespace App\Livewire\Pengaduan;
 
 use App\Models\Pengaduan;
-use App\Support\PdpMasker;
 use Carbon\Carbon;
 use Livewire\Attributes\Title;
 use Livewire\Component;
@@ -27,6 +26,14 @@ class PengaduanIndex extends Component
     public $pengaduanDetail;
 
     public $pengaduanUpdate;
+
+    public ?int $editPengaduanId = null;
+
+    public int $editPengaduanNonce = 0;
+
+    public ?int $detailPengaduanId = null;
+
+    public int $detailPengaduanNonce = 0;
 
     public function getQueryString()
     {
@@ -66,28 +73,16 @@ class PengaduanIndex extends Component
 
         $this->pengaduanUpdate = true;
         $this->pengaduanDetail = false;
-
-        $pengaduan = Pengaduan::find($id);
-        $this->dispatch('getPengaduan', $pengaduan);
+        $this->editPengaduanId = (int) $id;
+        $this->editPengaduanNonce++;
     }
 
     public function detailPengaduan($id)
     {
         $this->pengaduanDetail = true;
         $this->pengaduanUpdate = false;
-
-        $pengaduan = Pengaduan::find($id);
-
-        if ($pengaduan && ! in_array(auth()->user()?->role, ['admin', 'user'], true)) {
-            $payload = $pengaduan->toArray();
-            $payload['nama'] = PdpMasker::maskName($pengaduan->nama);
-            $payload['telepon'] = PdpMasker::maskPhone($pengaduan->telepon);
-            $this->dispatch('detailPengaduan', $payload);
-
-            return;
-        }
-
-        $this->dispatch('detailPengaduan', $pengaduan);
+        $this->detailPengaduanId = (int) $id;
+        $this->detailPengaduanNonce++;
     }
 
     public function render()

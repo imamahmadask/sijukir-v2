@@ -6,15 +6,18 @@ use App\Models\ParkirBerlangganan;
 use App\Models\SummaryMonth;
 use App\Models\TransaksiTunai;
 use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldBeUnique;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\DB;
 
-class UpdateSummaryMonth implements ShouldQueue
+class UpdateSummaryMonth implements ShouldBeUnique, ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+
+    public int $uniqueFor = 1800;
 
     /**
      * Create a new job instance.
@@ -29,6 +32,11 @@ class UpdateSummaryMonth implements ShouldQueue
     {
         $this->tahun = $tahun;
         $this->bulan = $bulan;
+    }
+
+    public function uniqueId(): string
+    {
+        return "{$this->tahun}-{$this->bulan}";
     }
 
     /**

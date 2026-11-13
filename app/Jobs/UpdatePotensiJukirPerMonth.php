@@ -12,15 +12,18 @@ use App\Models\TransNonTunai;
 use Carbon\Carbon;
 use Illuminate\Bus\Batchable;
 use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldBeUnique;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Log;
 
-class UpdatePotensiJukirPerMonth implements ShouldQueue
+class UpdatePotensiJukirPerMonth implements ShouldBeUnique, ShouldQueue
 {
     use Batchable, Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+
+    public int $uniqueFor = 1800;
 
     public $tries = 5;
 
@@ -47,6 +50,11 @@ class UpdatePotensiJukirPerMonth implements ShouldQueue
         $this->bulan = $bulan;
         $this->tahun = $tahun;
         $this->affectedJukirIds = $affectedJukirIds;
+    }
+
+    public function uniqueId(): string
+    {
+        return "{$this->vendor}-{$this->tahun}-{$this->bulan}";
     }
 
     /**

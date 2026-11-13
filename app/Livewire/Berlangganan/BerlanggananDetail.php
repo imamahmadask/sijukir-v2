@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Berlangganan;
 
+use App\Models\ParkirBerlangganan;
 use Livewire\Component;
 
 class BerlanggananDetail extends Component
@@ -29,6 +30,16 @@ class BerlanggananDetail extends Component
     public $status;
 
     public $keterangan;
+
+    public function mount(?int $berlanggananId = null): void
+    {
+        if ($berlanggananId) {
+            $berlangganan = ParkirBerlangganan::find($berlanggananId);
+            if ($berlangganan) {
+                $this->showBerlangganan($berlangganan);
+            }
+        }
+    }
 
     public function render()
     {

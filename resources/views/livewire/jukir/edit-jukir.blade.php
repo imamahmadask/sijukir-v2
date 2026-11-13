@@ -93,7 +93,7 @@
                             </div>
 
                             @if ($ket_jukir == 'Non Active')
-                                <div class="sm:col-span-2 p-3.5 rounded-xl border border-amber-200/80 dark:border-amber-900/50 bg-amber-50/50 dark:bg-amber-950/30 space-y-3">
+                                <div wire:key="non-active-section" class="sm:col-span-2 p-3.5 rounded-xl border border-amber-200/80 dark:border-amber-900/50 bg-amber-50/50 dark:bg-amber-950/30 space-y-3">
                                     <div>
                                         <div class="font-bold text-amber-800 dark:text-amber-300 mb-1 flex items-center gap-1.5">
                                             <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
@@ -109,19 +109,19 @@
                                                 </span>
                                             </p>
                                             @if ($zero_months_count > 0)
-                                                <p class="text-rose-600 dark:text-rose-400">
+                                                <p wire:key="non-active-zero-months" class="text-rose-600 dark:text-rose-400">
                                                     &bull; Terdeteksi <strong>{{ $zero_months_count }} bulan</strong> berturut-turut tanpa setoran (Rp 0 / Merah):
                                                     <strong>{{ $zero_months_range_label }}</strong>
                                                 </p>
                                             @else
-                                                <p class="text-emerald-600 dark:text-emerald-400">
+                                                <p wire:key="non-active-no-zero-months" class="text-emerald-600 dark:text-emerald-400">
                                                     &bull; Tidak ada tunggakan bulan kosong (Rp 0) berturut-turut.
                                                 </p>
                                             @endif
                                         </div>
 
                                         @if ($zero_months_count > 1)
-                                            <div class="mt-2.5 pt-2.5 border-t border-amber-200/70 dark:border-amber-900/50">
+                                            <div wire:key="non-active-free-checkbox" class="mt-2.5 pt-2.5 border-t border-amber-200/70 dark:border-amber-900/50">
                                                 <label class="inline-flex items-center gap-2 cursor-pointer text-[11px] font-medium text-slate-800 dark:text-slate-200">
                                                     <input type="checkbox" wire:model.live="hapus_kurang_setor_bulan_kosong"
                                                         class="rounded text-blue-600 focus:ring-blue-500" />
@@ -163,9 +163,9 @@
                             @endif
 
                             @if ($status == 'Non-Tunai')
-                                <div class="sm:col-span-2 p-3 bg-blue-50/50 dark:bg-blue-950/30 rounded-xl border border-blue-100 dark:border-blue-900/40 space-y-3">
+                                <div wire:key="non-tunai-section" class="sm:col-span-2 p-3 bg-blue-50/50 dark:bg-blue-950/30 rounded-xl border border-blue-100 dark:border-blue-900/40 space-y-3">
                                     <div class="flex items-center gap-2">
-                                        <input type="checkbox" wire:model="migrasi_qr" id="migrasi_qr_edit"
+                                        <input type="checkbox" wire:model.live="migrasi_qr" id="migrasi_qr_edit"
                                             class="rounded text-blue-600 focus:ring-blue-500" />
                                         <label for="migrasi_qr_edit" class="font-semibold text-rose-600 dark:text-rose-400 cursor-pointer">
                                             Migrasi QRIS (Dari Vendor Qren ke BNTBS)
@@ -173,7 +173,7 @@
                                     </div>
 
                                     @if (!$migrasi_qr)
-                                        <div>
+                                        <div wire:key="merchant-normal-wrapper">
                                             <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
                                                 Merchant QRIS Tertaut
                                             </label>
@@ -190,7 +190,7 @@
                                             @enderror
                                         </div>
                                     @else
-                                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                        <div wire:key="merchant-migration-wrapper" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                             <div>
                                                 <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
                                                     Merchant Lama
@@ -479,12 +479,12 @@
                                     class="form-input text-xs file:mr-4 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 dark:file:bg-blue-950/60 dark:file:text-blue-300 cursor-pointer" />
                                 <div wire:loading wire:target="foto" class="text-[11px] text-blue-600 dark:text-blue-400 mt-1">Mengunggah foto...</div>
                                 @if (isset($foto) && is_string($foto))
-                                    <div class="mt-2 flex items-center gap-3 p-2 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-100 dark:border-slate-800">
+                                    <div wire:key="foto-preview-saved" class="mt-2 flex items-center gap-3 p-2 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-100 dark:border-slate-800">
                                         <img src="/storage/{{ $foto }}" class="w-14 h-14 rounded-lg object-cover border border-slate-200 dark:border-slate-700" alt="Foto Saat Ini">
                                         <span class="text-[11px] text-slate-500 dark:text-slate-400">Foto profil saat ini</span>
                                     </div>
                                 @elseif(isset($foto) && !is_string($foto) && $foto->extension() != 'pdf')
-                                    <div class="mt-2 flex items-center gap-3 p-2 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-100 dark:border-slate-800">
+                                    <div wire:key="foto-preview-upload" class="mt-2 flex items-center gap-3 p-2 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-100 dark:border-slate-800">
                                         <img src="{{ $foto->temporaryUrl() }}" class="w-14 h-14 rounded-lg object-cover border border-slate-200 dark:border-slate-700" alt="Foto Baru">
                                         <span class="text-[11px] text-slate-500 dark:text-slate-400">Foto baru terpilih</span>
                                     </div>
@@ -502,7 +502,7 @@
                                     class="form-input text-xs file:mr-4 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 dark:file:bg-blue-950/60 dark:file:text-blue-300 cursor-pointer" />
                                 <div wire:loading wire:target="document" class="text-[11px] text-blue-600 dark:text-blue-400 mt-1">Mengunggah berkas...</div>
                                 @if (isset($document) && is_string($document))
-                                    <div class="mt-2 p-2 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-100 dark:border-slate-800">
+                                    <div wire:key="document-preview-saved" class="mt-2 p-2 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-100 dark:border-slate-800">
                                         <a href="{{ route('admin.berkas', ['path' => $document]) }}" target="_blank" class="inline-flex items-center gap-1.5 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline">
                                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />

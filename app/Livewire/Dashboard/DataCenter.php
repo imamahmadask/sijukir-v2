@@ -17,6 +17,13 @@ class DataCenter extends Component
     #[Locked]
     public int|string $bulan = '';
 
+    public int $limitTopJukir = 5;
+
+    public function setLimitTopJukir(int $limit): void
+    {
+        $this->limitTopJukir = in_array($limit, [5, 10, 20], true) ? $limit : 5;
+    }
+
     public function placeholder()
     {
         return <<<'HTML'
@@ -50,7 +57,7 @@ class DataCenter extends Component
             'target' => $target,
             'kategoriData' => $metrics->getKategoriData($tahunInt, $bulanInt),
             'kategoriTKPData' => $metrics->getKategoriTKPData($tahunInt, $bulanInt),
-            'topJukirs' => $metrics->getTopJukirs($tahunInt),
+            'topJukirs' => $metrics->getTopJukirs($tahunInt, $this->limitTopJukir),
             'byArea' => $metrics->getByArea($tahunInt),
             'byBulan' => $metrics->getByBulan($tahunInt),
             'byTriwulan' => $metrics->getByTriwulan($tahunInt),

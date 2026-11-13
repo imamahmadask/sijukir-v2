@@ -228,9 +228,9 @@
     @if ($berlanggananAdd)
         @livewire('berlangganan.create-berlangganan')
     @elseif ($berlanggananUpdate)
-        @livewire('berlangganan.edit-berlangganan')
+        @livewire('berlangganan.edit-berlangganan', ['berlanggananId' => $editBerlanggananId], key('edit-berlangganan-' . $editBerlanggananId . '-' . $editBerlanggananNonce))
     @elseif ($berlanggananDetail)
-        @livewire('berlangganan.berlangganan-detail')
+        @livewire('berlangganan.berlangganan-detail', ['berlanggananId' => $detailBerlanggananId], key('detail-berlangganan-' . $detailBerlanggananId . '-' . $detailBerlanggananNonce))
     @elseif ($berlanggananDelete)
         <!-- Modal Konfirmasi Hapus Data Berlangganan -->
         <div x-show="isModalOpen"

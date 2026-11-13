@@ -39,6 +39,14 @@ class MerchantIndex extends Component
 
     public bool $merchantAdd = false;
 
+    public ?int $editMerchantId = null;
+
+    public int $editMerchantNonce = 0;
+
+    public ?int $detailMerchantId = null;
+
+    public int $detailMerchantNonce = 0;
+
     public function updatedSearch(): void
     {
         $this->resetPage();
@@ -84,9 +92,8 @@ class MerchantIndex extends Component
         $this->merchantUpdate = true;
         $this->merchantDetail = false;
         $this->merchantAdd = false;
-
-        $merchant = Merchant::find($id);
-        $this->dispatch('getMerchant', $merchant);
+        $this->editMerchantId = $id;
+        $this->editMerchantNonce++;
     }
 
     public function detailMerchant(int $id): void
@@ -94,8 +101,8 @@ class MerchantIndex extends Component
         $this->merchantUpdate = false;
         $this->merchantAdd = false;
         $this->merchantDetail = true;
-
-        $this->dispatch('detailMerchant', $id);
+        $this->detailMerchantId = $id;
+        $this->detailMerchantNonce++;
     }
 
     public function createMerchant(): void

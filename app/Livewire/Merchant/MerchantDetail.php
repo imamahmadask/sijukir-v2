@@ -23,6 +23,13 @@ class MerchantDetail extends Component
 
     public string $area = '';
 
+    public function mount(?int $merchantId = null): void
+    {
+        if ($merchantId) {
+            $this->showMerchant($merchantId);
+        }
+    }
+
     public function render(): View
     {
         return view('livewire.merchant.merchant-detail');

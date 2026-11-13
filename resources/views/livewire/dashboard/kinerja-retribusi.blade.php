@@ -1,18 +1,43 @@
-<div class="space-y-6">
+<div class="space-y-6" x-data="{ isPenangguhanOpen: false, showTargetLama: false }">
     @php
         $d = $dashboard ?? $this->dashboard;
         $p = $persentase ?? $this->persentase;
         $t = $this->tahun;
     @endphp
 
+    @if (session()->has('target_success'))
+        <div class="p-3.5 mb-4 text-xs font-semibold text-emerald-800 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 rounded-xl flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                </svg>
+                <span>{{ session('target_success') }}</span>
+            </div>
+            <button type="button" @click="$el.parentElement.remove()" class="text-emerald-700 hover:text-emerald-900 dark:text-emerald-300 font-bold">&times;</button>
+        </div>
+    @endif
+
     <!-- 1. RINGKASAN CAPAIAN & KINERJA RETRIBUSI (KONSISTEN 4 CARD PER BARIS) -->
     <div>
-        <div class="flex items-center justify-between mb-3">
-            <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center justify-between mb-3 gap-2">
+            <div class="flex flex-wrap items-center gap-2">
                 <span class="w-2.5 h-2.5 rounded-full bg-blue-600 inline-block"></span>
                 <h3 class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                     Kinerja Retribusi &amp; Realisasi Anggaran (TA {{ $t }})
                 </h3>
+                @if (!empty($d['is_perubahan']))
+                    <button type="button" @click="showTargetLama = !showTargetLama"
+                        class="inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-full border shadow-xs transition-all focus:outline-none cursor-pointer"
+                        :class="showTargetLama 
+                            ? 'bg-blue-100 text-blue-700 border-blue-300 dark:bg-blue-900/50 dark:text-blue-300 dark:border-blue-700' 
+                            : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-50 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700 dark:hover:bg-slate-750'">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+                        </svg>
+                        <span x-text="showTargetLama ? 'Sembunyikan Target Awal' : 'Lihat Target Awal (Murni)'"></span>
+                    </button>
+                @endif
             </div>
             <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">Ringkasan Eksekutif</span>
         </div>
@@ -21,17 +46,71 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
 
             {{-- Card 1: Target Retribusi --}}
-            <x-card class="p-4 sm:p-5 relative overflow-hidden transition-all hover:border-blue-500/40 flex flex-col justify-between">
-                <div class="absolute top-0 left-0 right-0 h-1 bg-blue-600"></div>
+            <x-card class="p-4 sm:p-5 relative overflow-visible transition-all hover:border-blue-500/40 flex flex-col justify-between" x-data="{ openInfoTarget: false }">
+                <div class="absolute top-0 left-0 right-0 h-1 bg-blue-600 rounded-t-2xl"></div>
                 <div>
-                    <div class="flex items-center justify-between">
-                        <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                            Target Retribusi
-                        </span>
-                        <div class="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
-                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m8.5-3 1 3m0 0 .5 1.5m-.5-1.5h-9.5m0 0-.5 1.5m.75-9 3-3 2.143 2.143L15 7.5" />
-                            </svg>
+                    <div class="flex items-center justify-between relative">
+                        <div class="flex items-center gap-1.5 flex-wrap">
+                            <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                Target Retribusi
+                            </span>
+                            @if (!empty($d['is_perubahan']))
+                                <button type="button" @click.stop="openInfoTarget = !openInfoTarget"
+                                    title="Klik untuk melihat detail informasi perubahan target"
+                                    class="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-semibold text-blue-700 bg-blue-100 hover:bg-blue-200 rounded-full dark:bg-blue-900/60 dark:text-blue-300 dark:hover:bg-blue-800/80 transition-colors focus:outline-none cursor-pointer">
+                                    <span>Perubahan</span>
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3.5 h-3.5">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z" />
+                                    </svg>
+                                </button>
+                            @endif
+                        </div>
+
+                        @if (!empty($d['is_perubahan']))
+                            <div x-show="openInfoTarget" x-cloak @click.away="openInfoTarget = false"
+                                x-transition:enter="transition ease-out duration-150"
+                                x-transition:enter-start="opacity-0 scale-95 -translate-y-1"
+                                x-transition:enter-end="opacity-100 scale-100 translate-y-0"
+                                class="absolute left-0 top-8 z-30 w-72 sm:w-80 p-3.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl text-xs text-left">
+                                <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-100 dark:border-slate-800">
+                                    <span class="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                        </svg>
+                                        Detail Perubahan Target
+                                    </span>
+                                    <button type="button" @click="openInfoTarget = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 font-bold text-sm leading-none cursor-pointer">&times;</button>
+                                </div>
+                                <div class="space-y-2 text-slate-600 dark:text-slate-300">
+                                    <div>
+                                        <span class="block text-[11px] text-slate-400 dark:text-slate-400">Tanggal Perubahan:</span>
+                                        <span class="font-semibold text-slate-800 dark:text-slate-100">
+                                            {{ !empty($d['tgl_perubahan_target']) ? date('d/m/Y', strtotime($d['tgl_perubahan_target'])) : '-' }}
+                                        </span>
+                                    </div>
+                                    <div>
+                                        <span class="block text-[11px] text-slate-400 dark:text-slate-400">Dasar Hukum Perubahan:</span>
+                                        <p class="font-medium text-slate-800 dark:text-slate-100 leading-relaxed whitespace-normal break-words">
+                                            {{ !empty($d['dasar_hukum']) ? $d['dasar_hukum'] : '-' }}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        @endif
+                        <div class="flex items-center gap-1">
+                            @if (auth()->check() && auth()->user()->role === 'admin')
+                                <button type="button" wire:click="openModalTarget" title="Ubah / Sesuaikan Target (Khusus Admin)"
+                                    class="p-1 text-slate-400 hover:text-blue-600 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 dark:hover:text-blue-400 transition-colors cursor-pointer">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                                    </svg>
+                                </button>
+                            @endif
+                            <div class="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m8.5-3 1 3m0 0 .5 1.5m-.5-1.5h-9.5m0 0-.5 1.5m.75-9 3-3 2.143 2.143L15 7.5" />
+                                </svg>
+                            </div>
                         </div>
                     </div>
                     <div class="mt-3">
@@ -39,6 +118,16 @@
                             title="Rp. {{ number_format($d['target']) }}">
                             Rp. {{ number_format($d['target']) }}
                         </div>
+                        @if (!empty($d['is_perubahan']))
+                            <div x-show="showTargetLama" x-cloak class="mt-1 text-xs text-slate-500 dark:text-slate-400 font-mono-num flex items-center justify-between">
+                                <span>Target Awal:</span>
+                                <span class="font-semibold text-slate-700 dark:text-slate-300">Rp. {{ number_format($d['target_awal']) }}</span>
+                            </div>
+                            <div x-show="showTargetLama" x-cloak class="text-[11px] font-mono-num flex items-center justify-between {{ ($d['target'] - $d['target_awal']) >= 0 ? 'text-blue-600 dark:text-blue-400' : 'text-rose-600 dark:text-rose-400' }}">
+                                <span>Perubahan:</span>
+                                <span>{{ ($d['target'] - $d['target_awal']) >= 0 ? '+' : '' }}Rp. {{ number_format($d['target'] - $d['target_awal']) }}</span>
+                            </div>
+                        @endif
                     </div>
                 </div>
                 <div class="mt-auto pt-2.5 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
@@ -185,6 +274,12 @@
                         <div class="text-xl xl:text-2xl font-extrabold text-blue-600 dark:text-blue-400 font-mono-num tracking-tight">
                             {{ number_format($p, 2) }}%
                         </div>
+                        @if (!empty($d['is_perubahan']))
+                            <div x-show="showTargetLama" x-cloak class="mt-1 text-xs text-slate-500 dark:text-slate-400 font-mono-num flex items-center justify-between">
+                                <span>Capaian Target Awal:</span>
+                                <span class="font-semibold text-slate-700 dark:text-slate-300">{{ number_format($d['persentase_awal'] ?? 0, 2) }}%</span>
+                            </div>
+                        @endif
                     </div>
                     <div class="mt-2.5 w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
                         <div class="h-full rounded-full bg-gradient-to-r from-blue-600 via-blue-500 to-sky-400 transition-all duration-500"
@@ -192,10 +287,23 @@
                     </div>
                 </div>
                 <div class="mt-auto pt-2.5 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-                    <span>Progress APBD</span>
-                    <span class="font-mono-num font-semibold text-blue-600 dark:text-blue-400 text-[11px]">
-                        {{ min(max(number_format($p, 1), 0), 100) }}% target
-                    </span>
+                    @if (!empty($d['is_current_year']))
+                        @php
+                            $pacingDiff = (float) ($d['pacing_diff'] ?? 0);
+                            $idealPacing = (float) ($d['ideal_pacing'] ?? 0);
+                        @endphp
+                        <span title="Pacing waktu berjalan vs capaian realisasi">
+                            Ideal: <strong class="font-mono-num text-slate-700 dark:text-slate-200">{{ number_format($idealPacing, 1) }}%</strong>
+                        </span>
+                        <span class="font-mono-num font-bold text-[11px] {{ $pacingDiff >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400' }}">
+                            {{ $pacingDiff >= 0 ? '+' : '' }}{{ number_format($pacingDiff, 1) }}% pacing
+                        </span>
+                    @else
+                        <span>Progress APBD</span>
+                        <span class="font-mono-num font-semibold text-blue-600 dark:text-blue-400 text-[11px]">
+                            {{ min(max(number_format($p, 1), 0), 100) }}% target
+                        </span>
+                    @endif
                 </div>
             </x-card>
 
@@ -224,6 +332,12 @@
                             title="Rp. {{ number_format($d['selisihtarget']) }}">
                             Rp. {{ number_format($d['selisihtarget']) }}
                         </div>
+                        @if (!empty($d['is_perubahan']))
+                            <div x-show="showTargetLama" x-cloak class="mt-1 text-xs text-slate-500 dark:text-slate-400 font-mono-num flex items-center justify-between">
+                                <span>Selisih Target Awal:</span>
+                                <span class="font-semibold text-slate-700 dark:text-slate-300">Rp. {{ number_format($d['selisih_awal'] ?? 0) }}</span>
+                            </div>
+                        @endif
                     </div>
                 </div>
                 <div class="mt-auto pt-2.5 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between text-xs">
@@ -449,25 +563,161 @@
             </x-card>
 
             <!-- Parkir Insidentil -->
+            @php
+                $insidentilVal = (float) ($d['insidentil'] ?? 0);
+                $insidentilPct = $d['total'] > 0 ? ($insidentilVal / $d['total']) * 100 : 0;
+            @endphp
             <x-card class="p-4 transition-all hover:border-blue-500/30">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Parkir Insidentil</span>
                     <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300 border border-blue-200/40 dark:border-blue-800/40 font-mono-num">
-                        0.0%
+                        {{ number_format($insidentilPct, 1) }}%
                     </span>
                 </div>
                 <div class="mt-3">
                     <div class="text-xl font-extrabold text-slate-900 dark:text-white font-mono-num">
-                        Rp. 0
+                        Rp. {{ number_format($insidentilVal) }}
                     </div>
                     <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
                         Event Insidentil
                     </p>
                 </div>
                 <div class="mt-3 w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-                    <div class="h-full bg-blue-600 dark:bg-blue-500 rounded-full" style="width: 0%"></div>
+                    <div class="h-full bg-blue-600 dark:bg-blue-500 rounded-full" style="width: {{ min($insidentilPct, 100) }}%"></div>
                 </div>
             </x-card>
         </div>
     </div>
+
+    {{-- Modal Perubahan / Penyesuaian Target (Khusus Admin) --}}
+    @if ($showModalTarget)
+        <template x-teleport="body">
+            <div class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs transition-opacity duration-200">
+                <div class="w-full max-w-lg bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden text-left"
+                    @click.away="$wire.closeModalTarget()"
+                    @keydown.escape.window="$wire.closeModalTarget()">
+                    {{-- Modal Header --}}
+                    <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-850">
+                        <div class="flex items-center gap-3">
+                            <div class="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="text-sm font-bold text-slate-900 dark:text-white">
+                                    Penetapan Perubahan Target TA {{ $t }}
+                                </h4>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">
+                                    Target awal murni tetap tersimpan sebagai baseline historis
+                                </p>
+                            </div>
+                        </div>
+                        <button type="button" wire:click="closeModalTarget"
+                            class="w-8 h-8 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition-colors cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </button>
+                    </div>
+
+                    {{-- Modal Body --}}
+                    <div class="p-6 space-y-4">
+                        {{-- Info Baseline Target Awal --}}
+                        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/80 dark:border-slate-700/80 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400 block uppercase tracking-wider">Target Awal (Murni)</span>
+                                <span class="text-xs text-slate-500 dark:text-slate-400">Baseline awal tahun anggaran</span>
+                            </div>
+                            <span class="text-base font-extrabold font-mono-num text-slate-800 dark:text-slate-200">
+                                Rp. {{ number_format((float) $form_target_awal) }}
+                            </span>
+                        </div>
+
+                        {{-- Input Target Baru --}}
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
+                                Nilai Target Baru / Perubahan (Rp) <span class="text-rose-500">*</span>
+                            </label>
+                            <input type="number" wire:model.live.debounce.300ms="form_target_baru"
+                                class="w-full px-3.5 py-2 text-sm font-mono-num font-bold border border-slate-300 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:outline-none transition-shadow"
+                                placeholder="Masukkan nilai target baru">
+                            @if ((float) $form_target_baru > 0 && (float) $form_target_awal > 0 && (float) $form_target_baru != (float) $form_target_awal)
+                                <div class="mt-1 text-xs font-mono-num font-medium {{ (float) $form_target_baru > (float) $form_target_awal ? 'text-blue-600 dark:text-blue-400' : 'text-rose-600 dark:text-rose-400' }}">
+                                    Selisih perubahan: {{ (float) $form_target_baru > (float) $form_target_awal ? '+' : '' }}Rp. {{ number_format((float) $form_target_baru - (float) $form_target_awal) }}
+                                </div>
+                            @endif
+                            @error('form_target_baru') <span class="text-xs text-rose-500 mt-1 block">{{ $message }}</span> @enderror
+                        </div>
+
+                        {{-- Tanggal Penetapan Perubahan --}}
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
+                                Tanggal Penetapan Perubahan Target
+                            </label>
+                            <input type="date" wire:model="form_tgl_perubahan"
+                                class="w-full px-3.5 py-2 text-sm border border-slate-300 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                            <span class="text-[11px] text-slate-400 dark:text-slate-500 mt-1 block">Mencatat tanggal penetapan surat/perda revisi target</span>
+                        </div>
+
+                        {{-- Dasar Hukum Perubahan --}}
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
+                                Dasar Hukum Perubahan Target
+                            </label>
+                            <textarea wire:model="form_dasar_hukum" rows="2"
+                                class="w-full px-3.5 py-2 text-sm border border-slate-300 dark:border-slate-700 rounded-xl bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                                placeholder="Contoh: Peraturan Daerah Kota Samarinda No. X Tahun 2026 tentang Perubahan APBD TA 2026"></textarea>
+                            <span class="text-[11px] text-slate-400 dark:text-slate-500 mt-1 block">Keterangan regulasi / dasar hukum penetapan perubahan target</span>
+                            @error('form_dasar_hukum') <span class="text-xs text-rose-500 mt-1 block">{{ $message }}</span> @enderror
+                        </div>
+
+                        {{-- Distribusi Alokasi Kategori --}}
+                        <div class="pt-3 border-t border-slate-100 dark:border-slate-800">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200 mb-2">
+                                Alokasi Target per Kategori
+                            </label>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">Target TJU (Rp)</label>
+                                    <input type="number" wire:model="form_target_tju"
+                                        class="w-full px-3 py-1.5 text-xs font-mono-num border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-400 mb-1">Target TKP (Rp)</label>
+                                    <input type="number" wire:model="form_target_tkp"
+                                        class="w-full px-3 py-1.5 text-xs font-mono-num border border-slate-300 dark:border-slate-700 rounded-lg bg-white dark:bg-slate-800 text-slate-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:outline-none">
+                                </div>
+                            </div>
+                            @php
+                                $totalKategoriInput = (float) $form_target_tju + (float) $form_target_tkp;
+                                $diffKategori = (float) $form_target_baru - $totalKategoriInput;
+                            @endphp
+                            <div class="mt-2 text-xs flex justify-between items-center font-mono-num {{ $diffKategori == 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400' }}">
+                                <span>Total Kategori: Rp. {{ number_format($totalKategoriInput) }}</span>
+                                @if ($diffKategori != 0 && (float) $form_target_baru > 0)
+                                    <span class="font-semibold">(Selisih: Rp. {{ number_format($diffKategori) }})</span>
+                                @else
+                                    <span class="font-semibold">✓ Sesuai Target Baru</span>
+                                @endif
+                            </div>
+                        </div>
+                    </div>
+
+                    {{-- Modal Footer --}}
+                    <div class="flex items-center justify-end px-6 py-4 bg-slate-50 dark:bg-slate-850 border-t border-slate-100 dark:border-slate-800 gap-3">
+                        <button type="button" wire:click="closeModalTarget"
+                            class="px-4 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-750 transition-colors cursor-pointer">
+                            Batal
+                        </button>
+                        <button type="button" wire:click="saveTargetPerubahan" wire:loading.attr="disabled"
+                            class="px-4 py-2 text-xs font-semibold text-white bg-blue-600 rounded-xl hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors flex items-center gap-2 cursor-pointer shadow-xs disabled:opacity-50">
+                            <span wire:loading wire:target="saveTargetPerubahan" class="inline-block w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
+                            Simpan Perubahan Target
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </template>
+    @endif
 </div>

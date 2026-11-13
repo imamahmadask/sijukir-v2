@@ -94,21 +94,23 @@
                         @enderror
 
                         @if (!is_null($kel))
-                            <label class="block mt-4 text-sm">
-                                <span class="font-semibold text-gray-700 dark:text-gray-200">
-                                    Kelurahan
-                                </span>
-                                <select name="kelurahan" wire:model="kelurahan"
-                                    class="block w-full mt-1 text-sm form-control dark:text-gray-200 dark:border-gray-600 dark:bg-gray-700 form-select focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:focus:shadow-outline-gray">
-                                    <option>--Pilih Kelurahan--</option>
-                                    @foreach ($kel as $data)
-                                        <option value="{{ $data->id }}">{{ $data->kelurahan }}</option>
-                                    @endforeach
-                                </select>
-                            </label>
-                            @error('kelurahan')
-                                <span class="text-xs italic text-red-500"> {{ $message }} </span>
-                            @enderror
+                            <div wire:key="potensi-kelurahan-wrapper">
+                                <label class="block mt-4 text-sm">
+                                    <span class="font-semibold text-gray-700 dark:text-gray-200">
+                                        Kelurahan
+                                    </span>
+                                    <select name="kelurahan" wire:model="kelurahan"
+                                        class="block w-full mt-1 text-sm form-control dark:text-gray-200 dark:border-gray-600 dark:bg-gray-700 form-select focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:focus:shadow-outline-gray">
+                                        <option>--Pilih Kelurahan--</option>
+                                        @foreach ($kel as $data)
+                                            <option value="{{ $data->id }}">{{ $data->kelurahan }}</option>
+                                        @endforeach
+                                    </select>
+                                </label>
+                                @error('kelurahan')
+                                    <span class="text-xs italic text-red-500"> {{ $message }} </span>
+                                @enderror
+                            </div>
                         @endif
 
                         <div class="mt-4 text-sm">

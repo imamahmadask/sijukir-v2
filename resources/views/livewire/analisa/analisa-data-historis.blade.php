@@ -239,11 +239,55 @@
             </x-card>
 
             <!-- Card 4: Capaian Target -->
-            <x-card class="p-4 min-w-0">
-                <p class="mb-1 text-xs font-semibold text-slate-500 dark:text-slate-400 leading-tight">
-                    Capaian Target {{ $currentYearRow['tahun'] ?? '' }}
-                    <span class="block text-slate-400 text-[10px]">Terhadap target tahunan</span>
-                </p>
+            <x-card class="p-4 min-w-0 relative overflow-visible" x-data="{ openInfoTarget: false }">
+                <div class="flex items-center justify-between mb-1">
+                    <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 leading-tight">
+                        Capaian Target {{ $currentYearRow['tahun'] ?? '' }}
+                        <span class="block text-slate-400 text-[10px]">Terhadap target tahunan</span>
+                    </p>
+                    @if (!empty($currentYearRow['is_perubahan']))
+                        <button type="button" @click.stop="openInfoTarget = !openInfoTarget"
+                            title="Klik untuk melihat detail informasi perubahan target"
+                            class="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-semibold text-blue-700 bg-blue-100 hover:bg-blue-200 rounded-full dark:bg-blue-900/60 dark:text-blue-300 dark:hover:bg-blue-800/80 transition-colors focus:outline-none cursor-pointer">
+                            <span>Perubahan</span>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="w-3.5 h-3.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z" />
+                            </svg>
+                        </button>
+                    @endif
+                </div>
+
+                @if (!empty($currentYearRow['is_perubahan']))
+                    <div x-show="openInfoTarget" x-cloak @click.away="openInfoTarget = false"
+                        x-transition:enter="transition ease-out duration-150"
+                        x-transition:enter-start="opacity-0 scale-95 -translate-y-1"
+                        x-transition:enter-end="opacity-100 scale-100 translate-y-0"
+                        class="absolute right-0 top-10 z-30 w-72 sm:w-80 p-3.5 mt-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl text-xs text-left">
+                        <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-100 dark:border-slate-800">
+                            <span class="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                </svg>
+                                Detail Perubahan Target
+                            </span>
+                            <button type="button" @click="openInfoTarget = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 font-bold text-sm leading-none cursor-pointer">&times;</button>
+                        </div>
+                        <div class="space-y-2 text-slate-600 dark:text-slate-300">
+                            <div>
+                                <span class="block text-[11px] text-slate-400 dark:text-slate-400">Tanggal Perubahan:</span>
+                                <span class="font-semibold text-slate-800 dark:text-slate-100">
+                                    {{ !empty($currentYearRow['tgl_perubahan_target']) ? date('d/m/Y', strtotime($currentYearRow['tgl_perubahan_target'])) : '-' }}
+                                </span>
+                            </div>
+                            <div>
+                                <span class="block text-[11px] text-slate-400 dark:text-slate-400">Dasar Hukum Perubahan:</span>
+                                <p class="font-medium text-slate-800 dark:text-slate-100 leading-relaxed whitespace-normal break-words">
+                                    {{ !empty($currentYearRow['dasar_hukum']) ? $currentYearRow['dasar_hukum'] : '-' }}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                @endif
                 @if ($currentYearRow['capaian_target'] ?? null)
                     <p class="mt-1 text-base sm:text-lg font-bold font-mono-num text-blue-600 dark:text-blue-400">
                         {{ number_format($currentYearRow['capaian_target'], 2, ',', '.') }}%
@@ -251,6 +295,11 @@
                     <p class="mt-1 text-xs font-mono-num text-slate-500 dark:text-slate-400 break-words">
                         Target: {{ $fmtRp($currentYearRow['target']) }}
                     </p>
+                    @if (!empty($currentYearRow['is_perubahan']) && !empty($currentYearRow['target_awal']))
+                        <p class="mt-0.5 text-[11px] font-mono-num text-slate-400 dark:text-slate-500 break-words">
+                            Awal: {{ $fmtRp($currentYearRow['target_awal']) }} ({{ number_format($currentYearRow['capaian_target_awal'] ?? 0, 2, ',', '.') }}%)
+                        </p>
+                    @endif
                 @else
                     <p class="mt-1 text-xs text-slate-400 italic">
                         Hanya untuk Total Pendapatan
@@ -346,9 +395,16 @@
                                 @endif
                             </div>
                             @if ($jenis === 'total' && $row['capaian_adjusted'] !== null)
-                                <span class="px-2 py-0.5 text-xs font-bold font-mono-num text-blue-700 bg-blue-100 rounded-full dark:bg-blue-950/60 dark:text-blue-300">
-                                    Capaian: {{ number_format($row['capaian_adjusted'], 2, ',', '.') }}%
-                                </span>
+                                <div class="text-right">
+                                    <span class="px-2 py-0.5 text-xs font-bold font-mono-num text-blue-700 bg-blue-100 rounded-full dark:bg-blue-950/60 dark:text-blue-300">
+                                        Capaian: {{ number_format($row['capaian_adjusted'], 2, ',', '.') }}%
+                                    </span>
+                                    @if (!empty($row['is_perubahan']) && !empty($row['capaian_awal']))
+                                        <div class="text-[10px] font-mono-num text-slate-400 dark:text-slate-500 mt-0.5">
+                                            Awal: {{ number_format($row['capaian_awal'], 2, ',', '.') }}%
+                                        </div>
+                                    @endif
+                                </div>
                             @endif
                         </div>
 
@@ -374,6 +430,9 @@
                                 <div class="p-2 bg-white rounded-lg dark:bg-slate-800 font-mono-num">
                                     <span class="block text-slate-500 dark:text-slate-400 font-sans">Target / Potensi</span>
                                     <span class="block mt-1 font-semibold text-slate-700 dark:text-slate-300">T: {{ $fmtRpShort($row['target']) }}</span>
+                                    @if (!empty($row['is_perubahan']) && !empty($row['target_awal']))
+                                        <span class="block text-[10px] text-slate-400 dark:text-slate-500">Awal: {{ $fmtRpShort($row['target_awal']) }}</span>
+                                    @endif
                                     <span class="block text-blue-600 dark:text-blue-400">P: {{ $fmtRpShort($row['potensi']) }}</span>
                                 </div>
                                 <div class="p-2 bg-white rounded-lg dark:bg-slate-800">
@@ -427,13 +486,25 @@
                                 <td class="px-4 py-3 text-right">{!! $badge($row['yoy_ytd']) !!}</td>
                                 @if ($jenis === 'total')
                                     <td class="px-4 py-3 text-right text-emerald-600 dark:text-emerald-400 font-bold">{{ $fmtRp($row['pencapaian_adjusted']) }}</td>
-                                    <td class="px-4 py-3 text-right text-slate-500">{{ $fmtRp($row['target']) }}</td>
+                                    <td class="px-4 py-3 text-right text-slate-500">
+                                        <div>{{ $fmtRp($row['target']) }}</div>
+                                        @if (!empty($row['is_perubahan']) && !empty($row['target_awal']))
+                                            <div class="text-[11px] font-mono-num text-slate-400 dark:text-slate-500 font-normal">
+                                                Awal: {{ $fmtRp($row['target_awal']) }}
+                                            </div>
+                                        @endif
+                                    </td>
                                     <td class="px-4 py-3 text-right text-blue-600 dark:text-blue-400 font-bold">{{ $fmtRp($row['potensi']) }}</td>
                                     <td class="px-4 py-3 text-right">
                                         @if ($row['capaian_adjusted'] !== null)
                                             <span class="px-2.5 py-0.5 text-xs font-bold text-blue-700 bg-blue-100 rounded-full dark:bg-blue-950/60 dark:text-blue-300">
                                                 {{ number_format($row['capaian_adjusted'], 2, ',', '.') }}%
                                             </span>
+                                            @if (!empty($row['is_perubahan']) && !empty($row['capaian_awal']))
+                                                <div class="text-[11px] font-mono-num text-slate-400 dark:text-slate-500 mt-1 font-normal">
+                                                    Awal: {{ number_format($row['capaian_awal'], 2, ',', '.') }}%
+                                                </div>
+                                            @endif
                                         @else
                                             -
                                         @endif
@@ -829,6 +900,19 @@
                     const v = ctx.parsed.y;
                     if (v === null || v === undefined) return label + '-';
                     if (ctx.dataset.isCount) return label + nf.format(v);
+                    if (ctx.dataset.label === 'Target' && currentCapaian && currentCapaian.yearly) {
+                        const row = currentCapaian.yearly[ctx.dataIndex];
+                        if (row && row.is_perubahan && row.target_awal) {
+                            const lines = [
+                                label + 'Rp ' + nf.format(v),
+                                'Target Awal: Rp ' + nf.format(row.target_awal)
+                            ];
+                            if (row.dasar_hukum) {
+                                lines.push('Dasar: ' + row.dasar_hukum);
+                            }
+                            return lines;
+                        }
+                    }
                     return label + (ctx.dataset.isPct ? fmtPct(v) : 'Rp ' + nf.format(v));
                 }
 

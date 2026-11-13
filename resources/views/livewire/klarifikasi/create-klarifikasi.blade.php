@@ -176,7 +176,7 @@
 
                     <!-- Bagian Cicilan jika Cara Bayar = Cicil -->
                     @if ($cara_bayar === 'Cicil')
-                        <div class="p-4 rounded-xl border border-blue-200/80 dark:border-blue-900/60 bg-blue-50/40 dark:bg-blue-950/20 space-y-4">
+                        <div wire:key="klarifikasi-cicilan-wrapper" class="p-4 rounded-xl border border-blue-200/80 dark:border-blue-900/60 bg-blue-50/40 dark:bg-blue-950/20 space-y-4">
                             <div class="flex items-center justify-between">
                                 <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300">
                                     Skema Pembayaran Cicilan
@@ -194,7 +194,7 @@
                             @enderror
 
                             @for ($i = 1; $i <= (int) $banyak_cicilan; $i++)
-                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-blue-200/50 dark:border-blue-900/40">
+                                <div wire:key="klarifikasi-cicilan-row-{{ $i }}" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-blue-200/50 dark:border-blue-900/40">
                                     <div>
                                         <label class="block text-[11px] font-medium text-slate-700 dark:text-slate-300 mb-1">
                                             Jatuh Tempo Cicilan Ke-{{ $i }}

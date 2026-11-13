@@ -66,7 +66,10 @@
                                 {{ $kategori->kategori }}
                             </td>
                             <td class="px-4 py-3 text-right font-mono-num text-slate-700 dark:text-slate-300">
-                                Rp. {{ number_format($kategori->target) }}
+                                <div>Rp. {{ number_format($kategori->target) }}</div>
+                                @if (!empty($kategori->is_perubahan) && !empty($kategori->target_awal))
+                                    <div class="text-[10px] text-slate-400 dark:text-slate-500 font-normal">Awal: Rp. {{ number_format($kategori->target_awal) }}</div>
+                                @endif
                             </td>
                             <td class="px-3 py-3 text-center font-mono-num text-slate-800 dark:text-slate-200">
                                 {{ $kategori->jml_jukir ?? 0 }}</td>
@@ -199,9 +202,19 @@
 
         <!-- TAB 2: TOP JUKIR (LEADERBOARD) -->
         <div x-show="currentTab === 'jukir'" class="overflow-x-auto" style="display: none;">
-            <div class="px-6 py-3 bg-slate-50/50 dark:bg-slate-800/40 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
-                <span class="font-bold text-slate-800 dark:text-slate-200">Top 5 Juru Parkir Penyetor Terbanyak</span>
-                <span class="text-slate-500 dark:text-slate-400">Peringkat Kinerja</span>
+            <div class="px-6 py-3 bg-slate-50/50 dark:bg-slate-800/40 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
+                <div class="flex items-center gap-2">
+                    <span class="font-bold text-slate-800 dark:text-slate-200">Top {{ $limitTopJukir }} Juru Parkir Penyetor Terbanyak</span>
+                    <span class="text-slate-500 dark:text-slate-400 hidden sm:inline">&bull; Peringkat Kinerja</span>
+                </div>
+                <div class="flex items-center gap-1">
+                    @foreach ([5, 10, 20] as $lim)
+                        <button type="button" wire:click="setLimitTopJukir({{ $lim }})"
+                            class="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition-colors cursor-pointer {{ $limitTopJukir === $lim ? 'bg-blue-600 text-white' : 'bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700' }}">
+                            Top {{ $lim }}
+                        </button>
+                    @endforeach
+                </div>
             </div>
             <table class="w-full text-left text-xs">
                 <thead>

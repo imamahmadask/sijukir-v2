@@ -90,7 +90,7 @@
                         </div>
 
                         @if ($jenis_histori == 'Jukir Libur' || $jenis_histori == 'Kompensasi PKH')
-                            <div class="p-3.5 rounded-xl bg-blue-50/50 dark:bg-blue-950/30 border border-blue-100 dark:border-blue-900/50 space-y-3">
+                            <div wire:key="edit-histori-libur-wrapper" class="p-3.5 rounded-xl bg-blue-50/50 dark:bg-blue-950/30 border border-blue-100 dark:border-blue-900/50 space-y-3">
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                     <div>
                                         <label class="block mb-1 font-semibold text-blue-800 dark:text-blue-300">
@@ -198,7 +198,7 @@
                         @endif
 
                         @if ($jenis_histori == 'Bayar Kurang Setor')
-                            <div class="p-3.5 rounded-xl bg-amber-50/50 dark:bg-amber-950/30 border border-amber-100 dark:border-amber-900/50 space-y-3">
+                            <div wire:key="edit-histori-kurang-setor-wrapper" class="p-3.5 rounded-xl bg-amber-50/50 dark:bg-amber-950/30 border border-amber-100 dark:border-amber-900/50 space-y-3">
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                     <div>
                                         <label class="block mb-1 font-semibold text-amber-900 dark:text-amber-300">
@@ -244,11 +244,11 @@
                         </div>
 
                         @if ($jenis_histori == 'Jukir Libur')
-                            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700 text-[11px] text-slate-500 dark:text-slate-400">
+                            <div wire:key="edit-histori-note-libur" class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700 text-[11px] text-slate-500 dark:text-slate-400">
                                 <b>Catatan:</b> Jika hari libur berada pada dua tahun yang berbeda, harap memisahkan historinya sesuai tahun masing-masing.
                             </div>
                         @elseif($jenis_histori == 'Kompensasi PKH')
-                            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700 text-[11px] text-slate-500 dark:text-slate-400">
+                            <div wire:key="edit-histori-note-pkh" class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/80 dark:border-slate-700 text-[11px] text-slate-500 dark:text-slate-400">
                                 <b>Catatan:</b> Jumlah Kompensasi adalah hasil dari Jumlah Hari Izin dikalikan dengan (Potensi Harian dikurangi dengan Potensi Pengurangan PKH).
                             </div>
                         @endif

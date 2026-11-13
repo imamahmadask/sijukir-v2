@@ -1,37 +1,114 @@
 <div x-data="{
         open: @entangle('isOpen'),
         activeIndex: 0,
+        usingKeyboard: false,
+        openSearch() {
+            this.open = true;
+            this.activeIndex = 0;
+            this.usingKeyboard = false;
+            this.$nextTick(() => {
+                const el = this.$refs.searchInput;
+                if (el) {
+                    el.focus();
+                    el.select();
+                }
+                this.scrollToActive();
+            });
+        },
+        closeSearch() {
+            this.open = false;
+            this.activeIndex = 0;
+            this.usingKeyboard = false;
+            $wire.closeModal();
+        },
+        getItems() {
+            return Array.from(this.$el.querySelectorAll('[data-search-item]'));
+        },
         selectCurrent() {
-            const items = this.$el.querySelectorAll('[data-search-item]');
-            if (items[this.activeIndex]) {
-                items[this.activeIndex].click();
+            const items = this.getItems();
+            if (items.length === 0) return;
+            if (this.activeIndex < 0 || this.activeIndex >= items.length) {
+                this.activeIndex = 0;
+            }
+            const active = items[this.activeIndex];
+            if (active) {
+                const url = active.getAttribute('href');
+                this.closeSearch();
+                if (url) {
+                    window.location.href = url;
+                } else {
+                    active.click();
+                }
             }
         },
         nextItem() {
-            const count = this.$el.querySelectorAll('[data-search-item]').length;
-            if (count > 0) {
-                this.activeIndex = (this.activeIndex + 1) % count;
-                this.scrollToActive();
+            const items = this.getItems();
+            if (items.length === 0) return;
+            if (this.activeIndex < 0 || this.activeIndex >= items.length) {
+                this.activeIndex = 0;
+            } else {
+                this.activeIndex = (this.activeIndex + 1) % items.length;
             }
+            this.scrollToActive();
         },
         prevItem() {
-            const count = this.$el.querySelectorAll('[data-search-item]').length;
-            if (count > 0) {
-                this.activeIndex = (this.activeIndex - 1 + count) % count;
-                this.scrollToActive();
+            const items = this.getItems();
+            if (items.length === 0) return;
+            if (this.activeIndex < 0 || this.activeIndex >= items.length) {
+                this.activeIndex = items.length - 1;
+            } else {
+                this.activeIndex = (this.activeIndex - 1 + items.length) % items.length;
             }
+            this.scrollToActive();
         },
         scrollToActive() {
-            const items = this.$el.querySelectorAll('[data-search-item]');
-            if (items[this.activeIndex]) {
-                items[this.activeIndex].scrollIntoView({ block: 'nearest' });
+            this.$nextTick(() => {
+                const container = this.$refs.resultsContainer;
+                if (!container) return;
+                const items = this.getItems();
+                const active = items[this.activeIndex];
+                if (!active) return;
+
+                const cRect = container.getBoundingClientRect();
+                const aRect = active.getBoundingClientRect();
+
+                if (aRect.top < cRect.top) {
+                    container.scrollTop -= (cRect.top - aRect.top);
+                } else if (aRect.bottom > cRect.bottom) {
+                    container.scrollTop += (aRect.bottom - cRect.bottom);
+                }
+            });
+        },
+        onKeyDown(e) {
+            if (!this.open) return;
+
+            if (e.key === 'ArrowDown' || e.key === 'Down') {
+                e.preventDefault();
+                this.usingKeyboard = true;
+                this.nextItem();
+            } else if (e.key === 'ArrowUp' || e.key === 'Up') {
+                e.preventDefault();
+                this.usingKeyboard = true;
+                this.prevItem();
+            } else if (e.key === 'Enter') {
+                if (document.activeElement && document.activeElement.tagName === 'BUTTON') {
+                    return;
+                }
+                e.preventDefault();
+                this.selectCurrent();
+            } else if (e.key === 'Escape') {
+                e.preventDefault();
+                this.closeSearch();
             }
         }
     }"
-    @keydown.window.prevent.cmd.k="open = true; $wire.openModal(); $nextTick(() => $refs.searchInput?.focus());"
-    @keydown.window.prevent.ctrl.k="open = true; $wire.openModal(); $nextTick(() => $refs.searchInput?.focus());"
-    @keydown.window.slash="if (!['INPUT','TEXTAREA','SELECT'].includes($event.target.tagName)) { $event.preventDefault(); open = true; $wire.openModal(); $nextTick(() => $refs.searchInput?.focus()); }"
-    @keydown.escape.window="if (open) { open = false; $wire.closeModal(); }"
+    @open-global-search.window="openSearch(); $wire.openModal();"
+    @close-global-search.window="closeSearch()"
+    @search-results-updated.window="activeIndex = 0; scrollToActive();"
+    @keydown.window="onKeyDown($event)"
+    @keydown.window.prevent.cmd.k="openSearch(); $wire.openModal();"
+    @keydown.window.prevent.ctrl.k="openSearch(); $wire.openModal();"
+    @keydown.window.slash="if (!['INPUT','TEXTAREA','SELECT'].includes($event.target.tagName)) { $event.preventDefault(); openSearch(); $wire.openModal(); }"
     class="relative">
 
     <!-- Modal Backdrop & Dialog -->
@@ -47,7 +124,7 @@
             x-transition:leave="ease-in duration-150"
             x-transition:leave-start="opacity-100"
             x-transition:leave-end="opacity-0"
-            @click="open = false; $wire.closeModal()"
+            @click="closeSearch()"
             class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity"></div>
 
         <!-- Search Box Modal Container -->
@@ -58,9 +135,6 @@
             x-transition:leave="ease-in duration-150"
             x-transition:leave-start="opacity-100 scale-100"
             x-transition:leave-end="opacity-0 scale-95"
-            @keydown.down.prevent="nextItem()"
-            @keydown.up.prevent="prevItem()"
-            @keydown.enter.prevent="selectCurrent()"
             class="relative w-full max-w-2xl transform overflow-hidden rounded-2xl bg-white dark:bg-slate-900 shadow-2xl ring-1 ring-slate-900/10 dark:ring-slate-800 transition-all">
 
             <!-- Search Input Header -->
@@ -72,7 +146,9 @@
                 </div>
                 <input type="text"
                     x-ref="searchInput"
+                    wire:key="global-search-input"
                     wire:model.live.debounce.200ms="query"
+                    @input="activeIndex = 0; usingKeyboard = false;"
                     placeholder="Ketik untuk mencari jukir, titik lokasi, korlap, merchant, atau menu..."
                     class="h-14 w-full border-0 bg-transparent pl-11 pr-24 text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:ring-0 focus:outline-none"
                     autocomplete="off" />
@@ -86,14 +162,14 @@
                         </svg>
                     </div>
                     @if ($query)
-                        <button type="button" wire:click="$set('query', '')"
+                        <button type="button" wire:click="$set('query', '')" @click="activeIndex = 0; usingKeyboard = false; if ($refs.searchInput) $refs.searchInput.focus();"
                             class="p-1 rounded-md text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                             </svg>
                         </button>
                     @endif
-                    <button type="button" @click="open = false; $wire.closeModal()"
+                    <button type="button" @click="closeSearch()"
                         class="px-2 py-1 text-[11px] font-semibold text-slate-500 bg-slate-100 dark:bg-slate-800 rounded-md border border-slate-200 dark:border-slate-700 hover:bg-slate-200 dark:hover:bg-slate-700">
                         ESC
                     </button>
@@ -101,10 +177,10 @@
             </div>
 
             <!-- Results List Container -->
-            <div class="max-h-96 overflow-y-auto p-2 space-y-4">
+            <div x-ref="resultsContainer" @mousemove="usingKeyboard = false" class="max-h-96 overflow-y-auto p-2 space-y-4">
                 @php $globalIndex = 0; @endphp
                 @forelse ($results as $group => $items)
-                    <div>
+                    <div wire:key="group-{{ \Illuminate\Support\Str::slug($group) }}">
                         <div class="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
                             {{ $group }}
                         </div>
@@ -114,13 +190,15 @@
                                     $itemIndex = $globalIndex++;
                                 @endphp
                                 <a href="{{ $item['url'] }}"
+                                    wire:key="item-{{ \Illuminate\Support\Str::slug($group) }}-{{ $loop->index }}-{{ md5($item['url'] . ($item['title'] ?? '')) }}"
                                     data-search-item
                                     data-index="{{ $itemIndex }}"
-                                    @mouseenter="activeIndex = {{ $itemIndex }}"
-                                    :class="activeIndex === {{ $itemIndex }} ? 'bg-blue-50 dark:bg-blue-950/60 text-blue-900 dark:text-blue-100' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60'"
+                                    @mouseenter="if (!usingKeyboard) activeIndex = {{ $itemIndex }}"
+                                    :class="activeIndex === {{ $itemIndex }} ? 'bg-blue-50 dark:bg-blue-950/60 text-blue-900 dark:text-blue-100 ring-1 ring-blue-300 dark:ring-blue-700' : 'text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/60'"
                                     class="flex items-center justify-between px-3 py-2.5 rounded-xl text-xs transition-colors group cursor-pointer">
                                     <div class="flex items-center gap-3 min-w-0">
-                                        <div class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 shrink-0 group-hover:bg-blue-100 dark:group-hover:bg-blue-900/60 group-hover:text-blue-600 dark:group-hover:text-blue-300 transition-colors">
+                                        <div :class="activeIndex === {{ $itemIndex }} ? 'bg-blue-100 dark:bg-blue-900/60 text-blue-600 dark:text-blue-300' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 group-hover:bg-blue-100 dark:group-hover:bg-blue-900/60 group-hover:text-blue-600 dark:group-hover:text-blue-300'"
+                                            class="w-7 h-7 rounded-lg flex items-center justify-center shrink-0 transition-colors">
                                             @if (($item['icon'] ?? '') === 'home')
                                                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" /></svg>
                                             @elseif (($item['icon'] ?? '') === 'warning')

@@ -273,7 +273,7 @@
 
     <!-- Modals -->
     @if ($jukirUpdate)
-        @livewire('jukir.edit-jukir')
+        @livewire('jukir.edit-jukir', ['jukirId' => $editJukirId], key('edit-jukir-' . $editJukirId . '-' . $editNonce))
     @elseif ($jukirAdd)
         @livewire('jukir.create-jukir')
     @endif

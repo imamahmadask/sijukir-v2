@@ -3,15 +3,18 @@
 namespace App\Jobs;
 
 use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldBeUnique;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\DB;
 
-class UpdateSummaryJukirTitikTahun implements ShouldQueue
+class UpdateSummaryJukirTitikTahun implements ShouldBeUnique, ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+
+    public int $uniqueFor = 1800;
 
     protected $tahun;
 
@@ -23,6 +26,11 @@ class UpdateSummaryJukirTitikTahun implements ShouldQueue
     public function __construct($tahun = null)
     {
         $this->tahun = $tahun ? (int) $tahun : (int) date('Y');
+    }
+
+    public function uniqueId(): string
+    {
+        return (string) $this->tahun;
     }
 
     /**

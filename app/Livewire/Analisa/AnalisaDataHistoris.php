@@ -184,6 +184,13 @@ class AnalisaDataHistoris extends Component
                 $targetVal = $arr['target'] ?: 1;
                 $arr['persentase'] = round(($arr['pencapaian'] / $targetVal) * 100, 2);
 
+                $targetAwal = (int) ($arr['target_awal'] ?? $arr['target'] ?? 0);
+                $arr['target_awal'] = $targetAwal;
+                $arr['is_perubahan'] = ($targetAwal > 0 && $targetAwal != (int) $arr['target']);
+                $targetAwalVal = $targetAwal ?: 1;
+                $arr['persentase_awal'] = round(($arr['pencapaian'] / $targetAwalVal) * 100, 2);
+                $arr['selisih_awal'] = $arr['pencapaian'] - $targetAwal;
+
                 return $arr;
             })
             ->toArray();
@@ -312,6 +319,9 @@ class AnalisaDataHistoris extends Component
             $prevYtd = $sumYear($y - 1, $ytdMonth);
             $tRow = $targetByYear[$y] ?? null;
             $target = $tRow ? (int) $tRow['target'] : null;
+            $targetAwal = $tRow ? (int) ($tRow['target_awal'] ?? $target) : null;
+            $isPerubahan = $tRow ? ! empty($tRow['is_perubahan']) : false;
+            $persentaseAwal = $tRow ? (float) ($tRow['persentase_awal'] ?? 0) : null;
             $potensi = $tRow ? (int) ($tRow['potensi'] ?? 0) : null;
             $pencapaianAdj = $tRow ? (int) $tRow['pencapaian'] : $total;
             $persentaseAdj = $tRow ? (float) $tRow['persentase'] : null;
@@ -327,8 +337,14 @@ class AnalisaDataHistoris extends Component
                 'ytd_tahun_lalu' => $prevYtd,
                 'yoy_ytd' => self::growth($ytd, $prevYtd),
                 'target' => $target,
+                'target_awal' => $targetAwal,
+                'is_perubahan' => $isPerubahan,
+                'tgl_perubahan_target' => $tRow['tgl_perubahan_target'] ?? null,
+                'dasar_hukum' => $tRow['dasar_hukum'] ?? null,
+                'capaian_awal' => ($jenis === 'total' && $targetAwal) ? $persentaseAwal : null,
                 'potensi' => $potensi,
                 'capaian_target' => ($jenis === 'total' && $target) ? round($total / $target * 100, 2) : null,
+                'capaian_target_awal' => ($jenis === 'total' && $targetAwal) ? round($total / $targetAwal * 100, 2) : null,
                 'capaian_adjusted' => ($jenis === 'total' && $target) ? $persentaseAdj : null,
                 'rata_bulanan' => $jumlahBulan ? (int) round($total / $jumlahBulan) : null,
                 'jumlah_bulan' => $jumlahBulan,

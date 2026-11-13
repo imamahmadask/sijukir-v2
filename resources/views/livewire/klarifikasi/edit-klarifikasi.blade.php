@@ -165,7 +165,7 @@
                     </div>
 
                     @if ($cara_bayar == 'Cicil')
-                        <div class="p-4 rounded-xl border border-blue-200/80 dark:border-blue-900/60 bg-blue-50/40 dark:bg-blue-950/20 space-y-4">
+                        <div wire:key="edit-klarifikasi-cicilan-wrapper" class="p-4 rounded-xl border border-blue-200/80 dark:border-blue-900/60 bg-blue-50/40 dark:bg-blue-950/20 space-y-4">
                             <div>
                                 <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
                                     Banyak Cicilan (2-3 kali)
@@ -181,7 +181,7 @@
                             @if ($banyak_cicilan > 0)
                                 @if ($cicilan)
                                     @foreach ($cicilan as $index => $data)
-                                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-blue-200/50 dark:border-blue-900/40">
+                                        <div wire:key="edit-klarifikasi-cicilan-item-{{ $index }}" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-blue-200/50 dark:border-blue-900/40">
                                             <div>
                                                 <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
                                                     Tanggal Cicilan {{ $index + 1 }}
@@ -204,7 +204,7 @@
                                     @endforeach
                                 @else
                                     @for ($i = 1; $i <= $banyak_cicilan; $i++)
-                                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-blue-200/50 dark:border-blue-900/40">
+                                        <div wire:key="edit-klarifikasi-cicilan-new-{{ $i }}" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-blue-200/50 dark:border-blue-900/40">
                                             <div>
                                                 <label class="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1">
                                                     Tanggal Cicilan {{ $i }}

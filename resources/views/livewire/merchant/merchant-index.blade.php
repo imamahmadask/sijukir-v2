@@ -178,9 +178,9 @@
 
     <!-- Modals -->
     @if ($merchantUpdate)
-        @livewire('merchant.edit-merchant')
+        @livewire('merchant.edit-merchant', ['merchantId' => $editMerchantId], key('edit-merchant-' . $editMerchantId . '-' . $editMerchantNonce))
     @elseif ($merchantDetail)
-        @livewire('merchant.merchant-detail')
+        @livewire('merchant.merchant-detail', ['merchantId' => $detailMerchantId], key('detail-merchant-' . $detailMerchantId . '-' . $detailMerchantNonce))
     @elseif ($merchantAdd)
         @livewire('merchant.create-merchant')
     @endif

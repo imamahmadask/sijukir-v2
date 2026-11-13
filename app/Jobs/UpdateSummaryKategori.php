@@ -7,15 +7,18 @@ use App\Models\SummaryKategori2;
 use App\Models\TargetKategori;
 use Carbon\Carbon;
 use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldBeUnique;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\DB;
 
-class UpdateSummaryKategori implements ShouldQueue
+class UpdateSummaryKategori implements ShouldBeUnique, ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+
+    public int $uniqueFor = 1800;
 
     /**
      * Create a new job instance.
@@ -28,6 +31,11 @@ class UpdateSummaryKategori implements ShouldQueue
     {
         $this->bulan = $bulan;
         $this->tahun = $tahun;
+    }
+
+    public function uniqueId(): string
+    {
+        return "{$this->tahun}-{$this->bulan}";
     }
 
     /**
@@ -135,6 +143,7 @@ class UpdateSummaryKategori implements ShouldQueue
 
             if ($targetRow) {
                 $targetRow->update([
+                    'target_awal' => $targetRow->target_awal ?: $targetRow->target,
                     'pencapaian' => $pencapaian,
                     'selisih' => $selisih,
                     'persentase' => $persentase,
@@ -145,6 +154,7 @@ class UpdateSummaryKategori implements ShouldQueue
                     'kategori' => $summary->kategori,
                     'sub_kategori' => $summary->kategori,
                     'target' => 0,
+                    'target_awal' => 0,
                     'pencapaian' => $pencapaian,
                     'selisih' => $selisih,
                     'persentase' => $persentase,

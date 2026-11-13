@@ -27,6 +27,10 @@ class LokasiIndex extends Component
 
     public ?int $lokasiId = null;
 
+    public ?int $editLokasiId = null;
+
+    public int $editLokasiNonce = 0;
+
     public ?string $titik_parkir = null;
 
     #[Url]
@@ -162,9 +166,8 @@ class LokasiIndex extends Component
     {
         $this->lokasiUpdate = true;
         $this->lokasiDelete = false;
-
-        $lokasi = Lokasi::find($id);
-        $this->dispatch('getLokasi', $lokasi);
+        $this->editLokasiId = $id;
+        $this->editLokasiNonce++;
     }
 
     public function deleteLokasi(int $id): void

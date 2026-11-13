@@ -146,6 +146,16 @@ class EditJukir extends Component
             ->get();
     }
 
+    public function mount(?int $jukirId = null): void
+    {
+        if ($jukirId) {
+            $jukir = Jukir::find($jukirId);
+            if ($jukir) {
+                $this->showJukir($jukir);
+            }
+        }
+    }
+
     public function render(): View
     {
         return view('livewire.jukir.edit-jukir');
@@ -461,12 +471,6 @@ class EditJukir extends Component
                 $summaryArea->decrement('jukirs');
             }
         }
-
-        $tahun = $this->year ?: date('Y');
-        $bulan = $this->bulan ?: date('m');
-        UpdateSummaryArea::dispatch($tahun, $bulan);
-        UpdateSummaryJukirTitikTahun::dispatch($tahun);
-        UpdateSummaryKategori::dispatch($bulan, $tahun);
     }
 
     public function updatedKetJukir($value)

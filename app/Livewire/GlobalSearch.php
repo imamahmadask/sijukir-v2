@@ -25,6 +25,7 @@ class GlobalSearch extends Component
         $this->isOpen = true;
         $this->query = '';
         $this->selectedIndex = 0;
+        $this->dispatch('search-results-updated');
     }
 
     public function closeModal(): void
@@ -36,6 +37,7 @@ class GlobalSearch extends Component
     public function updatedQuery(): void
     {
         $this->selectedIndex = 0;
+        $this->dispatch('search-results-updated');
     }
 
     protected function getNavigationShortcuts(): array

@@ -11,14 +11,17 @@ use App\Models\TransaksiTunai;
 use App\Models\TransNonTunai;
 use Carbon\Carbon;
 use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldBeUnique;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 
-class UpdateSummaryJukir implements ShouldQueue
+class UpdateSummaryJukir implements ShouldBeUnique, ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+
+    public int $uniqueFor = 1800;
 
     /**
      * Create a new job instance.
@@ -40,6 +43,11 @@ class UpdateSummaryJukir implements ShouldQueue
         $this->jukirId = $jukirId;
         $this->tahun = $tahun;
         $this->bulan = $bulan;
+    }
+
+    public function uniqueId(): string
+    {
+        return "{$this->jukirId}-{$this->tahun}-{$this->bulan}";
     }
 
     /**

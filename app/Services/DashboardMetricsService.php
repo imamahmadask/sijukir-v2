@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\Insidentil;
 use App\Models\Jukir;
 use App\Models\Korlap;
 use App\Models\ParkirBerlangganan;
@@ -11,6 +12,7 @@ use App\Models\SummaryDay;
 use App\Models\SummaryMonth;
 use App\Models\Target;
 use App\Models\TransaksiTunai;
+use App\Models\TransInsidentil;
 use App\Models\TransNonTunai;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
@@ -32,12 +34,18 @@ class DashboardMetricsService
 
         return $target ?: (object) [
             'target' => 0,
+            'target_awal' => 0,
+            'is_perubahan' => false,
             'pencapaian' => 0,
             'penangguhan_year_before' => 0,
             'penangguhan_year_after' => 0,
             'potensi' => 0,
             'selisih' => 0,
             'persentase' => 0,
+            'selisih_awal' => 0,
+            'persentase_awal' => 0,
+            'tgl_perubahan_target' => null,
+            'dasar_hukum' => null,
         ];
     }
 
@@ -70,6 +78,10 @@ class DashboardMetricsService
             $averageTrx = (float) (SummaryDay::whereBetween('tanggal', [$date, $dateAkhir])->average('jml_transaksi') ?? 0);
             $berlangganan = (float) ParkirBerlangganan::whereBetween('tgl_dikeluarkan', [$date, $dateAkhir])->sum('jumlah');
 
+            $insidentilTrans = (float) TransInsidentil::whereBetween('tgl_transaksi', [$date, $dateAkhir])->sum('jumlah');
+            $insidentilSetoran = (float) Insidentil::whereBetween('tgl_awal_acara', [$date, $dateAkhir])->where('status', 'Succeed')->sum('setoran');
+            $insidentil = $insidentilTrans > 0 ? $insidentilTrans : $insidentilSetoran;
+
             $ditangguhkan_sebelum = (float) ($targets->penangguhan_year_before ?? 0);
             $ditangguhkan_setelah = (float) ($targets->penangguhan_year_after ?? 0);
             $total = ($targets->pencapaian + $ditangguhkan_sebelum) - $ditangguhkan_setelah;
@@ -96,6 +108,12 @@ class DashboardMetricsService
 
             $total_potensiTidakMasuk = $total - ($targets->potensi ?? 0);
             $selisihtarget = $targets->selisih ?? 0;
+
+            $target = (float) ($targets->target ?? 0);
+            $targetAwal = (float) ($targets->target_awal ?? $target);
+            $isPerubahan = ! empty($targets->is_perubahan) ? true : ($targetAwal > 0 && $targetAwal != $target);
+            $selisihAwal = (float) ($targets->selisih_awal ?? ($total - $targetAwal));
+            $persentaseAwal = (float) ($targets->persentase_awal ?? (($targetAwal > 0) ? round(($total / $targetAwal) * 100, 2) : 0));
 
             $endOfYear = $tahun.'-12-31';
             $potensiKategori = Jukir::join('lokasis', 'jukirs.lokasi_id', '=', 'lokasis.id')
@@ -161,8 +179,28 @@ class DashboardMetricsService
             $potensiTamanTKP_Persen = ($potensiTamanTKP_Tahunan / $potensiTotalTahunan) * 100;
             $potensiPelataranToko_Persen = ($potensiPelataranToko_Tahunan / $potensiTotalTahunan) * 100;
 
+            $currentYear = (int) date('Y');
+            $isCurrentYear = ($tahun === $currentYear);
+            if ($isCurrentYear) {
+                $dayOfYear = (int) date('z') + 1;
+                $daysInYear = (int) date('L') ? 366 : 365;
+                $idealPacing = round(($dayOfYear / $daysInYear) * 100, 2);
+            } elseif ($tahun < $currentYear) {
+                $idealPacing = 100.0;
+            } else {
+                $idealPacing = 0.0;
+            }
+            $actualPacing = (float) ($targets->persentase ?? 0);
+            $pacingDiff = round($actualPacing - $idealPacing, 2);
+
             return [
-                'target' => (float) ($targets->target ?? 0),
+                'target' => $target,
+                'target_awal' => $targetAwal,
+                'is_perubahan' => $isPerubahan,
+                'selisih_awal' => $selisihAwal,
+                'persentase_awal' => $persentaseAwal,
+                'tgl_perubahan_target' => $targets->tgl_perubahan_target ?? null,
+                'dasar_hukum' => $targets->dasar_hukum ?? null,
                 'persentase' => (float) ($targets->persentase ?? 0),
                 'nonTunai' => $nonTunai,
                 'countTrx' => $countTrx,
@@ -183,6 +221,11 @@ class DashboardMetricsService
                 'ditangguhkan_sebelum' => $ditangguhkan_sebelum,
                 'ditangguhkan_setelah' => $ditangguhkan_setelah,
                 'berlangganan' => $berlangganan,
+                'insidentil' => $insidentil,
+                'is_current_year' => $isCurrentYear,
+                'ideal_pacing' => $idealPacing,
+                'actual_pacing' => $actualPacing,
+                'pacing_diff' => $pacingDiff,
 
                 'potensiTJU_Harian' => $potensiTJU_Harian,
                 'potensiTJU_Bulanan' => $potensiTJU_Bulanan,
@@ -254,8 +297,10 @@ class DashboardMetricsService
         });
     }
 
-    public function getTopJukirs(int $tahun): Collection
+    public function getTopJukirs(int $tahun, int $limit = 5): Collection
     {
+        $limit = in_array($limit, [5, 10, 20], true) ? $limit : 5;
+
         return DB::table('jukirs')
             ->selectRaw('jukirs.id, jukirs.nama_jukir, jukirs.kode_jukir, jukirs.status, merchant.merchant_name,
                          lokasis.titik_parkir, lokasis.lokasi_parkir, sum(summary_jukir_month.tunai) as Tunai, SUM(summary_jukir_month.non_tunai) as Non_Tunai, SUM(summary_jukir_month.total) as Total, summary_jukir_month.tahun')
@@ -266,7 +311,7 @@ class DashboardMetricsService
             ->where('jukirs.status', 'Non-Tunai')
             ->groupBy('jukirs.id', 'summary_jukir_month.tahun')
             ->orderBy('Total', 'DESC')
-            ->limit(5)
+            ->limit($limit)
             ->get();
     }
 
@@ -298,7 +343,15 @@ class DashboardMetricsService
         }
 
         $result3 = DB::table('target_kategoris as sk3')
-            ->select('sk3.tahun', 'sk3.kategori', DB::raw('SUM(sk3.target) as target'), DB::raw('SUM(sk3.pencapaian) as pencapaian'), DB::raw('SUM(sk3.selisih) as selisih'), DB::raw('SUM(sk3.persentase) as persentase'))
+            ->select(
+                'sk3.tahun',
+                'sk3.kategori',
+                DB::raw('SUM(sk3.target) as target'),
+                DB::raw('SUM(COALESCE(sk3.target_awal, sk3.target)) as target_awal'),
+                DB::raw('SUM(sk3.pencapaian) as pencapaian'),
+                DB::raw('SUM(sk3.selisih) as selisih'),
+                DB::raw('SUM(sk3.persentase) as persentase')
+            )
             ->where('sk3.tahun', $tahun)
             ->groupBy('sk3.tahun', 'sk3.kategori')
             ->get();
@@ -309,10 +362,21 @@ class DashboardMetricsService
             $item->jml_titik = $matchingItem ? $matchingItem->jml_titik : 0;
 
             $matchingItem3 = $result3->where('tahun', $item->tahun)->where('kategori', $item->kategori)->first();
-            $item->target = $matchingItem3 ? $matchingItem3->target : 0;
-            $item->pencapaian = $matchingItem3 ? $matchingItem3->pencapaian : 0;
-            $item->selisih = $matchingItem3 ? $matchingItem3->selisih : 0;
-            $item->persentase = $matchingItem3 ? $matchingItem3->persentase : 0;
+            if ($matchingItem3) {
+                $item->target = $matchingItem3->target;
+                $item->target_awal = $matchingItem3->target_awal;
+                $item->is_perubahan = ($matchingItem3->target_awal > 0 && $matchingItem3->target_awal != $matchingItem3->target);
+                $item->pencapaian = $matchingItem3->pencapaian;
+                $item->selisih = $matchingItem3->selisih;
+                $item->persentase = $matchingItem3->persentase;
+            } else {
+                $item->target = 0;
+                $item->target_awal = 0;
+                $item->is_perubahan = false;
+                $item->pencapaian = 0;
+                $item->selisih = 0;
+                $item->persentase = 0;
+            }
 
             return $item;
         });

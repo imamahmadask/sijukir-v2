@@ -11,5 +11,10 @@ class TargetKategori extends Model
 
     protected $table = 'target_kategoris';
 
-    protected $fillable = ['tahun', 'bulan', 'kategori', 'sub_kategori', 'target', 'pencapaian', 'selisih', 'persentase'];
+    protected $fillable = ['tahun', 'bulan', 'kategori', 'sub_kategori', 'target', 'target_awal', 'pencapaian', 'selisih', 'persentase'];
+
+    public function getTargetAwalAttribute($value)
+    {
+        return $value ?: ($this->attributes['target'] ?? 0);
+    }
 }

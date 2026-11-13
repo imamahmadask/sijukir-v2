@@ -284,7 +284,7 @@
     @if ($lokasiCreate)
         @livewire('lokasi.create-lokasi')
     @elseif ($lokasiUpdate)
-        @livewire('lokasi.edit-lokasi')
+        @livewire('lokasi.edit-lokasi', ['lokasiId' => $editLokasiId], key('edit-lokasi-' . $editLokasiId . '-' . $editLokasiNonce))
     @elseif ($lokasiDelete)
         <div x-show="isModalOpen" x-transition:enter="transition ease-out duration-150"
             x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"

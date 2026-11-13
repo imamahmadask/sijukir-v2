@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Pengaduan;
 
+use App\Models\Pengaduan;
 use App\Support\PdpMasker;
 use Livewire\Component;
 
@@ -34,6 +35,16 @@ class PengaduanDetail extends Component
     public $tgl_selesai_proses;
 
     public $edited_by;
+
+    public function mount(?int $pengaduanId = null): void
+    {
+        if ($pengaduanId) {
+            $pengaduan = Pengaduan::find($pengaduanId);
+            if ($pengaduan) {
+                $this->showPengaduan($pengaduan);
+            }
+        }
+    }
 
     public function render()
     {

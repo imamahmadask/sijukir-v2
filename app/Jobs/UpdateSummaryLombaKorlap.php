@@ -4,15 +4,18 @@ namespace App\Jobs;
 
 use App\Models\SummaryLombaKorlap;
 use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldBeUnique;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\DB;
 
-class UpdateSummaryLombaKorlap implements ShouldQueue
+class UpdateSummaryLombaKorlap implements ShouldBeUnique, ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+
+    public int $uniqueFor = 1800;
 
     /**
      * Create a new job instance.
@@ -27,6 +30,11 @@ class UpdateSummaryLombaKorlap implements ShouldQueue
     {
         $this->tahun = $tahun;
         $this->bulan = $bulan;
+    }
+
+    public function uniqueId(): string
+    {
+        return "{$this->tahun}-{$this->bulan}";
     }
 
     /**

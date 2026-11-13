@@ -123,8 +123,14 @@
         <div class="row">
             <div class="col">
                 <div class="card bg-primary text-white">
-                    <h5>Target {{ $data['tahun'] }}</h5>
+                    <h5>Target {{ $data['tahun'] }} @if(!empty($data['is_perubahan'])) (Perubahan) @endif</h5>
                     <h3>Rp. {{ number_format($data['target'], 0, ',', '.') }}</h3>
+                    @if(!empty($data['is_perubahan']))
+                        <small>Awal: Rp. {{ number_format($data['target_awal'], 0, ',', '.') }}</small><br>
+                        @if(!empty($data['dasar_hukum']))
+                            <small>Dasar: {{ $data['dasar_hukum'] }}</small><br>
+                        @endif
+                    @endif
                     <small>Selisih : {{ number_format($data['selisihtarget'], 0, ',', '.') }}</small>
                 </div>
             </div>
@@ -146,6 +152,9 @@
                 <div class="card bg-info text-white">
                     <h5>Achievment</h5>
                     <h3>{{ number_format($data['persentase'], 2) }}%</h3>
+                    @if(!empty($data['is_perubahan']))
+                        <small>Awal: {{ number_format($data['persentase_awal'], 2) }}%</small>
+                    @endif
                 </div>
             </div>
         </div>

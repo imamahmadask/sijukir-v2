@@ -42,6 +42,16 @@ class EditBerlangganan extends Component
 
     public $bulan;
 
+    public function mount(?int $berlanggananId = null): void
+    {
+        if ($berlanggananId) {
+            $berlangganan = ParkirBerlangganan::find($berlanggananId);
+            if ($berlangganan) {
+                $this->showBerlangganan($berlangganan);
+            }
+        }
+    }
+
     public function render()
     {
         return view('livewire.berlangganan.edit-berlangganan');

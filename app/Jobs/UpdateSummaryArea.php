@@ -10,15 +10,18 @@ use App\Models\TransaksiTunai;
 use App\Models\TransNonTunai;
 use Carbon\Carbon;
 use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldBeUnique;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\DB;
 
-class UpdateSummaryArea implements ShouldQueue
+class UpdateSummaryArea implements ShouldBeUnique, ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+
+    public int $uniqueFor = 1800;
 
     /**
      * Create a new job instance.
@@ -33,6 +36,11 @@ class UpdateSummaryArea implements ShouldQueue
     {
         $this->tahun = $tahun;
         $this->bulan = $bulan;
+    }
+
+    public function uniqueId(): string
+    {
+        return "{$this->tahun}-{$this->bulan}";
     }
 
     /**

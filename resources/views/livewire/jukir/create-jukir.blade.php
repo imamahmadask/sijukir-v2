@@ -289,7 +289,7 @@
                             </div>
 
                             @if ((int) $jml_hari_kerja > 0 && (int) $jml_hari_kerja < 7)
-                                <div class="sm:col-span-2 p-3 bg-amber-50/60 dark:bg-amber-950/20 rounded-xl border border-amber-200/70 dark:border-amber-900/40 space-y-2">
+                                <div wire:key="hari-libur-wrapper" class="sm:col-span-2 p-3 bg-amber-50/60 dark:bg-amber-950/20 rounded-xl border border-amber-200/70 dark:border-amber-900/40 space-y-2">
                                     <div class="flex items-center justify-between">
                                         <label class="block font-semibold text-slate-700 dark:text-slate-200 text-xs">
                                             Pilih Hari Libur Mingguan <span class="text-rose-500">*</span>

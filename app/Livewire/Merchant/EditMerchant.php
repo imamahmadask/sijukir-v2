@@ -33,6 +33,16 @@ class EditMerchant extends Component
 
     public ?string $qris_asli = null;
 
+    public function mount(?int $merchantId = null): void
+    {
+        if ($merchantId) {
+            $merchant = Merchant::find($merchantId);
+            if ($merchant) {
+                $this->showMerchant($merchant);
+            }
+        }
+    }
+
     #[Computed]
     public function areas(): Collection
     {

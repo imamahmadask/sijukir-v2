@@ -5,14 +5,17 @@ namespace App\Jobs;
 use App\Models\SummaryMonth;
 use App\Models\Target;
 use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldBeUnique;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 
-class UpdateTarget implements ShouldQueue
+class UpdateTarget implements ShouldBeUnique, ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+
+    public int $uniqueFor = 1800;
 
     /**
      * Create a new job instance.
@@ -22,6 +25,11 @@ class UpdateTarget implements ShouldQueue
     public function __construct($tahun)
     {
         $this->tahun = $tahun;
+    }
+
+    public function uniqueId(): string
+    {
+        return (string) $this->tahun;
     }
 
     /**
@@ -43,6 +51,7 @@ class UpdateTarget implements ShouldQueue
             $persentase = ($pencapaianAdjusted / $targetVal) * 100;
 
             $target->update([
+                'target_awal' => $target->target_awal ?: $target->target,
                 'pencapaian' => $pencapaian,
                 'selisih' => $selisih,
                 'persentase' => round($persentase, 2),

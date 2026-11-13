@@ -28,6 +28,10 @@ class JukirIndex extends Component
 
     public bool $jukirAdd = false;
 
+    public ?int $editJukirId = null;
+
+    public int $editNonce = 0;
+
     public ?string $nama_jukir = null;
 
     #[Url]
@@ -154,9 +158,8 @@ class JukirIndex extends Component
 
         $this->jukirAdd = false;
         $this->jukirUpdate = true;
-
-        $jukir = Jukir::find($id);
-        $this->dispatch('getJukir', $jukir);
+        $this->editJukirId = $id;
+        $this->editNonce++;
     }
 
     public function exportJukir(): BinaryFileResponse

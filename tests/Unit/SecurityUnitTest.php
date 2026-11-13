@@ -43,4 +43,18 @@ class SecurityUnitTest extends TestCase
 
         $this->assertSame(400, $response->getStatusCode());
     }
+
+    /**
+     * Test that TrustProxies is hardened to localhost and Cloudflare CIDR ranges instead of wildcard.
+     */
+    public function test_trusted_proxies_are_hardened_and_not_wildcard(): void
+    {
+        $appFile = file_get_contents(base_path('bootstrap/app.php'));
+
+        $this->assertIsString($appFile);
+        $this->assertStringNotContainsString("trustProxies(at: '*')", $appFile);
+        $this->assertStringContainsString('127.0.0.1', $appFile);
+        $this->assertStringContainsString('173.245.48.0/20', $appFile);
+        $this->assertStringContainsString('2400:cb00::/32', $appFile);
+    }
 }

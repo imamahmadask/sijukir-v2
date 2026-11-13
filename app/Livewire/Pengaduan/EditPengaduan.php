@@ -37,6 +37,16 @@ class EditPengaduan extends Component
 
     public $saran;
 
+    public function mount(?int $pengaduanId = null): void
+    {
+        if ($pengaduanId) {
+            $pengaduan = Pengaduan::find($pengaduanId);
+            if ($pengaduan) {
+                $this->showPengaduan($pengaduan);
+            }
+        }
+    }
+
     public function render()
     {
         return view('livewire.pengaduan.edit-pengaduan');

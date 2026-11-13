@@ -7,6 +7,7 @@ use App\Models\Korlap;
 use App\Models\SummaryKorlapWeekly;
 use Carbon\Carbon;
 use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldBeUnique;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
@@ -14,9 +15,11 @@ use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
-class UpdateSummaryKorlapWeekly implements ShouldQueue
+class UpdateSummaryKorlapWeekly implements ShouldBeUnique, ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+
+    public int $uniqueFor = 1800;
 
     protected $tahun;
 
@@ -29,6 +32,11 @@ class UpdateSummaryKorlapWeekly implements ShouldQueue
     {
         $this->bulan = $bulan;
         $this->tahun = $tahun;
+    }
+
+    public function uniqueId(): string
+    {
+        return "{$this->tahun}-{$this->bulan}";
     }
 
     /**

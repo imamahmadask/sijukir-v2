@@ -98,21 +98,23 @@
                         @enderror
 
                         @if (!is_null($kel))
-                            <label class="block mt-4 text-sm">
-                                <span class="font-semibold text-gray-700 dark:text-gray-200">
-                                    Kelurahan
-                                </span>
-                                <select name="kelurahan" wire:model="kelurahan"
-                                    class="block w-full mt-1 text-sm form-control dark:text-gray-200 dark:border-gray-600 dark:bg-gray-700 form-select focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:focus:shadow-outline-gray">
-                                    <option>--Pilih Kelurahan--</option>
-                                    @foreach ($kel as $data)
-                                        <option value="{{ $data->id }}">{{ $data->kelurahan }}</option>
-                                    @endforeach
-                                </select>
-                            </label>
-                            @error('kelurahan')
-                                <span class="text-xs italic text-red-500"> {{ $message }} </span>
-                            @enderror
+                            <div wire:key="edit-potensi-kelurahan-wrapper">
+                                <label class="block mt-4 text-sm">
+                                    <span class="font-semibold text-gray-700 dark:text-gray-200">
+                                        Kelurahan
+                                    </span>
+                                    <select name="kelurahan" wire:model="kelurahan"
+                                        class="block w-full mt-1 text-sm form-control dark:text-gray-200 dark:border-gray-600 dark:bg-gray-700 form-select focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:focus:shadow-outline-gray">
+                                        <option>--Pilih Kelurahan--</option>
+                                        @foreach ($kel as $data)
+                                            <option value="{{ $data->id }}">{{ $data->kelurahan }}</option>
+                                        @endforeach
+                                    </select>
+                                </label>
+                                @error('kelurahan')
+                                    <span class="text-xs italic text-red-500"> {{ $message }} </span>
+                                @enderror
+                            </div>
                         @endif
 
                         <div class="mt-4 text-sm">
@@ -209,39 +211,45 @@
                         @enderror
 
                         @if ($status == 'Uji Coba')
-                            <label class="block mt-4 text-sm basis 1/2">
-                                <span class="font-semibold text-gray-700 dark:text-gray-200">Tgl Ujicoba</span>
-                                <input wire:model="tgl_ujicoba" type="date" name="tgl_ujicoba"
-                                    class="block w-full mt-1 text-sm form-control dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-200 dark:focus:shadow-outline-gray form-input" />
-                            </label>
-                            @error('tgl_ujicoba')
-                                <span class="text-xs italic text-red-500"> {{ $message }} </span>
-                            @enderror
+                            <div wire:key="potensi-ujicoba-wrapper">
+                                <label class="block mt-4 text-sm basis 1/2">
+                                    <span class="font-semibold text-gray-700 dark:text-gray-200">Tgl Ujicoba</span>
+                                    <input wire:model="tgl_ujicoba" type="date" name="tgl_ujicoba"
+                                        class="block w-full mt-1 text-sm form-control dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-200 dark:focus:shadow-outline-gray form-input" />
+                                </label>
+                                @error('tgl_ujicoba')
+                                    <span class="text-xs italic text-red-500"> {{ $message }} </span>
+                                @enderror
+                            </div>
                         @endif
 
                         @if ($status == 'Layak')
-                            <label class="block mt-4 text-sm">
-                                <span class="font-semibold text-gray-700 dark:text-gray-200">Is Register?</span>
-                                <select name="is_register" wire:model="is_register"
-                                    class="block w-full mt-1 text-sm form-control dark:text-gray-200 dark:border-gray-600 dark:bg-gray-700 form-select focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:focus:shadow-outline-gray">
-                                    <option value="1">Sudah</option>
-                                    <option value="0">Belum</option>
-                                </select>
-                            </label>
-                            @error('is_register')
-                                <span class="text-xs italic text-red-500"> {{ $message }} </span>
-                            @enderror
+                            <div wire:key="potensi-layak-wrapper">
+                                <label class="block mt-4 text-sm">
+                                    <span class="font-semibold text-gray-700 dark:text-gray-200">Is Register?</span>
+                                    <select name="is_register" wire:model="is_register"
+                                        class="block w-full mt-1 text-sm form-control dark:text-gray-200 dark:border-gray-600 dark:bg-gray-700 form-select focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:focus:shadow-outline-gray">
+                                        <option value="1">Sudah</option>
+                                        <option value="0">Belum</option>
+                                    </select>
+                                </label>
+                                @error('is_register')
+                                    <span class="text-xs italic text-red-500"> {{ $message }} </span>
+                                @enderror
+                            </div>
                         @endif
 
                         @if ($is_register == 1)
-                            <label class="block mt-4 text-sm basis 1/2">
-                                <span class="font-semibold text-gray-700 dark:text-gray-200">Tgl Terdaftar</span>
-                                <input wire:model="tgl_terdaftar" type="date" name="tgl_terdaftar"
-                                    class="block w-full mt-1 text-sm form-control dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-200 dark:focus:shadow-outline-gray form-input" />
-                            </label>
-                            @error('tgl_terdaftar')
-                                <span class="text-xs italic text-red-500"> {{ $message }} </span>
-                            @enderror
+                            <div wire:key="potensi-terdaftar-wrapper">
+                                <label class="block mt-4 text-sm basis 1/2">
+                                    <span class="font-semibold text-gray-700 dark:text-gray-200">Tgl Terdaftar</span>
+                                    <input wire:model="tgl_terdaftar" type="date" name="tgl_terdaftar"
+                                        class="block w-full mt-1 text-sm form-control dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-200 dark:focus:shadow-outline-gray form-input" />
+                                </label>
+                                @error('tgl_terdaftar')
+                                    <span class="text-xs italic text-red-500"> {{ $message }} </span>
+                                @enderror
+                            </div>
                         @endif
 
                         <label class="block mt-4 text-sm">

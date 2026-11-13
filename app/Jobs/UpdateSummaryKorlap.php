@@ -5,15 +5,18 @@ namespace App\Jobs;
 use App\Models\Jukir;
 use App\Models\SummaryKorlap;
 use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldBeUnique;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\DB;
 
-class UpdateSummaryKorlap implements ShouldQueue
+class UpdateSummaryKorlap implements ShouldBeUnique, ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
+
+    public int $uniqueFor = 1800;
 
     /**
      * Create a new job instance.
@@ -26,6 +29,11 @@ class UpdateSummaryKorlap implements ShouldQueue
     {
         $this->bulan = $bulan;
         $this->tahun = $tahun;
+    }
+
+    public function uniqueId(): string
+    {
+        return "{$this->tahun}-{$this->bulan}";
     }
 
     /**

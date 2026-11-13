@@ -256,8 +256,8 @@
 
     <!-- Modals -->
     @if ($pengaduanUpdate)
-        @livewire('pengaduan.edit-pengaduan')
+        @livewire('pengaduan.edit-pengaduan', ['pengaduanId' => $editPengaduanId], key('edit-pengaduan-' . $editPengaduanId . '-' . $editPengaduanNonce))
     @elseif ($pengaduanDetail)
-        @livewire('pengaduan.pengaduan-detail')
+        @livewire('pengaduan.pengaduan-detail', ['pengaduanId' => $detailPengaduanId], key('detail-pengaduan-' . $detailPengaduanId . '-' . $detailPengaduanNonce))
     @endif
 </div>

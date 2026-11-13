@@ -78,6 +78,16 @@ class EditLokasi extends Component
 
     public ?int $area_id_lama = null;
 
+    public function mount(?int $lokasiId = null): void
+    {
+        if ($lokasiId) {
+            $lokasi = Lokasi::find($lokasiId);
+            if ($lokasi) {
+                $this->showLokasi($lokasi);
+            }
+        }
+    }
+
     protected function rules(): array
     {
         return [

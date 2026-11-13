@@ -72,6 +72,10 @@ class DashboardReportController extends Controller
         $selisihtarget = $targets->selisih;
 
         $persentase = $targets->persentase;
+        $targetAwal = $targets->target_awal ?? $target;
+        $isPerubahan = ! empty($targets->is_perubahan) ? true : ($targetAwal > 0 && $targetAwal != $target);
+        $selisihAwal = $targets->selisih_awal ?? ($total - $targetAwal);
+        $persentaseAwal = $targets->persentase_awal ?? (($targetAwal > 0) ? round(($total / $targetAwal) * 100, 2) : 0);
 
         if ($tahun == date('Y')) {
             $ditangguhkan = $targets->penangguhan_year_before;
@@ -98,6 +102,12 @@ class DashboardReportController extends Controller
             'latestUpdate' => $latestUpdate,
             'persentase' => $persentase,
             'target' => $target,
+            'target_awal' => $targetAwal,
+            'is_perubahan' => $isPerubahan,
+            'selisih_awal' => $selisihAwal,
+            'persentase_awal' => $persentaseAwal,
+            'tgl_perubahan_target' => $targets->tgl_perubahan_target ?? null,
+            'dasar_hukum' => $targets->dasar_hukum ?? null,
             'nonTunai' => $nonTunai,
             'countTrx' => $countTrx,
             'tunai' => $tunai,

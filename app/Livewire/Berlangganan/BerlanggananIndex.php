@@ -28,6 +28,14 @@ class BerlanggananIndex extends Component
 
     public $berlanggananId;
 
+    public ?int $editBerlanggananId = null;
+
+    public int $editBerlanggananNonce = 0;
+
+    public ?int $detailBerlanggananId = null;
+
+    public int $detailBerlanggananNonce = 0;
+
     public $no_kwt;
 
     public $pecah_bulan;
@@ -109,9 +117,8 @@ class BerlanggananIndex extends Component
         $this->berlanggananDelete = false;
 
         $this->berlanggananUpdate = true;
-
-        $berlangganan = ParkirBerlangganan::find($id);
-        $this->dispatch('getBerlangganan', $berlangganan);
+        $this->editBerlanggananId = (int) $id;
+        $this->editBerlanggananNonce++;
     }
 
     public function detailBerlangganan($id)
@@ -121,9 +128,8 @@ class BerlanggananIndex extends Component
         $this->berlanggananDelete = false;
 
         $this->berlanggananDetail = true;
-
-        $berlangganan = ParkirBerlangganan::find($id);
-        $this->dispatch('detailBerlangganan', $berlangganan);
+        $this->detailBerlanggananId = (int) $id;
+        $this->detailBerlanggananNonce++;
     }
 
     // Generate PDF
