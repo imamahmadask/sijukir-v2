@@ -888,15 +888,15 @@
                     <div
                         class="pointer-events-none absolute inset-x-4 bottom-4 z-[500] flex flex-wrap items-end justify-between gap-3">
                         <div
-                            class="pointer-events-auto flex items-center gap-4 rounded-2xl border border-slate-200 bg-white/90 px-4 py-2.5 text-xs font-medium shadow-lg backdrop-blur dark:border-slate-700 dark:bg-slate-900/90">
+                            class="pointer-events-auto flex items-center gap-4 rounded-2xl border border-slate-200 bg-white/90 px-4 py-2.5 text-xs font-medium text-slate-700 shadow-lg backdrop-blur dark:border-slate-700 dark:bg-slate-900/90 dark:text-slate-200">
                             <span class="flex items-center gap-2"><span
                                     class="size-3 rounded-full bg-blue-600 ring-2 ring-white dark:ring-slate-900"></span>Retribusi
                                 Parkir</span>
                             <span class="flex items-center gap-2"><span
                                     class="size-3 rounded-full bg-rose-500 ring-2 ring-white dark:ring-slate-900"></span>Pajak
                                 Parkir</span>
-                            <span class="hidden text-slate-400 sm:inline">·</span>
-                            <span class="hidden text-slate-500 sm:inline"><span id="visible-count-badge"
+                            <span class="hidden text-slate-400 dark:text-slate-500 sm:inline">·</span>
+                            <span class="hidden text-slate-600 dark:text-slate-300 sm:inline"><span id="visible-count-badge"
                                     class="font-bold text-slate-900 dark:text-white">0</span> lokasi ditampilkan</span>
                         </div>
                     </div>
@@ -1154,7 +1154,7 @@
                         'leaflet-control custom-map-control-button leaflet-location-button');
                     button.type = 'button';
                     button.innerHTML =
-                        '<svg class="size-4 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" /></svg> Show Your Current Location';
+                        '<svg class="size-4 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" /></svg> Show Your Current Location';
 
                     L.DomEvent.disableClickPropagation(button);
                     L.DomEvent.on(button, 'click', () => showCurrentLocation(map, button));
@@ -1178,7 +1178,7 @@
             if (button) {
                 button.disabled = true;
                 button.innerHTML =
-                    '<svg class="size-4 animate-spin text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" /></svg> Locating...';
+                    '<svg class="size-4 animate-spin text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" /></svg> Locating...';
             }
 
             navigator.geolocation.getCurrentPosition(
@@ -1186,7 +1186,7 @@
                     if (button) {
                         button.disabled = false;
                         button.innerHTML =
-                            '<svg class="size-4 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" /></svg> Show Your Current Location';
+                            '<svg class="size-4 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" /></svg> Show Your Current Location';
                     }
 
                     const latLng = [position.coords.latitude, position.coords.longitude];
@@ -1220,7 +1220,7 @@
                     if (button) {
                         button.disabled = false;
                         button.innerHTML =
-                            '<svg class="size-4 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" /></svg> Show Your Current Location';
+                            '<svg class="size-4 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" /></svg> Show Your Current Location';
                     }
 
                     let errMsg = 'Gagal mengakses lokasi.';
@@ -1269,14 +1269,14 @@
 
                 const content = `
                 <div class="p-1 font-sans">
-                    <h5 class="font-bold text-sm text-slate-900 leading-snug">${escapeHtml(location.titik_parkir ?? '-')}</h5>
-                    <div class="mt-1.5 text-xs text-slate-600 space-y-0.5 leading-relaxed">
-                        <div><strong>Lokasi:</strong> ${escapeHtml(location.lokasi_parkir ?? '-')}</div>
-                        <div><strong>Kelurahan:</strong> ${escapeHtml(location.kelurahan?.kelurahan ?? '-')}</div>
-                        <div><strong>Kecamatan:</strong> ${escapeHtml(location.area?.Kecamatan ?? '-')}</div>
-                        <div><strong>Jenis:</strong> ${escapeHtml(location.jenis_lokasi ?? '-')}</div>
-                        <div><strong>Waktu:</strong> ${escapeHtml(location.waktu_pelayanan ?? '-')}</div>
-                        <div><strong>Status:</strong> <span class="font-bold ${location.status === 'Non-Tunai' ? 'text-emerald-600' : 'text-amber-600'}">${escapeHtml(location.status ?? '-')}</span></div>
+                    <h5 class="font-bold text-sm text-slate-900 dark:text-white leading-snug">${escapeHtml(location.titik_parkir ?? '-')}</h5>
+                    <div class="mt-1.5 text-xs text-slate-600 dark:text-slate-300 space-y-0.5 leading-relaxed">
+                        <div><strong class="text-slate-800 dark:text-slate-100">Lokasi:</strong> ${escapeHtml(location.lokasi_parkir ?? '-')}</div>
+                        <div><strong class="text-slate-800 dark:text-slate-100">Kelurahan:</strong> ${escapeHtml(location.kelurahan?.kelurahan ?? '-')}</div>
+                        <div><strong class="text-slate-800 dark:text-slate-100">Kecamatan:</strong> ${escapeHtml(location.area?.Kecamatan ?? '-')}</div>
+                        <div><strong class="text-slate-800 dark:text-slate-100">Jenis:</strong> ${escapeHtml(location.jenis_lokasi ?? '-')}</div>
+                        <div><strong class="text-slate-800 dark:text-slate-100">Waktu:</strong> ${escapeHtml(location.waktu_pelayanan ?? '-')}</div>
+                        <div><strong class="text-slate-800 dark:text-slate-100">Status:</strong> <span class="font-bold ${location.status === 'Non-Tunai' ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}">${escapeHtml(location.status ?? '-')}</span></div>
                     </div>
                     <a href="/guest/titik/${encodeURIComponent(location.slug)}" target="_blank"
                        class="leaflet-popup-btn mt-2.5 inline-flex w-full items-center justify-center gap-1 rounded-lg bg-blue-600 px-3 py-2 text-xs font-bold !text-white shadow-sm hover:bg-blue-700 hover:!text-white transition"
@@ -1309,11 +1309,11 @@
 
                 const content = `
                 <div class="p-1 font-sans">
-                    <h5 class="font-bold text-sm text-rose-600">${escapeHtml(item.nama_objek ?? '-')}</h5>
-                    <div class="mt-1 text-xs text-slate-600 space-y-0.5 leading-relaxed">
-                        <div><strong>Alamat:</strong> ${escapeHtml(item.alamat_objek ?? '-')}</div>
-                        <div><strong>Kecamatan:</strong> ${escapeHtml(item.kecamatan ?? '-')}</div>
-                        <div class="mt-1"><span class="inline-block rounded bg-rose-100 px-2 py-0.5 text-[10px] font-bold text-rose-700">Pajak Parkir</span></div>
+                    <h5 class="font-bold text-sm text-rose-600 dark:text-rose-400">${escapeHtml(item.nama_objek ?? '-')}</h5>
+                    <div class="mt-1 text-xs text-slate-600 dark:text-slate-300 space-y-0.5 leading-relaxed">
+                        <div><strong class="text-slate-800 dark:text-slate-100">Alamat:</strong> ${escapeHtml(item.alamat_objek ?? '-')}</div>
+                        <div><strong class="text-slate-800 dark:text-slate-100">Kecamatan:</strong> ${escapeHtml(item.kecamatan ?? '-')}</div>
+                        <div class="mt-1"><span class="inline-block rounded bg-rose-100 dark:bg-rose-500/20 px-2 py-0.5 text-[10px] font-bold text-rose-700 dark:text-rose-300">Pajak Parkir</span></div>
                     </div>
                 </div>
             `;
@@ -1470,7 +1470,7 @@
 
                 if (matches.length === 0) {
                     dropdown.innerHTML =
-                        '<div class="p-3 text-xs text-slate-500 text-center">Tidak ditemukan lokasi yang cocok</div>';
+                        '<div class="p-3 text-xs text-slate-500 dark:text-slate-400 text-center">Tidak ditemukan lokasi yang cocok</div>';
                     dropdown.classList.remove('hidden');
                     return;
                 }

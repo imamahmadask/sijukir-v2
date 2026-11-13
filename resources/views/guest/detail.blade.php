@@ -508,9 +508,9 @@
 
             const popupHtml = `
                 <div class="space-y-1 p-1 font-sans">
-                    <span class="inline-block rounded bg-blue-100 px-2 py-0.5 text-[10px] font-bold text-blue-700">TITIK PARKIR RESMI</span>
-                    <p class="!m-0 text-sm font-bold text-slate-900">${escapeHtml(@json($data->titik_parkir))}</p>
-                    <p class="!m-0 text-xs text-slate-500">${escapeHtml(@json($data->lokasi_parkir))}</p>
+                    <span class="inline-block rounded bg-blue-100 dark:bg-blue-500/20 px-2 py-0.5 text-[10px] font-bold text-blue-700 dark:text-blue-300">TITIK PARKIR RESMI</span>
+                    <p class="!m-0 text-sm font-bold text-slate-900 dark:text-white">${escapeHtml(@json($data->titik_parkir))}</p>
+                    <p class="!m-0 text-xs text-slate-500 dark:text-slate-300">${escapeHtml(@json($data->lokasi_parkir))}</p>
                 </div>
             `;
 
