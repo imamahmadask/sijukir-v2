@@ -5,7 +5,9 @@ namespace App\Livewire\Analisa;
 use App\Models\Area;
 use App\Models\Jukir;
 use App\Models\SummaryKorlap;
+use App\Services\KorlapScoreService;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Livewire\Attributes\Title;
 use Livewire\Component;
@@ -34,34 +36,45 @@ class AnalisaRekapKorlapBulan extends Component
     public $input_revision_reason = '';
 
     protected $rules = [
-        'bulan' => 'nullable|string',
+        'bulan' => 'required|after_or_equal:2022-01',
     ];
 
-    public function updated($field)
+    protected function authorizeAdmin(): void
+    {
+        if (! Auth::check() || Auth::user()->role !== 'admin') {
+            abort(403, 'Unauthorized');
+        }
+    }
+
+    public function updated($field): void
     {
         // triggers live update
     }
 
     public function render()
     {
-        $selectedBulan = ! empty($this->bulan) && str_contains($this->bulan, '-')
-            ? $this->bulan
-            : Carbon::now()->format('Y-m');
+        $parts = explode('-', (string) $this->bulan);
+        $tahun = isset($parts[0]) && is_numeric($parts[0]) ? (int) $parts[0] : (int) date('Y');
+        $bulanAngka = isset($parts[1]) && is_numeric($parts[1]) ? (int) $parts[1] : (int) date('m');
 
-        $this->pecah_bulan = explode('-', $selectedBulan);
-        $tahun = (int) $this->pecah_bulan[0];
-        $bulanAngka = (int) ($this->pecah_bulan[1] ?? Carbon::now()->format('m'));
+        $this->pecah_bulan = [
+            (string) $tahun,
+            str_pad((string) $bulanAngka, 2, '0', STR_PAD_LEFT),
+        ];
 
         $status_lock = SummaryKorlap::where('tahun', $tahun)
             ->where('bulan', $bulanAngka)
             ->first();
 
-        $this->is_locked = $status_lock ? $status_lock->is_locked : false;
-        $this->version = $status_lock ? $status_lock->version : 1;
-        $this->revision_reason = $status_lock ? $status_lock->revision_reason : '';
+        $this->is_locked = $status_lock ? (bool) $status_lock->is_locked : false;
+        $this->version = $status_lock ? (int) $status_lock->version : 1;
+        $this->revision_reason = $status_lock ? (string) $status_lock->revision_reason : '';
+
+        $maxJukir = KorlapScoreService::getMaxJukirForMonth($tahun, $bulanAngka);
 
         $data = SummaryKorlap::select(
             'summary_korlaps.id',
+            'summary_korlaps.korlap_id',
             'korlaps.nama as korlap',
             'korlaps.status as status',
             DB::raw("COALESCE(areas.Kecamatan, '-') as wilayah"),
@@ -73,13 +86,6 @@ class AnalisaRekapKorlapBulan extends Component
             'summary_korlaps.ach_kuning',
             'summary_korlaps.ach_merah'
         )
-            ->selectRaw('
-            (
-                ((summary_korlaps.hijau * 9) +
-                (summary_korlaps.kuning * 3))
-                / NULLIF(summary_korlaps.jml_jukir, 0)
-            ) as skor_akhir
-        ')
             ->join('korlaps', 'korlaps.id', '=', 'summary_korlaps.korlap_id')
             ->leftJoinSub(
                 DB::table('lokasis')->select('korlap_id', DB::raw('MIN(area_id) as area_id'))->groupBy('korlap_id'),
@@ -91,32 +97,61 @@ class AnalisaRekapKorlapBulan extends Component
             ->leftJoin('areas', 'areas.id', '=', 'klok.area_id')
             ->where('summary_korlaps.tahun', $tahun)
             ->where('summary_korlaps.bulan', $bulanAngka)
-            ->when($this->search, function ($query) {
+            ->when($this->search, function ($query): void {
                 $query->where('korlaps.nama', 'like', '%'.$this->search.'%');
             })
-            ->when($this->filterKecamatan, function ($query) {
-                $query->where('areas.kode', 'like', '%'.$this->filterKecamatan.'%');
+            ->when($this->filterKecamatan, function ($query): void {
+                $query->whereExists(function ($subQuery): void {
+                    $subQuery->select(DB::raw(1))
+                        ->from('lokasis')
+                        ->join('areas as filter_areas', 'filter_areas.id', '=', 'lokasis.area_id')
+                        ->whereColumn('lokasis.korlap_id', 'summary_korlaps.korlap_id')
+                        ->where('filter_areas.kode', 'like', '%'.$this->filterKecamatan.'%');
+                });
             })
-            ->when($this->filterStatus, function ($query) {
+            ->when($this->filterStatus, function ($query): void {
                 $query->where('korlaps.status', $this->filterStatus);
             })
-            ->orderByDesc('skor_akhir')
-            ->get();
+            ->get()
+            ->map(function ($item) use ($maxJukir) {
+                $scores = KorlapScoreService::calculateAll(
+                    (int) $item->hijau,
+                    (int) $item->kuning,
+                    (int) $item->jml_jukir,
+                    $maxJukir
+                );
+
+                $item->skor_mutu = $scores['skor_mutu'];
+                $item->skor_beban = $scores['skor_beban'];
+                $item->skor_akhir = $scores['skor_akhir'];
+
+                return $item;
+            })
+            ->sort(function ($a, $b): int {
+                return ($b->skor_akhir <=> $a->skor_akhir)
+                    ?: ($b->skor_mutu <=> $a->skor_mutu)
+                    ?: ((int) $b->jml_jukir <=> (int) $a->jml_jukir)
+                    ?: strcmp((string) $a->korlap, (string) $b->korlap);
+            })
+            ->values();
 
         return view('livewire.analisa.analisa-rekap-korlap-bulan', [
             'data' => $data,
+            'maxJukir' => $maxJukir,
         ]);
     }
 
-    public function mount()
+    public function mount(): void
     {
         $this->bulan = Carbon::now()->format('Y-m');
 
-        $this->kecamatans = Area::all();
+        $this->kecamatans = Area::orderBy('Kecamatan')->get();
     }
 
-    public function importSummaryKorlap($year, $month)
+    public function importSummaryKorlap($year, $month): void
     {
+        $this->authorizeAdmin();
+
         $datas = Jukir::select('korlaps.id as korlap', 'areas.Kecamatan as wilayah',
             DB::raw('COUNT(summary_jukir_month.jukir_id) as Jml_Jukir'),
             DB::raw('COUNT(CASE WHEN (summary_jukir_month.non_tunai + COALESCE(summary_jukir_month.kompensasi, 0)) >= summary_jukir_month.potensi AND (summary_jukir_month.non_tunai + COALESCE(summary_jukir_month.kompensasi, 0)) > 0 THEN 1 END) as Hijau'),
@@ -142,7 +177,6 @@ class AnalisaRekapKorlapBulan extends Component
             ->get();
 
         foreach ($datas as $data) {
-            // Check if current version is locked
             $latestSummary = SummaryKorlap::withoutGlobalScope('current')
                 ->where('korlap_id', $data->korlap)
                 ->where('bulan', $month)
@@ -151,7 +185,7 @@ class AnalisaRekapKorlapBulan extends Component
                 ->first();
 
             if ($latestSummary && $latestSummary->is_current && $latestSummary->is_locked) {
-                continue; // Laporan aktif sudah di-lock, lewati
+                continue;
             }
 
             $version = $latestSummary ? $latestSummary->version : 1;
@@ -176,8 +210,10 @@ class AnalisaRekapKorlapBulan extends Component
         }
     }
 
-    public function lockBulan()
+    public function lockBulan(): void
     {
+        $this->authorizeAdmin();
+
         SummaryKorlap::where('bulan', $this->pecah_bulan[1])
             ->where('tahun', $this->pecah_bulan[0])
             ->update(['is_locked' => true]);
@@ -186,8 +222,10 @@ class AnalisaRekapKorlapBulan extends Component
         session()->flash('success', 'Data laporan bulan ini berhasil dikunci.');
     }
 
-    public function buatRevisi()
+    public function buatRevisi(): void
     {
+        $this->authorizeAdmin();
+
         $this->validate([
             'input_revision_reason' => 'required|min:5',
         ], [
@@ -216,7 +254,6 @@ class AnalisaRekapKorlapBulan extends Component
             $newSummary->save();
         }
 
-        // Jalankan import ulang (di background atau langsung)
         $this->importSummaryKorlap($this->pecah_bulan[0], $this->pecah_bulan[1]);
 
         $this->input_revision_reason = '';

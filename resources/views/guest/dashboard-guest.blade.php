@@ -814,68 +814,122 @@
             <div
                 class="reveal relative mt-12 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-200/50 dark:border-slate-800 dark:bg-slate-900 dark:shadow-black/30">
                 <!-- Filter & Search Toolbar -->
-                <div
-                    class="flex flex-col gap-3 border-b border-slate-200 p-4 lg:flex-row lg:items-center dark:border-slate-800">
-                    <!-- Search Input -->
-                    <div class="relative flex-1">
-                        <svg class="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-slate-400"
-                            fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
-                        </svg>
-                        <input type="text" id="map-search-input" placeholder="Cari nama titik atau nama jalan…"
-                            autocomplete="off" class="field rounded-full pl-12">
-                        <div id="map-search-results"
-                            class="hidden absolute inset-x-0 top-full z-[1000] mt-2 max-h-64 overflow-y-auto rounded-2xl border border-slate-200 bg-white p-1.5 shadow-2xl dark:border-slate-700 dark:bg-slate-900">
+                <div class="space-y-3 border-b border-slate-200 p-4 dark:border-slate-800">
+                    <!-- Row 1: Tipe, Jenis Lokasi (TJU/TKP), Kategori, Kecamatan -->
+                    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                        <div>
+                            <label for="filter-tipe"
+                                class="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                Tampilkan
+                            </label>
+                            <select id="filter-tipe"
+                                class="field rounded-full py-2 px-4 text-xs font-semibold cursor-pointer">
+                                <option value="semua">Semua Lokasi</option>
+                                <option value="retribusi_parkir">Retribusi Parkir</option>
+                                <option value="pajak_parkir">Pajak Parkir</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="filter-jenis-lokasi"
+                                class="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                Jenis Lokasi
+                            </label>
+                            <select id="filter-jenis-lokasi"
+                                class="field rounded-full py-2 px-4 text-xs font-semibold cursor-pointer">
+                                <option value="">Semua Jenis (TJU &amp; TKP)</option>
+                                <option value="TJU">TJU (Tepi Jalan Umum)</option>
+                                <option value="TKP">TKP (Tempat Khusus Parkir)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="filter-kategori"
+                                class="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                Kategori
+                            </label>
+                            <select id="filter-kategori"
+                                class="field rounded-full py-2 px-4 text-xs font-semibold cursor-pointer">
+                                <option value="">Semua Kategori</option>
+                                <option value="Tepi Jalan Umum">Tepi Jalan Umum (TJU)</option>
+                                <option value="Pertokoan (TJU)">Pertokoan (TJU)</option>
+                                <option value="Pasar (TKP)">Pasar (TKP)</option>
+                                <option value="Taman & Wisata (TKP)">Taman &amp; Wisata (TKP)</option>
+                                <option value="TKP Khusus/Pelataran">TKP Khusus/Pelataran</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="filter-kecamatan"
+                                class="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                Kecamatan
+                            </label>
+                            <select id="filter-kecamatan"
+                                class="field rounded-full py-2 px-4 text-xs font-semibold cursor-pointer">
+                                <option value="">Semua Kecamatan</option>
+                            </select>
                         </div>
                     </div>
 
-                    <!-- Type Filter -->
-                    <div class="flex items-center gap-2">
-                        <label for="filter-tipe"
-                            class="text-xs font-semibold text-slate-500 dark:text-slate-400 whitespace-nowrap">Tampilkan:</label>
-                        <select id="filter-tipe"
-                            class="field rounded-full py-2.5 px-4 text-xs font-semibold cursor-pointer">
-                            <option value="semua">Semua Lokasi</option>
-                            <option value="retribusi_parkir">Retribusi Parkir</option>
-                            <option value="pajak_parkir">Pajak Parkir</option>
-                        </select>
+                    <!-- Row 2: Nama Jalan, Cari Titik, Mode Toggle -->
+                    <div class="grid grid-cols-1 gap-3 lg:grid-cols-12 lg:items-end">
+                        <!-- Filter Nama Jalan -->
+                        <div class="lg:col-span-5">
+                            <label for="filter-jalan"
+                                class="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                Nama Jalan (Lokasi Parkir)
+                            </label>
+                            <select id="filter-jalan"
+                                class="field rounded-full py-2 px-4 text-xs font-semibold cursor-pointer">
+                                <option value="">Semua Nama Jalan</option>
+                            </select>
+                        </div>
+
+                        <!-- Search Input -->
+                        <div class="lg:col-span-5">
+                            <label for="map-search-input"
+                                class="mb-1 block text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                Cari Titik / Lokasi
+                            </label>
+                            <div class="relative">
+                                <svg class="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-slate-400"
+                                    fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+                                </svg>
+                                <input type="text" id="map-search-input" placeholder="Ketik nama titik atau nama jalan…"
+                                    autocomplete="off" class="field rounded-full py-2 pl-10 pr-4 text-xs">
+                                <div id="map-search-results"
+                                    class="hidden absolute inset-x-0 top-full z-[1000] mt-2 max-h-64 overflow-y-auto rounded-2xl border border-slate-200 bg-white p-1.5 shadow-2xl dark:border-slate-700 dark:bg-slate-900">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- View Mode Toggle (Cluster vs Heatmap) -->
+                        <div class="flex lg:col-span-2 lg:justify-end">
+                            <div class="inline-flex w-full lg:w-auto justify-center p-1 bg-slate-100 dark:bg-slate-800 rounded-full shrink-0">
+                                <button type="button" id="guest-btn-markers"
+                                    class="flex-1 lg:flex-none px-3 py-1.5 text-xs font-semibold rounded-full bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs cursor-pointer transition-all">
+                                    📌 Cluster
+                                </button>
+                                <button type="button" id="guest-btn-heat"
+                                    class="flex-1 lg:flex-none px-3 py-1.5 text-xs font-semibold rounded-full text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer transition-all">
+                                    🔥 Heatmap
+                                </button>
+                            </div>
+                        </div>
                     </div>
 
-                    <!-- Kategori Filter -->
-                    <div class="flex items-center gap-2">
-                        <label for="filter-kategori"
-                            class="text-xs font-semibold text-slate-500 dark:text-slate-400 whitespace-nowrap">Kategori:</label>
-                        <select id="filter-kategori"
-                            class="field rounded-full py-2.5 px-4 text-xs font-semibold cursor-pointer">
-                            <option value="">Semua Kategori</option>
-                            <option value="Tepi Jalan Umum">Tepi Jalan Umum (TJU)</option>
-                            <option value="Pertokoan (TJU)">Pertokoan (TJU)</option>
-                            <option value="Pasar (TKP)">Pasar (TKP)</option>
-                            <option value="Taman & Wisata (TKP)">Taman &amp; Wisata (TKP)</option>
-                            <option value="TKP Khusus/Pelataran">TKP Khusus/Pelataran</option>
-                        </select>
-                    </div>
-
-                    <!-- Kecamatan Filter -->
-                    <div class="flex items-center gap-2">
-                        <label for="filter-kecamatan"
-                            class="text-xs font-semibold text-slate-500 dark:text-slate-400 whitespace-nowrap">Kecamatan:</label>
-                        <select id="filter-kecamatan"
-                            class="field rounded-full py-2.5 px-4 text-xs font-semibold cursor-pointer lg:w-48">
-                            <option value="">Semua Kecamatan</option>
-                        </select>
-                    </div>
-
-                    <!-- View Mode Toggle (Cluster vs Heatmap) -->
-                    <div class="inline-flex p-1 bg-slate-100 dark:bg-slate-800 rounded-full shrink-0">
-                        <button type="button" id="guest-btn-markers"
-                            class="px-3 py-1.5 text-xs font-semibold rounded-full bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs cursor-pointer transition-all">
-                            📌 Cluster
-                        </button>
-                        <button type="button" id="guest-btn-heat"
-                            class="px-3 py-1.5 text-xs font-semibold rounded-full text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer transition-all">
-                            🔥 Heatmap
+                    <!-- Filter Summary & Reset -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-2.5 dark:border-slate-800">
+                        <small id="map-filter-summary" class="text-xs text-slate-500 dark:text-slate-400"></small>
+                        <button type="button" id="btn-reset-filter"
+                            class="hidden inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-semibold text-slate-700 transition hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700 cursor-pointer">
+                            <svg class="size-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round"
+                                    d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" />
+                            </svg>
+                            Reset Filter
                         </button>
                     </div>
                 </div>
@@ -979,12 +1033,9 @@
                 </div>
             </div>
 
-            <div class="reveal overflow-hidden rounded-3xl border border-slate-200 shadow-lg dark:border-slate-800">
-                <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1658.7977748206927!2d116.13512979257797!3d-8.566331389459338!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dcdc0b5252a09f9%3A0xbcbba876413210c6!2sDinas%20Perhubungan%20Kota%20Mataram!5e0!3m2!1sen!2sid!4v1683876454821!5m2!1sen!2sid"
-                    title="Peta Lokasi Kantor Dinas Perhubungan Kota Mataram"
-                    class="h-full min-h-[420px] w-full border-0 dark:opacity-90 dark:[filter:invert(0.9)_hue-rotate(180deg)]"
-                    loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            <div class="reveal relative isolate z-0 overflow-hidden rounded-3xl border border-slate-200 shadow-lg dark:border-slate-800">
+                <div id="about-map" class="h-full min-h-[420px] w-full" role="region"
+                    aria-label="Peta Lokasi Kantor Dinas Perhubungan Kota Mataram"></div>
             </div>
         </div>
     </section>
@@ -1023,6 +1074,7 @@
         let guestHeatLayer = null;
         let guestMapMode = 'cluster';
         let mapBooted = false;
+        let aboutMapBooted = false;
         const allMarkers = [];
         let locationsData = @json($loc ?? []);
         let pajakParkirData = @json($pajakParkir ?? []);
@@ -1088,21 +1140,100 @@
             });
         }
 
-        document.addEventListener('DOMContentLoaded', () => {
-            const areaSection = document.getElementById('area');
-            if (!areaSection) return;
-            if (window.location.hash === '#area') {
-                bootLandingMap();
+        function bootAboutMap() {
+            if (!window.loadLeaflet) {
+                setTimeout(bootAboutMap, 50);
                 return;
             }
-            const io = new IntersectionObserver((entries) => {
-                if (entries.some(e => e.isIntersecting)) {
-                    io.disconnect();
+            if (aboutMapBooted) return;
+            const aboutMapElement = document.getElementById('about-map');
+            if (!aboutMapElement) return;
+            aboutMapBooted = true;
+
+            window.loadLeaflet({ fullscreen: true }).then(() => {
+                initAboutLeafletMap();
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const areaSection = document.getElementById('area');
+            if (areaSection) {
+                if (window.location.hash === '#area') {
                     bootLandingMap();
+                } else {
+                    const ioArea = new IntersectionObserver((entries) => {
+                        if (entries.some(e => e.isIntersecting)) {
+                            ioArea.disconnect();
+                            bootLandingMap();
+                        }
+                    }, { rootMargin: '350px 0px' });
+                    ioArea.observe(areaSection);
                 }
-            }, { rootMargin: '350px 0px' });
-            io.observe(areaSection);
+            }
+
+            const aboutSection = document.getElementById('about');
+            if (aboutSection) {
+                if (window.location.hash === '#about') {
+                    bootAboutMap();
+                } else {
+                    const ioAbout = new IntersectionObserver((entries) => {
+                        if (entries.some(e => e.isIntersecting)) {
+                            ioAbout.disconnect();
+                            bootAboutMap();
+                        }
+                    }, { rootMargin: '350px 0px' });
+                    ioAbout.observe(aboutSection);
+                }
+            }
         });
+
+        function initAboutLeafletMap() {
+            const aboutMapElement = document.getElementById('about-map');
+            if (!aboutMapElement || typeof L === 'undefined') return;
+
+            const officePosition = [-8.566331389459338, 116.13512979257797];
+
+            const aboutMap = L.map(aboutMapElement, {
+                scrollWheelZoom: false,
+                fullscreenControl: true,
+                fullscreenControlOptions: {
+                    position: 'topleft'
+                }
+            }).setView(officePosition, 16);
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19,
+                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            }).addTo(aboutMap);
+
+            const officeIcon = L.divIcon({
+                className: 'office-location-marker',
+                html: '<span><svg class="size-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 21h16.5M4.5 3h15M5.25 3v18m13.5-18v18M9 6.75h1.5m-1.5 3h1.5m-1.5 3h1.5m3-6H15m-1.5 3H15m-1.5 3H15M9 21v-3.375c0-.621.504-1.125 1.125-1.125h3.75c.621 0 1.125.504 1.125 1.125V21" /></svg></span>',
+                iconSize: [36, 36],
+                iconAnchor: [18, 18],
+                popupAnchor: [0, -18]
+            });
+
+            const popupContent = `
+                <div class="p-1 font-sans">
+                    <h6 class="font-bold text-sm text-slate-900 dark:text-white leading-snug">Dinas Perhubungan Kota Mataram</h6>
+                    <p class="mt-0.5 text-xs font-medium text-blue-600 dark:text-blue-400">UPTD Pengelolaan Perparkiran</p>
+                    <p class="mt-1 text-xs text-slate-600 dark:text-slate-300">Jl. Ahmad Yani No. 9 Sayang-sayang Cakranegara, Kota Mataram</p>
+                    <a href="https://www.openstreetmap.org/?mlat=-8.566331389459338&mlon=116.13512979257797#map=17/-8.566331389459338/116.13512979257797"
+                        target="_blank" rel="noopener noreferrer"
+                        class="mt-2 inline-block text-xs font-semibold text-blue-600 hover:underline dark:text-blue-400">Buka di OpenStreetMap &rarr;</a>
+                </div>
+            `;
+
+            L.marker(officePosition, {
+                icon: officeIcon,
+                title: 'Dinas Perhubungan Kota Mataram'
+            }).addTo(aboutMap).bindPopup(popupContent).openPopup();
+
+            setTimeout(() => {
+                aboutMap.invalidateSize();
+            }, 300);
+        }
 
         function initLeafletMap() {
             const mapElement = document.getElementById('map');
@@ -1133,9 +1264,7 @@
 
             addLocationControl(map);
             setMarkers(map);
-            initKecamatanFilter(map);
-            initKategoriFilter(map);
-            initTypeFilter(map);
+            initMapFilters(map);
             initSearchInput(map);
             initModeSwitcher(map);
 
@@ -1294,7 +1423,10 @@
                 allMarkers.push({
                     type: 'retribusi_parkir',
                     kecamatan: location.area?.Kecamatan ?? '',
+                    jenisLokasi: normalizeText(location.jenis_lokasi),
                     category: location.category_tag ?? 'Tepi Jalan Umum',
+                    lokasiParkir: String(location.lokasi_parkir ?? '').trim(),
+                    lokasiParkirNorm: normalizeText(location.lokasi_parkir),
                     slug: location.slug ?? '',
                     name: location.titik_parkir ?? '',
                     street: location.lokasi_parkir ?? '',
@@ -1328,7 +1460,11 @@
                 allMarkers.push({
                     type: 'pajak_parkir',
                     kecamatan: item.kecamatan ?? '',
+                    jenisLokasi: '',
                     category: 'Pajak Parkir',
+                    lokasiParkir: '',
+                    lokasiParkirNorm: '',
+                    alamatObjekNorm: normalizeText(item.alamat_objek),
                     slug: '',
                     name: item.nama_objek ?? '',
                     street: item.alamat_objek ?? '',
@@ -1337,41 +1473,120 @@
                 });
             });
 
-            applyAllFilters(map);
+            updateFilteredMarkers(map);
         }
 
-        function initKecamatanFilter(map) {
-            const filterSelect = document.getElementById('filter-kecamatan');
-            if (!filterSelect) return;
-
-            const kecamatans = new Set();
-            locationsData.forEach(loc => {
-                if (loc.area?.Kecamatan) kecamatans.add(loc.area.Kecamatan);
-            });
-            pajakParkirData.forEach(p => {
-                if (p.kecamatan) kecamatans.add(p.kecamatan);
-            });
-
-            Array.from(kecamatans).sort().forEach(kec => {
-                const opt = document.createElement('option');
-                opt.value = kec;
-                opt.textContent = kec;
-                filterSelect.appendChild(opt);
-            });
-
-            filterSelect.addEventListener('change', () => applyAllFilters(map));
-        }
-
-        function initTypeFilter(map) {
+        function initMapFilters(map) {
             const filterTipe = document.getElementById('filter-tipe');
-            if (!filterTipe) return;
-            filterTipe.addEventListener('change', () => applyAllFilters(map));
-        }
+            const filterJenisLokasi = document.getElementById('filter-jenis-lokasi');
+            const filterKategori = document.getElementById('filter-kategori');
+            const filterKecamatan = document.getElementById('filter-kecamatan');
+            const filterJalan = document.getElementById('filter-jalan');
+            const btnResetFilter = document.getElementById('btn-reset-filter');
 
-        function initKategoriFilter(map) {
-            const filterKat = document.getElementById('filter-kategori');
-            if (!filterKat) return;
-            filterKat.addEventListener('change', () => applyAllFilters(map));
+            if (filterKecamatan) {
+                const kecamatans = new Set();
+                locationsData.forEach(loc => {
+                    if (loc.area?.Kecamatan) kecamatans.add(loc.area.Kecamatan);
+                });
+                pajakParkirData.forEach(p => {
+                    if (p.kecamatan) kecamatans.add(p.kecamatan);
+                });
+
+                Array.from(kecamatans)
+                    .sort((a, b) => a.localeCompare(b, 'id'))
+                    .forEach(kec => {
+                        const opt = document.createElement('option');
+                        opt.value = kec;
+                        opt.textContent = kec;
+                        filterKecamatan.appendChild(opt);
+                    });
+            }
+
+            if (filterJalan) {
+                const jalans = new Set();
+                locationsData.forEach(loc => {
+                    const jalanNorm = normalizeText(loc.lokasi_parkir);
+                    if (jalanNorm) {
+                        jalans.add(jalanNorm);
+                    }
+                });
+
+                Array.from(jalans)
+                    .sort((a, b) => a.localeCompare(b, 'id'))
+                    .forEach(jalan => {
+                        const opt = document.createElement('option');
+                        opt.value = jalan;
+                        opt.textContent = jalan;
+                        filterJalan.appendChild(opt);
+                    });
+            }
+
+            function syncRetribusiOnlyControls() {
+                const isPajakOnly = filterTipe && filterTipe.value === 'pajak_parkir';
+
+                if (filterJenisLokasi) {
+                    if (isPajakOnly) {
+                        filterJenisLokasi.value = '';
+                        filterJenisLokasi.disabled = true;
+                        filterJenisLokasi.title = 'Filter TJU/TKP hanya berlaku untuk Retribusi Parkir';
+                    } else {
+                        filterJenisLokasi.disabled = false;
+                        filterJenisLokasi.title = '';
+                    }
+                }
+
+                if (filterKategori) {
+                    if (isPajakOnly) {
+                        filterKategori.value = '';
+                        filterKategori.disabled = true;
+                        filterKategori.title = 'Filter Kategori hanya berlaku untuk Retribusi Parkir';
+                    } else {
+                        filterKategori.disabled = false;
+                        filterKategori.title = '';
+                    }
+                }
+            }
+
+            function handleFilterChange() {
+                syncRetribusiOnlyControls();
+                applyAllFilters(map);
+            }
+
+            if (filterTipe) filterTipe.addEventListener('change', handleFilterChange);
+            if (filterJenisLokasi) filterJenisLokasi.addEventListener('change', handleFilterChange);
+            if (filterKategori) filterKategori.addEventListener('change', handleFilterChange);
+            if (filterKecamatan) filterKecamatan.addEventListener('change', handleFilterChange);
+            if (filterJalan) filterJalan.addEventListener('change', handleFilterChange);
+
+            if (btnResetFilter) {
+                btnResetFilter.addEventListener('click', () => {
+                    if (filterTipe) filterTipe.value = 'semua';
+                    if (filterJenisLokasi) {
+                        filterJenisLokasi.value = '';
+                        filterJenisLokasi.disabled = false;
+                        filterJenisLokasi.title = '';
+                    }
+                    if (filterKategori) {
+                        filterKategori.value = '';
+                        filterKategori.disabled = false;
+                        filterKategori.title = '';
+                    }
+                    if (filterKecamatan) filterKecamatan.value = '';
+                    if (filterJalan) filterJalan.value = '';
+
+                    const searchInput = document.getElementById('map-search-input');
+                    const searchDropdown = document.getElementById('map-search-results');
+                    if (searchInput) searchInput.value = '';
+                    if (searchDropdown) {
+                        searchDropdown.innerHTML = '';
+                        searchDropdown.classList.add('hidden');
+                    }
+
+                    map.closePopup();
+                    applyAllFilters(map, true);
+                });
+            }
         }
 
         function initModeSwitcher(map) {
@@ -1381,28 +1596,41 @@
 
             btnMarkers.addEventListener('click', () => {
                 guestMapMode = 'cluster';
-                btnMarkers.className = 'px-3 py-1.5 text-xs font-semibold rounded-full bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs cursor-pointer transition-all';
-                btnHeat.className = 'px-3 py-1.5 text-xs font-semibold rounded-full text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer transition-all';
+                btnMarkers.className = 'flex-1 lg:flex-none px-3 py-1.5 text-xs font-semibold rounded-full bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs cursor-pointer transition-all';
+                btnHeat.className = 'flex-1 lg:flex-none px-3 py-1.5 text-xs font-semibold rounded-full text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer transition-all';
                 applyAllFilters(map);
             });
 
             btnHeat.addEventListener('click', () => {
                 guestMapMode = 'heat';
-                btnHeat.className = 'px-3 py-1.5 text-xs font-semibold rounded-full bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs cursor-pointer transition-all';
-                btnMarkers.className = 'px-3 py-1.5 text-xs font-semibold rounded-full text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer transition-all';
+                btnHeat.className = 'flex-1 lg:flex-none px-3 py-1.5 text-xs font-semibold rounded-full bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs cursor-pointer transition-all';
+                btnMarkers.className = 'flex-1 lg:flex-none px-3 py-1.5 text-xs font-semibold rounded-full text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer transition-all';
                 applyAllFilters(map);
             });
         }
 
-        function applyAllFilters(map) {
-            const selKec = document.getElementById('filter-kecamatan')?.value || '';
-            const selTipe = document.getElementById('filter-tipe')?.value || 'semua';
-            const selKat = document.getElementById('filter-kategori')?.value || '';
-            updateFilteredMarkers(map, selKec, selTipe, selKat);
+        function getCurrentFilters() {
+            return {
+                tipe: document.getElementById('filter-tipe')?.value || 'semua',
+                jenisLokasi: normalizeText(document.getElementById('filter-jenis-lokasi')?.value || ''),
+                kategori: document.getElementById('filter-kategori')?.value || '',
+                kecamatan: document.getElementById('filter-kecamatan')?.value || '',
+                jalan: normalizeText(document.getElementById('filter-jalan')?.value || '')
+            };
         }
 
-        function updateFilteredMarkers(map, selectedKecamatan, selectedTipe = 'semua', selectedKategori = '') {
+        function applyAllFilters(map, forceFitBounds = false) {
+            updateFilteredMarkers(map, getCurrentFilters(), forceFitBounds);
+        }
+
+        function updateFilteredMarkers(map, filters = {}, forceFitBounds = false) {
             if (!markerGroup) return;
+
+            const selectedTipe = filters.tipe || 'semua';
+            const selectedJenisLokasi = normalizeText(filters.jenisLokasi);
+            const selectedKategori = filters.kategori || '';
+            const selectedKecamatan = filters.kecamatan || '';
+            const selectedJalan = normalizeText(filters.jalan);
 
             markerGroup.clearLayers();
             if (guestHeatLayer) {
@@ -1412,28 +1640,48 @@
 
             const bounds = [];
             const heatPoints = [];
-            let count = 0;
+            let retribusiCount = 0;
+            let pajakCount = 0;
 
             allMarkers.forEach(item => {
-                let matchesType = false;
-                if (selectedTipe === 'semua') {
-                    matchesType = true;
-                } else if (selectedTipe === 'retribusi_parkir') {
-                    matchesType = (item.type === 'retribusi_parkir');
-                } else if (selectedTipe === 'pajak_parkir') {
-                    matchesType = (item.type === 'pajak_parkir');
+                if (selectedTipe !== 'semua' && item.type !== selectedTipe) {
+                    return;
                 }
 
-                const matchesKecamatan = (!selectedKecamatan || item.kecamatan === selectedKecamatan);
-                const matchesKategori = (!selectedKategori || item.category === selectedKategori);
+                if (selectedKecamatan !== '' && item.kecamatan !== selectedKecamatan) {
+                    return;
+                }
 
-                if (matchesType && matchesKecamatan && matchesKategori) {
-                    bounds.push(item.latLng);
-                    heatPoints.push([item.latLng[0], item.latLng[1], 0.6]);
-                    if (guestMapMode === 'cluster') {
-                        markerGroup.addLayer(item.marker);
+                if (selectedJenisLokasi !== '') {
+                    if (item.type !== 'retribusi_parkir' || item.jenisLokasi !== selectedJenisLokasi) {
+                        return;
                     }
-                    count++;
+                }
+
+                if (selectedKategori !== '' && item.category !== selectedKategori) {
+                    return;
+                }
+
+                if (selectedJalan !== '') {
+                    if (item.type === 'retribusi_parkir') {
+                        if (item.lokasiParkirNorm !== selectedJalan) {
+                            return;
+                        }
+                    } else if (!item.alamatObjekNorm.includes(selectedJalan)) {
+                        return;
+                    }
+                }
+
+                bounds.push(item.latLng);
+                heatPoints.push([item.latLng[0], item.latLng[1], 0.6]);
+                if (guestMapMode === 'cluster') {
+                    markerGroup.addLayer(item.marker);
+                }
+
+                if (item.type === 'retribusi_parkir') {
+                    retribusiCount++;
+                } else {
+                    pajakCount++;
                 }
             });
 
@@ -1441,15 +1689,67 @@
                 guestHeatLayer = L.heatLayer(heatPoints, { radius: 25, blur: 18, maxZoom: 16 }).addTo(map);
             }
 
+            const total = retribusiCount + pajakCount;
             const badge = document.getElementById('visible-count-badge');
-            if (badge) badge.textContent = count;
+            if (badge) badge.textContent = total;
 
-            if (bounds.length > 0 && selectedKecamatan !== '') {
+            updateFilterSummary(retribusiCount, pajakCount, {
+                selectedTipe,
+                selectedJenisLokasi,
+                selectedKategori,
+                selectedKecamatan,
+                selectedJalan
+            });
+
+            const hasSpatialFilter = selectedKecamatan !== '' || selectedJalan !== '' || selectedJenisLokasi !== '' || selectedKategori !== '' || selectedTipe !== 'semua';
+            if (bounds.length > 0 && (hasSpatialFilter || forceFitBounds)) {
                 map.fitBounds(bounds, {
                     padding: [30, 30],
-                    maxZoom: 15
+                    maxZoom: selectedJalan !== '' ? 16 : 15
                 });
             }
+        }
+
+        function updateFilterSummary(retribusiCount, pajakCount, activeFilters) {
+            const summaryEl = document.getElementById('map-filter-summary');
+            const btnResetFilter = document.getElementById('btn-reset-filter');
+            const total = retribusiCount + pajakCount;
+
+            if (summaryEl) {
+                if (total === 0) {
+                    summaryEl.className = 'text-xs font-semibold text-rose-600 dark:text-rose-400';
+                    summaryEl.textContent = 'Tidak ditemukan titik parkir yang sesuai dengan filter.';
+                } else {
+                    summaryEl.className = 'text-xs text-slate-500 dark:text-slate-400';
+                    const details = [];
+                    if (retribusiCount > 0) {
+                        details.push(`${retribusiCount} Retribusi Parkir`);
+                    }
+                    if (pajakCount > 0) {
+                        details.push(`${pajakCount} Pajak Parkir`);
+                    }
+                    const detailText = details.length > 0 ? ` (${details.join(', ')})` : '';
+                    summaryEl.textContent = `Menampilkan ${total} lokasi${detailText}`;
+                }
+            }
+
+            if (btnResetFilter) {
+                const searchInput = document.getElementById('map-search-input');
+                const hasSearchText = Boolean(searchInput && searchInput.value.trim() !== '');
+                const hasActiveFilter =
+                    activeFilters.selectedTipe !== 'semua' ||
+                    activeFilters.selectedJenisLokasi !== '' ||
+                    activeFilters.selectedKategori !== '' ||
+                    activeFilters.selectedKecamatan !== '' ||
+                    activeFilters.selectedJalan !== '' ||
+                    hasSearchText;
+
+                btnResetFilter.classList.toggle('hidden', !hasActiveFilter);
+            }
+        }
+
+        function normalizeText(value) {
+            return String(value ?? '').trim().toUpperCase();
         }
 
         function initSearchInput(map) {
@@ -1496,6 +1796,11 @@
                         }
                         map.setView(m.latLng, 18);
                         m.marker.openPopup();
+
+                        const btnResetFilter = document.getElementById('btn-reset-filter');
+                        if (btnResetFilter) {
+                            btnResetFilter.classList.remove('hidden');
+                        }
                     });
                     dropdown.appendChild(btn);
                 });
@@ -1518,6 +1823,11 @@
                 }
                 leafletMap.setView(markerData.latLng, 18);
                 markerData.marker.openPopup();
+
+                const btnResetFilter = document.getElementById('btn-reset-filter');
+                if (btnResetFilter) {
+                    btnResetFilter.classList.remove('hidden');
+                }
             }
         });
 

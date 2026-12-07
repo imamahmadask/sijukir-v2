@@ -1,20 +1,17 @@
 <div>
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
-    <div class="d-flex flex-column flex-sm-row align-items-start align-items-sm-center w-100 gap-2">
-        <div class="d-flex align-items-center flex-grow-1 w-100">
-            <label for="select2" class="text-secondary me-2 flex-shrink-0 mb-0"><i class="bi bi-search"></i> Cari
-                Titik:</label>
-            <div class="flex-grow-1" wire:ignore>
-                <select class="form-control select2-minimal" id="select2" name="select2" style="width: 100%;">
-                    <option value="">--Ketik Nama Lokasi/Jalan--</option>
-                    @foreach ($search as $data)
-                        <option value="{{ $data['slug'] }}">
-                            {{ $data['titik_parkir'] }} - {{ $data['lokasi_parkir'] }}
-                        </option>
-                    @endforeach
-                </select>
-            </div>
-        </div>
+    <label for="select2" class="form-label small text-secondary fw-semibold mb-1">
+        <i class="bi bi-search me-1"></i>Cari Titik
+    </label>
+    <div wire:ignore>
+        <select class="form-control select2-minimal" id="select2" name="select2" style="width: 100%;">
+            <option value="">--Ketik Nama Lokasi/Jalan--</option>
+            @foreach ($search as $data)
+                <option value="{{ $data['slug'] }}">
+                    {{ $data['titik_parkir'] }} - {{ $data['lokasi_parkir'] }}
+                </option>
+            @endforeach
+        </select>
     </div>
 </div>
 
@@ -29,7 +26,12 @@
                 $select.select2({
                     placeholder: "--Ketik Nama Lokasi/Jalan--",
                     allowClear: true,
-                    width: '100%'
+                    width: '100%',
+                    language: {
+                        noResults: function() {
+                            return 'Titik parkir tidak ditemukan';
+                        }
+                    }
                 });
                 $select.off('change.zoomLocation').on('change.zoomLocation', function(e) {
                     var data = $(this).val();
@@ -85,6 +87,14 @@
             color: #495057 !important;
             font-size: 0.875rem !important;
             text-align: left;
+            padding-right: 34px !important;
+        }
+
+        .select2-container--default .select2-selection--single .select2-selection__clear {
+            height: 28px;
+            line-height: 28px;
+            margin-right: 16px;
+            color: #6c757d;
         }
 
         .select2-container {
