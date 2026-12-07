@@ -6,54 +6,39 @@
 
     <template x-for="toast in toasts" :key="toast.id">
         <div x-show="toast.visible"
-            x-transition:enter="transition ease-out duration-300 transform"
+            x-transition:enter="transition ease-out duration-300"
             x-transition:enter-start="translate-y-2 opacity-0 sm:translate-y-0 sm:translate-x-4 scale-95"
             x-transition:enter-end="translate-y-0 opacity-100 sm:translate-x-0 scale-100"
-            x-transition:leave="transition ease-in duration-200 transform"
+            x-transition:leave="transition ease-in duration-200"
             x-transition:leave-start="opacity-100 scale-100"
             x-transition:leave-end="opacity-0 scale-95"
-            class="pointer-events-auto w-full bg-white dark:bg-slate-900 border rounded-2xl shadow-xl overflow-hidden relative flex flex-col transition-all duration-200 group"
-            :class="{
-                'border-emerald-200/90 dark:border-emerald-800/70 shadow-emerald-500/5': toast.type === 'success',
-                'border-rose-200/90 dark:border-rose-800/70 shadow-rose-500/5': toast.type === 'error' || toast.type === 'danger',
-                'border-amber-200/90 dark:border-amber-800/70 shadow-amber-500/5': toast.type === 'warning',
-                'border-blue-200/90 dark:border-blue-800/70 shadow-blue-500/5': toast.type === 'info'
-            }"
+            class="pointer-events-auto w-full bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-lg overflow-hidden relative flex flex-col transition-all duration-200"
             @mouseenter="pause(toast)"
             @mouseleave="resume(toast)">
 
-            <div class="flex items-start gap-3.5 p-4">
-                <!-- Icon Indicator -->
-                <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0"
+            <div class="flex items-start gap-3 p-4">
+                <div class="p-2 rounded-full flex items-center justify-center shrink-0"
                     :class="{
-                        'bg-emerald-50 text-emerald-600 dark:bg-emerald-950/60 dark:text-emerald-400': toast.type === 'success',
-                        'bg-rose-50 text-rose-600 dark:bg-rose-950/60 dark:text-rose-400': toast.type === 'error' || toast.type === 'danger',
-                        'bg-amber-50 text-amber-600 dark:bg-amber-950/60 dark:text-amber-400': toast.type === 'warning',
-                        'bg-blue-50 text-blue-600 dark:bg-blue-950/60 dark:text-blue-400': toast.type === 'info'
+                        'bg-green-100 text-green-500 dark:bg-green-500 dark:text-green-100': toast.type === 'success',
+                        'bg-red-100 text-red-500 dark:bg-red-500 dark:text-red-100': toast.type === 'error' || toast.type === 'danger',
+                        'bg-orange-100 text-orange-500 dark:bg-orange-500 dark:text-orange-100': toast.type === 'warning',
+                        'bg-purple-100 text-purple-500 dark:bg-purple-500 dark:text-purple-100': toast.type === 'info'
                     }">
-                    
-                    <!-- Success Icon -->
                     <template x-if="toast.type === 'success'">
                         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                         </svg>
                     </template>
-
-                    <!-- Error Icon -->
                     <template x-if="toast.type === 'error' || toast.type === 'danger'">
                         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="m9.75 9.75 4.5 4.5m0-4.5-4.5 4.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                         </svg>
                     </template>
-
-                    <!-- Warning Icon -->
                     <template x-if="toast.type === 'warning'">
                         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" />
                         </svg>
                     </template>
-
-                    <!-- Info Icon -->
                     <template x-if="toast.type === 'info'">
                         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z" />
@@ -61,30 +46,27 @@
                     </template>
                 </div>
 
-                <!-- Text Content -->
                 <div class="flex-1 min-w-0 pt-0.5">
-                    <h4 class="text-xs font-bold text-slate-900 dark:text-white tracking-tight" x-text="toast.title"></h4>
-                    <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5 leading-relaxed break-words" x-text="toast.message"></p>
+                    <h4 class="text-xs font-bold text-gray-800 dark:text-gray-100" x-text="toast.title"></h4>
+                    <p class="text-xs text-gray-600 dark:text-gray-300 mt-0.5 leading-relaxed break-words" x-text="toast.message"></p>
                 </div>
 
-                <!-- Close Button -->
                 <button type="button" @click="remove(toast.id)"
-                    class="p-1 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors cursor-pointer shrink-0">
+                    class="p-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 rounded transition-colors cursor-pointer shrink-0">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
                     </svg>
                 </button>
             </div>
 
-            <!-- Progress Bar -->
-            <div class="w-full bg-slate-100 dark:bg-slate-800/80 h-1 overflow-hidden">
+            <div class="w-full bg-gray-100 dark:bg-gray-700 h-1 overflow-hidden">
                 <div class="h-full transition-all duration-100 ease-linear"
                     :style="`width: ${toast.progress}%`"
                     :class="{
-                        'bg-emerald-500 dark:bg-emerald-400': toast.type === 'success',
-                        'bg-rose-500 dark:bg-rose-400': toast.type === 'error' || toast.type === 'danger',
-                        'bg-amber-500 dark:bg-amber-400': toast.type === 'warning',
-                        'bg-blue-500 dark:bg-blue-400': toast.type === 'info'
+                        'bg-green-500': toast.type === 'success',
+                        'bg-red-500': toast.type === 'error' || toast.type === 'danger',
+                        'bg-orange-500': toast.type === 'warning',
+                        'bg-purple-600': toast.type === 'info'
                     }"></div>
             </div>
         </div>
@@ -96,7 +78,6 @@
         return {
             toasts: [],
             init() {
-                // Check for standard Laravel session flashes on page load
                 @if (session()->has('success'))
                     this.add({ type: 'success', message: '{{ addslashes(session('success')) }}' });
                 @elseif (session()->has('message'))

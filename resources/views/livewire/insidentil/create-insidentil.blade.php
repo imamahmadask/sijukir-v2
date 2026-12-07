@@ -2,7 +2,7 @@
     <div x-show="isModalOpen" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0"
         x-transition:enter-end="opacity-100" x-transition:leave="transition ease-in duration-150"
         x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
-        class="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/50 backdrop-blur-xs">
+        class="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-gray-950/50 backdrop-blur-xs">
 
         <!-- Modal Card -->
         <div wire:ignore:self x-show="isModalOpen" x-transition:enter="transition ease-out duration-200"
@@ -13,20 +13,20 @@
             x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
             @insidentil-added.window="closeModal"
             role="dialog" id="addInsidentil" aria-modal="true" @keydown.escape.window="closeModal"
-            class="w-full max-h-[90vh] flex flex-col bg-white dark:bg-slate-900 rounded-t-3xl sm:rounded-2xl shadow-xl border border-slate-200/80 dark:border-slate-800 overflow-hidden sm:max-w-4xl">
+            class="w-full max-h-[90vh] flex flex-col bg-white dark:bg-gray-800 rounded-t-3xl sm:rounded-lg shadow-xl border border-gray-200 dark:border-gray-700 overflow-hidden sm:max-w-4xl">
 
             <!-- Modal Header -->
-            <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+            <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
                 <div>
-                    <h3 class="text-base font-bold text-slate-900 dark:text-white">
+                    <h3 class="text-base font-bold text-gray-800 dark:text-white">
                         Tambah Permohonan Parkir Insidentil
                     </h3>
-                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                    <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
                         Isi lengkap identitas pemohon, rincian acara, dan kalkulasi potensi retribusi insidentil.
                     </p>
                 </div>
                 <button @click="closeModal" type="button"
-                    class="p-1.5 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 rounded-lg transition-colors cursor-pointer">
+                    class="p-1.5 text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 rounded-lg transition-colors cursor-pointer">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
                     </svg>
@@ -46,7 +46,7 @@
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                             <!-- Tanggal Pendaftaran -->
                             <div>
-                                <label class="block mb-1 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                                <label class="block mb-1 text-[11px] font-bold text-gray-500 uppercase tracking-wider">
                                     Tanggal Pendaftaran <span class="text-rose-500">*</span>
                                 </label>
                                 <input wire:model="tgl_pendaftaran" type="date" class="form-input text-xs" />
@@ -55,7 +55,7 @@
 
                             <!-- Nama Pengelola -->
                             <div>
-                                <label class="block mb-1 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                                <label class="block mb-1 text-[11px] font-bold text-gray-500 uppercase tracking-wider">
                                     Nama Pengelola <span class="text-rose-500">*</span>
                                 </label>
                                 <input wire:model="nama" type="text" placeholder="Nama lengkap pengelola" class="form-input text-xs" />
@@ -64,7 +64,7 @@
 
                             <!-- NIK Pengelola -->
                             <div>
-                                <label class="block mb-1 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                                <label class="block mb-1 text-[11px] font-bold text-gray-500 uppercase tracking-wider">
                                     NIK Pengelola <span class="text-rose-500">*</span>
                                 </label>
                                 <input wire:model="nik" type="text" placeholder="16 digit NIK" class="form-input text-xs font-mono-num" />
@@ -73,7 +73,7 @@
 
                             <!-- Alamat Pengelola -->
                             <div class="sm:col-span-3">
-                                <label class="block mb-1 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                                <label class="block mb-1 text-[11px] font-bold text-gray-500 uppercase tracking-wider">
                                     Alamat Tempat Tinggal Pengelola
                                 </label>
                                 <input wire:model="alamat" type="text" placeholder="Alamat KTP / domisili pengelola" class="form-input text-xs" />
@@ -82,7 +82,7 @@
 
                             <!-- Tempat Lahir -->
                             <div>
-                                <label class="block mb-1 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                                <label class="block mb-1 text-[11px] font-bold text-gray-500 uppercase tracking-wider">
                                     Tempat Lahir
                                 </label>
                                 <input wire:model="tempat_lahir" type="text" placeholder="Kota kelahiran" class="form-input text-xs" />
@@ -91,7 +91,7 @@
 
                             <!-- Tanggal Lahir -->
                             <div>
-                                <label class="block mb-1 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                                <label class="block mb-1 text-[11px] font-bold text-gray-500 uppercase tracking-wider">
                                     Tanggal Lahir
                                 </label>
                                 <input wire:model="tgl_lahir" type="date" class="form-input text-xs" />
@@ -100,7 +100,7 @@
 
                             <!-- Jenis Kelamin -->
                             <div>
-                                <label class="block mb-1 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                                <label class="block mb-1 text-[11px] font-bold text-gray-500 uppercase tracking-wider">
                                     Jenis Kelamin
                                 </label>
                                 <select wire:model="jk" class="form-select text-xs">
@@ -113,7 +113,7 @@
 
                             <!-- Agama -->
                             <div>
-                                <label class="block mb-1 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                                <label class="block mb-1 text-[11px] font-bold text-gray-500 uppercase tracking-wider">
                                     Agama
                                 </label>
                                 <input wire:model="agama" type="text" placeholder="Agama" class="form-input text-xs" />
@@ -122,7 +122,7 @@
 
                             <!-- Pekerjaan -->
                             <div>
-                                <label class="block mb-1 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                                <label class="block mb-1 text-[11px] font-bold text-gray-500 uppercase tracking-wider">
                                     Pekerjaan
                                 </label>
                                 <input wire:model="pekerjaan" type="text" placeholder="Pekerjaan" class="form-input text-xs" />
@@ -131,7 +131,7 @@
 
                             <!-- Telepon -->
                             <div>
-                                <label class="block mb-1 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                                <label class="block mb-1 text-[11px] font-bold text-gray-500 uppercase tracking-wider">
                                     No. Telepon / WhatsApp <span class="text-rose-500">*</span>
                                 </label>
                                 <input wire:model="telepon" type="text" placeholder="08xxxxxxxxxx" class="form-input text-xs font-mono-num" />
@@ -141,32 +141,32 @@
                     </div>
 
                     <!-- Section 2: Data Perusahaan / Penyelenggara -->
-                    <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
+                    <div class="pt-4 border-t border-gray-200 dark:border-gray-700">
                         <h4 class="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider mb-3 flex items-center gap-1.5">
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
                             <span>2. Data Badan Usaha / Penyelenggara Acara</span>
                         </h4>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div>
-                                <label class="block mb-1 text-[11px] font-bold text-slate-500 uppercase tracking-wider">Nama Perusahaan / EO</label>
+                                <label class="block mb-1 text-[11px] font-bold text-gray-500 uppercase tracking-wider">Nama Perusahaan / EO</label>
                                 <input wire:model="nama_perusahaan" type="text" placeholder="PT / CV / Panitia" class="form-input text-xs" />
                                 @error('nama_perusahaan') <span class="text-[11px] text-rose-500 mt-1 block">{{ $message }}</span> @enderror
                             </div>
 
                             <div>
-                                <label class="block mb-1 text-[11px] font-bold text-slate-500 uppercase tracking-wider">Alamat Perusahaan</label>
+                                <label class="block mb-1 text-[11px] font-bold text-gray-500 uppercase tracking-wider">Alamat Perusahaan</label>
                                 <input wire:model="alamat_perusahaan" type="text" placeholder="Alamat kantor" class="form-input text-xs" />
                                 @error('alamat_perusahaan') <span class="text-[11px] text-rose-500 mt-1 block">{{ $message }}</span> @enderror
                             </div>
 
                             <div>
-                                <label class="block mb-1 text-[11px] font-bold text-slate-500 uppercase tracking-wider">Akta Perusahaan</label>
+                                <label class="block mb-1 text-[11px] font-bold text-gray-500 uppercase tracking-wider">Akta Perusahaan</label>
                                 <input wire:model="akta_perusahaan" type="text" placeholder="Nomor akta notaris jika ada" class="form-input text-xs" />
                                 @error('akta_perusahaan') <span class="text-[11px] text-rose-500 mt-1 block">{{ $message }}</span> @enderror
                             </div>
 
                             <div>
-                                <label class="block mb-1 text-[11px] font-bold text-slate-500 uppercase tracking-wider">NPWP Perusahaan</label>
+                                <label class="block mb-1 text-[11px] font-bold text-gray-500 uppercase tracking-wider">NPWP Perusahaan</label>
                                 <input wire:model="npwp_perusahaan" type="text" placeholder="Nomor Pokok Wajib Pajak" class="form-input text-xs font-mono-num" />
                                 @error('npwp_perusahaan') <span class="text-[11px] text-rose-500 mt-1 block">{{ $message }}</span> @enderror
                             </div>
@@ -174,26 +174,26 @@
                     </div>
 
                     <!-- Section 3: Data Acara & Lokasi Parkir -->
-                    <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
+                    <div class="pt-4 border-t border-gray-200 dark:border-gray-700">
                         <h4 class="text-xs font-bold text-purple-600 dark:text-purple-400 uppercase tracking-wider mb-3 flex items-center gap-1.5">
                             <span class="w-1.5 h-1.5 rounded-full bg-purple-600"></span>
                             <span>3. Rincian Kegiatan & Lokasi Parkir</span>
                         </h4>
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
                             <div>
-                                <label class="block mb-1 text-[11px] font-bold text-slate-500 uppercase tracking-wider">Nama Acara <span class="text-rose-500">*</span></label>
+                                <label class="block mb-1 text-[11px] font-bold text-gray-500 uppercase tracking-wider">Nama Acara <span class="text-rose-500">*</span></label>
                                 <input wire:model="nama_acara" type="text" placeholder="Contoh: Konser Musik / Festival" class="form-input text-xs" />
                                 @error('nama_acara') <span class="text-[11px] text-rose-500 mt-1 block">{{ $message }}</span> @enderror
                             </div>
 
                             <div>
-                                <label class="block mb-1 text-[11px] font-bold text-slate-500 uppercase tracking-wider">Lokasi Acara <span class="text-rose-500">*</span></label>
+                                <label class="block mb-1 text-[11px] font-bold text-gray-500 uppercase tracking-wider">Lokasi Acara <span class="text-rose-500">*</span></label>
                                 <input wire:model="lokasi_acara" type="text" placeholder="Contoh: Lapangan Trirenggo" class="form-input text-xs" />
                                 @error('lokasi_acara') <span class="text-[11px] text-rose-500 mt-1 block">{{ $message }}</span> @enderror
                             </div>
 
                             <div>
-                                <label class="block mb-1 text-[11px] font-bold text-slate-500 uppercase tracking-wider">Waktu Acara</label>
+                                <label class="block mb-1 text-[11px] font-bold text-gray-500 uppercase tracking-wider">Waktu Acara</label>
                                 <select wire:model="waktu_acara" class="form-select text-xs">
                                     <option value="">-- Pilih Waktu --</option>
                                     <option value="Pagi-Siang">Pagi - Siang</option>
@@ -207,37 +207,37 @@
                             </div>
 
                             <div>
-                                <label class="block mb-1 text-[11px] font-bold text-slate-500 uppercase tracking-wider">Jumlah Hari Acara <span class="text-rose-500">*</span></label>
+                                <label class="block mb-1 text-[11px] font-bold text-gray-500 uppercase tracking-wider">Jumlah Hari Acara <span class="text-rose-500">*</span></label>
                                 <input wire:model="jumlah_hari" type="number" placeholder="Hari" class="form-input text-xs font-mono-num" />
                                 @error('jumlah_hari') <span class="text-[11px] text-rose-500 mt-1 block">{{ $message }}</span> @enderror
                             </div>
 
                             <div>
-                                <label class="block mb-1 text-[11px] font-bold text-slate-500 uppercase tracking-wider">Tanggal Awal Acara <span class="text-rose-500">*</span></label>
+                                <label class="block mb-1 text-[11px] font-bold text-gray-500 uppercase tracking-wider">Tanggal Awal Acara <span class="text-rose-500">*</span></label>
                                 <input wire:model="tgl_awal_acara" type="date" class="form-input text-xs" />
                                 @error('tgl_awal_acara') <span class="text-[11px] text-rose-500 mt-1 block">{{ $message }}</span> @enderror
                             </div>
 
                             <div>
-                                <label class="block mb-1 text-[11px] font-bold text-slate-500 uppercase tracking-wider">Tanggal Akhir Acara <span class="text-rose-500">*</span></label>
+                                <label class="block mb-1 text-[11px] font-bold text-gray-500 uppercase tracking-wider">Tanggal Akhir Acara <span class="text-rose-500">*</span></label>
                                 <input wire:model="tgl_akhir_acara" type="date" class="form-input text-xs" />
                                 @error('tgl_akhir_acara') <span class="text-[11px] text-rose-500 mt-1 block">{{ $message }}</span> @enderror
                             </div>
 
                             <div>
-                                <label class="block mb-1 text-[11px] font-bold text-slate-500 uppercase tracking-wider">Titik/Zona Parkir</label>
+                                <label class="block mb-1 text-[11px] font-bold text-gray-500 uppercase tracking-wider">Titik/Zona Parkir</label>
                                 <input wire:model="lokasi_parkir" type="text" placeholder="Detail titik lahan parkir" class="form-input text-xs" />
                                 @error('lokasi_parkir') <span class="text-[11px] text-rose-500 mt-1 block">{{ $message }}</span> @enderror
                             </div>
 
                             <div>
-                                <label class="block mb-1 text-[11px] font-bold text-slate-500 uppercase tracking-wider">Luas Lahan Parkir (m2)</label>
+                                <label class="block mb-1 text-[11px] font-bold text-gray-500 uppercase tracking-wider">Luas Lahan Parkir (m2)</label>
                                 <input wire:model="luas_lokasi" type="number" placeholder="Luas m2" class="form-input text-xs font-mono-num" />
                                 @error('luas_lokasi') <span class="text-[11px] text-rose-500 mt-1 block">{{ $message }}</span> @enderror
                             </div>
 
                             <div>
-                                <label class="block mb-1 text-[11px] font-bold text-slate-500 uppercase tracking-wider">Kriteria Lokasi Parkir</label>
+                                <label class="block mb-1 text-[11px] font-bold text-gray-500 uppercase tracking-wider">Kriteria Lokasi Parkir</label>
                                 <select wire:model="kriteria_lokasi" class="form-select text-xs">
                                     <option value="">-- Pilih Kriteria --</option>
                                     <option value="Tepi Jalan Umum">Tepi Jalan Umum (TJU)</option>
@@ -250,14 +250,14 @@
                     </div>
 
                     <!-- Section 4: Potensi & Kewajiban Setoran -->
-                    <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
+                    <div class="pt-4 border-t border-gray-200 dark:border-gray-700">
                         <h4 class="text-xs font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider mb-3 flex items-center gap-1.5">
                             <span class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>
                             <span>4. Kalkulasi Potensi & Kewajiban Setor</span>
                         </h4>
                         <div class="grid grid-cols-1 sm:grid-cols-4 gap-4">
                             <div>
-                                <label class="block mb-1 text-[11px] font-bold text-slate-500 uppercase tracking-wider">Jenis Izin</label>
+                                <label class="block mb-1 text-[11px] font-bold text-gray-500 uppercase tracking-wider">Jenis Izin</label>
                                 <select wire:model="jenis_izin" class="form-select text-xs">
                                     <option value="">-- Pilih Jenis --</option>
                                     <option value="Pajak">Pajak</option>
@@ -267,25 +267,25 @@
                             </div>
 
                             <div>
-                                <label class="block mb-1 text-[11px] font-bold text-slate-500 uppercase tracking-wider">Estimasi R2 (Unit)</label>
+                                <label class="block mb-1 text-[11px] font-bold text-gray-500 uppercase tracking-wider">Estimasi R2 (Unit)</label>
                                 <input wire:model="r2" type="number" placeholder="Jumlah R2" class="form-input text-xs font-mono-num" />
                                 @error('r2') <span class="text-[11px] text-rose-500 mt-1 block">{{ $message }}</span> @enderror
                             </div>
 
                             <div>
-                                <label class="block mb-1 text-[11px] font-bold text-slate-500 uppercase tracking-wider">Estimasi R4 (Unit)</label>
+                                <label class="block mb-1 text-[11px] font-bold text-gray-500 uppercase tracking-wider">Estimasi R4 (Unit)</label>
                                 <input wire:model="r4" type="number" placeholder="Jumlah R4" class="form-input text-xs font-mono-num" />
                                 @error('r4') <span class="text-[11px] text-rose-500 mt-1 block">{{ $message }}</span> @enderror
                             </div>
 
                             <div>
-                                <label class="block mb-1 text-[11px] font-bold text-slate-500 uppercase tracking-wider">Potensi Hitungan (Rp)</label>
+                                <label class="block mb-1 text-[11px] font-bold text-gray-500 uppercase tracking-wider">Potensi Hitungan (Rp)</label>
                                 <input wire:model="potensi" type="number" placeholder="Rp Potensi" class="form-input text-xs font-mono-num" />
                                 @error('potensi') <span class="text-[11px] text-rose-500 mt-1 block">{{ $message }}</span> @enderror
                             </div>
 
                             <div class="sm:col-span-2">
-                                <label class="block mb-1 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
+                                <label class="block mb-1 text-[11px] font-bold text-gray-500 uppercase tracking-wider">
                                     Total Kewajiban Setoran ke Kas Daerah (Rp) <span class="text-rose-500">*</span>
                                 </label>
                                 <input wire:model="setoran" type="number" placeholder="Nominal yang harus disetor" class="form-input text-xs font-mono-num font-bold text-emerald-600 dark:text-emerald-400" />
@@ -293,8 +293,8 @@
                             </div>
 
                             <div class="sm:col-span-2">
-                                <label class="block mb-1 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-                                    Upload Dokumen Pendukung <span class="text-slate-400 font-normal">(PDF/JPG, Max 2MB)</span>
+                                <label class="block mb-1 text-[11px] font-bold text-gray-500 uppercase tracking-wider">
+                                    Upload Dokumen Pendukung <span class="text-gray-400 font-normal">(PDF/JPG, Max 2MB)</span>
                                 </label>
                                 <input wire:model="dokumen" type="file" class="form-input text-xs" />
                                 <div wire:loading wire:target="dokumen" class="text-[11px] text-blue-600 mt-1">Mengunggah file...</div>
@@ -302,7 +302,7 @@
                             </div>
 
                             <div class="sm:col-span-4">
-                                <label class="block mb-1 text-[11px] font-bold text-slate-500 uppercase tracking-wider">Keterangan Catatan Tambahan</label>
+                                <label class="block mb-1 text-[11px] font-bold text-gray-500 uppercase tracking-wider">Keterangan Catatan Tambahan</label>
                                 <input wire:model="keterangan" type="text" placeholder="Catatan permohonan jika ada..." class="form-input text-xs" />
                                 @error('keterangan') <span class="text-[11px] text-rose-500 mt-1 block">{{ $message }}</span> @enderror
                             </div>
@@ -312,13 +312,13 @@
                 </div>
 
                 <!-- Modal Footer -->
-                <div class="px-6 py-3.5 bg-slate-50/75 dark:bg-slate-800/40 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end gap-2.5">
+                <div class="px-6 py-3.5 bg-gray-50 dark:bg-gray-700/60 border-t border-gray-200 dark:border-gray-700 flex items-center justify-end gap-2.5">
                     <button @click="closeModal" type="button"
-                        class="px-4 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-800 dark:hover:text-white rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+                        class="px-4 py-2 text-xs font-semibold text-gray-600 dark:text-gray-300 hover:text-gray-700 dark:hover:text-white rounded-lg border border-gray-200 dark:border-gray-600 hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors cursor-pointer">
                         Batal
                     </button>
                     <button type="submit"
-                        class="inline-flex items-center gap-1.5 px-5 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 rounded-xl shadow-xs shadow-blue-500/20 transition-all cursor-pointer">
+                        class="inline-flex items-center gap-1.5 px-5 py-2 text-xs font-semibold text-white bg-purple-600 hover:bg-purple-700 active:bg-purple-600 focus:outline-none focus:shadow-outline-purple rounded-lg shadow-xs transition-all cursor-pointer">
                         <span>Simpan Permohonan</span>
                     </button>
                 </div>

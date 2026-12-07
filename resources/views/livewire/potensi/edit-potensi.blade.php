@@ -2,7 +2,7 @@
     <div x-show="isModalOpen" x-transition:enter="transition ease-out duration-150" x-transition:enter-start="opacity-0"
         x-transition:enter-end="opacity-100" x-transition:leave="transition ease-in duration-150"
         x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
-        class="fixed inset-0 z-30 flex items-end bg-black bg-opacity-50 sm:items-center sm:justify-center">
+        class="fixed inset-0 z-30 flex items-end bg-black/50 sm:items-center sm:justify-center">
 
         <!-- Modal -->
         <div x-show="isModalOpen" x-transition:enter="transition ease-out duration-150"
@@ -85,7 +85,7 @@
                             <span class="font-semibold text-gray-700 dark:text-gray-200">
                                 Kecamatan
                             </span>
-                            <select name="kecamatan" wire:model="kecamatan"
+                            <select name="kecamatan" wire:model.live="kecamatan"
                                 class="block w-full mt-1 text-sm form-control dark:text-gray-200 dark:border-gray-600 dark:bg-gray-700 form-select focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:focus:shadow-outline-gray">
                                 <option>--Pilih Kecamatan--</option>
                                 @foreach ($areas as $area)
@@ -197,7 +197,7 @@
                             <span class="font-semibold text-gray-700 dark:text-gray-200">
                                 Status
                             </span>
-                            <select wire:model="status" name="status"
+                            <select wire:model.live="status" name="status"
                                 class="block w-full mt-1 text-sm form-control dark:text-gray-200 dark:border-gray-600 dark:bg-gray-700 form-select focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:focus:shadow-outline-gray">
                                 <option value="">--Pilih Status--</option>
                                 <option value="Belum Ada Jukir">Belum Ada Jukir</option>
@@ -227,7 +227,7 @@
                             <div wire:key="potensi-layak-wrapper">
                                 <label class="block mt-4 text-sm">
                                     <span class="font-semibold text-gray-700 dark:text-gray-200">Is Register?</span>
-                                    <select name="is_register" wire:model="is_register"
+                                    <select name="is_register" wire:model.live="is_register"
                                         class="block w-full mt-1 text-sm form-control dark:text-gray-200 dark:border-gray-600 dark:bg-gray-700 form-select focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:focus:shadow-outline-gray">
                                         <option value="1">Sudah</option>
                                         <option value="0">Belum</option>

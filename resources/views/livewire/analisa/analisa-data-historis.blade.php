@@ -24,7 +24,7 @@
 
     $badge = function ($v) {
         if ($v === null) {
-            return '<span class="text-xs text-slate-400">-</span>';
+            return '<span class="text-xs text-gray-400">-</span>';
         }
         $cls = $v >= 0
             ? 'text-emerald-700 bg-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-300'
@@ -89,10 +89,10 @@
                 <span class="inline-block w-2 h-2 rounded-full bg-blue-600 dark:bg-blue-400"></span>
                 <span>Analisa Data Retribusi</span>
             </div>
-            <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-gray-800 dark:text-white">
                 Analisa Historis &amp; Capaian Parkir
             </h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
                 Evaluasi capaian pendapatan parkir (Month to Month &amp; Year to Year) serta dinamika pertumbuhan Jukir &amp; Titik Parkir.
             </p>
         </div>
@@ -100,7 +100,7 @@
         @if (auth()->check() && auth()->user()->role == 'admin')
             <div>
                 <button wire:click="forceSync" wire:loading.attr="disabled"
-                    class="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 rounded-xl shadow-xs shadow-blue-500/20 transition-all cursor-pointer disabled:opacity-50">
+                    class="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-purple-600 hover:bg-purple-700 active:bg-purple-600 focus:outline-none focus:shadow-outline-purple rounded-lg shadow-xs transition-all cursor-pointer disabled:opacity-50">
                     <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" />
                     </svg>
@@ -113,7 +113,7 @@
 
     <!-- Flash Message for Sync -->
     @if (session()->has('message'))
-        <div class="flex items-center gap-2.5 p-3.5 rounded-xl text-xs font-medium bg-emerald-50 border border-emerald-200 text-emerald-800 dark:bg-emerald-950/60 dark:border-emerald-800 dark:text-emerald-300 shadow-xs">
+        <div class="flex items-center gap-2.5 p-3.5 rounded-lg text-xs font-medium bg-emerald-50 border border-emerald-200 text-emerald-800 dark:bg-emerald-950/60 dark:border-emerald-800 dark:text-emerald-300 shadow-xs">
             <svg class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
             </svg>
@@ -123,10 +123,10 @@
 
     <!-- Top Navigation Tabs -->
     <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div class="grid grid-cols-2 sm:inline-flex p-1 bg-slate-100 dark:bg-slate-800/80 rounded-xl border border-slate-200/80 dark:border-slate-700">
+        <div class="grid grid-cols-2 sm:inline-flex p-1 bg-gray-100 dark:bg-gray-700/80 rounded-lg border border-gray-200 dark:border-gray-600">
             <button type="button"
                 @click="switchTab('capaian')"
-                :class="{ 'bg-blue-600 text-white shadow-xs': activeTab === 'capaian', 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white': activeTab !== 'capaian' }"
+                :class="{ 'bg-blue-600 text-white shadow-xs': activeTab === 'capaian', 'text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-white': activeTab !== 'capaian' }"
                 class="flex items-center justify-center px-3 sm:px-4 py-2 text-xs sm:text-sm font-bold rounded-lg transition-colors duration-150 focus:outline-none cursor-pointer">
                 <svg class="w-4 h-4 mr-1.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
@@ -135,7 +135,7 @@
             </button>
             <button type="button"
                 @click="switchTab('operasional')"
-                :class="{ 'bg-blue-600 text-white shadow-xs': activeTab === 'operasional', 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white': activeTab !== 'operasional' }"
+                :class="{ 'bg-blue-600 text-white shadow-xs': activeTab === 'operasional', 'text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-white': activeTab !== 'operasional' }"
                 class="flex items-center justify-center px-3 sm:px-4 py-2 text-xs sm:text-sm font-bold rounded-lg transition-colors duration-150 focus:outline-none cursor-pointer">
                 <svg class="w-4 h-4 mr-1.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path>
@@ -154,10 +154,10 @@
             <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
                 <div class="flex items-center justify-between gap-2">
                     <div>
-                        <p class="text-xs font-bold tracking-wide text-slate-700 uppercase dark:text-slate-300">
+                        <p class="text-xs font-bold tracking-wide text-gray-700 uppercase dark:text-gray-300">
                             Komponen Pendapatan
                         </p>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                        <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
                             MoM sejak Jan {{ $years[0] }} &bull; YoY Tahunan sejak {{ $yearsAll[0] }}
                         </p>
                     </div>
@@ -182,9 +182,9 @@
                     @foreach ($jenisOptions as $key => $label)
                         @php $active = $jenis === $key; @endphp
                         <button type="button" wire:click="$set('jenis', '{{ $key }}')"
-                            class="px-3 py-1.5 text-xs font-semibold rounded-xl border transition-colors duration-150 focus:outline-none cursor-pointer {{ $active
+                            class="px-3 py-1.5 text-xs font-semibold rounded-lg border transition-colors duration-150 focus:outline-none cursor-pointer {{ $active
                                 ? 'bg-blue-600 text-white border-blue-600 shadow-xs'
-                                : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700' }}">
+                                : 'bg-gray-50 text-gray-700 border-gray-200 hover:bg-gray-100 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-600' }}">
                             {{ $label }}
                         </button>
                     @endforeach
@@ -196,44 +196,44 @@
         <div class="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
             <!-- Card 1: YTD Tahun Berjalan -->
             <x-card class="p-4 min-w-0">
-                <p class="mb-1 text-xs font-semibold text-slate-500 dark:text-slate-400 leading-tight">
+                <p class="mb-1 text-xs font-semibold text-gray-500 dark:text-gray-400 leading-tight">
                     {{ $jenisLabel }} {{ $currentYearRow['tahun'] ?? '' }}
-                    <span class="block text-slate-400 text-[10px]">Periode {{ $ytdLabel }}</span>
+                    <span class="block text-gray-400 text-[10px]">Periode {{ $ytdLabel }}</span>
                 </p>
-                <p class="mt-1 text-sm sm:text-lg font-bold font-mono-num text-slate-900 dark:text-white break-words">
+                <p class="mt-1 text-sm sm:text-lg font-bold font-mono-num text-gray-800 dark:text-white break-words">
                     {{ $fmtRp($currentYearRow['ytd'] ?? null) }}
                 </p>
-                <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">
                     Total {{ $currentYearRow['jumlah_bulan'] ?? 0 }} bulan berjalan
                 </p>
             </x-card>
 
             <!-- Card 2: YoY YTD -->
             <x-card class="p-4 min-w-0">
-                <p class="mb-1 text-xs font-semibold text-slate-500 dark:text-slate-400 leading-tight">
+                <p class="mb-1 text-xs font-semibold text-gray-500 dark:text-gray-400 leading-tight">
                     YoY YTD vs {{ ($currentYearRow['tahun'] ?? 0) - 1 }}
-                    <span class="block text-slate-400 text-[10px]">Periode {{ $ytdLabel }}</span>
+                    <span class="block text-gray-400 text-[10px]">Periode {{ $ytdLabel }}</span>
                 </p>
                 <div class="mt-1">
                     {!! $badge($currentYearRow['yoy_ytd'] ?? null) !!}
                 </div>
-                <p class="mt-1 text-xs font-mono-num text-slate-500 dark:text-slate-400 break-words">
+                <p class="mt-1 text-xs font-mono-num text-gray-500 dark:text-gray-400 break-words">
                     {{ ($currentYearRow['tahun'] ?? 0) - 1 }}: {{ $fmtRp($currentYearRow['ytd_tahun_lalu'] ?? null) }}
                 </p>
             </x-card>
 
             <!-- Card 3: MoM Bulan Terakhir -->
             <x-card class="p-4 min-w-0">
-                <p class="mb-1 text-xs font-semibold text-slate-500 dark:text-slate-400 leading-tight">
+                <p class="mb-1 text-xs font-semibold text-gray-500 dark:text-gray-400 leading-tight">
                     MoM {{ $lastMom['label'] ?? '-' }}
-                    <span class="block text-slate-400 text-[10px]">
+                    <span class="block text-gray-400 text-[10px]">
                         {{ !empty($lastMom['berjalan']) ? 'Bulan berjalan' : 'Bulan terakhir' }}
                     </span>
                 </p>
                 <div class="mt-1">
                     {!! $badge($lastMom['mom'] ?? null) !!}
                 </div>
-                <p class="mt-1 text-xs font-mono-num text-slate-500 dark:text-slate-400 break-words">
+                <p class="mt-1 text-xs font-mono-num text-gray-500 dark:text-gray-400 break-words">
                     {{ $fmtRp($lastMom['nilai'] ?? null) }}
                 </p>
             </x-card>
@@ -241,9 +241,9 @@
             <!-- Card 4: Capaian Target -->
             <x-card class="p-4 min-w-0 relative overflow-visible" x-data="{ openInfoTarget: false }">
                 <div class="flex items-center justify-between mb-1">
-                    <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 leading-tight">
+                    <p class="text-xs font-semibold text-gray-500 dark:text-gray-400 leading-tight">
                         Capaian Target {{ $currentYearRow['tahun'] ?? '' }}
-                        <span class="block text-slate-400 text-[10px]">Terhadap target tahunan</span>
+                        <span class="block text-gray-400 text-[10px]">Terhadap target tahunan</span>
                     </p>
                     @if (!empty($currentYearRow['is_perubahan']))
                         <button type="button" @click.stop="openInfoTarget = !openInfoTarget"
@@ -262,26 +262,26 @@
                         x-transition:enter="transition ease-out duration-150"
                         x-transition:enter-start="opacity-0 scale-95 -translate-y-1"
                         x-transition:enter-end="opacity-100 scale-100 translate-y-0"
-                        class="absolute right-0 top-10 z-30 w-72 sm:w-80 p-3.5 mt-1 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-xl text-xs text-left">
-                        <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-100 dark:border-slate-800">
-                            <span class="font-bold text-slate-800 dark:text-slate-100 flex items-center gap-1.5">
+                        class="absolute right-0 top-10 z-30 w-72 sm:w-80 p-3.5 mt-1 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 rounded-lg shadow-xl text-xs text-left">
+                        <div class="flex items-center justify-between pb-2 mb-2 border-b border-gray-200 dark:border-gray-700">
+                            <span class="font-bold text-gray-700 dark:text-gray-100 flex items-center gap-1.5">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                                 </svg>
                                 Detail Perubahan Target
                             </span>
-                            <button type="button" @click="openInfoTarget = false" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 font-bold text-sm leading-none cursor-pointer">&times;</button>
+                            <button type="button" @click="openInfoTarget = false" class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 font-bold text-sm leading-none cursor-pointer">&times;</button>
                         </div>
-                        <div class="space-y-2 text-slate-600 dark:text-slate-300">
+                        <div class="space-y-2 text-gray-600 dark:text-gray-300">
                             <div>
-                                <span class="block text-[11px] text-slate-400 dark:text-slate-400">Tanggal Perubahan:</span>
-                                <span class="font-semibold text-slate-800 dark:text-slate-100">
+                                <span class="block text-[11px] text-gray-400 dark:text-gray-400">Tanggal Perubahan:</span>
+                                <span class="font-semibold text-gray-700 dark:text-gray-100">
                                     {{ !empty($currentYearRow['tgl_perubahan_target']) ? date('d/m/Y', strtotime($currentYearRow['tgl_perubahan_target'])) : '-' }}
                                 </span>
                             </div>
                             <div>
-                                <span class="block text-[11px] text-slate-400 dark:text-slate-400">Dasar Hukum Perubahan:</span>
-                                <p class="font-medium text-slate-800 dark:text-slate-100 leading-relaxed whitespace-normal break-words">
+                                <span class="block text-[11px] text-gray-400 dark:text-gray-400">Dasar Hukum Perubahan:</span>
+                                <p class="font-medium text-gray-700 dark:text-gray-100 leading-relaxed whitespace-normal break-words">
                                     {{ !empty($currentYearRow['dasar_hukum']) ? $currentYearRow['dasar_hukum'] : '-' }}
                                 </p>
                             </div>
@@ -292,16 +292,16 @@
                     <p class="mt-1 text-base sm:text-lg font-bold font-mono-num text-blue-600 dark:text-blue-400">
                         {{ number_format($currentYearRow['capaian_target'], 2, ',', '.') }}%
                     </p>
-                    <p class="mt-1 text-xs font-mono-num text-slate-500 dark:text-slate-400 break-words">
+                    <p class="mt-1 text-xs font-mono-num text-gray-500 dark:text-gray-400 break-words">
                         Target: {{ $fmtRp($currentYearRow['target']) }}
                     </p>
                     @if (!empty($currentYearRow['is_perubahan']) && !empty($currentYearRow['target_awal']))
-                        <p class="mt-0.5 text-[11px] font-mono-num text-slate-400 dark:text-slate-500 break-words">
+                        <p class="mt-0.5 text-[11px] font-mono-num text-gray-400 dark:text-gray-400 break-words">
                             Awal: {{ $fmtRp($currentYearRow['target_awal']) }} ({{ number_format($currentYearRow['capaian_target_awal'] ?? 0, 2, ',', '.') }}%)
                         </p>
                     @endif
                 @else
-                    <p class="mt-1 text-xs text-slate-400 italic">
+                    <p class="mt-1 text-xs text-gray-400 italic">
                         Hanya untuk Total Pendapatan
                     </p>
                 @endif
@@ -312,10 +312,10 @@
         <x-card class="p-4 sm:p-6 min-w-0 overflow-hidden">
             <div class="flex flex-col gap-2 mb-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                    <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-snug">
+                    <h3 class="text-sm sm:text-base font-bold text-gray-800 dark:text-white leading-snug">
                         Capaian Month to Month (MoM) &mdash; {{ $jenisLabel }}
                     </h3>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">
+                    <p class="text-xs text-gray-500 dark:text-gray-400">
                         Batang: nilai capaian per bulan. Garis: pertumbuhan dari bulan sebelumnya (%).
                     </p>
                 </div>
@@ -327,7 +327,7 @@
                     </button>
                     @foreach ($years as $y)
                         <button type="button" data-mom-year="{{ $y }}"
-                            class="mom-year-btn px-2.5 py-1 text-xs font-semibold rounded-lg border bg-slate-50 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700 cursor-pointer">
+                            class="mom-year-btn px-2.5 py-1 text-xs font-semibold rounded-lg border bg-gray-50 text-gray-700 border-gray-200 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-600 cursor-pointer">
                             {{ $y }}
                         </button>
                     @endforeach
@@ -341,10 +341,10 @@
         <!-- 2. YoY per Bulan -->
         <div class="grid gap-4 sm:gap-6 md:grid-cols-2">
             <x-card class="p-4 sm:p-6 min-w-0 overflow-hidden">
-                <h3 class="mb-1 text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                <h3 class="mb-1 text-sm sm:text-base font-bold text-gray-800 dark:text-white">
                     Perbandingan Bulanan Year on Year
                 </h3>
-                <p class="mb-3 text-xs text-slate-500 dark:text-slate-400">
+                <p class="mb-3 text-xs text-gray-500 dark:text-gray-400">
                     Perbandingan capaian bulan yang sama antar tahun (Jan &ndash; Des).
                 </p>
                 <div class="capaian-chart-md" wire:ignore>
@@ -352,10 +352,10 @@
                 </div>
             </x-card>
             <x-card class="p-4 sm:p-6 min-w-0 overflow-hidden">
-                <h3 class="mb-1 text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                <h3 class="mb-1 text-sm sm:text-base font-bold text-gray-800 dark:text-white">
                     Pertumbuhan YoY per Bulan (%)
                 </h3>
-                <p class="mb-3 text-xs text-slate-500 dark:text-slate-400">
+                <p class="mb-3 text-xs text-gray-500 dark:text-gray-400">
                     Persentase kenaikan/penurunan dibanding bulan yang sama tahun sebelumnya.
                 </p>
                 <div class="capaian-chart-md" wire:ignore>
@@ -366,10 +366,10 @@
 
         <!-- 3. Year to Year (Grafik & Rekap Tahunan 2022 - Sekarang) -->
         <x-card class="p-4 sm:p-6 min-w-0 overflow-hidden">
-            <h3 class="mb-1 text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+            <h3 class="mb-1 text-sm sm:text-base font-bold text-gray-800 dark:text-white">
                 Tren Tahunan: Capaian Year to Year{{ $jenis === 'total' ? ', Target & Potensi' : '' }} ({{ $yearsAll[0] }} &ndash; {{ end($yearsAll) }})
             </h3>
-            <p class="mb-3 text-xs text-slate-500 dark:text-slate-400">
+            <p class="mb-3 text-xs text-gray-500 dark:text-gray-400">
                 Perbandingan total setahun, periode {{ $ytdLabel }} (YTD){{ $jenis === 'total' ? ', Target, dan Potensi Tahunan' : '' }}.
                 Pertumbuhan tahun berjalan (*) dihitung menggunakan YTD agar sebanding.
             </p>
@@ -377,17 +377,17 @@
                 <canvas id="chartCapaianYearly"></canvas>
             </div>
 
-            <h4 class="mb-3 text-sm font-bold text-slate-800 dark:text-slate-200">
+            <h4 class="mb-3 text-sm font-bold text-gray-700 dark:text-gray-200">
                 Rekap Year to Year ({{ $yearsAll[0] }} &ndash; {{ end($yearsAll) }})
             </h4>
 
             <!-- Tampilan Mobile: Kartu per Tahun (md:hidden) -->
             <div class="grid gap-3 md:hidden">
                 @foreach ($yearlyReversed as $row)
-                    <div class="p-3 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50">
-                        <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-200/80 dark:border-slate-800">
+                    <div class="p-3 rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800">
+                        <div class="flex items-center justify-between pb-2 mb-2 border-b border-gray-200 dark:border-gray-700">
                             <div>
-                                <span class="text-base font-bold font-mono-num text-slate-900 dark:text-white">{{ $row['tahun'] }}</span>
+                                <span class="text-base font-bold font-mono-num text-gray-800 dark:text-white">{{ $row['tahun'] }}</span>
                                 @if ($row['berjalan'])
                                     <span class="ml-1 px-2 py-0.5 text-xs font-medium text-amber-700 bg-amber-100 rounded-full dark:bg-amber-950/60 dark:text-amber-300">
                                         berjalan ({{ $row['jumlah_bulan'] }} bln)
@@ -400,7 +400,7 @@
                                         Capaian: {{ number_format($row['capaian_adjusted'], 2, ',', '.') }}%
                                     </span>
                                     @if (!empty($row['is_perubahan']) && !empty($row['capaian_awal']))
-                                        <div class="text-[10px] font-mono-num text-slate-400 dark:text-slate-500 mt-0.5">
+                                        <div class="text-[10px] font-mono-num text-gray-400 dark:text-gray-400 mt-0.5">
                                             Awal: {{ number_format($row['capaian_awal'], 2, ',', '.') }}%
                                         </div>
                                     @endif
@@ -409,40 +409,40 @@
                         </div>
 
                         <div class="grid grid-cols-2 gap-2 text-xs">
-                            <div class="p-2 bg-white rounded-lg dark:bg-slate-800">
-                                <span class="block text-slate-500 dark:text-slate-400">Realisasi Setahun</span>
-                                <span class="block mt-1 font-bold font-mono-num text-slate-900 dark:text-white">{{ $fmtRp($row['total']) }}</span>
+                            <div class="p-2 bg-white rounded-lg dark:bg-gray-700">
+                                <span class="block text-gray-500 dark:text-gray-400">Realisasi Setahun</span>
+                                <span class="block mt-1 font-bold font-mono-num text-gray-800 dark:text-white">{{ $fmtRp($row['total']) }}</span>
                                 <div class="mt-1">
-                                    <span class="text-slate-400 mr-1">YoY:</span>{!! $badge($row['yoy']) !!}
+                                    <span class="text-gray-400 mr-1">YoY:</span>{!! $badge($row['yoy']) !!}
                                 </div>
                             </div>
-                            <div class="p-2 bg-white rounded-lg dark:bg-slate-800">
-                                <span class="block text-slate-500 dark:text-slate-400">YTD ({{ $ytdLabel }})</span>
-                                <span class="block mt-1 font-bold font-mono-num text-slate-900 dark:text-white">{{ $fmtRp($row['ytd']) }}</span>
+                            <div class="p-2 bg-white rounded-lg dark:bg-gray-700">
+                                <span class="block text-gray-500 dark:text-gray-400">YTD ({{ $ytdLabel }})</span>
+                                <span class="block mt-1 font-bold font-mono-num text-gray-800 dark:text-white">{{ $fmtRp($row['ytd']) }}</span>
                                 <div class="mt-1">
-                                    <span class="text-slate-400 mr-1">YoY:</span>{!! $badge($row['yoy_ytd']) !!}
+                                    <span class="text-gray-400 mr-1">YoY:</span>{!! $badge($row['yoy_ytd']) !!}
                                 </div>
                             </div>
                         </div>
 
                         @if ($jenis === 'total')
                             <div class="grid grid-cols-2 gap-2 mt-2 text-xs">
-                                <div class="p-2 bg-white rounded-lg dark:bg-slate-800 font-mono-num">
-                                    <span class="block text-slate-500 dark:text-slate-400 font-sans">Target / Potensi</span>
-                                    <span class="block mt-1 font-semibold text-slate-700 dark:text-slate-300">T: {{ $fmtRpShort($row['target']) }}</span>
+                                <div class="p-2 bg-white rounded-lg dark:bg-gray-700 font-mono-num">
+                                    <span class="block text-gray-500 dark:text-gray-400 font-sans">Target / Potensi</span>
+                                    <span class="block mt-1 font-semibold text-gray-700 dark:text-gray-300">T: {{ $fmtRpShort($row['target']) }}</span>
                                     @if (!empty($row['is_perubahan']) && !empty($row['target_awal']))
-                                        <span class="block text-[10px] text-slate-400 dark:text-slate-500">Awal: {{ $fmtRpShort($row['target_awal']) }}</span>
+                                        <span class="block text-[10px] text-gray-400 dark:text-gray-400">Awal: {{ $fmtRpShort($row['target_awal']) }}</span>
                                     @endif
                                     <span class="block text-blue-600 dark:text-blue-400">P: {{ $fmtRpShort($row['potensi']) }}</span>
                                 </div>
-                                <div class="p-2 bg-white rounded-lg dark:bg-slate-800">
-                                    <span class="block text-slate-500 dark:text-slate-400">Pencapaian (Adjusted)</span>
+                                <div class="p-2 bg-white rounded-lg dark:bg-gray-700">
+                                    <span class="block text-gray-500 dark:text-gray-400">Pencapaian (Adjusted)</span>
                                     <span class="block mt-1 font-bold font-mono-num text-emerald-600 dark:text-emerald-400">{{ $fmtRp($row['pencapaian_adjusted']) }}</span>
                                 </div>
                             </div>
                             @if ($row['target'])
-                                <div class="mt-2 pt-2 border-t border-slate-200 dark:border-slate-700">
-                                    <div class="w-full h-2 overflow-hidden bg-slate-200 rounded-full dark:bg-slate-700">
+                                <div class="mt-2 pt-2 border-t border-gray-200 dark:border-gray-600">
+                                    <div class="w-full h-2 overflow-hidden bg-gray-200 rounded-full dark:bg-gray-600">
                                         <div class="h-2 bg-blue-600 rounded-full"
                                             style="width: {{ min(100, max(0, $row['capaian_adjusted'] ?? 0)) }}%;"></div>
                                     </div>
@@ -454,10 +454,10 @@
             </div>
 
             <!-- Tampilan Desktop: Tabel Lengkap (hidden md:block) -->
-            <div class="hidden md:block w-full overflow-x-auto border border-slate-200/80 dark:border-slate-800 rounded-xl">
+            <div class="hidden md:block w-full overflow-x-auto border border-gray-200 dark:border-gray-700 rounded-lg">
                 <table class="w-full whitespace-nowrap text-xs text-left">
                     <thead>
-                        <tr class="text-[11px] font-bold tracking-wide text-slate-500 uppercase border-b border-slate-200/80 dark:border-slate-800 bg-slate-50/75 dark:text-slate-400 dark:bg-slate-900/50">
+                        <tr class="text-[11px] font-bold tracking-wide text-gray-500 uppercase border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:text-gray-400 dark:bg-gray-800">
                             <th class="px-4 py-3">Tahun</th>
                             <th class="px-4 py-3 text-right">Realisasi</th>
                             <th class="px-4 py-3 text-right">YoY</th>
@@ -471,13 +471,13 @@
                             @endif
                         </tr>
                     </thead>
-                    <tbody class="bg-white divide-y divide-slate-100 dark:divide-slate-800 dark:bg-slate-900 font-mono-num">
+                    <tbody class="bg-white divide-y divide-gray-200 dark:divide-gray-700 dark:bg-gray-800 font-mono-num">
                         @foreach ($yearly as $row)
-                            <tr class="text-slate-700 dark:text-slate-300 hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
-                                <td class="px-4 py-3 font-bold text-slate-900 dark:text-white">
+                            <tr class="text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700/50">
+                                <td class="px-4 py-3 font-bold text-gray-800 dark:text-white">
                                     {{ $row['tahun'] }}
                                     @if ($row['berjalan'])
-                                        <span class="block text-[10px] font-sans font-normal text-slate-400">berjalan ({{ $row['jumlah_bulan'] }} bln)</span>
+                                        <span class="block text-[10px] font-sans font-normal text-gray-400">berjalan ({{ $row['jumlah_bulan'] }} bln)</span>
                                     @endif
                                 </td>
                                 <td class="px-4 py-3 text-right font-semibold">{{ $fmtRp($row['total']) }}</td>
@@ -486,10 +486,10 @@
                                 <td class="px-4 py-3 text-right">{!! $badge($row['yoy_ytd']) !!}</td>
                                 @if ($jenis === 'total')
                                     <td class="px-4 py-3 text-right text-emerald-600 dark:text-emerald-400 font-bold">{{ $fmtRp($row['pencapaian_adjusted']) }}</td>
-                                    <td class="px-4 py-3 text-right text-slate-500">
+                                    <td class="px-4 py-3 text-right text-gray-500">
                                         <div>{{ $fmtRp($row['target']) }}</div>
                                         @if (!empty($row['is_perubahan']) && !empty($row['target_awal']))
-                                            <div class="text-[11px] font-mono-num text-slate-400 dark:text-slate-500 font-normal">
+                                            <div class="text-[11px] font-mono-num text-gray-400 dark:text-gray-400 font-normal">
                                                 Awal: {{ $fmtRp($row['target_awal']) }}
                                             </div>
                                         @endif
@@ -501,7 +501,7 @@
                                                 {{ number_format($row['capaian_adjusted'], 2, ',', '.') }}%
                                             </span>
                                             @if (!empty($row['is_perubahan']) && !empty($row['capaian_awal']))
-                                                <div class="text-[11px] font-mono-num text-slate-400 dark:text-slate-500 mt-1 font-normal">
+                                                <div class="text-[11px] font-mono-num text-gray-400 dark:text-gray-400 mt-1 font-normal">
                                                     Awal: {{ number_format($row['capaian_awal'], 2, ',', '.') }}%
                                                 </div>
                                             @endif
@@ -521,10 +521,10 @@
         <x-card class="p-4 sm:p-6 min-w-0 overflow-hidden" x-data="{ filterTahun: 'all', showAllMobile: false }">
             <div class="flex flex-col gap-3 mb-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                    <h3 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                    <h3 class="text-sm sm:text-base font-bold text-gray-800 dark:text-white">
                         Rincian Month to Month &mdash; {{ $jenisLabel }}
                     </h3>
-                    <p class="text-xs text-slate-500 dark:text-slate-400">
+                    <p class="text-xs text-gray-500 dark:text-gray-400">
                         Perbandingan capaian setiap bulan sejak Jan {{ $years[0] }} terhadap bulan sebelumnya (MoM) dan tahun lalu (YoY).
                     </p>
                 </div>
@@ -532,13 +532,13 @@
                 <!-- Filter Tahun Rincian -->
                 <div class="flex flex-wrap items-center gap-1.5">
                     <button type="button" @click="filterTahun = 'all'"
-                        :class="{ 'bg-blue-600 text-white border-blue-600': filterTahun === 'all', 'bg-slate-50 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700': filterTahun !== 'all' }"
+                        :class="{ 'bg-blue-600 text-white border-blue-600': filterTahun === 'all', 'bg-gray-50 text-gray-700 border-gray-200 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-600': filterTahun !== 'all' }"
                         class="px-3 py-1 text-xs font-semibold rounded-lg border transition-colors duration-150 focus:outline-none cursor-pointer">
                         Semua ({{ count($momReversed) }})
                     </button>
                     @foreach (array_reverse($years) as $y)
                         <button type="button" @click="filterTahun = '{{ $y }}'"
-                            :class="{ 'bg-blue-600 text-white border-blue-600': filterTahun === '{{ $y }}', 'bg-slate-50 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700': filterTahun !== '{{ $y }}' }"
+                            :class="{ 'bg-blue-600 text-white border-blue-600': filterTahun === '{{ $y }}', 'bg-gray-50 text-gray-700 border-gray-200 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-600': filterTahun !== '{{ $y }}' }"
                             class="px-3 py-1 text-xs font-semibold rounded-lg border transition-colors duration-150 focus:outline-none cursor-pointer">
                             {{ $y }}
                         </button>
@@ -550,10 +550,10 @@
             <div class="grid gap-3 md:hidden">
                 @foreach ($momReversed as $idx => $row)
                     <div x-show="(filterTahun === 'all' && (showAllMobile || {{ $idx }} < 12)) || filterTahun === '{{ $row['tahun'] }}'"
-                        class="p-3 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50">
-                        <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-200/80 dark:border-slate-800">
+                        class="p-3 rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800">
+                        <div class="flex items-center justify-between pb-2 mb-2 border-b border-gray-200 dark:border-gray-700">
                             <div class="flex items-center gap-2">
-                                <span class="text-sm font-bold text-slate-900 dark:text-white">{{ $row['label'] }}</span>
+                                <span class="text-sm font-bold text-gray-800 dark:text-white">{{ $row['label'] }}</span>
                                 @if ($row['berjalan'])
                                     <span class="px-2 py-0.5 text-[10px] font-medium text-amber-700 bg-amber-100 rounded dark:bg-amber-950/60 dark:text-amber-300">
                                         berjalan
@@ -566,21 +566,21 @@
                         </div>
 
                         <div class="grid grid-cols-2 gap-2 text-xs">
-                            <div class="p-2 bg-white rounded-lg dark:bg-slate-800">
+                            <div class="p-2 bg-white rounded-lg dark:bg-gray-700">
                                 <div class="flex items-center justify-between mb-1">
-                                    <span class="font-semibold text-slate-500 dark:text-slate-400">MoM</span>
+                                    <span class="font-semibold text-gray-500 dark:text-gray-400">MoM</span>
                                     {!! $badge($row['mom']) !!}
                                 </div>
-                                <span class="block text-slate-400 font-mono-num truncate text-[11px]">
+                                <span class="block text-gray-400 font-mono-num truncate text-[11px]">
                                     Bln lalu: {{ $fmtRpShort($row['sebelumnya']) }}
                                 </span>
                             </div>
-                            <div class="p-2 bg-white rounded-lg dark:bg-slate-800">
+                            <div class="p-2 bg-white rounded-lg dark:bg-gray-700">
                                 <div class="flex items-center justify-between mb-1">
-                                    <span class="font-semibold text-slate-500 dark:text-slate-400">YoY</span>
+                                    <span class="font-semibold text-gray-500 dark:text-gray-400">YoY</span>
                                     {!! $badge($row['yoy']) !!}
                                 </div>
-                                <span class="block text-slate-400 font-mono-num truncate text-[11px]">
+                                <span class="block text-gray-400 font-mono-num truncate text-[11px]">
                                     Thn lalu: {{ $fmtRpShort($row['tahun_lalu']) }}
                                 </span>
                             </div>
@@ -590,7 +590,7 @@
 
                 @if (count($momReversed) > 12)
                     <button type="button" x-show="filterTahun === 'all'" @click="showAllMobile = !showAllMobile"
-                        class="w-full py-2 mt-1 text-xs font-semibold text-center text-blue-600 bg-blue-50 border border-blue-200 rounded-xl dark:bg-slate-800 dark:text-blue-300 dark:border-slate-700 focus:outline-none cursor-pointer">
+                        class="w-full py-2 mt-1 text-xs font-semibold text-center text-blue-600 bg-blue-50 border border-blue-200 rounded-lg dark:bg-gray-700 dark:text-blue-300 dark:border-gray-600 focus:outline-none cursor-pointer">
                         <span x-text="showAllMobile ? 'Tampilkan 12 Bulan Terakhir Saja' : 'Tampilkan Semua Bulan ({{ count($momReversed) }} Bulan)'">
                             Tampilkan Semua Bulan ({{ count($momReversed) }} Bulan)
                         </span>
@@ -599,11 +599,11 @@
             </div>
 
             <!-- Tampilan Desktop: Tabel Lengkap (hidden md:block) -->
-            <div class="hidden md:block w-full overflow-x-auto border border-slate-200/80 dark:border-slate-800 rounded-xl">
+            <div class="hidden md:block w-full overflow-x-auto border border-gray-200 dark:border-gray-700 rounded-lg">
                 <table class="w-full whitespace-nowrap text-xs text-left">
                     <thead>
-                        <tr class="text-[11px] font-bold tracking-wide text-slate-500 uppercase border-b border-slate-200/80 dark:border-slate-800 bg-slate-50/75 dark:text-slate-400 dark:bg-slate-900/50">
-                            <th class="px-4 py-3 sticky left-0 bg-slate-50 dark:bg-slate-900">Bulan</th>
+                        <tr class="text-[11px] font-bold tracking-wide text-gray-500 uppercase border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:text-gray-400 dark:bg-gray-800">
+                            <th class="px-4 py-3 sticky left-0 bg-gray-50 dark:bg-gray-800">Bulan</th>
                             <th class="px-4 py-3 text-right">Capaian</th>
                             <th class="px-4 py-3 text-right">Bulan Sebelumnya</th>
                             <th class="px-4 py-3 text-right">MoM</th>
@@ -611,20 +611,20 @@
                             <th class="px-4 py-3 text-right">YoY</th>
                         </tr>
                     </thead>
-                    <tbody class="bg-white divide-y divide-slate-100 dark:divide-slate-800 dark:bg-slate-900 font-mono-num">
+                    <tbody class="bg-white divide-y divide-gray-200 dark:divide-gray-700 dark:bg-gray-800 font-mono-num">
                         @foreach ($momReversed as $row)
                             <tr x-show="filterTahun === 'all' || filterTahun === '{{ $row['tahun'] }}'"
-                                class="text-slate-700 dark:text-slate-300 hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
-                                <td class="px-4 py-2.5 font-sans font-semibold sticky left-0 bg-white dark:bg-slate-900 text-slate-900 dark:text-white">
+                                class="text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700/50">
+                                <td class="px-4 py-2.5 font-sans font-semibold sticky left-0 bg-white dark:bg-gray-800 text-gray-800 dark:text-white">
                                     {{ $row['label'] }}
                                     @if ($row['berjalan'])
-                                        <span class="text-[10px] font-normal text-slate-400">(berjalan)</span>
+                                        <span class="text-[10px] font-normal text-gray-400">(berjalan)</span>
                                     @endif
                                 </td>
                                 <td class="px-4 py-2.5 text-right font-semibold">{{ $fmtRp($row['nilai']) }}</td>
-                                <td class="px-4 py-2.5 text-right text-slate-500">{{ $fmtRp($row['sebelumnya']) }}</td>
+                                <td class="px-4 py-2.5 text-right text-gray-500">{{ $fmtRp($row['sebelumnya']) }}</td>
                                 <td class="px-4 py-2.5 text-right">{!! $badge($row['mom']) !!}</td>
-                                <td class="px-4 py-2.5 text-right text-slate-500">{{ $fmtRp($row['tahun_lalu']) }}</td>
+                                <td class="px-4 py-2.5 text-right text-gray-500">{{ $fmtRp($row['tahun_lalu']) }}</td>
                                 <td class="px-4 py-2.5 text-right">{!! $badge($row['yoy']) !!}</td>
                             </tr>
                         @endforeach
@@ -642,56 +642,56 @@
         <div class="grid grid-cols-1 gap-3 sm:gap-4 md:grid-cols-3">
             <!-- Card 1: Jukir Aktif -->
             <x-card class="flex items-center p-4 min-w-0">
-                <div class="p-3 mr-3.5 text-amber-600 bg-amber-50 rounded-xl dark:text-amber-400 dark:bg-amber-950/60 shrink-0">
+                <div class="p-3 mr-3.5 text-amber-600 bg-amber-50 rounded-lg dark:text-amber-400 dark:bg-amber-950/60 shrink-0">
                     <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                         <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3zM6 8a2 2 0 11-4 0 2 2 0 014 0zM16 18v-3a5.972 5.972 0 00-.75-2.906A3.005 3.005 0 0119 15v3h-3zM4.75 12.094A5.973 5.973 0 004 15v3H1v-3a3 3 0 013.75-2.906z"></path>
                     </svg>
                 </div>
                 <div class="min-w-0">
-                    <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 truncate">
+                    <p class="text-xs font-semibold text-gray-500 dark:text-gray-400 truncate">
                         Jukir Aktif ({{ $lastGrowth['tahun'] }})
                     </p>
-                    <p class="text-lg sm:text-xl font-bold font-mono-num text-slate-900 dark:text-white">
+                    <p class="text-lg sm:text-xl font-bold font-mono-num text-gray-800 dark:text-white">
                         {{ number_format($lastGrowth['jukir_aktif'], 0, ',', '.') }}
-                        <span class="text-xs font-sans font-normal text-slate-400">Jukir</span>
+                        <span class="text-xs font-sans font-normal text-gray-400">Jukir</span>
                     </p>
                 </div>
             </x-card>
 
             <!-- Card 2: Titik Aktif -->
             <x-card class="flex items-center p-4 min-w-0">
-                <div class="p-3 mr-3.5 text-emerald-600 bg-emerald-50 rounded-xl dark:text-emerald-400 dark:bg-emerald-950/60 shrink-0">
+                <div class="p-3 mr-3.5 text-emerald-600 bg-emerald-50 rounded-lg dark:text-emerald-400 dark:bg-emerald-950/60 shrink-0">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
                         <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
                     </svg>
                 </div>
                 <div class="min-w-0">
-                    <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 truncate">
+                    <p class="text-xs font-semibold text-gray-500 dark:text-gray-400 truncate">
                         Titik Aktif ({{ $lastGrowth['tahun'] }})
                     </p>
-                    <p class="text-lg sm:text-xl font-bold font-mono-num text-slate-900 dark:text-white">
+                    <p class="text-lg sm:text-xl font-bold font-mono-num text-gray-800 dark:text-white">
                         {{ number_format($lastGrowth['titik_aktif'], 0, ',', '.') }}
-                        <span class="text-xs font-sans font-normal text-slate-400">Lokasi</span>
+                        <span class="text-xs font-sans font-normal text-gray-400">Lokasi</span>
                     </p>
                 </div>
             </x-card>
 
             <!-- Card 3: Net Growth Titik -->
             <x-card class="flex items-center p-4 min-w-0">
-                <div class="p-3 mr-3.5 text-indigo-600 bg-indigo-50 rounded-xl dark:text-indigo-400 dark:bg-indigo-950/60 shrink-0">
+                <div class="p-3 mr-3.5 text-indigo-600 bg-indigo-50 rounded-lg dark:text-indigo-400 dark:bg-indigo-950/60 shrink-0">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
                     </svg>
                 </div>
                 <div class="min-w-0">
-                    <p class="text-xs font-semibold text-slate-500 dark:text-slate-400 truncate">
+                    <p class="text-xs font-semibold text-gray-500 dark:text-gray-400 truncate">
                         Net Growth ({{ $lastGrowth['tahun'] }})
                     </p>
                     @php $netLatest = ($lastTitik['baru'] ?? 0) - ($lastTitik['dinonaktifkan'] ?? 0); @endphp
                     <p class="text-lg sm:text-xl font-bold font-mono-num {{ $netLatest >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400' }}">
                         {{ $netLatest >= 0 ? '+' . $netLatest : $netLatest }}
-                        <span class="text-xs font-sans font-normal text-slate-400">Titik</span>
+                        <span class="text-xs font-sans font-normal text-gray-400">Titik</span>
                     </p>
                 </div>
             </x-card>
@@ -699,25 +699,25 @@
 
         <!-- 1. Tren Pertumbuhan Jukir & Titik Aktif -->
         <x-card class="p-4 sm:p-6 min-w-0 overflow-hidden">
-            <h3 class="mb-3 text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+            <h3 class="mb-3 text-sm sm:text-base font-bold text-gray-800 dark:text-white">
                 Tren Pertumbuhan Jukir &amp; Titik Aktif ({{ $yearsAll[0] }} &ndash; {{ end($yearsAll) }})
             </h3>
             <div class="capaian-chart-md mb-4" wire:ignore>
                 <canvas id="chartGrowth"></canvas>
             </div>
-            <div class="w-full overflow-x-auto border border-slate-200/80 dark:border-slate-800 rounded-xl">
+            <div class="w-full overflow-x-auto border border-gray-200 dark:border-gray-700 rounded-lg">
                 <table class="w-full whitespace-nowrap text-xs text-left">
                     <thead>
-                        <tr class="text-[11px] font-bold tracking-wide text-slate-500 uppercase border-b border-slate-200/80 dark:border-slate-800 bg-slate-50/75 dark:text-slate-400 dark:bg-slate-900/50">
+                        <tr class="text-[11px] font-bold tracking-wide text-gray-500 uppercase border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:text-gray-400 dark:bg-gray-800">
                             <th class="px-4 py-2.5">Tahun</th>
                             <th class="px-4 py-2.5 text-right">Jukir Aktif</th>
                             <th class="px-4 py-2.5 text-right">Titik Aktif</th>
                         </tr>
                     </thead>
-                    <tbody class="bg-white divide-y divide-slate-100 dark:divide-slate-800 dark:bg-slate-900 font-mono-num">
+                    <tbody class="bg-white divide-y divide-gray-200 dark:divide-gray-700 dark:bg-gray-800 font-mono-num">
                         @foreach ($growthData as $row)
-                            <tr class="text-slate-700 dark:text-slate-300 hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
-                                <td class="px-4 py-2.5 font-bold text-slate-900 dark:text-white">{{ $row['tahun'] }}</td>
+                            <tr class="text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700/50">
+                                <td class="px-4 py-2.5 font-bold text-gray-800 dark:text-white">{{ $row['tahun'] }}</td>
                                 <td class="px-4 py-2.5 text-right">
                                     <span class="px-2 py-0.5 text-[11px] font-bold text-amber-700 bg-amber-100 rounded-full dark:bg-amber-950/60 dark:text-amber-300">
                                         {{ number_format($row['jukir_aktif'], 0, ',', '.') }}
@@ -739,28 +739,28 @@
         <div class="grid gap-4 sm:gap-6 md:grid-cols-2">
             <!-- Tren Registrasi & Non-Aktif Juru Parkir -->
             <x-card class="p-4 sm:p-6 min-w-0 overflow-hidden">
-                <h3 class="mb-1 text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                <h3 class="mb-1 text-sm sm:text-base font-bold text-gray-800 dark:text-white">
                     Tren Registrasi &amp; Non-Aktif Juru Parkir
                 </h3>
-                <p class="mb-3 text-xs text-slate-500 dark:text-slate-400">
+                <p class="mb-3 text-xs text-gray-500 dark:text-gray-400">
                     Klik angka pada tabel untuk melihat daftar detail jukir per tahun.
                 </p>
                 <div class="capaian-chart-md mb-4" wire:ignore>
                     <canvas id="chartJukirActivity"></canvas>
                 </div>
-                <div class="w-full overflow-x-auto border border-slate-200/80 dark:border-slate-800 rounded-xl">
+                <div class="w-full overflow-x-auto border border-gray-200 dark:border-gray-700 rounded-lg">
                     <table class="w-full whitespace-nowrap text-xs text-left">
                         <thead>
-                            <tr class="text-[11px] font-bold tracking-wide text-slate-500 uppercase border-b border-slate-200/80 dark:border-slate-800 bg-slate-50/75 dark:text-slate-400 dark:bg-slate-900/50">
+                            <tr class="text-[11px] font-bold tracking-wide text-gray-500 uppercase border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:text-gray-400 dark:bg-gray-800">
                                 <th class="px-4 py-2.5">Tahun</th>
                                 <th class="px-4 py-2.5 text-right">Jukir Terdaftar</th>
                                 <th class="px-4 py-2.5 text-right">Jukir Non-Aktif</th>
                             </tr>
                         </thead>
-                        <tbody class="bg-white divide-y divide-slate-100 dark:divide-slate-800 dark:bg-slate-900 font-mono-num">
+                        <tbody class="bg-white divide-y divide-gray-200 dark:divide-gray-700 dark:bg-gray-800 font-mono-num">
                             @foreach ($jukirStats as $row)
-                                <tr class="text-slate-700 dark:text-slate-300 hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
-                                    <td class="px-4 py-2.5 font-bold text-slate-900 dark:text-white">{{ $row['tahun'] }}</td>
+                                <tr class="text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700/50">
+                                    <td class="px-4 py-2.5 font-bold text-gray-800 dark:text-white">{{ $row['tahun'] }}</td>
                                     <td class="px-4 py-2.5 text-right font-semibold text-blue-600 dark:text-blue-400">
                                         <a href="{{ route('analisa.historis.detail', ['tahun' => $row['tahun'], 'tipe' => 'jukir_terdaftar']) }}"
                                             class="underline hover:text-blue-800"
@@ -784,29 +784,29 @@
 
             <!-- Perbandingan Titik Baru vs Titik Dinonaktifkan -->
             <x-card class="p-4 sm:p-6 min-w-0 overflow-hidden">
-                <h3 class="mb-1 text-sm sm:text-base font-bold text-slate-900 dark:text-white">
+                <h3 class="mb-1 text-sm sm:text-base font-bold text-gray-800 dark:text-white">
                     Perbandingan Titik Baru vs Dinonaktifkan
                 </h3>
-                <p class="mb-3 text-xs text-slate-500 dark:text-slate-400">
+                <p class="mb-3 text-xs text-gray-500 dark:text-gray-400">
                     Klik angka pada tabel untuk melihat daftar detail titik lokasi per tahun.
                 </p>
                 <div class="capaian-chart-md mb-4" wire:ignore>
                     <canvas id="chartTitikActivity"></canvas>
                 </div>
-                <div class="w-full overflow-x-auto border border-slate-200/80 dark:border-slate-800 rounded-xl">
+                <div class="w-full overflow-x-auto border border-gray-200 dark:border-gray-700 rounded-lg">
                     <table class="w-full whitespace-nowrap text-xs text-left">
                         <thead>
-                            <tr class="text-[11px] font-bold tracking-wide text-slate-500 uppercase border-b border-slate-200/80 dark:border-slate-800 bg-slate-50/75 dark:text-slate-400 dark:bg-slate-900/50">
+                            <tr class="text-[11px] font-bold tracking-wide text-gray-500 uppercase border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:text-gray-400 dark:bg-gray-800">
                                 <th class="px-4 py-2.5">Tahun</th>
                                 <th class="px-4 py-2.5 text-right">Titik Baru</th>
                                 <th class="px-4 py-2.5 text-right">Dinonaktifkan</th>
                                 <th class="px-4 py-2.5 text-right">Net Growth</th>
                             </tr>
                         </thead>
-                        <tbody class="bg-white divide-y divide-slate-100 dark:divide-slate-800 dark:bg-slate-900 font-mono-num">
+                        <tbody class="bg-white divide-y divide-gray-200 dark:divide-gray-700 dark:bg-gray-800 font-mono-num">
                             @foreach ($titikStats as $row)
-                                <tr class="text-slate-700 dark:text-slate-300 hover:bg-slate-50/80 dark:hover:bg-slate-800/40">
-                                    <td class="px-4 py-2.5 font-bold text-slate-900 dark:text-white">{{ $row['tahun'] }}</td>
+                                <tr class="text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700/50">
+                                    <td class="px-4 py-2.5 font-bold text-gray-800 dark:text-white">{{ $row['tahun'] }}</td>
                                     <td class="px-4 py-2.5 text-right font-semibold text-blue-600 dark:text-blue-400">
                                         <a href="{{ route('analisa.historis.detail', ['tahun' => $row['tahun'], 'tipe' => 'titik_baru']) }}"
                                             class="underline hover:text-blue-800"
@@ -1233,7 +1233,7 @@
                                 b.className = 'mom-year-btn px-2.5 py-1 text-xs font-semibold rounded-lg border cursor-pointer ' + (
                                     isActive
                                         ? 'bg-blue-600 text-white border-blue-600'
-                                        : 'bg-slate-50 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700'
+                                        : 'bg-gray-50 text-gray-700 border-gray-200 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-600'
                                 );
                             });
                             renderCapaian(currentCapaian);

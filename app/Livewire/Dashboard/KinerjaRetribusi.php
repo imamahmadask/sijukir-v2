@@ -16,6 +16,8 @@ class KinerjaRetribusi extends Component
     #[Locked]
     public int|string $tahun;
 
+    public ?string $latestUpdate = null;
+
     public bool $showModalTarget = false;
 
     public float|int|string $form_target_awal = 0;

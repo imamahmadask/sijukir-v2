@@ -6,10 +6,10 @@
                 <span class="inline-block w-2 h-2 rounded-full bg-blue-600 dark:bg-blue-400"></span>
                 <span>Analisa Data Retribusi</span>
             </div>
-            <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-gray-800 dark:text-white">
                 Analisa Kinerja Korlap Mingguan
             </h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
                 Monitoring progres mingguan, perbandingan target vs realisasi, dan grafik tren status jukir.
             </p>
         </div>
@@ -20,7 +20,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
             <!-- Tahun -->
             <div>
-                <label class="block mb-1 text-[11px] font-bold text-slate-500 uppercase tracking-wider">Tahun</label>
+                <label class="block mb-1 text-[11px] font-bold text-gray-500 uppercase tracking-wider">Tahun</label>
                 <select wire:model.live="year" class="form-select text-xs">
                     @for ($y = date('Y') + 1; $y >= 2024; $y--)
                         <option value="{{ $y }}">{{ $y }}</option>
@@ -30,7 +30,7 @@
 
             <!-- Bulan -->
             <div>
-                <label class="block mb-1 text-[11px] font-bold text-slate-500 uppercase tracking-wider">Bulan</label>
+                <label class="block mb-1 text-[11px] font-bold text-gray-500 uppercase tracking-wider">Bulan</label>
                 <select wire:model.live="month" class="form-select text-xs">
                     @foreach (range(1, 12) as $m)
                         <option value="{{ $m }}">{{ date('F', mktime(0, 0, 0, $m, 1)) }}</option>
@@ -40,7 +40,7 @@
 
             <!-- Minggu -->
             <div>
-                <label class="block mb-1 text-[11px] font-bold text-slate-500 uppercase tracking-wider">Periode Minggu</label>
+                <label class="block mb-1 text-[11px] font-bold text-gray-500 uppercase tracking-wider">Periode Minggu</label>
                 <select wire:model.live="filterMinggu" class="form-select text-xs">
                     <option value="1">Minggu 1 (Tgl 01–07)</option>
                     <option value="2">Minggu 2 (Tgl 08–14)</option>
@@ -51,7 +51,7 @@
 
             <!-- Kecamatan -->
             <div>
-                <label class="block mb-1 text-[11px] font-bold text-slate-500 uppercase tracking-wider">Kecamatan</label>
+                <label class="block mb-1 text-[11px] font-bold text-gray-500 uppercase tracking-wider">Kecamatan</label>
                 <select wire:model.live="filterKecamatan" class="form-select text-xs">
                     <option value="">Semua Kecamatan</option>
                     @foreach ($kecamatans as $kec)
@@ -62,7 +62,7 @@
 
             <!-- Korlap -->
             <div>
-                <label class="block mb-1 text-[11px] font-bold text-slate-500 uppercase tracking-wider">Korlap</label>
+                <label class="block mb-1 text-[11px] font-bold text-gray-500 uppercase tracking-wider">Korlap</label>
                 <select wire:model.live="filterKorlap" class="form-select text-xs">
                     <option value="">Semua Korlap</option>
                     @foreach ($list_korlap as $k)
@@ -77,8 +77,8 @@
     <div wire:ignore>
         <!-- Single Chart (Default / Single Korlap) -->
         <x-card class="p-5" id="chart-single" style="display: block;">
-            <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100 dark:border-slate-800">
-                <p id="chart-single-title" class="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-gray-200 dark:border-gray-700">
+                <p id="chart-single-title" class="text-xs font-bold text-gray-800 dark:text-white uppercase tracking-wider">
                     {{ $chartMetadata['title'] ?? '' }}
                 </p>
             </div>
@@ -90,21 +90,21 @@
         <!-- Multi Chart (Kecamatan Mode - 3 Cards) -->
         <div id="chart-multi" class="grid grid-cols-1 gap-4 lg:grid-cols-3" style="display: none;">
             <x-card class="p-4">
-                <div class="flex items-center gap-2 mb-3 pb-2 border-b border-slate-100 dark:border-slate-800">
+                <div class="flex items-center gap-2 mb-3 pb-2 border-b border-gray-200 dark:border-gray-700">
                     <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
                     <p class="text-xs font-bold text-emerald-700 dark:text-emerald-400 uppercase">Jukir Hijau (Tercapai)</p>
                 </div>
                 <div class="relative h-60"><canvas id="chartHijau"></canvas></div>
             </x-card>
             <x-card class="p-4">
-                <div class="flex items-center gap-2 mb-3 pb-2 border-b border-slate-100 dark:border-slate-800">
+                <div class="flex items-center gap-2 mb-3 pb-2 border-b border-gray-200 dark:border-gray-700">
                     <span class="inline-block w-2.5 h-2.5 rounded-full bg-amber-500"></span>
                     <p class="text-xs font-bold text-amber-700 dark:text-amber-400 uppercase">Jukir Kuning (Kurang Setor)</p>
                 </div>
                 <div class="relative h-60"><canvas id="chartKuning"></canvas></div>
             </x-card>
             <x-card class="p-4">
-                <div class="flex items-center gap-2 mb-3 pb-2 border-b border-slate-100 dark:border-slate-800">
+                <div class="flex items-center gap-2 mb-3 pb-2 border-b border-gray-200 dark:border-gray-700">
                     <span class="inline-block w-2.5 h-2.5 rounded-full bg-rose-500"></span>
                     <p class="text-xs font-bold text-rose-700 dark:text-rose-400 uppercase">Jukir Merah (Belum Setor)</p>
                 </div>
@@ -115,20 +115,20 @@
 
     <!-- Data Table Card -->
     <x-card class="overflow-hidden">
-        <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-slate-800">
+        <div class="flex items-center justify-between px-5 py-4 border-b border-gray-200 dark:border-gray-700">
             <div>
-                <h3 class="text-sm font-bold text-slate-900 dark:text-white">
+                <h3 class="text-sm font-bold text-gray-800 dark:text-white">
                     Analisa Korlap — Minggu ke-{{ $filterMinggu }}, {{ date('F', mktime(0,0,0,$month,1)) }} {{ $year }}
                 </h3>
-                <p class="text-xs text-slate-400">Rincian performa per Korlap pada pekan yang dipilih</p>
+                <p class="text-xs text-gray-400">Rincian performa per Korlap pada pekan yang dipilih</p>
             </div>
-            <span class="text-xs font-medium text-slate-500 dark:text-slate-400 font-mono-num">{{ $data->total() }} Korlap</span>
+            <span class="text-xs font-medium text-gray-500 dark:text-gray-400 font-mono-num">{{ $data->total() }} Korlap</span>
         </div>
 
         <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
                 <thead>
-                    <tr class="border-b border-slate-200/80 dark:border-slate-800 bg-slate-50/75 dark:bg-slate-900/50 text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                    <tr class="border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-[11px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                         <th class="py-3 px-4">Nama Korlap</th>
                         <th class="py-3 px-2 text-center">Jukir</th>
                         <th class="py-3 px-2 text-center">Titik</th>
@@ -142,20 +142,20 @@
                         <th class="py-3 px-4 text-center">Capaian (%)</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+                <tbody class="divide-y divide-gray-200 dark:divide-gray-700 text-xs">
                     @forelse ($data as $item)
-                        <tr wire:key="korlap-minggu-{{ $item->id }}" class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+                        <tr wire:key="korlap-minggu-{{ $item->id }}" class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
                             <td class="py-3 px-4">
-                                <span class="font-semibold text-slate-900 dark:text-white block">{{ $item->korlap->nama }}</span>
-                                <span class="text-[11px] text-slate-400">
+                                <span class="font-semibold text-gray-800 dark:text-white block">{{ $item->korlap->nama }}</span>
+                                <span class="text-[11px] text-gray-400">
                                     {{ $item->korlap->lokasi->first()->area->Kecamatan ?? '—' }}
                                 </span>
                             </td>
                             <td class="py-3 px-2 text-center">
-                                <span class="font-mono-num font-semibold text-slate-700 dark:text-slate-300">{{ $item->jml_jukir }}</span>
+                                <span class="font-mono-num font-semibold text-gray-700 dark:text-gray-300">{{ $item->jml_jukir }}</span>
                             </td>
                             <td class="py-3 px-2 text-center">
-                                <span class="font-mono-num font-semibold text-slate-700 dark:text-slate-300">{{ $item->jml_titik }}</span>
+                                <span class="font-mono-num font-semibold text-gray-700 dark:text-gray-300">{{ $item->jml_titik }}</span>
                             </td>
                             <td class="py-3 px-2 text-center">
                                 <span class="inline-flex items-center justify-center min-w-6 px-1.5 py-0.5 rounded-full text-[11px] font-bold font-mono-num bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
@@ -172,13 +172,13 @@
                                     {{ $item->merah }}
                                 </span>
                             </td>
-                            <td class="py-3 px-4 text-right font-mono-num text-slate-600 dark:text-slate-300 whitespace-nowrap">
+                            <td class="py-3 px-4 text-right font-mono-num text-gray-600 dark:text-gray-300 whitespace-nowrap">
                                 Rp {{ number_format($item->potensi, 0, ',', '.') }}
                             </td>
                             <td class="py-3 px-4 text-right font-mono-num font-bold text-emerald-600 dark:text-emerald-400 whitespace-nowrap">
                                 Rp {{ number_format($item->pencapaian, 0, ',', '.') }}
                             </td>
-                            <td class="py-3 px-4 text-right font-mono-num text-slate-500 whitespace-nowrap">
+                            <td class="py-3 px-4 text-right font-mono-num text-gray-500 whitespace-nowrap">
                                 Rp {{ number_format($item->kompensasi, 0, ',', '.') }}
                             </td>
                             <td class="py-3 px-4 text-right font-mono-num whitespace-nowrap">
@@ -196,16 +196,16 @@
                                     $barColor = $ach >= 100 ? 'bg-emerald-500' : ($ach >= 50 ? 'bg-amber-400' : 'bg-rose-500');
                                 @endphp
                                 <div class="flex items-center justify-center gap-2">
-                                    <div class="w-16 bg-slate-100 rounded-full h-1.5 dark:bg-slate-800 overflow-hidden">
+                                    <div class="w-16 bg-gray-100 rounded-full h-1.5 dark:bg-gray-700 overflow-hidden">
                                         <div class="h-1.5 rounded-full {{ $barColor }}" style="width: {{ min($ach, 100) }}%"></div>
                                     </div>
-                                    <span class="font-bold text-[11px] font-mono-num text-slate-800 dark:text-slate-200">{{ number_format($ach, 1) }}%</span>
+                                    <span class="font-bold text-[11px] font-mono-num text-gray-700 dark:text-gray-200">{{ number_format($ach, 1) }}%</span>
                                 </div>
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="11" class="py-10 text-center text-slate-400">
+                            <td colspan="11" class="py-10 text-center text-gray-400">
                                 <svg class="w-10 h-10 mx-auto mb-2 opacity-30" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 17v-2m3 2v-4m3 4v-6M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"/>
                                 </svg>
@@ -217,7 +217,7 @@
             </table>
         </div>
 
-        <div class="p-4 border-t border-slate-100 dark:border-slate-800">
+        <div class="p-4 border-t border-gray-200 dark:border-gray-700">
             {{ $data->links() }}
         </div>
     </x-card>

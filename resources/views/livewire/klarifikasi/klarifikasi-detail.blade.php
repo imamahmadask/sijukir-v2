@@ -7,7 +7,7 @@
                 <span>Administrasi & Penertiban</span>
             </div>
             <div class="flex items-center gap-3">
-                <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+                <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-gray-800 dark:text-white">
                     Detail Klarifikasi SP
                 </h2>
                 @if ($suratKlarifikasi->is_lunas == 1)
@@ -24,7 +24,7 @@
                     </span>
                 @endif
             </div>
-            <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+            <p class="text-sm text-gray-500 dark:text-gray-400 mt-1">
                 Jukir : <a href="{{ url('admin/jukir/' . $suratKlarifikasi->jukir->id) }}"
                     class="font-semibold text-blue-600 dark:text-blue-400 hover:underline"
                     target="_blank">{{ $suratKlarifikasi->jukir->nama_jukir }}</a>
@@ -40,8 +40,8 @@
 
         <div class="flex items-center gap-2">
             <a href="{{ route('peringatan.index') }}"
-                class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl shadow-xs transition-all cursor-pointer">
-                <svg class="w-4 h-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-lg shadow-xs transition-all cursor-pointer">
+                <svg class="w-4 h-4 text-gray-500" fill="none" viewBox="0 0 24 24" stroke-width="2"
                     stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
                 </svg>
@@ -49,8 +49,8 @@
             </a>
 
             <a href="{{ url('/admin/klarifikasi/print/' . $suratKlarifikasi->id) }}" target="_blank"
-                class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl shadow-xs transition-all cursor-pointer">
-                <svg class="w-4 h-4 text-slate-500" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-700 rounded-lg shadow-xs transition-all cursor-pointer">
+                <svg class="w-4 h-4 text-gray-500" fill="none" viewBox="0 0 24 24" stroke-width="2"
                     stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round"
                         d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0 1 10.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0 .229 2.523a1.125 1.125 0 0 1-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0 0 21 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 0 0-1.913-.247M6.34 18H5.25A2.25 2.25 0 0 1 3 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 0 1 1.913-.247m10.5 0a48.536 48.536 0 0 0-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5Zm-3 0h.008v.008H15V10.5Z" />
@@ -60,7 +60,7 @@
 
             @if (Gate::allows('manage-data'))
                 <button @click="openModal" wire:click="getKlarifikasi({{ $suratKlarifikasi->id }})"
-                    class="p-2 text-slate-500 hover:text-blue-600 hover:bg-blue-50 dark:text-slate-400 dark:hover:text-blue-400 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-xl transition-all cursor-pointer"
+                    class="p-2 text-gray-500 hover:text-purple-600 hover:bg-purple-50 dark:text-gray-400 dark:hover:text-blue-400 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 rounded-lg transition-all cursor-pointer"
                     title="Edit Klarifikasi">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round"
@@ -68,7 +68,7 @@
                     </svg>
                 </button>
                 <button @click="openModal" wire:click="deleteKlarifikasi({{ $suratKlarifikasi->id }})"
-                    class="p-2 text-slate-500 hover:text-rose-600 hover:bg-rose-50 dark:text-slate-400 dark:hover:text-rose-400 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 rounded-xl transition-all cursor-pointer"
+                    class="p-2 text-gray-500 hover:text-rose-600 hover:bg-rose-50 dark:text-gray-400 dark:hover:text-rose-400 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 rounded-lg transition-all cursor-pointer"
                     title="Hapus Klarifikasi">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round"
@@ -83,51 +83,51 @@
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <!-- Summary Info Table -->
         <x-card class="lg:col-span-2 overflow-hidden">
-            <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                <h3 class="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">
+            <div class="p-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
+                <h3 class="text-xs font-bold text-gray-800 dark:text-white uppercase tracking-wider">
                     Informasi Klarifikasi Surat Peringatan
                 </h3>
-                <span class="text-[11px] font-mono text-slate-400">
+                <span class="text-[11px] font-mono text-gray-400">
                     {{ $suratKlarifikasi->surat_peringatan->no_sp }}
                 </span>
             </div>
 
-            <div class="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
-                <div class="flex items-center justify-between p-3.5 hover:bg-slate-50/50 dark:hover:bg-slate-800/30">
-                    <span class="text-slate-500 dark:text-slate-400">Tipe Surat</span>
+            <div class="divide-y divide-gray-200 dark:divide-gray-700 text-xs">
+                <div class="flex items-center justify-between p-3.5 hover:bg-gray-50 dark:hover:bg-gray-700/30">
+                    <span class="text-gray-500 dark:text-gray-400">Tipe Surat</span>
                     <span
-                        class="font-semibold text-slate-900 dark:text-white">{{ $suratKlarifikasi->surat_peringatan->tipe }}</span>
+                        class="font-semibold text-gray-800 dark:text-white">{{ $suratKlarifikasi->surat_peringatan->tipe }}</span>
                 </div>
-                <div class="flex items-center justify-between p-3.5 hover:bg-slate-50/50 dark:hover:bg-slate-800/30">
-                    <span class="text-slate-500 dark:text-slate-400">Tanggal Klarifikasi</span>
+                <div class="flex items-center justify-between p-3.5 hover:bg-gray-50 dark:hover:bg-gray-700/30">
+                    <span class="text-gray-500 dark:text-gray-400">Tanggal Klarifikasi</span>
                     <span
-                        class="font-mono text-slate-700 dark:text-slate-300">{{ date('d F Y', strtotime($suratKlarifikasi->tgl_klarifikasi)) }}</span>
+                        class="font-mono text-gray-700 dark:text-gray-300">{{ date('d F Y', strtotime($suratKlarifikasi->tgl_klarifikasi)) }}</span>
                 </div>
 
                 @foreach ($suratKlarifikasi->riwayat as $riwayat)
                     <div
-                        class="flex items-center justify-between p-3.5 hover:bg-slate-50/50 dark:hover:bg-slate-800/30">
-                        <span class="text-slate-500 dark:text-slate-400">Kurang Setor Tahun
+                        class="flex items-center justify-between p-3.5 hover:bg-gray-50 dark:hover:bg-gray-700/30">
+                        <span class="text-gray-500 dark:text-gray-400">Kurang Setor Tahun
                             {{ $riwayat['tahun'] }}</span>
                         <span class="font-mono-num font-semibold text-rose-600 dark:text-rose-400">Rp
                             {{ number_format($riwayat['jumlah'], 0, ',', '.') }}</span>
                     </div>
                 @endforeach
 
-                <div class="flex items-center justify-between p-3.5 hover:bg-slate-50/50 dark:hover:bg-slate-800/30">
-                    <span class="text-slate-500 dark:text-slate-400">Kompensasi</span>
-                    <span class="font-mono-num font-semibold text-slate-700 dark:text-slate-300">Rp
+                <div class="flex items-center justify-between p-3.5 hover:bg-gray-50 dark:hover:bg-gray-700/30">
+                    <span class="text-gray-500 dark:text-gray-400">Kompensasi</span>
+                    <span class="font-mono-num font-semibold text-gray-700 dark:text-gray-300">Rp
                         {{ number_format($suratKlarifikasi->kompensasi, 0, ',', '.') }}</span>
                 </div>
 
-                <div class="flex items-center justify-between p-3.5 bg-slate-50/75 dark:bg-slate-900/50">
-                    <span class="font-bold text-slate-900 dark:text-white">Jumlah Kurang Setor Final</span>
+                <div class="flex items-center justify-between p-3.5 bg-gray-50 dark:bg-gray-800">
+                    <span class="font-bold text-gray-800 dark:text-white">Jumlah Kurang Setor Final</span>
                     <span class="font-mono-num font-bold text-rose-600 dark:text-rose-400 text-sm">Rp
                         {{ number_format($suratKlarifikasi->jml_kurang_setor, 0, ',', '.') }}</span>
                 </div>
 
-                <div class="flex items-center justify-between p-3.5 hover:bg-slate-50/50 dark:hover:bg-slate-800/30">
-                    <span class="text-slate-500 dark:text-slate-400">Total Telah Disetor</span>
+                <div class="flex items-center justify-between p-3.5 hover:bg-gray-50 dark:hover:bg-gray-700/30">
+                    <span class="text-gray-500 dark:text-gray-400">Total Telah Disetor</span>
                     <span class="font-mono-num font-bold text-emerald-600 dark:text-emerald-400">Rp
                         {{ number_format($suratKlarifikasi->total_bayar, 0, ',', '.') }}</span>
                 </div>
@@ -142,15 +142,15 @@
                     </div>
                 @endif
 
-                <div class="flex items-center justify-between p-3.5 hover:bg-slate-50/50 dark:hover:bg-slate-800/30">
-                    <span class="text-slate-500 dark:text-slate-400">Batas Waktu Penyetoran</span>
+                <div class="flex items-center justify-between p-3.5 hover:bg-gray-50 dark:hover:bg-gray-700/30">
+                    <span class="text-gray-500 dark:text-gray-400">Batas Waktu Penyetoran</span>
                     <span
-                        class="font-mono text-slate-700 dark:text-slate-300">{{ date('d F Y', strtotime($suratKlarifikasi->batas_setor)) }}</span>
+                        class="font-mono text-gray-700 dark:text-gray-300">{{ date('d F Y', strtotime($suratKlarifikasi->batas_setor)) }}</span>
                 </div>
 
-                <div class="flex items-center justify-between p-3.5 hover:bg-slate-50/50 dark:hover:bg-slate-800/30">
-                    <span class="text-slate-500 dark:text-slate-400">Metode Pembayaran</span>
-                    <span class="font-semibold text-slate-900 dark:text-white">
+                <div class="flex items-center justify-between p-3.5 hover:bg-gray-50 dark:hover:bg-gray-700/30">
+                    <span class="text-gray-500 dark:text-gray-400">Metode Pembayaran</span>
+                    <span class="font-semibold text-gray-800 dark:text-white">
                         @if ($suratKlarifikasi->cara_bayar == 'Lunas')
                             Lunas Sekaligus
                         @elseif($suratKlarifikasi->cara_bayar == 'Cicil')
@@ -166,21 +166,21 @@
         <!-- Notes & Metadata Card -->
         <div class="space-y-4">
             <x-card class="p-5 text-xs space-y-3">
-                <h4 class="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white">Keterangan
+                <h4 class="text-xs font-bold uppercase tracking-wider text-gray-800 dark:text-white">Keterangan
                     Tambahan</h4>
                 <p
-                    class="text-slate-600 dark:text-slate-300 leading-relaxed bg-slate-50 dark:bg-slate-800/50 p-3 rounded-xl border border-slate-200/60 dark:border-slate-800">
+                    class="text-gray-600 dark:text-gray-300 leading-relaxed bg-gray-50 dark:bg-gray-700 p-3 rounded-lg border border-gray-200/60 dark:border-gray-700">
                     {{ $suratKlarifikasi->ket ?: 'Tidak ada catatan tambahan.' }}
                 </p>
 
-                <div class="pt-3 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-400 space-y-1">
+                <div class="pt-3 border-t border-gray-200 dark:border-gray-700 text-[11px] text-gray-400 space-y-1">
                     <div>Dibuat oleh: <strong
-                            class="text-slate-700 dark:text-slate-300">{{ $suratKlarifikasi->created_by }}</strong>
+                            class="text-gray-700 dark:text-gray-300">{{ $suratKlarifikasi->created_by }}</strong>
                     </div>
                     <div>Waktu: <span class="font-mono">{{ $suratKlarifikasi->created_at }}</span></div>
                     @if ($suratKlarifikasi->edited_by)
                         <div class="pt-1">Diubah terakhir: <strong
-                                class="text-slate-700 dark:text-slate-300">{{ $suratKlarifikasi->edited_by }}</strong>
+                                class="text-gray-700 dark:text-gray-300">{{ $suratKlarifikasi->edited_by }}</strong>
                             ({{ $suratKlarifikasi->updated_at }})</div>
                     @endif
                 </div>
@@ -188,21 +188,21 @@
 
             @if ($suratKlarifikasi->cara_bayar == 'Cicil')
                 <x-card class="p-5 text-xs space-y-3">
-                    <h4 class="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white">Jadwal
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-gray-800 dark:text-white">Jadwal
                         Cicilan
                     </h4>
                     <div class="space-y-2">
                         @php $i = 1; @endphp
                         @foreach ($suratKlarifikasi->cicilan as $cicilan)
                             <div
-                                class="flex items-center justify-between p-2.5 bg-slate-50 dark:bg-slate-800/40 rounded-lg border border-slate-200/60 dark:border-slate-800">
+                                class="flex items-center justify-between p-2.5 bg-gray-50 dark:bg-gray-700/60 rounded-lg border border-gray-200/60 dark:border-gray-700">
                                 <div>
-                                    <span class="font-semibold text-slate-900 dark:text-white">Cicilan
+                                    <span class="font-semibold text-gray-800 dark:text-white">Cicilan
                                         #{{ $i++ }}</span>
                                     <span
-                                        class="text-[11px] text-slate-400 block font-mono">{{ date('d M Y', strtotime($cicilan['tanggal'])) }}</span>
+                                        class="text-[11px] text-gray-400 block font-mono">{{ date('d M Y', strtotime($cicilan['tanggal'])) }}</span>
                                 </div>
-                                <span class="font-mono-num font-bold text-slate-700 dark:text-slate-300">
+                                <span class="font-mono-num font-bold text-gray-700 dark:text-gray-300">
                                     Rp {{ number_format($cicilan['jumlah'], 0, ',', '.') }}
                                 </span>
                             </div>
@@ -215,16 +215,16 @@
 
     <!-- History Setoran Card -->
     <x-card class="overflow-hidden">
-        <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+        <div class="p-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
             <div class="flex items-center gap-2">
-                <h3 class="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">
+                <h3 class="text-xs font-bold text-gray-800 dark:text-white uppercase tracking-wider">
                     Riwayat Pembayaran / Setoran
                 </h3>
             </div>
 
             @if (Gate::allows('manage-data'))
                 <button @click="openModal" wire:click="createHistoryKlarifikasi"
-                    class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 rounded-xl shadow-xs shadow-blue-500/20 transition-all cursor-pointer">
+                    class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-purple-600 hover:bg-purple-700 active:bg-purple-600 focus:outline-none focus:shadow-outline-purple rounded-lg shadow-xs transition-all cursor-pointer">
                     <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2"
                         stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
@@ -238,7 +238,7 @@
             <table class="w-full text-left border-collapse">
                 <thead>
                     <tr
-                        class="border-b border-slate-200/80 dark:border-slate-800 bg-slate-50/75 dark:bg-slate-900/50 text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                        class="border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-[11px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                         <th class="py-3 px-4">Tanggal Setor</th>
                         <th class="py-3 px-4 text-right">Jumlah Setor</th>
                         <th class="py-3 px-4">Deskripsi</th>
@@ -246,25 +246,25 @@
                         <th class="py-3 px-4 text-center">Aksi</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+                <tbody class="divide-y divide-gray-200 dark:divide-gray-700 text-xs">
                     @forelse ($suratKlarifikasi->histori_klarifikasi as $history)
-                        <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
-                            <td class="py-3 px-4 font-mono text-[11px] text-slate-600 dark:text-slate-300">
+                        <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
+                            <td class="py-3 px-4 font-mono text-[11px] text-gray-600 dark:text-gray-300">
                                 {{ date('d M Y', strtotime($history->tanggal)) }}
                             </td>
                             <td
                                 class="py-3 px-4 text-right font-mono-num font-semibold text-emerald-600 dark:text-emerald-400">
                                 Rp {{ number_format($history->jml_setor, 0, ',', '.') }}
                             </td>
-                            <td class="py-3 px-4 text-slate-800 dark:text-slate-200">
+                            <td class="py-3 px-4 text-gray-700 dark:text-gray-200">
                                 {{ $history->deskripsi }}
                             </td>
-                            <td class="py-3 px-4 text-slate-500 dark:text-slate-400 text-[11px]">
+                            <td class="py-3 px-4 text-gray-500 dark:text-gray-400 text-[11px]">
                                 {{ $history->keterangan ?? '-' }}
                             </td>
                             <td class="py-3 px-4 text-center">
                                 <button @click="openModal" wire:click="getHistory({{ $history->id }})"
-                                    class="p-1.5 text-slate-500 hover:text-blue-600 hover:bg-blue-50 dark:text-slate-400 dark:hover:text-blue-400 dark:hover:bg-slate-800 rounded-lg transition-colors cursor-pointer"
+                                    class="p-1.5 text-gray-500 hover:text-purple-600 hover:bg-purple-50 dark:text-gray-400 dark:hover:text-blue-400 dark:hover:bg-gray-700 rounded-lg transition-colors cursor-pointer"
                                     title="Edit Setoran">
                                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
                                         stroke="currentColor">
@@ -276,7 +276,7 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="5" class="py-6 text-center text-slate-400">
+                            <td colspan="5" class="py-6 text-center text-gray-400">
                                 Belum ada riwayat setoran pembayaran.
                             </td>
                         </tr>
@@ -298,7 +298,7 @@
             x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
             x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100"
             x-transition:leave-end="opacity-0"
-            class="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4 sm:p-0 bg-slate-900/60 backdrop-blur-xs">
+            class="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4 sm:p-0 bg-black/50">
             <!-- Modal Dialog -->
             <div @klarifikasi-deleted.window="closeModal" x-show="isModalOpen"
                 x-transition:enter="transition ease-out duration-200"
@@ -308,13 +308,13 @@
                 x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
                 x-transition:leave-end="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
                 @keydown.escape="closeModal"
-                class="w-full max-w-lg bg-white dark:bg-slate-900 rounded-2xl shadow-xl border border-slate-200/80 dark:border-slate-800 overflow-hidden"
+                class="w-full max-w-lg bg-white dark:bg-gray-800 rounded-lg shadow-xl border border-gray-200 dark:border-gray-700 overflow-hidden"
                 role="dialog" id="modal">
                 <form wire:submit.prevent="destroy({{ $klarifikasiId }})">
                     <div class="p-6">
                         <div class="flex items-center gap-3 text-rose-600 dark:text-rose-400 mb-3">
                             <div
-                                class="p-2.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800">
+                                class="p-2.5 rounded-lg bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800">
                                 <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
                                     stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round"
@@ -322,29 +322,29 @@
                                 </svg>
                             </div>
                             <div>
-                                <h3 class="text-base font-bold text-slate-900 dark:text-white">
+                                <h3 class="text-base font-bold text-gray-800 dark:text-white">
                                     Hapus Data Klarifikasi
                                 </h3>
-                                <p class="text-xs text-slate-500 dark:text-slate-400">Konfirmasi penghapusan data
+                                <p class="text-xs text-gray-500 dark:text-gray-400">Konfirmasi penghapusan data
                                     klarifikasi</p>
                             </div>
                         </div>
 
-                        <p class="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+                        <p class="text-xs text-gray-600 dark:text-gray-300 mt-2 leading-relaxed">
                             Apakah Anda yakin ingin menghapus klarifikasi untuk juru parkir <strong
-                                class="text-slate-900 dark:text-white font-semibold">"{{ $nama_jukir }}"</strong>?
+                                class="text-gray-800 dark:text-white font-semibold">"{{ $nama_jukir }}"</strong>?
                             Data yang dihapus tidak dapat dipulihkan.
                         </p>
                     </div>
 
                     <div
-                        class="flex items-center justify-end gap-2.5 px-6 py-4 bg-slate-50/80 dark:bg-slate-900/80 border-t border-slate-100 dark:border-slate-800">
+                        class="flex items-center justify-end gap-2.5 px-6 py-4 bg-gray-50 dark:bg-gray-800/80 border-t border-gray-200 dark:border-gray-700">
                         <button type="button" @click="closeModal"
-                            class="px-4 py-2 text-xs font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-all cursor-pointer">
+                            class="px-4 py-2 text-xs font-semibold text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-all cursor-pointer">
                             Batal
                         </button>
                         <button type="submit"
-                            class="px-4 py-2 text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 active:bg-rose-800 rounded-xl shadow-xs shadow-rose-500/20 transition-all cursor-pointer">
+                            class="px-4 py-2 text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 active:bg-rose-800 rounded-lg shadow-xs shadow-rose-500/20 transition-all cursor-pointer">
                             Ya, Hapus Klarifikasi
                         </button>
                     </div>

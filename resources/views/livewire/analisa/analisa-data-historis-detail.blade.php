@@ -120,9 +120,9 @@
             <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-12">
                 {{-- Search --}}
                 <div class="flex items-center w-full sm:col-span-2 md:col-span-3 lg:col-span-3">
-                    <div class="relative w-full text-slate-500">
+                    <div class="relative w-full text-gray-500">
                         <div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none">
-                            <svg class="w-4 h-4 text-slate-400" aria-hidden="true" fill="currentColor" viewBox="0 0 20 20">
+                            <svg class="w-4 h-4 text-gray-400" aria-hidden="true" fill="currentColor" viewBox="0 0 20 20">
                                 <path fill-rule="evenodd"
                                     d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z"
                                     clip-rule="evenodd"></path>
@@ -130,14 +130,14 @@
                         </div>
                         <input type="text" wire:model.live.debounce.400ms="search"
                             placeholder="{{ $isJukir ? 'Cari nama jukir, kode, titik...' : 'Cari titik, lokasi...' }}"
-                            class="form-input pl-9 pr-3 py-2 text-xs rounded-xl border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
+                            class="form-input pl-9 pr-3 py-2 text-xs rounded-lg border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700" />
                     </div>
                 </div>
 
                 {{-- Filter Kecamatan --}}
                 <div class="flex items-center w-full sm:col-span-1 lg:col-span-2">
                     <select wire:model.live="kecamatan" title="Filter Kecamatan"
-                        class="form-select text-xs py-2 rounded-xl border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
+                        class="form-select text-xs py-2 rounded-lg border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700">
                         <option value="">Semua Kecamatan</option>
                         @foreach ($kecamatanList as $kec)
                             <option value="{{ $kec->id }}">{{ $kec->Kecamatan }}</option>
@@ -148,7 +148,7 @@
                 {{-- Filter Korlap --}}
                 <div class="flex items-center w-full sm:col-span-1 lg:col-span-2">
                     <select wire:model.live="korlap" title="Filter Korlap"
-                        class="form-select text-xs py-2 rounded-xl border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
+                        class="form-select text-xs py-2 rounded-lg border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700">
                         <option value="">Semua Korlap</option>
                         @foreach ($korlapList as $k)
                             <option value="{{ $k->id }}">{{ $k->nama }}</option>
@@ -159,7 +159,7 @@
                 {{-- Tahun --}}
                 <div class="flex items-center w-full sm:col-span-1 lg:col-span-2">
                     <select wire:model.live="tahun"
-                        class="form-select text-xs py-2 rounded-xl border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
+                        class="form-select text-xs py-2 rounded-lg border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700">
                         @foreach ($years as $y)
                             <option value="{{ $y }}">Tahun {{ $y }}</option>
                         @endforeach
@@ -169,7 +169,7 @@
                 {{-- Sorting Tanggal --}}
                 <div class="flex items-center w-full sm:col-span-1 lg:col-span-2">
                     <select wire:model.live="sort" title="Urutkan berdasarkan tanggal"
-                        class="form-select text-xs py-2 rounded-xl border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
+                        class="form-select text-xs py-2 rounded-lg border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700">
                         @foreach ($sortOptions as $value => $label)
                             <option value="{{ $value }}">Urut: {{ $label }}</option>
                         @endforeach
@@ -179,7 +179,7 @@
                 {{-- Per Page --}}
                 <div class="flex items-center w-full sm:col-span-1 lg:col-span-1">
                     <select wire:model.live="perPage"
-                        class="form-select text-xs py-2 rounded-xl border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
+                        class="form-select text-xs py-2 rounded-lg border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700">
                         <option value="25">25/hal</option>
                         <option value="50">50/hal</option>
                         <option value="100">100/hal</option>
@@ -242,7 +242,7 @@
             <hr class="my-2 border-2 border-indigo-500">
 
             <div class="w-full overflow-x-auto">
-                <table class="w-full whitespace-no-wrap">
+                <table class="w-full whitespace-nowrap">
                     <thead>
                         @php
                             [$sortField, $sortDir] = explode('_', $sort);

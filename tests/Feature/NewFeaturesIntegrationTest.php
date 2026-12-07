@@ -180,8 +180,8 @@ class NewFeaturesIntegrationTest extends TestCase
 
         Livewire::test(DashboardIndex::class, ['tahun' => 2026])
             ->assertStatus(200)
-            ->assertSee('Dashboard Utama')
-            ->assertSee('Update data terakhir:');
+            ->assertSee('Dashboard')
+            ->assertSee('Update per :');
     }
 
     public function test_proyeksi_akhir_tahun_renders_modal_trigger_and_dialog(): void

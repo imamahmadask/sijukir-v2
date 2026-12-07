@@ -13,7 +13,7 @@
 
     <!-- Trigger Button -->
     <button @click="isModalOpen = true; isProcessing = false" type="button"
-        class="inline-flex items-center justify-center gap-2 px-3.5 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700/60 rounded-xl shadow-xs transition-all cursor-pointer">
+        class="inline-flex items-center justify-center gap-2 px-3.5 py-2 text-xs font-semibold text-gray-700 dark:text-gray-200 bg-white dark:bg-gray-700 border border-gray-200 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-600/60 rounded-lg shadow-xs transition-all cursor-pointer">
         <svg class="w-4 h-4 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
         </svg>
@@ -26,7 +26,7 @@
         x-transition:enter-end="opacity-100" x-transition:leave="transition ease-in duration-150"
         x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
         :class="{ 'cursor-wait': isProcessing }"
-        class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs">
+        class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/50">
 
         <!-- Modal Card -->
         <div x-show="isModalOpen"
@@ -35,26 +35,26 @@
             x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 scale-100"
             x-transition:leave-end="opacity-0 scale-95"
             @keydown.escape.window="closeModal()"
-            class="relative w-full max-w-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xl overflow-hidden flex flex-col max-h-[90vh]">
+            class="relative w-full max-w-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-xl overflow-hidden flex flex-col max-h-[90vh]">
 
             <!-- Modal Header -->
-            <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 shrink-0">
+            <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 shrink-0">
                 <div class="flex items-center gap-3">
-                    <div class="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+                    <div class="w-8 h-8 rounded-full bg-purple-100 dark:bg-purple-500 text-purple-600 dark:text-purple-100 flex items-center justify-center shrink-0">
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
                         </svg>
                     </div>
                     <div>
-                        <h3 class="text-sm font-bold text-slate-900 dark:text-white leading-tight">
+                        <h3 class="text-sm font-bold text-gray-800 dark:text-white leading-tight">
                             Import Settlement QRIS
                         </h3>
-                        <p class="text-[11px] text-slate-400 mt-0.5">Unggah berkas rekonsiliasi transaksi non-tunai</p>
+                        <p class="text-[11px] text-gray-400 mt-0.5">Unggah berkas rekonsiliasi transaksi non-tunai</p>
                     </div>
                 </div>
                 <!-- Close Button (Hidden during processing) -->
                 <button type="button" @click="closeModal()" wire:loading.remove wire:target="addTransNonTunai"
-                    class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 dark:hover:text-slate-200 dark:hover:bg-slate-800 transition-colors cursor-pointer">
+                    class="p-1.5 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-100 dark:hover:text-gray-200 dark:hover:bg-gray-700 transition-colors cursor-pointer">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
                     </svg>
@@ -66,7 +66,7 @@
                 class="flex-col items-center justify-center text-center p-8 sm:p-12 w-full flex-1">
                 
                 <!-- Spinner Icon -->
-                <div class="w-16 h-16 rounded-2xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200/80 dark:border-blue-800/80 text-blue-600 dark:text-blue-400 flex items-center justify-center shadow-md shadow-blue-500/10 ring-4 ring-blue-100 dark:ring-blue-900/30 mx-auto mb-5">
+                <div class="w-16 h-16 rounded-lg bg-blue-50 dark:bg-blue-950/60 border border-blue-200/80 dark:border-blue-800/80 text-blue-600 dark:text-blue-400 flex items-center justify-center shadow-md shadow-blue-500/10 ring-4 ring-blue-100 dark:ring-blue-900/30 mx-auto mb-5">
                     <svg class="w-8 h-8 animate-spin text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24">
                         <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
                         <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
@@ -74,15 +74,15 @@
                 </div>
 
                 <!-- Status Heading & Description -->
-                <h3 class="text-base font-bold text-slate-900 dark:text-white tracking-tight">
+                <h3 class="text-base font-bold text-gray-800 dark:text-white tracking-tight">
                     Menginjeksi Data Settlement
                 </h3>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 max-w-sm leading-relaxed mx-auto">
+                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1.5 max-w-sm leading-relaxed mx-auto">
                     Sedang memproses baris transaksi, memvalidasi data merchant, dan menyinkronkan setoran jukir ke sistem...
                 </p>
 
                 <!-- Animated Line Progress -->
-                <div class="w-56 sm:w-64 h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden mt-6 relative shadow-inner mx-auto">
+                <div class="w-56 sm:w-64 h-1.5 bg-gray-100 dark:bg-gray-700 rounded-full overflow-hidden mt-6 relative shadow-inner mx-auto">
                     <div class="h-full bg-blue-600 rounded-full animate-pulse w-full"></div>
                 </div>
 
@@ -100,30 +100,30 @@
                 <form wire:submit.prevent="addTransNonTunai" @submit="isProcessing = true" class="flex flex-col flex-1 overflow-hidden">
                     <div class="p-5 sm:p-6 space-y-4 flex-1 overflow-y-auto">
                         <!-- Informational Box: Format & Latest Import -->
-                        <div class="p-3.5 sm:p-4 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/60 space-y-2">
-                            <div class="flex items-start gap-2.5 text-xs text-slate-600 dark:text-slate-300">
+                        <div class="p-3.5 sm:p-4 rounded-lg bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-600/60 space-y-2">
+                            <div class="flex items-start gap-2.5 text-xs text-gray-600 dark:text-gray-300">
                                 <svg class="w-4 h-4 text-blue-500 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-3.75h.008v.008H12V8.25Z" />
                                 </svg>
                                 <div>
-                                    <p class="font-semibold text-slate-800 dark:text-slate-200">Format Berkas yang Didukung</p>
-                                    <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 leading-relaxed">
+                                    <p class="font-semibold text-gray-700 dark:text-gray-200">Format Berkas yang Didukung</p>
+                                    <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-0.5 leading-relaxed">
                                         Berkas ekspor settlement dari portal merchant QREN / PTEN atau Bank Persepsi berformat <span class="font-semibold text-blue-600 dark:text-blue-400">.xls</span>, <span class="font-semibold text-blue-600 dark:text-blue-400">.xlsx</span>, <span class="font-semibold text-blue-600 dark:text-blue-400">.csv</span>, atau <span class="font-semibold text-blue-600 dark:text-blue-400">.txt</span> (Maks. 20MB).
                                     </p>
                                 </div>
                             </div>
 
                             @if ($latestFile)
-                                <div class="pt-2 border-t border-slate-200/60 dark:border-slate-700/60 flex flex-wrap items-center justify-between gap-1 text-[11px] text-slate-500 dark:text-slate-400">
+                                <div class="pt-2 border-t border-gray-200/60 dark:border-gray-600/60 flex flex-wrap items-center justify-between gap-1 text-[11px] text-gray-500 dark:text-gray-400">
                                     <span>Terakhir diimpor:</span>
-                                    <span class="font-medium font-mono text-slate-800 dark:text-slate-200">{{ $latestFile->filename }} ({{ date('d M Y H:i', strtotime($latestFile->date)) }})</span>
+                                    <span class="font-medium font-mono text-gray-700 dark:text-gray-200">{{ $latestFile->filename }} ({{ date('d M Y H:i', strtotime($latestFile->date)) }})</span>
                                 </div>
                             @endif
                         </div>
 
                         <!-- File Input Box -->
                         <div>
-                            <label class="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                            <label class="block text-xs font-semibold text-gray-700 dark:text-gray-200 mb-1.5">
                                 Pilih File Settlement <span class="text-rose-500">*</span>
                             </label>
 
@@ -133,14 +133,14 @@
 
                                 <!-- Sub-state A: Uploading File to Server (Temporary Upload) -->
                                 <div wire:loading.flex wire:target="file_non_tunai"
-                                    class="border-2 border-dashed border-blue-400 dark:border-blue-500 bg-blue-50/30 dark:bg-blue-950/20 rounded-xl p-6 flex-col items-center justify-center min-h-[140px] text-center">
-                                    <div class="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-900/60 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-2 shadow-xs mx-auto">
+                                    class="border-2 border-dashed border-blue-400 dark:border-blue-500 bg-blue-50/30 dark:bg-blue-950/20 rounded-lg p-6 flex-col items-center justify-center min-h-[140px] text-center">
+                                    <div class="w-10 h-10 rounded-lg bg-blue-100 dark:bg-blue-900/60 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-2 shadow-xs mx-auto">
                                         <svg class="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">
                                             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                                             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                                         </svg>
                                     </div>
-                                    <p class="text-xs font-bold text-slate-800 dark:text-slate-200">
+                                    <p class="text-xs font-bold text-gray-700 dark:text-gray-200">
                                         Mengunggah Berkas ke Server...
                                     </p>
                                     <p class="text-[11px] text-blue-600 dark:text-blue-400 mt-0.5 font-medium">
@@ -152,7 +152,7 @@
                                 <div wire:loading.remove wire:target="file_non_tunai">
                                     @if ($file_non_tunai)
                                         <!-- Selected File Card (Clean Horizontal Layout) -->
-                                        <div class="p-3.5 sm:p-4 bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200/80 dark:border-emerald-800/80 rounded-xl flex items-center justify-between gap-3">
+                                        <div class="p-3.5 sm:p-4 bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-200/80 dark:border-emerald-800/80 rounded-lg flex items-center justify-between gap-3">
                                             <div class="flex items-center gap-3 min-w-0">
                                                 <div class="w-10 h-10 rounded-lg bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
                                                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
@@ -160,7 +160,7 @@
                                                     </svg>
                                                 </div>
                                                 <div class="min-w-0">
-                                                    <p class="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">
+                                                    <p class="text-xs sm:text-sm font-bold text-gray-800 dark:text-white truncate">
                                                         {{ is_string($file_non_tunai) ? $file_non_tunai : $file_non_tunai->getClientOriginalName() }}
                                                     </p>
                                                     <div class="flex items-center gap-1.5 text-[11px] text-emerald-600 dark:text-emerald-400 mt-0.5">
@@ -173,7 +173,7 @@
                                             </div>
                                             <div class="flex items-center gap-2 shrink-0">
                                                 <button type="button" @click="$refs.fileInput.click()"
-                                                    class="px-2.5 py-1 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-slate-50 transition-colors cursor-pointer shadow-xs">
+                                                    class="px-2.5 py-1 text-xs font-semibold text-gray-600 dark:text-gray-300 hover:text-purple-600 dark:hover:text-purple-400 bg-white dark:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg hover:bg-gray-50 transition-colors cursor-pointer shadow-xs">
                                                     Ganti
                                                 </button>
                                                 <button type="button" wire:click="resetFile"
@@ -185,17 +185,17 @@
                                     @else
                                         <!-- Empty Dropzone -->
                                         <div @click="$refs.fileInput.click()"
-                                            class="border-2 border-dashed border-slate-200 dark:border-slate-700 hover:border-blue-400 dark:hover:border-blue-500 bg-slate-50/50 dark:bg-slate-800/30 hover:bg-blue-50/30 dark:hover:bg-blue-950/20 rounded-xl p-6 text-center transition-all cursor-pointer flex flex-col items-center justify-center min-h-[140px] group">
-                                            <div class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform shadow-xs mx-auto">
+                                            class="border-2 border-dashed border-gray-200 dark:border-gray-600 hover:border-blue-400 dark:hover:border-blue-500 bg-gray-50 dark:bg-gray-700/50 hover:bg-blue-50/30 dark:hover:bg-blue-950/20 rounded-lg p-6 text-center transition-all cursor-pointer flex flex-col items-center justify-center min-h-[140px] group">
+                                            <div class="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-500 text-blue-500 dark:text-blue-100 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform shadow-xs mx-auto">
                                                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
                                                     <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
                                                 </svg>
                                             </div>
-                                            <p class="text-xs font-semibold text-slate-700 dark:text-slate-300">
+                                            <p class="text-xs font-semibold text-gray-700 dark:text-gray-300">
                                                 <span class="text-blue-600 dark:text-blue-400 group-hover:underline">Pilih Berkas Settlement</span>
-                                                <span class="text-slate-400 font-normal">atau seret berkas ke sini</span>
+                                                <span class="text-gray-400 font-normal">atau seret berkas ke sini</span>
                                             </p>
-                                            <p class="text-[11px] text-slate-400 mt-1">
+                                            <p class="text-[11px] text-gray-400 mt-1">
                                                 Format .xls, .xlsx, .csv, atau .txt (Maks. 20 MB)
                                             </p>
                                         </div>
@@ -210,14 +210,14 @@
                     </div>
 
                     <!-- Modal Footer -->
-                    <div class="flex items-center justify-end gap-2.5 px-5 sm:px-6 py-3.5 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 shrink-0">
+                    <div class="flex items-center justify-end gap-2.5 px-5 sm:px-6 py-3.5 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 shrink-0">
                         <button type="button" @click="closeModal()"
-                            class="px-4 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors cursor-pointer">
+                            class="px-4 py-2 text-xs font-semibold text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors cursor-pointer">
                             Batal
                         </button>
                         <button type="submit"
                             @disabled(!$file_non_tunai)
-                            class="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 rounded-xl shadow-xs shadow-blue-500/20 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+                            class="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-purple-600 hover:bg-purple-700 active:bg-purple-600 focus:outline-none focus:shadow-outline-purple rounded-lg shadow-xs transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
                             <svg class="w-4 h-4 text-white" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5m-13.5-9L12 3m0 0 4.5 4.5M12 3v13.5" />
                             </svg>

@@ -2,12 +2,12 @@
     {{-- ─── Center Screen Blur Loading Overlay ─────────────────────── --}}
     <div wire:loading.flex
         wire:target="periode,setPeriode,bulan,startDate,endDate,referenceDate,chartMetric,setChartMetric,chartType,setChartType,toggleHideEmptyDays,statusFilter,setStatusFilter,sortBy,search"
-        class="fixed inset-0 z-[100] m-0 flex items-center justify-center w-screen h-screen min-h-dvh bg-slate-900/50 dark:bg-slate-950/70 backdrop-blur-sm transition-all duration-200"
+        class="fixed inset-0 z-[100] m-0 flex items-center justify-center w-screen h-screen min-h-dvh bg-black/50 transition-all duration-200"
         style="margin: 0 !important;">
         <div
-            class="flex flex-col items-center gap-3 p-6 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200/80 dark:border-slate-800 max-w-xs text-center mx-4">
+            class="flex flex-col items-center gap-3 p-6 bg-white dark:bg-gray-800 rounded-lg shadow-2xl border border-gray-200 dark:border-gray-700 max-w-xs text-center mx-4">
             <div
-                class="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shadow-xs">
+                class="w-12 h-12 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shadow-xs">
                 <svg class="w-6 h-6 animate-spin" fill="none" viewBox="0 0 24 24">
                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor"
                         stroke-width="4"></circle>
@@ -17,8 +17,8 @@
                 </svg>
             </div>
             <div>
-                <h4 class="text-sm font-bold text-slate-900 dark:text-white">Memuat Data Analisa</h4>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Memperbarui tren harian &amp; grafik...</p>
+                <h4 class="text-sm font-bold text-gray-800 dark:text-white">Memuat Data Analisa</h4>
+                <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Memperbarui tren harian &amp; grafik...</p>
             </div>
         </div>
     </div>
@@ -31,7 +31,7 @@
                 <span>Analisa Data Retribusi</span>
             </div>
             <div class="flex items-center gap-2.5 flex-wrap">
-                <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+                <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-gray-800 dark:text-white">
                     Analisa Tren Harian
                 </h2>
                 <span
@@ -45,14 +45,14 @@
                     </span>
                 @endif
             </div>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
                 Monitoring tren penerimaan setoran retribusi parkir non-tunai harian, komparasi rata-rata setoran, dan rekap juru parkir.
             </p>
         </div>
 
         <div class="flex items-center gap-2 self-start sm:self-center">
             <button type="button" wire:click="exportCsv"
-                class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 rounded-xl shadow-xs shadow-emerald-500/20 transition-all cursor-pointer">
+                class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 rounded-lg shadow-xs shadow-emerald-500/20 transition-all cursor-pointer">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round"
                         d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
@@ -67,35 +67,35 @@
 
         {{-- ─── 2. Unified Filter & Control Toolbar ──────────────────── --}}
         <div
-            class="p-4 sm:p-5 border-b border-slate-100 dark:border-slate-800/80 bg-slate-50/50 dark:bg-slate-900/50">
+            class="p-4 sm:p-5 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800">
             <div class="flex flex-col xl:flex-row xl:items-end justify-between gap-4">
 
                 {{-- Left Side: Filter Periode & Tanggal Acuan --}}
                 <div class="flex flex-wrap items-end gap-3.5">
                     <div>
                         <p
-                            class="text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">
+                            class="text-[11px] font-bold text-gray-500 dark:text-gray-400 mb-1.5 uppercase tracking-wider">
                             Periode
                         </p>
-                        <div class="inline-flex p-0.5 bg-slate-200/70 dark:bg-slate-800 rounded-xl">
+                        <div class="inline-flex p-0.5 bg-gray-200/70 dark:bg-gray-700 rounded-lg">
                             <button type="button" wire:click="setPeriode('7_hari')"
-                                class="px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $periode === '7_hari' ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-300 shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white' }}">
+                                class="px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $periode === '7_hari' ? 'bg-white dark:bg-gray-600 text-blue-600 dark:text-blue-300 shadow-xs' : 'text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-white' }}">
                                 7 Hari
                             </button>
                             <button type="button" wire:click="setPeriode('14_hari')"
-                                class="px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $periode === '14_hari' ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-300 shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white' }}">
+                                class="px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $periode === '14_hari' ? 'bg-white dark:bg-gray-600 text-blue-600 dark:text-blue-300 shadow-xs' : 'text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-white' }}">
                                 14 Hari
                             </button>
                             <button type="button" wire:click="setPeriode('30_hari')"
-                                class="px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $periode === '30_hari' ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-300 shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white' }}">
+                                class="px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $periode === '30_hari' ? 'bg-white dark:bg-gray-600 text-blue-600 dark:text-blue-300 shadow-xs' : 'text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-white' }}">
                                 30 Hari
                             </button>
                             <button type="button" wire:click="setPeriode('bulan_ini')"
-                                class="px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $periode === 'bulan_ini' ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-300 shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white' }}">
+                                class="px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $periode === 'bulan_ini' ? 'bg-white dark:bg-gray-600 text-blue-600 dark:text-blue-300 shadow-xs' : 'text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-white' }}">
                                 Per Bulan
                             </button>
                             <button type="button" wire:click="setPeriode('kustom')"
-                                class="px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $periode === 'kustom' ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-300 shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white' }}">
+                                class="px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $periode === 'kustom' ? 'bg-white dark:bg-gray-600 text-blue-600 dark:text-blue-300 shadow-xs' : 'text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-white' }}">
                                 Kustom
                             </button>
                         </div>
@@ -105,11 +105,11 @@
                     @if ($periode === 'bulan_ini')
                         <div>
                             <p
-                                class="text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">
+                                class="text-[11px] font-bold text-gray-500 dark:text-gray-400 mb-1.5 uppercase tracking-wider">
                                 Pilih Bulan
                             </p>
                             <select wire:model.live="bulan"
-                                class="form-select text-xs py-1.5 px-3 rounded-xl border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-semibold text-slate-800 dark:text-slate-200">
+                                class="form-select text-xs py-1.5 px-3 rounded-lg border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 font-semibold text-gray-700 dark:text-gray-200">
                                 @foreach ($availableMonths as $ym)
                                     <option value="{{ $ym }}">
                                         {{ \Carbon\Carbon::parse($ym . '-01')->isoFormat('MMMM YYYY') }}
@@ -120,25 +120,25 @@
                     @elseif ($periode === 'kustom')
                         <div>
                             <p
-                                class="text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">
+                                class="text-[11px] font-bold text-gray-500 dark:text-gray-400 mb-1.5 uppercase tracking-wider">
                                 Rentang Tanggal
                             </p>
                             <div class="flex items-center gap-2">
                                 <input type="date" wire:model.live="startDate" max="{{ $maxAvailableDate }}"
-                                    class="form-input text-xs py-1.5 px-2.5 rounded-xl border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-medium">
-                                <span class="text-xs font-bold text-slate-400">s/d</span>
+                                    class="form-input text-xs py-1.5 px-2.5 rounded-lg border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 font-medium">
+                                <span class="text-xs font-bold text-gray-400">s/d</span>
                                 <input type="date" wire:model.live="endDate" max="{{ $maxAvailableDate }}"
-                                    class="form-input text-xs py-1.5 px-2.5 rounded-xl border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-medium">
+                                    class="form-input text-xs py-1.5 px-2.5 rounded-lg border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 font-medium">
                             </div>
                         </div>
                     @else
                         <div>
                             <p
-                                class="text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">
+                                class="text-[11px] font-bold text-gray-500 dark:text-gray-400 mb-1.5 uppercase tracking-wider">
                                 Tanggal Acuan (s/d)
                             </p>
                             <input type="date" wire:model.live="referenceDate" max="{{ $maxAvailableDate }}"
-                                class="form-input text-xs py-1.5 px-3 rounded-xl border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-medium"
+                                class="form-input text-xs py-1.5 px-3 rounded-lg border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 font-medium"
                                 title="Tanggal Acuan">
                         </div>
                     @endif
@@ -149,20 +149,20 @@
                     {{-- Tampilan Metrik --}}
                     <div>
                         <p
-                            class="text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">
+                            class="text-[11px] font-bold text-gray-500 dark:text-gray-400 mb-1.5 uppercase tracking-wider">
                             Tampilkan
                         </p>
-                        <div class="inline-flex p-0.5 bg-slate-200/70 dark:bg-slate-800 rounded-xl">
+                        <div class="inline-flex p-0.5 bg-gray-200/70 dark:bg-gray-700 rounded-lg">
                             <button type="button" wire:click="setChartMetric('both')"
-                                class="px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $chartMetric === 'both' ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-300 shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white' }}">
+                                class="px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $chartMetric === 'both' ? 'bg-white dark:bg-gray-600 text-blue-600 dark:text-blue-300 shadow-xs' : 'text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-white' }}">
                                 Semua
                             </button>
                             <button type="button" wire:click="setChartMetric('rp')"
-                                class="px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $chartMetric === 'rp' ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-300 shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white' }}">
+                                class="px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $chartMetric === 'rp' ? 'bg-white dark:bg-gray-600 text-blue-600 dark:text-blue-300 shadow-xs' : 'text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-white' }}">
                                 Setoran (Rp)
                             </button>
                             <button type="button" wire:click="setChartMetric('trx')"
-                                class="px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $chartMetric === 'trx' ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-300 shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white' }}">
+                                class="px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $chartMetric === 'trx' ? 'bg-white dark:bg-gray-600 text-blue-600 dark:text-blue-300 shadow-xs' : 'text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-white' }}">
                                 Transaksi (Trx)
                             </button>
                         </div>
@@ -171,12 +171,12 @@
                     {{-- Model Grafik: Garis / Batang --}}
                     <div>
                         <p
-                            class="text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">
+                            class="text-[11px] font-bold text-gray-500 dark:text-gray-400 mb-1.5 uppercase tracking-wider">
                             Tipe Grafik
                         </p>
-                        <div class="inline-flex p-0.5 bg-slate-200/70 dark:bg-slate-800 rounded-xl">
+                        <div class="inline-flex p-0.5 bg-gray-200/70 dark:bg-gray-700 rounded-lg">
                             <button type="button" wire:click="setChartType('line')" title="Diagram Garis"
-                                class="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $chartType === 'line' ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-300 shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white' }}">
+                                class="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $chartType === 'line' ? 'bg-white dark:bg-gray-600 text-blue-600 dark:text-blue-300 shadow-xs' : 'text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-white' }}">
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2"
                                     viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round"
@@ -185,7 +185,7 @@
                                 <span>Garis</span>
                             </button>
                             <button type="button" wire:click="setChartType('bar')" title="Diagram Batang"
-                                class="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $chartType === 'bar' ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-300 shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white' }}">
+                                class="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $chartType === 'bar' ? 'bg-white dark:bg-gray-600 text-blue-600 dark:text-blue-300 shadow-xs' : 'text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-white' }}">
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2"
                                     viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round"
@@ -199,11 +199,11 @@
                     {{-- Toggle Sembunyikan Hari Nihil --}}
                     <div>
                         <p
-                            class="text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">
+                            class="text-[11px] font-bold text-gray-500 dark:text-gray-400 mb-1.5 uppercase tracking-wider">
                             Filter Hari
                         </p>
                         <button type="button" wire:click="toggleHideEmptyDays"
-                            class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl border transition-all cursor-pointer {{ $hideEmptyDays ? 'bg-amber-500 hover:bg-amber-600 text-white border-amber-500 shadow-xs' : 'bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700' }}"
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border transition-all cursor-pointer {{ $hideEmptyDays ? 'bg-amber-500 hover:bg-amber-600 text-white border-amber-500 shadow-xs' : 'bg-white dark:bg-gray-700 hover:bg-gray-50 dark:hover:bg-gray-600 text-gray-700 dark:text-gray-200 border-gray-200 dark:border-gray-600' }}"
                             title="{{ $hideEmptyDays ? 'Tampilkan semua hari kalender' : 'Sembunyikan hari tanpa transaksi (nihil)' }}">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2"
                                 viewBox="0 0 24 24">
@@ -226,16 +226,16 @@
 
         {{-- ─── 3. KPI Summary Cards ────────────────────────────────────── --}}
         <div
-            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-4 sm:p-6 border-b border-slate-100 dark:border-slate-800/80">
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-4 sm:p-6 border-b border-gray-200 dark:border-gray-700">
 
             {{-- Card 1: Total Pendapatan --}}
             <div
-                class="bg-white dark:bg-slate-800/60 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-xs relative overflow-hidden">
+                class="bg-white dark:bg-gray-700 rounded-lg p-4 border border-gray-200 dark:border-gray-700 shadow-xs relative overflow-hidden">
                 <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 via-blue-500 to-sky-400"></div>
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Total Pendapatan</span>
+                    <span class="text-xs font-semibold text-gray-500 dark:text-gray-400">Total Pendapatan</span>
                     <div
-                        class="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                        class="w-8 h-8 rounded-full bg-purple-100 dark:bg-purple-500 text-purple-600 dark:text-purple-100 flex items-center justify-center">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -243,29 +243,29 @@
                     </div>
                 </div>
                 <div class="mt-2.5">
-                    <div class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white font-mono-num">
+                    <div class="text-xl sm:text-2xl font-bold tracking-tight text-gray-800 dark:text-white font-mono-num">
                         Rp {{ number_format($summary['grandTotalRp']) }}
                     </div>
                 </div>
                 <div
-                    class="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-700/70 flex items-center justify-between text-[11px]">
+                    class="mt-3 pt-2.5 border-t border-gray-200 dark:border-gray-600 flex items-center justify-between text-[11px]">
                     <span
                         class="inline-flex items-center gap-1.5 font-semibold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 px-2 py-0.5 rounded-md">
                         <span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>
                         {{ $summary['activeDaysCount'] }} Hari Aktif
                     </span>
-                    <span class="text-slate-400 dark:text-slate-500">Periode {{ $summary['totalCalendarDays'] }} hari</span>
+                    <span class="text-gray-400 dark:text-gray-400">Periode {{ $summary['totalCalendarDays'] }} hari</span>
                 </div>
             </div>
 
             {{-- Card 2: Rata-rata Setoran Harian --}}
             <div
-                class="bg-white dark:bg-slate-800/60 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-xs relative overflow-hidden">
+                class="bg-white dark:bg-gray-700 rounded-lg p-4 border border-gray-200 dark:border-gray-700 shadow-xs relative overflow-hidden">
                 <div class="absolute top-0 left-0 right-0 h-1 bg-amber-500"></div>
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Rata-rata Setoran</span>
+                    <span class="text-xs font-semibold text-gray-500 dark:text-gray-400">Rata-rata Setoran</span>
                     <div
-                        class="w-8 h-8 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                        class="w-8 h-8 rounded-full bg-orange-100 dark:bg-orange-500 text-orange-500 dark:text-orange-100 flex items-center justify-center">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
@@ -275,13 +275,13 @@
                 <div class="mt-2.5">
                     <div class="text-xl sm:text-2xl font-bold tracking-tight text-amber-600 dark:text-amber-400 font-mono-num">
                         Rp {{ number_format($summary['avgDailyRp']) }}
-                        <span class="text-xs font-normal text-slate-400 dark:text-slate-500 font-sans">/hari aktif</span>
+                        <span class="text-xs font-normal text-gray-400 dark:text-gray-400 font-sans">/hari aktif</span>
                     </div>
                 </div>
                 <div
-                    class="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-700/70 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+                    class="mt-3 pt-2.5 border-t border-gray-200 dark:border-gray-600 flex items-center justify-between text-[11px] text-gray-500 dark:text-gray-400">
                     <span>Rerata Kalender:</span>
-                    <span class="font-semibold text-slate-700 dark:text-slate-200 font-mono-num">
+                    <span class="font-semibold text-gray-700 dark:text-gray-200 font-mono-num">
                         Rp {{ number_format($summary['avgCalendarDailyRp']) }}
                     </span>
                 </div>
@@ -289,12 +289,12 @@
 
             {{-- Card 3: Total Transaksi --}}
             <div
-                class="bg-white dark:bg-slate-800/60 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-xs relative overflow-hidden">
+                class="bg-white dark:bg-gray-700 rounded-lg p-4 border border-gray-200 dark:border-gray-700 shadow-xs relative overflow-hidden">
                 <div class="absolute top-0 left-0 right-0 h-1 bg-cyan-500"></div>
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Total Transaksi</span>
+                    <span class="text-xs font-semibold text-gray-500 dark:text-gray-400">Total Transaksi</span>
                     <div
-                        class="w-8 h-8 rounded-xl bg-cyan-50 dark:bg-cyan-950/60 text-cyan-600 dark:text-cyan-400 flex items-center justify-center">
+                        class="w-8 h-8 rounded-lg bg-cyan-50 dark:bg-cyan-950/60 text-cyan-600 dark:text-cyan-400 flex items-center justify-center">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
@@ -302,27 +302,27 @@
                     </div>
                 </div>
                 <div class="mt-2.5">
-                    <div class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white font-mono-num">
+                    <div class="text-xl sm:text-2xl font-bold tracking-tight text-gray-800 dark:text-white font-mono-num">
                         {{ number_format($summary['grandTotalTrx']) }}
-                        <span class="text-xs font-normal text-slate-400 dark:text-slate-500 font-sans">transaksi</span>
+                        <span class="text-xs font-normal text-gray-400 dark:text-gray-400 font-sans">transaksi</span>
                     </div>
                 </div>
                 <div
-                    class="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-700/70 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+                    class="mt-3 pt-2.5 border-t border-gray-200 dark:border-gray-600 flex items-center justify-between text-[11px] text-gray-500 dark:text-gray-400">
                     <span>Rerata: <strong
-                            class="text-slate-700 dark:text-slate-200 font-semibold font-mono-num">~{{ number_format($summary['avgDailyTrx']) }}</strong>/hari</span>
+                            class="text-gray-700 dark:text-gray-200 font-semibold font-mono-num">~{{ number_format($summary['avgDailyTrx']) }}</strong>/hari</span>
                     <span class="font-mono-num">Rp {{ number_format($summary['avgPerTrxAll']) }}/trx</span>
                 </div>
             </div>
 
             {{-- Card 4: Setoran Tertinggi --}}
             <div
-                class="bg-white dark:bg-slate-800/60 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 shadow-xs relative overflow-hidden">
+                class="bg-white dark:bg-gray-700 rounded-lg p-4 border border-gray-200 dark:border-gray-700 shadow-xs relative overflow-hidden">
                 <div class="absolute top-0 left-0 right-0 h-1 bg-emerald-500"></div>
                 <div class="flex items-center justify-between">
-                    <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Setoran Tertinggi</span>
+                    <span class="text-xs font-semibold text-gray-500 dark:text-gray-400">Setoran Tertinggi</span>
                     <div
-                        class="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                        class="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
@@ -331,37 +331,37 @@
                 </div>
                 <div class="mt-2.5">
                     @if ($summary['peakDay'])
-                        <div class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white font-mono-num">
+                        <div class="text-xl sm:text-2xl font-bold tracking-tight text-gray-800 dark:text-white font-mono-num">
                             Rp {{ number_format($summary['peakDay']['total_rp']) }}
                         </div>
                     @else
-                        <div class="text-sm font-semibold text-slate-400 py-1">Tidak ada data</div>
+                        <div class="text-sm font-semibold text-gray-400 py-1">Tidak ada data</div>
                     @endif
                 </div>
                 <div
-                    class="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-700/70 flex items-center justify-between text-[11px]">
+                    class="mt-3 pt-2.5 border-t border-gray-200 dark:border-gray-600 flex items-center justify-between text-[11px]">
                     @if ($summary['peakDay'])
                         <span
                             class="inline-flex items-center gap-1.5 font-semibold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-2 py-0.5 rounded-md">
                             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
                             {{ $summary['peakDay']['hari'] }}, {{ $summary['peakDay']['short_label'] }}
                         </span>
-                        <span class="text-slate-400 dark:text-slate-500 font-mono-num">
+                        <span class="text-gray-400 dark:text-gray-400 font-mono-num">
                             {{ number_format($summary['peakDay']['total_trx']) }} Trx &bull; {{ $summary['peakDay']['total_jukir'] }} Jukir
                         </span>
                     @else
-                        <span class="text-slate-400">-</span>
+                        <span class="text-gray-400">-</span>
                     @endif
                 </div>
             </div>
         </div>
 
         {{-- ─── 4. Chart Section ────────────────────────────────────────── --}}
-        <div class="p-4 sm:p-6 border-b border-slate-100 dark:border-slate-800/80">
+        <div class="p-4 sm:p-6 border-b border-gray-200 dark:border-gray-700">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                 <div class="flex items-center gap-2">
                     <span class="w-2.5 h-2.5 rounded-full bg-blue-600 dark:bg-blue-400 inline-block"></span>
-                    <h4 class="text-xs font-bold text-slate-700 dark:text-slate-200 uppercase tracking-wider">
+                    <h4 class="text-xs font-bold text-gray-700 dark:text-gray-200 uppercase tracking-wider">
                         Grafik Tren Harian &amp; Garis Rata-rata
                     </h4>
                     @if ($hideEmptyDays)
@@ -373,7 +373,7 @@
                 </div>
 
                 {{-- Color-Coded Badges (Legend) --}}
-                <div class="flex items-center gap-4 text-xs text-slate-600 dark:text-slate-300 flex-wrap">
+                <div class="flex items-center gap-4 text-xs text-gray-600 dark:text-gray-300 flex-wrap">
                     @if ($chartMetric === 'both' || $chartMetric === 'rp')
                         <span class="flex items-center gap-1.5 font-medium">
                             <span class="w-3 h-3 rounded-xs bg-blue-600 inline-block"></span>
@@ -403,14 +403,14 @@
         <div>
             {{-- Table Toolbar --}}
             <div
-                class="px-4 sm:px-6 py-3.5 bg-slate-50/50 dark:bg-slate-900/50 flex flex-col sm:flex-row items-center justify-between gap-3 border-b border-slate-100 dark:border-slate-800/80">
+                class="px-4 sm:px-6 py-3.5 bg-gray-50 dark:bg-gray-800 flex flex-col sm:flex-row items-center justify-between gap-3 border-b border-gray-200 dark:border-gray-700">
                 <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto">
                     {{-- Search Box --}}
                     <div class="relative w-full sm:w-60">
                         <input type="text" wire:model.live.debounce.300ms="search"
                             placeholder="Cari tanggal atau hari..."
-                            class="form-input text-xs pl-8 pr-3 py-1.5 rounded-xl border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
-                        <svg class="w-3.5 h-3.5 absolute left-2.5 top-2.5 text-slate-400" fill="none"
+                            class="form-input text-xs pl-8 pr-3 py-1.5 rounded-lg border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700">
+                        <svg class="w-3.5 h-3.5 absolute left-2.5 top-2.5 text-gray-400" fill="none"
                             stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -418,22 +418,22 @@
                     </div>
 
                     {{-- Status Filter Chips --}}
-                    <div class="inline-flex p-0.5 bg-slate-200/70 dark:bg-slate-800 rounded-xl text-xs">
+                    <div class="inline-flex p-0.5 bg-gray-200/70 dark:bg-gray-700 rounded-lg text-xs">
                         <button type="button" wire:click="setStatusFilter('all')"
-                            class="px-2.5 py-1 font-semibold rounded-lg transition-all cursor-pointer {{ $statusFilter === 'all' && !$hideEmptyDays ? 'bg-blue-600 text-white shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white' }}">
+                            class="px-2.5 py-1 font-semibold rounded-lg transition-all cursor-pointer {{ $statusFilter === 'all' && !$hideEmptyDays ? 'bg-blue-600 text-white shadow-xs' : 'text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-white' }}">
                             Semua
                         </button>
                         <button type="button" wire:click="setStatusFilter('diatas')"
-                            class="px-2.5 py-1 font-semibold rounded-lg transition-all cursor-pointer {{ $statusFilter === 'diatas' ? 'bg-emerald-600 text-white shadow-xs' : 'text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-slate-700/60' }}">
+                            class="px-2.5 py-1 font-semibold rounded-lg transition-all cursor-pointer {{ $statusFilter === 'diatas' ? 'bg-emerald-600 text-white shadow-xs' : 'text-emerald-700 dark:text-emerald-400 hover:bg-emerald-50 dark:hover:bg-gray-600/60' }}">
                             &uarr; Di Atas Rerata
                         </button>
                         <button type="button" wire:click="setStatusFilter('dibawah')"
-                            class="px-2.5 py-1 font-semibold rounded-lg transition-all cursor-pointer {{ $statusFilter === 'dibawah' ? 'bg-rose-600 text-white shadow-xs' : 'text-rose-700 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-slate-700/60' }}">
+                            class="px-2.5 py-1 font-semibold rounded-lg transition-all cursor-pointer {{ $statusFilter === 'dibawah' ? 'bg-rose-600 text-white shadow-xs' : 'text-rose-700 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-gray-600/60' }}">
                             &darr; Di Bawah Rerata
                         </button>
                         @if (!$hideEmptyDays)
                             <button type="button" wire:click="setStatusFilter('nihil')"
-                                class="px-2.5 py-1 font-semibold rounded-lg transition-all cursor-pointer {{ $statusFilter === 'nihil' ? 'bg-slate-700 text-white shadow-xs' : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200' }}">
+                                class="px-2.5 py-1 font-semibold rounded-lg transition-all cursor-pointer {{ $statusFilter === 'nihil' ? 'bg-gray-700 text-white shadow-xs' : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200' }}">
                                 Nihil (0)
                             </button>
                         @endif
@@ -441,18 +441,18 @@
                 </div>
 
                 <div
-                    class="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto text-xs text-slate-500 dark:text-slate-400">
-                    <span>Menampilkan <strong class="text-slate-800 dark:text-slate-200">{{ count($dailyRecords) }}</strong> hari</span>
+                    class="flex items-center justify-between sm:justify-end gap-2 w-full sm:w-auto text-xs text-gray-500 dark:text-gray-400">
+                    <span>Menampilkan <strong class="text-gray-700 dark:text-gray-200">{{ count($dailyRecords) }}</strong> hari</span>
                 </div>
             </div>
 
             {{-- Table Container --}}
             <div class="overflow-x-auto">
-                <table class="w-full text-xs text-left text-slate-600 dark:text-slate-300">
+                <table class="w-full text-xs text-left text-gray-600 dark:text-gray-300">
                     <thead
-                        class="bg-slate-50 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider text-[11px] border-b border-slate-200/80 dark:border-slate-800">
+                        class="bg-gray-50 dark:bg-gray-700/80 text-gray-500 dark:text-gray-400 font-bold uppercase tracking-wider text-[11px] border-b border-gray-200 dark:border-gray-700">
                         <tr>
-                            <th class="px-4 py-3 whitespace-nowrap sticky left-0 bg-slate-50 dark:bg-slate-800 cursor-pointer select-none hover:text-blue-600 dark:hover:text-blue-400"
+                            <th class="px-4 py-3 whitespace-nowrap sticky left-0 bg-gray-50 dark:bg-gray-700 cursor-pointer select-none hover:text-purple-600 dark:hover:text-purple-400"
                                 wire:click="sortBy('tanggal')" style="z-index:10;">
                                 <div class="flex items-center gap-1">
                                     <span>Tanggal &amp; Hari</span>
@@ -462,7 +462,7 @@
                                     @endif
                                 </div>
                             </th>
-                            <th class="px-4 py-3 text-right whitespace-nowrap cursor-pointer select-none hover:text-blue-600 dark:hover:text-blue-400"
+                            <th class="px-4 py-3 text-right whitespace-nowrap cursor-pointer select-none hover:text-purple-600 dark:hover:text-purple-400"
                                 wire:click="sortBy('total_jukir')">
                                 <div class="flex items-center justify-end gap-1">
                                     <span>Jukir Aktif</span>
@@ -503,28 +503,28 @@
                             </th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-slate-100 dark:divide-slate-800/70">
+                    <tbody class="divide-y divide-gray-200 dark:divide-gray-700/70">
                         @forelse ($dailyRecords as $item)
                             <tr
-                                class="hover:bg-slate-50/80 dark:hover:bg-slate-800/50 transition-colors {{ !$item['is_active'] ? 'opacity-60 bg-slate-50/40 dark:bg-slate-900/40' : '' }}">
-                                <td class="px-4 py-2.5 font-medium whitespace-nowrap sticky left-0 bg-white dark:bg-slate-900"
+                                class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors {{ !$item['is_active'] ? 'opacity-60 bg-gray-50 dark:bg-gray-800' : '' }}">
+                                <td class="px-4 py-2.5 font-medium whitespace-nowrap sticky left-0 bg-white dark:bg-gray-800"
                                     style="z-index:10;">
-                                    <div class="font-bold text-slate-800 dark:text-slate-100">{{ $item['label'] }}</div>
-                                    <div class="text-[11px] text-slate-400 font-mono-num">{{ $item['tanggal'] }}</div>
+                                    <div class="font-bold text-gray-700 dark:text-gray-100">{{ $item['label'] }}</div>
+                                    <div class="text-[11px] text-gray-400 font-mono-num">{{ $item['tanggal'] }}</div>
                                 </td>
                                 <td class="px-4 py-2.5 text-right font-semibold font-mono-num">
                                     {{ number_format($item['total_jukir']) }}
                                 </td>
                                 <td class="px-4 py-2.5 text-right font-semibold text-cyan-600 dark:text-cyan-400 font-mono-num">
                                     {{ number_format($item['total_trx']) }}
-                                    <span class="text-slate-400 font-normal font-sans text-[11px]">Trx</span>
+                                    <span class="text-gray-400 font-normal font-sans text-[11px]">Trx</span>
                                 </td>
                                 <td
-                                    class="px-4 py-2.5 text-right font-bold text-slate-900 dark:text-white whitespace-nowrap font-mono-num">
+                                    class="px-4 py-2.5 text-right font-bold text-gray-800 dark:text-white whitespace-nowrap font-mono-num">
                                     Rp {{ number_format($item['total_rp']) }}
                                 </td>
                                 <td
-                                    class="px-4 py-2.5 text-right text-slate-500 dark:text-slate-400 whitespace-nowrap font-mono-num">
+                                    class="px-4 py-2.5 text-right text-gray-500 dark:text-gray-400 whitespace-nowrap font-mono-num">
                                     Rp {{ number_format($item['avg_per_trx']) }}
                                 </td>
                                 <td
@@ -535,7 +535,7 @@
                                         <span
                                             class="text-[11px] font-normal">({{ $item['diff_from_avg'] >= 0 ? '+' : '' }}{{ $item['pct_from_avg'] }}%)</span>
                                     @else
-                                        <span class="text-slate-400 font-normal">-</span>
+                                        <span class="text-gray-400 font-normal">-</span>
                                     @endif
                                 </td>
                                 <td class="px-4 py-2.5 text-center whitespace-nowrap">
@@ -551,7 +551,7 @@
                                         </span>
                                     @else
                                         <span
-                                            class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+                                            class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-gray-100 text-gray-500 dark:bg-gray-700 dark:text-gray-400">
                                             Nihil
                                         </span>
                                     @endif
@@ -559,22 +559,22 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="7" class="px-4 py-8 text-center text-slate-400">
+                                <td colspan="7" class="px-4 py-8 text-center text-gray-400">
                                     Tidak ada data transaksi harian yang sesuai filter.
                                 </td>
                             </tr>
                         @endforelse
                     </tbody>
                     <tfoot
-                        class="bg-slate-50/90 dark:bg-slate-800/90 font-bold text-slate-800 dark:text-white border-t-2 border-slate-200 dark:border-slate-700">
+                        class="bg-gray-50/90 dark:bg-gray-700 font-bold text-gray-700 dark:text-white border-t-2 border-gray-200 dark:border-gray-600">
                         <tr>
-                            <td class="px-4 py-3 whitespace-nowrap sticky left-0 bg-slate-50 dark:bg-slate-800"
+                            <td class="px-4 py-3 whitespace-nowrap sticky left-0 bg-gray-50 dark:bg-gray-700"
                                 style="z-index:10;">
                                 TOTAL &amp; RATA-RATA
                             </td>
                             <td class="px-4 py-3 text-right font-mono-num">
                                 ~{{ number_format($summary['avgDailyJukir']) }} <span
-                                    class="text-[11px] font-normal font-sans text-slate-500 dark:text-slate-400">/hari</span>
+                                    class="text-[11px] font-normal font-sans text-gray-500 dark:text-gray-400">/hari</span>
                             </td>
                             <td class="px-4 py-3 text-right text-cyan-600 dark:text-cyan-400 font-mono-num">
                                 {{ number_format($summary['grandTotalTrx']) }} Trx
@@ -589,7 +589,7 @@
                                 Rp {{ number_format($summary['avgDailyRp']) }} <span
                                     class="text-[11px] font-normal font-sans">/hari</span>
                             </td>
-                            <td class="px-4 py-3 text-center text-[11px] text-slate-500 dark:text-slate-400 font-mono-num">
+                            <td class="px-4 py-3 text-center text-[11px] text-gray-500 dark:text-gray-400 font-mono-num">
                                 {{ $summary['activeDaysCount'] }} / {{ $summary['totalCalendarDays'] }} Hari
                             </td>
                         </tr>
@@ -667,7 +667,7 @@
                                 font: {
                                     size: isMobile ? 9 : 10,
                                     weight: '500',
-                                    family: "'Plus Jakarta Sans', sans-serif"
+                                    family: "'Inter', sans-serif"
                                 },
                                 callback: function(val) {
                                     if (metric === 'trx') return val >= 1000 ? (val / 1000) + 'k' : val;
@@ -686,7 +686,7 @@
                                 font: {
                                     size: isMobile ? 9 : 10,
                                     weight: '500',
-                                    family: "'Plus Jakarta Sans', sans-serif"
+                                    family: "'Inter', sans-serif"
                                 },
                                 maxRotation: 45,
                                 minRotation: 0,
@@ -710,7 +710,7 @@
                                 font: {
                                     size: isMobile ? 9 : 10,
                                     weight: '600',
-                                    family: "'Plus Jakarta Sans', sans-serif"
+                                    family: "'Inter', sans-serif"
                                 },
                                 callback: function(val) {
                                     return val >= 1000 ? (val / 1000) + 'k Trx' : val + ' Trx';
@@ -749,11 +749,11 @@
                                     titleFont: {
                                         size: 12,
                                         weight: 'bold',
-                                        family: "'Plus Jakarta Sans', sans-serif"
+                                        family: "'Inter', sans-serif"
                                     },
                                     bodyFont: {
                                         size: 11,
-                                        family: "'Plus Jakarta Sans', sans-serif"
+                                        family: "'Inter', sans-serif"
                                     },
                                     callbacks: {
                                         label: function(ctx) {

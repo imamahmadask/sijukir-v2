@@ -1,17 +1,17 @@
 <div>
     <div class="container grid mx-auto">
-        <div class="p-2 mb-2 rounded-lg shadow-md flex-nowrap bg-cool-gray-50 dark:bg-gray-800">
+        <div class="p-2 mb-2 rounded-lg shadow-md flex-nowrap bg-gray-50 dark:bg-gray-800">
             <div class="grid grid-cols-1 gap-2 lg:grid-cols-4 lg:gap-4 lg:mx-4">
                 <div class="flex items-center justify-start w-full p-1 rounded-md bg-cyan-400 lg:w-64">
                     <!-- Select box untuk tahun -->
-                    <select wire:model="tahun" name="tahun"
+                    <select wire:model.live="tahun" name="tahun"
                         class="block w-full text-sm form-control dark:text-gray-200 dark:border-gray-600 dark:bg-gray-700 form-select focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:focus:shadow-outline-gray">
                         <option value="2023">2023</option>
                     </select>
                 </div>
                 <div class="flex items-center w-full p-1 rounded-md bg-cyan-400 lg:w-24">
                     <!-- Select box untuk bulan -->
-                    <select name="bulan" wire:model="bulan"
+                    <select name="bulan" wire:model.live="bulan"
                         class="block w-full text-sm md:w-36 dark:text-gray-300 dark:border-gray-600 dark:bg-gray-700 form-select focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:focus:shadow-outline-gray">
                         @foreach ($month as $data)
                             <option value={{ $data }}>{{ date('F', mktime(0, 0, 0, $data, 1)) }}</option>
@@ -19,10 +19,10 @@
                         <option value="all">All</option>
                     </select>
                 </div>
-                <div class="flex flex-grow items-center justify-end">
+                <div class="flex grow items-center justify-end">
 
                 </div>
-                <div class="flex flex-grow items-center justify-end">
+                <div class="flex grow items-center justify-end">
                     <!-- Button download di akhir container -->
                     <button
                         class="ml-2 px-4 py-2 text-sm font-medium leading-5 text-white transition-colors duration-150 bg-purple-600 border border-transparent rounded-md active:bg-purple-600 hover:bg-purple-700 focus:outline-none focus:shadow-outline-purple"
@@ -56,7 +56,7 @@
         </h3>
         <div class="w-full overflow-hidden rounded-lg shadow-md">
             <div class="w-full overflow-x-auto">
-                <table class="w-full whitespace-no-wrap">
+                <table class="w-full whitespace-nowrap">
                     <thead>
                         <tr
                             class="text-xs font-semibold tracking-wide text-left text-red-800 uppercase bg-red-200 border-b dark:border-gray-700 dark:text-red-800 dark:bg-red-200">
@@ -122,7 +122,7 @@
         </h3>
         <div class="w-full overflow-hidden rounded-lg shadow-md">
             <div class="w-full overflow-x-auto">
-                <table class="w-full whitespace-no-wrap">
+                <table class="w-full whitespace-nowrap">
                     <thead>
                         <tr
                             class="text-xs font-semibold tracking-wide text-left text-yellow-800 uppercase bg-yellow-200 border-b dark:border-gray-700 dark:text-yellow-800 dark:bg-yellow-200">
@@ -188,7 +188,7 @@
         </h3>
         <div class="w-full overflow-hidden rounded-lg shadow-md mb-2">
             <div class="w-full overflow-x-auto">
-                <table class="w-full whitespace-no-wrap">
+                <table class="w-full whitespace-nowrap">
                     <thead>
                         <tr
                             class="text-xs font-semibold tracking-wide text-left text-green-800 uppercase bg-green-200 border-b dark:border-gray-700 dark:text-green-800 dark:bg-green-200">
@@ -242,7 +242,7 @@
         </div>
 
         <hr class="border-indigo-700 my-5 border-2">
-        {{-- <div class="flex flex-grow items-center justify-end">
+        {{-- <div class="flex grow items-center justify-end">
             <!-- Button download di akhir container -->
             <button
                 class="ml-2 px-4 py-2 text-sm font-medium leading-5 text-white transition-colors duration-150 bg-purple-600 border border-transparent rounded-md active:bg-purple-600 hover:bg-purple-700 focus:outline-none focus:shadow-outline-purple"
@@ -292,7 +292,7 @@
 
         <div class="w-full overflow-hidden rounded-lg shadow-md">
             <div class="w-full overflow-x-auto">
-                <table class="w-full whitespace-no-wrap">
+                <table class="w-full whitespace-nowrap">
                     <thead>
                         <tr
                             class="text-xs font-semibold tracking-wide text-left text-indigo-800 uppercase bg-indigo-200 border-b dark:border-gray-700 dark:text-indigo-800 dark:bg-indigo-200">

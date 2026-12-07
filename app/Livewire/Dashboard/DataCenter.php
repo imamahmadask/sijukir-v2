@@ -27,15 +27,12 @@ class DataCenter extends Component
     public function placeholder()
     {
         return <<<'HTML'
-        <div class="p-6 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs animate-pulse">
-            <div class="flex items-center justify-between mb-6">
-                <div class="h-5 w-48 bg-slate-100 dark:bg-slate-800 rounded"></div>
-                <div class="h-8 w-64 bg-slate-100 dark:bg-slate-800 rounded-xl"></div>
-            </div>
-            <div class="space-y-3">
-                <div class="h-10 bg-slate-50 dark:bg-slate-800/60 rounded-xl"></div>
-                <div class="h-10 bg-slate-50 dark:bg-slate-800/60 rounded-xl"></div>
-                <div class="h-10 bg-slate-50 dark:bg-slate-800/60 rounded-xl"></div>
+        <div class="space-y-4 animate-pulse mt-4 mb-8">
+            <div class="h-6 w-48 bg-gray-200 dark:bg-gray-700 rounded"></div>
+            <div class="w-full rounded-lg shadow-md bg-white dark:bg-gray-800 p-4 space-y-3">
+                <div class="h-10 bg-gray-100 dark:bg-gray-700 rounded"></div>
+                <div class="h-10 bg-gray-100 dark:bg-gray-700 rounded"></div>
+                <div class="h-10 bg-gray-100 dark:bg-gray-700 rounded"></div>
             </div>
         </div>
         HTML;

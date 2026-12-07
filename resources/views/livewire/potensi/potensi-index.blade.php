@@ -30,10 +30,10 @@
             </div>
         @endif
 
-        <div class="p-2 mb-2 rounded-lg shadow-md flex-nowrap bg-cool-gray-50 dark:bg-gray-800">
+        <div class="p-2 mb-2 rounded-lg shadow-md flex-nowrap bg-white dark:bg-gray-800">
             <div class="grid grid-cols-1 gap-2 lg:grid-cols-4 lg:gap-4 lg:mx-4">
                 <div class="flex items-center w-full p-1 rounded-md bg-cyan-400 lg:w-24">
-                    <select name="perPage" wire:model="perPage"
+                    <select name="perPage" wire:model.live="perPage"
                         class="block w-full text-sm md:w-36 dark:text-gray-300 dark:border-gray-600 dark:bg-gray-700 form-select focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:focus:shadow-outline-gray">
                         <option value="25">25</option>
                         <option value="50">50</option>
@@ -41,7 +41,7 @@
                     </select>
                 </div>
                 <div class="flex items-center justify-center w-full p-1 rounded-md bg-cyan-400 lg:w-64">
-                    <select wire:model="byArea" name="byArea"
+                    <select wire:model.live="byArea" name="byArea"
                         class="block w-full text-sm form-control dark:text-gray-200 dark:border-gray-600 dark:bg-gray-700 form-select focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:focus:shadow-outline-gray">
                         <option value="">Area by</option>
                         @foreach ($areas as $area)
@@ -50,7 +50,7 @@
                     </select>
                 </div>
                 <div class="flex items-center justify-center w-full p-1 rounded-md bg-cyan-400 lg:w-64">
-                    <select wire:model="byKorlap" name="byKorlap"
+                    <select wire:model.live="byKorlap" name="byKorlap"
                         class="block w-full text-sm form-control dark:text-gray-200 dark:border-gray-600 dark:bg-gray-700 form-select focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:focus:shadow-outline-gray">
                         <option value="">Korlap by</option>
                         @foreach ($korlaps as $korlap)
@@ -68,8 +68,8 @@
                                     clip-rule="evenodd"></path>
                             </svg>
                         </div>
-                        <input type="text" name="search" wire:model="search" placeholder="Search..."
-                            class="block w-full pl-8 pr-2 text-sm text-black dark:text-gray-300 dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:focus:shadow-outline-gray form-input" />
+                        <input type="text" name="search" wire:model.live.debounce.300ms="search" placeholder="Search..."
+                            class="block w-full !pl-8 pr-2 text-sm text-black dark:text-gray-300 dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:focus:shadow-outline-gray form-input" />
                     </div>
                 </div>
             </div>
@@ -77,7 +77,7 @@
 
         <div class="w-full mb-6 overflow-hidden rounded-lg shadow-md">
             <div class="w-full overflow-x-auto">
-                <table class="w-full whitespace-no-wrap">
+                <table class="w-full whitespace-nowrap">
                     <thead>
                         <tr
                             class="text-xs font-semibold tracking-wide text-left text-gray-500 uppercase border-b dark:border-gray-700 bg-gray-50 dark:text-gray-200 dark:bg-gray-800">
@@ -216,7 +216,7 @@
             x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
             x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100"
             x-transition:leave-end="opacity-0"
-            class="fixed inset-0 z-30 flex items-end bg-black bg-opacity-50 sm:items-center sm:justify-center">
+            class="fixed inset-0 z-30 flex items-end bg-black/50 sm:items-center sm:justify-center">
             <!-- Modal -->
             <div @potensi-deleted.window="closeModal" x-show="isModalOpen"
                 x-transition:enter="transition ease-out duration-150"

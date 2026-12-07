@@ -7,23 +7,23 @@
                     <span class="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300">
                         {{ $pajakParkir->jenis_tarif ?? 'Pajak Parkir' }}
                     </span>
-                    <span class="text-xs text-slate-400">NPWPD: {{ in_array(Auth::user()->role, ['admin', 'user'], true) ? ($pajakParkir->npwpd ?? '-') : \App\Support\PdpMasker::maskNik($pajakParkir->npwpd) }}</span>
+                    <span class="text-xs text-gray-400">NPWPD: {{ in_array(Auth::user()->role, ['admin', 'user'], true) ? ($pajakParkir->npwpd ?? '-') : \App\Support\PdpMasker::maskNik($pajakParkir->npwpd) }}</span>
                 </div>
-                <h2 class="text-xl font-bold text-slate-900 dark:text-white mt-1">
+                <h2 class="text-xl font-bold text-gray-800 dark:text-white mt-1">
                     {{ $pajakParkir->nama_objek }}
                 </h2>
-                <p class="text-xs text-slate-500 dark:text-slate-400">
+                <p class="text-xs text-gray-500 dark:text-gray-400">
                     {{ $pajakParkir->alamat_objek }} (Kec. {{ $pajakParkir->kecamatan }})
                 </p>
             </div>
             <div class="flex items-center gap-2 shrink-0">
                 <a href="{{ route('pajak-parkir.index') }}"
-                    class="px-3.5 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl transition-colors">
+                    class="px-3.5 py-2 text-xs font-semibold text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 border border-gray-200 dark:border-gray-600 rounded-lg transition-colors">
                     Kembali
                 </a>
                 @if (Gate::allows('manage-data'))
                     <a href="{{ route('pajak-parkir.edit', $pajakParkir->id) }}"
-                        class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 rounded-xl shadow-xs shadow-blue-500/20 transition-all">
+                        class="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-purple-600 hover:bg-purple-700 active:bg-purple-600 focus:outline-none focus:shadow-outline-purple rounded-lg shadow-xs transition-all">
                         <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Z" />
                         </svg>
@@ -37,17 +37,17 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <!-- Foto Lokasi Card -->
             <x-card class="overflow-hidden">
-                <div class="px-4 py-3 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50">
-                    <span class="text-xs font-bold text-slate-800 dark:text-slate-200">Foto Lokasi Pajak Parkir</span>
+                <div class="px-4 py-3 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800">
+                    <span class="text-xs font-bold text-gray-700 dark:text-gray-200">Foto Lokasi Pajak Parkir</span>
                 </div>
-                <div class="h-72 bg-slate-100 dark:bg-slate-800 flex items-center justify-center overflow-hidden">
+                <div class="h-72 bg-gray-100 dark:bg-gray-700 flex items-center justify-center overflow-hidden">
                     @if ($pajakParkir->foto_lokasi)
                         <a href="{{ Storage::url($pajakParkir->foto_lokasi) }}" target="_blank" class="w-full h-full">
                             <img src="{{ Storage::url($pajakParkir->foto_lokasi) }}"
                                 class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
                         </a>
                     @else
-                        <div class="text-center text-slate-400">
+                        <div class="text-center text-gray-400">
                             <svg class="h-12 w-12 mx-auto mb-2 opacity-30" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
                                     d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 00-2 2z" />
@@ -60,8 +60,8 @@
 
             <!-- Peta Lokasi Card -->
             <x-card class="overflow-hidden flex flex-col">
-                <div class="px-4 py-3 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 flex items-center justify-between">
-                    <span class="text-xs font-bold text-slate-800 dark:text-slate-200">Titik Geospasial</span>
+                <div class="px-4 py-3 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 flex items-center justify-between">
+                    <span class="text-xs font-bold text-gray-700 dark:text-gray-200">Titik Geospasial</span>
                     @if ($pajakParkir->link_google_maps)
                         <a href="{{ $pajakParkir->link_google_maps }}" target="_blank"
                             class="text-[11px] font-semibold text-blue-600 dark:text-blue-400 hover:underline">
@@ -77,50 +77,50 @@
 
         <!-- Detail Table Card -->
         <x-card class="overflow-hidden">
-            <div class="px-5 py-3.5 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50">
-                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">
+            <div class="px-5 py-3.5 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-gray-700 dark:text-gray-200">
                     Rincian Objek Pajak Parkir
                 </h3>
             </div>
-            <div class="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
-                <div class="grid grid-cols-1 sm:grid-cols-3 px-5 py-3 bg-white dark:bg-slate-900">
-                    <span class="font-semibold text-slate-500 dark:text-slate-400">Pengelola & Status</span>
-                    <span class="sm:col-span-2 font-medium text-slate-900 dark:text-white">
+            <div class="divide-y divide-gray-200 dark:divide-gray-700 text-xs">
+                <div class="grid grid-cols-1 sm:grid-cols-3 px-5 py-3 bg-white dark:bg-gray-800">
+                    <span class="font-semibold text-gray-500 dark:text-gray-400">Pengelola & Status</span>
+                    <span class="sm:col-span-2 font-medium text-gray-800 dark:text-white">
                         {{ $pajakParkir->nama_pengelola ?? '-' }} ({{ $pajakParkir->status_pengelolaan ?? '-' }})
                     </span>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-3 px-5 py-3 bg-slate-50/30 dark:bg-slate-800/20">
-                    <span class="font-semibold text-slate-500 dark:text-slate-400">Tarif Parkir (R2 / R4)</span>
+                <div class="grid grid-cols-1 sm:grid-cols-3 px-5 py-3 bg-gray-50 dark:bg-gray-700/40">
+                    <span class="font-semibold text-gray-500 dark:text-gray-400">Tarif Parkir (R2 / R4)</span>
                     <span class="sm:col-span-2 font-semibold text-blue-600 dark:text-blue-400">
                         Rp {{ number_format($pajakParkir->tarif['roda2'] ?? 0) }} / Rp {{ number_format($pajakParkir->tarif['roda4'] ?? 0) }}
                     </span>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-3 px-5 py-3 bg-white dark:bg-slate-900">
-                    <span class="font-semibold text-slate-500 dark:text-slate-400">Kapasitas SRP (R2 / R4)</span>
+                <div class="grid grid-cols-1 sm:grid-cols-3 px-5 py-3 bg-white dark:bg-gray-800">
+                    <span class="font-semibold text-gray-500 dark:text-gray-400">Kapasitas SRP (R2 / R4)</span>
                     <span class="sm:col-span-2 font-medium text-emerald-600 dark:text-emerald-400">
                         {{ number_format($pajakParkir->srp['roda2'] ?? 0) }} Unit R2 &bull; {{ number_format($pajakParkir->srp['roda4'] ?? 0) }} Unit R4
                     </span>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-3 px-5 py-3 bg-slate-50/30 dark:bg-slate-800/20">
-                    <span class="font-semibold text-slate-500 dark:text-slate-400">Status Rekomendasi</span>
+                <div class="grid grid-cols-1 sm:grid-cols-3 px-5 py-3 bg-gray-50 dark:bg-gray-700/40">
+                    <span class="font-semibold text-gray-500 dark:text-gray-400">Status Rekomendasi</span>
                     <span class="sm:col-span-2">
                         @if ($pajakParkir->is_rekomendasi == 1)
                             <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
                                 Ada Rekomendasi
                             </span>
                             @if ($pajakParkir->no_rekomendasi)
-                                <span class="ml-2 text-slate-600 dark:text-slate-300 font-mono-num">No. {{ $pajakParkir->no_rekomendasi }} ({{ $pajakParkir->tgl_rekomendasi }})</span>
+                                <span class="ml-2 text-gray-600 dark:text-gray-300 font-mono-num">No. {{ $pajakParkir->no_rekomendasi }} ({{ $pajakParkir->tgl_rekomendasi }})</span>
                             @endif
                         @else
-                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400">
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-semibold bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-400">
                                 Tidak Ada
                             </span>
                         @endif
                     </span>
                 </div>
                 @if ($pajakParkir->file_rekomendasi && in_array(Auth::user()->role, ['admin', 'user'], true))
-                    <div class="grid grid-cols-1 sm:grid-cols-3 px-5 py-3 bg-white dark:bg-slate-900">
-                        <span class="font-semibold text-slate-500 dark:text-slate-400">Berkas Rekomendasi</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 px-5 py-3 bg-white dark:bg-gray-800">
+                        <span class="font-semibold text-gray-500 dark:text-gray-400">Berkas Rekomendasi</span>
                         <span class="sm:col-span-2">
                             <a href="{{ route('admin.berkas', ['path' => $pajakParkir->file_rekomendasi]) }}" target="_blank"
                                 class="inline-flex items-center gap-1.5 px-3 py-1 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 rounded-lg font-semibold hover:underline">
@@ -133,8 +133,8 @@
                     </div>
                 @endif
                 @if ($pajakParkir->file_document && in_array(Auth::user()->role, ['admin', 'user'], true))
-                    <div class="grid grid-cols-1 sm:grid-cols-3 px-5 py-3 bg-slate-50/30 dark:bg-slate-800/20">
-                        <span class="font-semibold text-slate-500 dark:text-slate-400">Dokumen Pendukung</span>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 px-5 py-3 bg-gray-50 dark:bg-gray-700/40">
+                        <span class="font-semibold text-gray-500 dark:text-gray-400">Dokumen Pendukung</span>
                         <span class="sm:col-span-2">
                             <a href="{{ route('admin.berkas', ['path' => $pajakParkir->file_document]) }}" target="_blank"
                                 class="inline-flex items-center gap-1.5 px-3 py-1 bg-blue-50 text-blue-700 dark:bg-blue-950/40 dark:text-blue-300 rounded-lg font-semibold hover:underline">
@@ -146,15 +146,15 @@
                         </span>
                     </div>
                 @endif
-                <div class="grid grid-cols-1 sm:grid-cols-3 px-5 py-3 bg-white dark:bg-slate-900">
-                    <span class="font-semibold text-slate-500 dark:text-slate-400">Koordinat</span>
-                    <span class="sm:col-span-2 font-mono-num text-slate-700 dark:text-slate-300">
+                <div class="grid grid-cols-1 sm:grid-cols-3 px-5 py-3 bg-white dark:bg-gray-800">
+                    <span class="font-semibold text-gray-500 dark:text-gray-400">Koordinat</span>
+                    <span class="sm:col-span-2 font-mono-num text-gray-700 dark:text-gray-300">
                         {{ $pajakParkir->latitude ?? '-' }}, {{ $pajakParkir->longitude ?? '-' }}
                     </span>
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-3 px-5 py-3 bg-slate-50/30 dark:bg-slate-800/20">
-                    <span class="font-semibold text-slate-500 dark:text-slate-400">Catatan / Keterangan</span>
-                    <span class="sm:col-span-2 text-slate-700 dark:text-slate-300">
+                <div class="grid grid-cols-1 sm:grid-cols-3 px-5 py-3 bg-gray-50 dark:bg-gray-700/40">
+                    <span class="font-semibold text-gray-500 dark:text-gray-400">Catatan / Keterangan</span>
+                    <span class="sm:col-span-2 text-gray-700 dark:text-gray-300">
                         {{ $pajakParkir->keterangan ?? '-' }}
                     </span>
                 </div>

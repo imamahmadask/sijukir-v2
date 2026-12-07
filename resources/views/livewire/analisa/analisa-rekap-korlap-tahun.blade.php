@@ -1,35 +1,87 @@
-<div class="space-y-6">
+<div class="space-y-5 flex flex-col analisa-tahun-root min-w-0 max-w-full w-full">
     <!-- Header Page -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 shrink-0">
         <div>
             <div class="flex items-center gap-2 text-xs font-semibold text-blue-600 dark:text-blue-400 mb-1">
                 <span class="inline-block w-2 h-2 rounded-full bg-blue-600 dark:bg-blue-400"></span>
                 <span>Analisa Data Retribusi</span>
             </div>
-            <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-                Matriks Rekap Korlap Tahunan (12 Bulan)
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-gray-800 dark:text-white">
+                Matriks Rekap Korlap Tahunan
             </h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                Pemantauan komparatif rasio produktivitas jukir setiap bulan dalam kurun waktu satu tahun anggaran.
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+                Pemantauan komparatif rasio produktivitas jukir serta peringkat kinerja 90% Mutu : 10% Beban Kerja.
             </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+            @if (!$isFullYear)
+                <button type="button" wire:click="resetBulanRange"
+                    class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200/80 rounded-lg dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-900/50 dark:hover:bg-blue-900/50 transition-colors cursor-pointer">
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" />
+                    </svg>
+                    <span>Reset ke 1 Tahun (Jan - Des)</span>
+                </button>
+            @endif
+
+            <button type="button" wire:click="exportExcel" wire:loading.attr="disabled" wire:target="exportExcel"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 rounded-lg shadow-xs shadow-emerald-500/20 transition-all cursor-pointer disabled:opacity-60">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.707.293V19a2 2 0 01-2 2z" />
+                </svg>
+                <span wire:loading.remove wire:target="exportExcel">Export Excel</span>
+                <span wire:loading wire:target="exportExcel">Mengunduh...</span>
+            </button>
         </div>
     </div>
 
     <!-- Filter Bar Card -->
-    <x-card class="p-4">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+    <x-card class="p-4 shrink-0">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
             <!-- Filter Tahun -->
             <div>
-                <select wire:model.live="tahun" class="form-select text-xs">
-                    @for ($y = date('Y') + 1; $y >= 2024; $y--)
+                <label for="filter-tahun" class="block text-[11px] font-semibold text-gray-500 dark:text-gray-400 mb-1">
+                    Tahun
+                </label>
+                <select id="filter-tahun" wire:model.live="tahun" name="tahun" class="form-select text-xs">
+                    @foreach ($years as $y)
                         <option value="{{ $y }}">Tahun {{ $y }}</option>
-                    @endfor
+                    @endforeach
+                </select>
+            </div>
+
+            <!-- Dari Bulan -->
+            <div>
+                <label for="filter-bulan-mulai" class="block text-[11px] font-semibold text-gray-500 dark:text-gray-400 mb-1">
+                    Dari Bulan
+                </label>
+                <select id="filter-bulan-mulai" wire:model.live="bulanMulai" name="bulanMulai" class="form-select text-xs">
+                    @foreach ($monthOptions as $num => $name)
+                        <option value="{{ $num }}">{{ $name }}</option>
+                    @endforeach
+                </select>
+            </div>
+
+            <!-- Sampai Bulan -->
+            <div>
+                <label for="filter-bulan-akhir" class="block text-[11px] font-semibold text-gray-500 dark:text-gray-400 mb-1">
+                    Sampai Bulan
+                </label>
+                <select id="filter-bulan-akhir" wire:model.live="bulanAkhir" name="bulanAkhir" class="form-select text-xs">
+                    @foreach ($monthOptions as $num => $name)
+                        <option value="{{ $num }}">{{ $name }}</option>
+                    @endforeach
                 </select>
             </div>
 
             <!-- Filter Kecamatan -->
             <div>
-                <select wire:model.live="filterKecamatan" class="form-select text-xs">
+                <label for="filter-kecamatan" class="block text-[11px] font-semibold text-gray-500 dark:text-gray-400 mb-1">
+                    Kecamatan
+                </label>
+                <select id="filter-kecamatan" wire:model.live="filterKecamatan" name="filterKecamatan" class="form-select text-xs">
                     <option value="">Semua Kecamatan</option>
                     @foreach ($kecamatans as $kecamatan)
                         <option value="{{ $kecamatan->kode }}">{{ $kecamatan->Kecamatan }}</option>
@@ -39,243 +91,274 @@
 
             <!-- Filter Status -->
             <div>
-                <select wire:model.live="filterStatus" class="form-select text-xs">
-                    <option value="">Semua Status (ASN / Non-ASN)</option>
+                <label for="filter-status" class="block text-[11px] font-semibold text-gray-500 dark:text-gray-400 mb-1">
+                    Status
+                </label>
+                <select id="filter-status" wire:model.live="filterStatus" name="filterStatus" class="form-select text-xs">
+                    <option value="">Semua Status</option>
                     <option value="ASN">ASN</option>
                     <option value="Non-ASN">Non-ASN</option>
                 </select>
             </div>
 
             <!-- Search -->
-            <div class="relative">
-                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-slate-400">
-                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
-                    </svg>
-                </div>
-                <input wire:model.live.debounce.300ms="search" type="text" placeholder="Cari korlap..."
-                    class="form-input pl-9 text-xs" />
-            </div>
-        </div>
-
-        <div class="mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
             <div>
-                <span class="italic font-medium">Legenda: <strong>H</strong> = Hijau, <strong>K</strong> = Kuning, <strong>M</strong> = Merah &bull; Bobot: H(9), K(3), M(0)</span>
-            </div>
-            <div class="font-bold text-blue-600 dark:text-blue-400 font-mono-num">
-                Tahun: {{ $tahun }}
+                <label for="filter-search" class="block text-[11px] font-semibold text-gray-500 dark:text-gray-400 mb-1">
+                    Cari Korlap
+                </label>
+                <div class="relative">
+                    <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+                        </svg>
+                    </div>
+                    <input id="filter-search" wire:model.live.debounce.300ms="search" type="text" name="search"
+                        placeholder="Cari nama korlap..." class="form-input pl-9 text-xs" />
+                </div>
             </div>
         </div>
     </x-card>
 
-    <!-- Data Matrix Card with Interactive Period Selector -->
-    <x-card class="overflow-hidden space-y-0">
-        <!-- Toolbar Navigasi Periode (Kuartal & Pills Bulan) -->
-        <div class="p-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 space-y-3">
+    <!-- Data Matrix Card -->
+    <x-card class="analisa-tahun-card overflow-hidden flex flex-col min-w-0 max-w-full w-full">
+        <!-- Toolbar Periode Cepat & Info -->
+        <div class="p-4 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 space-y-3 shrink-0">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+                <div>
+                    <h3 class="text-sm font-bold text-gray-800 dark:text-white flex flex-wrap items-center gap-2">
+                        <span>
+                            Rekap Periode :
+                            <span class="italic text-rose-600 dark:text-amber-400">({{ $periodeLabel }})</span>
+                        </span>
+                        <span class="px-2.5 py-0.5 text-[11px] font-semibold rounded-full bg-blue-100 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">
+                            &bull; {{ count($months) }} Bulan
+                        </span>
+                    </h3>
+                    <p class="text-[11px] italic text-gray-500 dark:text-gray-400 mt-1">
+                        *Ranking berdasarkan Skor Akhir (Maksimal 9) = 90% Skor Mutu (Hijau = 9, Kuning = 3, Merah = 0) + 10% Skor Beban Kerja (Acuan Total Jukir Maks Periode: {{ $maxTotalJukir }} Jukir).
+                    </p>
+                </div>
+
                 <!-- Tab Pilihan Periode Cepat -->
-                <div class="flex flex-wrap items-center gap-1.5 p-1 bg-slate-200/70 dark:bg-slate-800/80 rounded-xl">
+                <div class="flex flex-wrap items-center gap-1.5 p-1 bg-gray-200/70 dark:bg-gray-700/80 rounded-lg shrink-0">
                     <button type="button" wire:click="setPeriod('all')"
-                        class="px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $selectedPeriod === 'all' ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white' }}">
-                        Semua (12 Bln)
+                        class="px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $activePreset === 'all' && $showMonthlyColumns ? 'bg-white dark:bg-gray-800 text-blue-600 dark:text-blue-400 shadow-xs' : 'text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-white' }}">
+                        1 Tahun
                     </button>
                     <button type="button" wire:click="setPeriod('q1')"
-                        class="px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $selectedPeriod === 'q1' ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white' }}">
-                        Q1 (Jan - Mar)
+                        class="px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $activePreset === 'q1' && $showMonthlyColumns ? 'bg-white dark:bg-gray-800 text-blue-600 dark:text-blue-400 shadow-xs' : 'text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-white' }}">
+                        Q1
                     </button>
                     <button type="button" wire:click="setPeriod('q2')"
-                        class="px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $selectedPeriod === 'q2' ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white' }}">
-                        Q2 (Apr - Jun)
+                        class="px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $activePreset === 'q2' && $showMonthlyColumns ? 'bg-white dark:bg-gray-800 text-blue-600 dark:text-blue-400 shadow-xs' : 'text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-white' }}">
+                        Q2
                     </button>
                     <button type="button" wire:click="setPeriod('q3')"
-                        class="px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $selectedPeriod === 'q3' ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white' }}">
-                        Q3 (Jul - Sep)
+                        class="px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $activePreset === 'q3' && $showMonthlyColumns ? 'bg-white dark:bg-gray-800 text-blue-600 dark:text-blue-400 shadow-xs' : 'text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-white' }}">
+                        Q3
                     </button>
                     <button type="button" wire:click="setPeriod('q4')"
-                        class="px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $selectedPeriod === 'q4' ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white' }}">
-                        Q4 (Okt - Des)
+                        class="px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $activePreset === 'q4' && $showMonthlyColumns ? 'bg-white dark:bg-gray-800 text-blue-600 dark:text-blue-400 shadow-xs' : 'text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-white' }}">
+                        Q4
                     </button>
                     <button type="button" wire:click="setPeriod('s1')"
-                        class="px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $selectedPeriod === 's1' ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white' }}">
+                        class="px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $activePreset === 's1' && $showMonthlyColumns ? 'bg-white dark:bg-gray-800 text-blue-600 dark:text-blue-400 shadow-xs' : 'text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-white' }}">
                         S1
                     </button>
                     <button type="button" wire:click="setPeriod('s2')"
-                        class="px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $selectedPeriod === 's2' ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white' }}">
+                        class="px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $activePreset === 's2' && $showMonthlyColumns ? 'bg-white dark:bg-gray-800 text-blue-600 dark:text-blue-400 shadow-xs' : 'text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-white' }}">
                         S2
                     </button>
-                    <!-- Tombol Hanya Skor Akhir (Tanpa Kolom Bulan) -->
-                    <button type="button" wire:click="clearMonths"
-                        class="px-3 py-1.5 text-xs font-bold rounded-lg transition-all cursor-pointer flex items-center gap-1.5 {{ count($selectedMonths) === 0 ? 'bg-rose-600 text-white shadow-xs' : 'text-slate-600 dark:text-slate-400 hover:bg-rose-50 hover:text-rose-600 dark:hover:bg-rose-950/40 dark:hover:text-rose-300' }}"
-                        title="Sembunyikan seluruh kolom bulan dan hanya tampilkan rangkuman skor akhir tahunan">
-                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-                        </svg>
-                        <span>Hanya Skor Akhir</span>
+                    <button type="button" wire:click="toggleMonthlyColumns"
+                        class="px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ ! $showMonthlyColumns ? 'bg-blue-600 text-white shadow-xs' : 'text-gray-600 dark:text-gray-400 hover:text-gray-800 dark:hover:text-white' }}"
+                        title="Sembunyikan/tampilkan kolom rincian per bulan">
+                        {{ $showMonthlyColumns ? 'Mode Ringkas' : 'Tampilkan Bulan' }}
                     </button>
                 </div>
-
-                <!-- Info Bulan Terpilih & Reset -->
-                <div class="flex items-center gap-2 text-xs">
-                    <span class="text-slate-500 dark:text-slate-400">
-                        @if(count($selectedMonths) === 0)
-                            <span class="inline-flex items-center gap-1 text-rose-600 dark:text-rose-400 font-semibold">
-                                <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
-                                Mode Ringkas: Hanya Skor Akhir (0 Bulan)
-                            </span>
-                        @else
-                            Menampilkan <strong class="text-slate-900 dark:text-white font-mono-num">{{ count($selectedMonths) }}</strong> dari 12 Bulan
-                        @endif
-                    </span>
-                    @if(count($selectedMonths) > 0)
-                        <button type="button" wire:click="clearMonths"
-                            class="text-slate-500 hover:text-rose-600 dark:text-slate-400 dark:hover:text-rose-400 font-semibold flex items-center gap-1 cursor-pointer"
-                            title="Hapus semua pilihan bulan">
-                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
-                            </svg>
-                            <span>Clear Pilihan</span>
-                        </button>
-                    @endif
-                    @if(count($selectedMonths) < 12)
-                        <button type="button" wire:click="resetToAll"
-                            class="text-blue-600 dark:text-blue-400 hover:underline font-semibold flex items-center gap-1 cursor-pointer">
-                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" />
-                            </svg>
-                            <span>Semua (12)</span>
-                        </button>
-                    @endif
-                </div>
-            </div>
-
-            <!-- Barisan Pills 12 Bulan (Akses & Toggle Multi-Pilih Bebas) -->
-            <div class="flex flex-wrap items-center gap-1.5 pt-1">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400 mr-1 shrink-0">
-                    Pilih Bulan:
-                </span>
-                @php
-                    $monthNames = [
-                        1 => 'Jan', 2 => 'Feb', 3 => 'Mar', 4 => 'Apr',
-                        5 => 'Mei', 6 => 'Jun', 7 => 'Jul', 8 => 'Ags',
-                        9 => 'Sep', 10 => 'Okt', 11 => 'Nov', 12 => 'Des'
-                    ];
-                @endphp
-                @foreach ($monthNames as $mNum => $mLabel)
-                    @php
-                        $isSelected = in_array($mNum, $selectedMonths);
-                    @endphp
-                    <div class="inline-flex items-center">
-                        <button type="button"
-                            wire:click="toggleMonth({{ $mNum }})"
-                            class="px-2.5 py-1 text-[11px] font-semibold rounded-lg transition-all cursor-pointer border flex items-center gap-1 {{ $isSelected ? 'bg-blue-600 text-white border-blue-600 shadow-xs' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200/80 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600' }}"
-                            title="{{ $isSelected ? 'Klik untuk melepas bulan ' . $mLabel : 'Klik untuk menambahkan bulan ' . $mLabel . ' ke tabel perbandingan' }}">
-                            @if($isSelected)
-                                <svg class="w-3 h-3 text-white" fill="none" viewBox="0 0 24 24" stroke-width="3" stroke="currentColor">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="m4.5 12.75 6 6 9-13.5" />
-                                </svg>
-                            @endif
-                            <span>{{ $mLabel }}</span>
-                        </button>
-                    </div>
-                @endforeach
-
-                <span class="text-[10px] text-slate-500 dark:text-slate-400 ml-1 italic">
-                    (Klik tombol bulan untuk menambah / mengurangi bulan pembanding)
-                </span>
             </div>
         </div>
 
+        <!-- Hint Scroll Mobile -->
+        <div class="shrink-0 px-4 py-1.5 text-[11px] text-gray-500 dark:text-gray-400 bg-gray-50 dark:bg-gray-800/70 border-b border-gray-200 dark:border-gray-700 lg:hidden">
+            Geser tabel ke kiri/kanan untuk melihat rincian bulan, total, dan skor &rarr;
+        </div>
+
         <!-- Tabel Matriks Responsif -->
-        <div class="overflow-x-auto max-h-[680px]">
-            <table class="w-full text-left border-collapse text-xs">
-                <thead class="sticky top-0 z-20 bg-slate-50/95 dark:bg-slate-900/95 backdrop-blur-xs border-b border-slate-200/80 dark:border-slate-800">
-                    <tr class="text-[11px] font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
-                        <th rowspan="2" class="sticky left-0 bg-slate-50/95 dark:bg-slate-900/95 z-30 px-4 py-3 min-w-[200px] border-r border-slate-200/80 dark:border-slate-800 shadow-xs">
-                            Nama Korlap
+        <div class="analisa-tahun-table-scroll w-full overflow-auto max-h-[68vh] min-h-[360px] lg:max-h-[680px]">
+            <table wire:key="rekap-table-{{ $tahun }}-{{ $startMonth }}-{{ $endMonth }}-{{ $showMonthlyColumns ? 'full' : 'compact' }}"
+                class="w-full text-left border-collapse text-xs whitespace-nowrap">
+                <thead class="sticky top-0 z-20 bg-gray-50/95 dark:bg-gray-800/95 backdrop-blur-xs border-b border-gray-200 dark:border-gray-700">
+                    <tr class="text-[11px] font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider">
+                        <th rowspan="2"
+                            class="sticky left-0 bg-gray-50/95 dark:bg-gray-800/95 z-30 px-3 sm:px-4 py-3 min-w-[140px] max-w-[160px] lg:min-w-[190px] lg:max-w-[220px] border-r border-gray-200 dark:border-gray-700 shadow-xs">
+                            Korlap
                         </th>
-                        @foreach ($selectedMonths as $month)
-                            <th colspan="4" class="px-2 py-2 text-center border-l border-slate-200/80 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-900/60">
-                                <div class="flex items-center justify-center gap-1">
-                                    <span class="font-bold text-slate-800 dark:text-slate-200">{{ date('F', mktime(0, 0, 0, $month, 1)) }}</span>
-                                    <span class="text-[10px] text-slate-400">({{ date('M', mktime(0, 0, 0, $month, 1)) }})</span>
-                                </div>
-                            </th>
-                        @endforeach
-                        <th colspan="4" class="px-3 py-2 text-center border-l border-blue-200 dark:border-blue-900/50 bg-blue-50/60 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300">
-                            Total Akumulasi {{ $tahun }}
+                        @if ($showMonthlyColumns)
+                            @foreach ($months as $month)
+                                <th colspan="7" class="px-3 py-2 text-center border-l border-gray-200 dark:border-gray-700 bg-gray-50/60 dark:bg-gray-800">
+                                    {{ $monthShortNames[$month] }}
+                                </th>
+                            @endforeach
+                        @endif
+                        <th colspan="4" class="px-3 py-2 text-center border-l-2 border-indigo-300 dark:border-indigo-700 bg-blue-50/60 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300">
+                            {{ $totalColLabel }}
                         </th>
-                        <th rowspan="2" class="px-3 py-3 text-center border-l border-slate-200/80 dark:border-slate-800 bg-slate-100/70 dark:bg-slate-800/70 font-bold text-slate-700 dark:text-slate-200">
-                            Skor
+                        <th rowspan="2" class="px-3 py-3 text-center border-l border-gray-200 dark:border-gray-700 bg-gray-100/70 dark:bg-gray-700/70">
+                            Skor Mutu
+                        </th>
+                        <th rowspan="2" class="px-3 py-3 text-center bg-gray-100/70 dark:bg-gray-700/70">
+                            Skor Beban
+                        </th>
+                        <th rowspan="2" class="px-3 py-3 text-center bg-gray-100/70 dark:bg-gray-700/70">
+                            Skor Akhir
                         </th>
                     </tr>
-                    <tr class="text-[10px] font-bold text-slate-400 border-t border-slate-100 dark:border-slate-800">
-                        @foreach ($selectedMonths as $month)
-                            <th class="px-2 py-1 text-center border-l border-slate-200/60 dark:border-slate-800" title="Jumlah Jukir Aktif">Jkr</th>
-                            <th class="px-2 py-1 text-center text-emerald-600" title="Capaian Hijau">H%</th>
-                            <th class="px-2 py-1 text-center text-amber-600" title="Capaian Kuning">K%</th>
-                            <th class="px-2 py-1 text-center text-rose-600" title="Capaian Merah">M%</th>
-                        @endforeach
-                        <!-- Total Kolom -->
-                        <th class="px-2 py-1 text-center border-l border-blue-200 dark:border-blue-900/50 bg-blue-50/60 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300 font-bold">Jkr</th>
-                        <th class="px-2 py-1 text-center text-emerald-600 bg-blue-50/60 dark:bg-blue-950/40 font-bold">H%</th>
-                        <th class="px-2 py-1 text-center text-amber-600 bg-blue-50/60 dark:bg-blue-950/40 font-bold">K%</th>
-                        <th class="px-2 py-1 text-center text-rose-600 bg-blue-50/60 dark:bg-blue-950/40 font-bold">M%</th>
+                    <tr class="text-[10px] font-bold text-gray-500 dark:text-gray-400 border-t border-gray-200 dark:border-gray-700 uppercase">
+                        @if ($showMonthlyColumns)
+                            @foreach ($months as $month)
+                                <th class="px-2.5 py-2 text-center border-l border-gray-200/60 dark:border-gray-700">Jukir</th>
+                                <th class="px-2 py-2 text-center text-emerald-600 dark:text-emerald-400">H</th>
+                                <th class="px-2 py-2 text-center text-amber-600 dark:text-amber-400">K</th>
+                                <th class="px-2 py-2 text-center text-rose-600 dark:text-rose-400">M</th>
+                                <th class="px-2 py-2 text-center text-blue-600 dark:text-blue-400">Mutu</th>
+                                <th class="px-2 py-2 text-center text-indigo-600 dark:text-indigo-400">Beban</th>
+                                <th class="px-2 py-2 text-center text-purple-600 dark:text-purple-400">Skor</th>
+                            @endforeach
+                        @endif
+                        <th class="px-2.5 py-2 text-center border-l-2 border-indigo-300 dark:border-indigo-700 bg-blue-50/60 dark:bg-blue-950/40 text-blue-700 dark:text-blue-300">Jukir</th>
+                        <th class="px-2 py-2 text-center text-emerald-600 dark:text-emerald-400 bg-blue-50/60 dark:bg-blue-950/40">H</th>
+                        <th class="px-2 py-2 text-center text-amber-600 dark:text-amber-400 bg-blue-50/60 dark:bg-blue-950/40">K</th>
+                        <th class="px-2 py-2 text-center text-rose-600 dark:text-rose-400 bg-blue-50/60 dark:bg-blue-950/40">M</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
-                    @forelse ($processedSummaries as $index => $summary)
-                        <tr wire:key="matrix-korlap-{{ $index }}-{{ Str::slug($summary['korlap_nama']) }}" class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
-                            <td class="sticky left-0 bg-white dark:bg-slate-900 z-10 px-4 py-2.5 min-w-[200px] border-r border-slate-200/80 dark:border-slate-800 shadow-xs">
-                                <span class="font-semibold text-slate-900 dark:text-white block leading-tight">{{ $summary['korlap_nama'] }}</span>
-                                <span class="text-[10px] text-slate-400 font-medium">Status: {{ $summary['korlap_status'] }}</span>
+                <tbody class="divide-y divide-gray-200 dark:divide-gray-700 bg-white dark:bg-gray-800">
+                    @forelse ($processedSummaries as $korlapId => $summary)
+                        <tr wire:key="korlap-row-{{ $korlapId }}-{{ $startMonth }}-{{ $endMonth }}"
+                            class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
+                            <td class="sticky left-0 bg-white dark:bg-gray-800 z-10 px-3 sm:px-4 py-2.5 min-w-[140px] max-w-[160px] lg:min-w-[190px] lg:max-w-[220px] truncate border-r border-gray-200 dark:border-gray-700 shadow-xs">
+                                <div class="font-semibold text-gray-800 dark:text-white truncate" title="{{ $summary['korlap_nama'] }}">
+                                    {{ $summary['korlap_nama'] }}
+                                </div>
+                                <div class="text-[10px] italic text-gray-400 font-normal">
+                                    ({{ $summary['korlap_status'] }})
+                                </div>
                             </td>
-                            @foreach ($selectedMonths as $month)
-                                @php
-                                    $monthData = $summary['data']->firstWhere('bulan', $month) ?? (object) [];
-                                    $jml = $monthData->jml_jukir ?? 0;
-                                @endphp
-                                <td class="px-2 py-2 text-center font-mono-num text-[11px] border-l border-slate-100 dark:border-slate-800/60 {{ $jml > 0 ? 'font-semibold text-slate-700 dark:text-slate-300' : 'text-slate-300 dark:text-slate-600' }}">
-                                    {{ $jml ?: '-' }}
-                                </td>
-                                <td class="px-1.5 py-2 text-center font-mono-num text-[11px] {{ ($monthData->ach_hijau ?? 0) > 0 ? 'text-emerald-600 dark:text-emerald-400 font-semibold' : 'text-slate-300 dark:text-slate-600' }}">
-                                    {{ ($monthData->ach_hijau ?? 0) > 0 ? number_format($monthData->ach_hijau) . '%' : '-' }}
-                                </td>
-                                <td class="px-1.5 py-2 text-center font-mono-num text-[11px] {{ ($monthData->ach_kuning ?? 0) > 0 ? 'text-amber-600 dark:text-amber-400 font-semibold' : 'text-slate-300 dark:text-slate-600' }}">
-                                    {{ ($monthData->ach_kuning ?? 0) > 0 ? number_format($monthData->ach_kuning) . '%' : '-' }}
-                                </td>
-                                <td class="px-1.5 py-2 text-center font-mono-num text-[11px] {{ ($monthData->ach_merah ?? 0) > 0 ? 'text-rose-600 dark:text-rose-400 font-semibold' : 'text-slate-300 dark:text-slate-600' }}">
-                                    {{ ($monthData->ach_merah ?? 0) > 0 ? number_format($monthData->ach_merah) . '%' : '-' }}
-                                </td>
-                            @endforeach
 
-                            <!-- Kolom Ringkasan Tahunan -->
-                            <td class="px-2 py-2 text-center font-mono-num font-bold text-slate-900 dark:text-white border-l border-blue-100 dark:border-blue-900/40 bg-blue-50/30 dark:bg-blue-950/20">
+                            @if ($showMonthlyColumns)
+                                @foreach ($months as $month)
+                                    @php
+                                        $monthScore = $summary['monthly_scores'][$month] ?? [
+                                            'jml_jukir' => 0,
+                                            'hijau' => 0,
+                                            'kuning' => 0,
+                                            'merah' => 0,
+                                            'persen_hijau_bulat' => 0,
+                                            'persen_kuning_bulat' => 0,
+                                            'persen_merah_bulat' => 0,
+                                            'skor_mutu' => 0.0,
+                                            'skor_beban' => 0.0,
+                                            'skor_akhir' => 0.0,
+                                        ];
+                                    @endphp
+                                    <td class="px-2.5 py-2.5 text-center font-mono-num font-semibold text-blue-600 dark:text-blue-400 border-l border-gray-200 dark:border-gray-700">
+                                        {{ $monthScore['jml_jukir'] }}
+                                    </td>
+                                    <td class="px-2 py-2.5 text-center font-mono-num">
+                                        <span title="{{ $monthScore['hijau'] ?? 0 }}/{{ $monthScore['jml_jukir'] }} Jukir Hijau"
+                                            class="inline-flex px-2 py-0.5 font-semibold rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+                                            {{ $monthScore['persen_hijau_bulat'] ?? 0 }}%
+                                        </span>
+                                    </td>
+                                    <td class="px-2 py-2.5 text-center font-mono-num">
+                                        <span title="{{ $monthScore['kuning'] ?? 0 }}/{{ $monthScore['jml_jukir'] }} Jukir Kuning"
+                                            class="inline-flex px-2 py-0.5 font-semibold rounded-full bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300">
+                                            {{ $monthScore['persen_kuning_bulat'] ?? 0 }}%
+                                        </span>
+                                    </td>
+                                    <td class="px-2 py-2.5 text-center font-mono-num">
+                                        <span title="{{ $monthScore['merah'] ?? 0 }}/{{ $monthScore['jml_jukir'] }} Jukir Merah"
+                                            class="inline-flex px-2 py-0.5 font-semibold rounded-full bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">
+                                            {{ $monthScore['persen_merah_bulat'] ?? 0 }}%
+                                        </span>
+                                    </td>
+                                    <td class="px-2 py-2.5 text-center font-mono-num">
+                                        <span class="inline-flex px-2 py-0.5 font-semibold rounded-full bg-blue-100 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">
+                                            {{ number_format($monthScore['skor_mutu'], 2) }}
+                                        </span>
+                                    </td>
+                                    <td class="px-2 py-2.5 text-center font-mono-num">
+                                        <span class="inline-flex px-2 py-0.5 font-semibold rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
+                                            {{ number_format($monthScore['skor_beban'], 2) }}
+                                        </span>
+                                    </td>
+                                    <td class="px-2 py-2.5 text-center font-mono-num">
+                                        <span class="inline-flex px-2 py-0.5 font-semibold rounded-full bg-purple-100 text-purple-700 dark:bg-purple-950/60 dark:text-purple-300">
+                                            {{ number_format($monthScore['skor_akhir'], 2) }}
+                                        </span>
+                                    </td>
+                                @endforeach
+                            @endif
+
+                            <!-- Total Periode -->
+                            <td class="px-2.5 py-2.5 text-center font-mono-num font-bold text-blue-600 dark:text-blue-400 border-l-2 border-indigo-300 dark:border-indigo-700 bg-blue-50/30 dark:bg-blue-950/20">
                                 {{ $summary['total_jukir'] }}
                             </td>
-                            <td class="px-2 py-2 text-center font-mono-num font-bold text-emerald-600 dark:text-emerald-400 bg-blue-50/30 dark:bg-blue-950/20">
-                                {{ number_format($summary['persen_hijau']) }}%
+                            <td class="px-2 py-2.5 text-center font-mono-num font-bold bg-blue-50/30 dark:bg-blue-950/20">
+                                <span title="{{ $summary['total_hijau'] ?? 0 }}/{{ $summary['total_jukir'] }} Jukir Hijau"
+                                    class="inline-flex px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+                                    {{ $summary['persen_hijau_bulat'] ?? 0 }}%
+                                </span>
                             </td>
-                            <td class="px-2 py-2 text-center font-mono-num font-bold text-amber-600 dark:text-amber-400 bg-blue-50/30 dark:bg-blue-950/20">
-                                {{ number_format($summary['persen_kuning']) }}%
+                            <td class="px-2 py-2.5 text-center font-mono-num font-bold bg-blue-50/30 dark:bg-blue-950/20">
+                                <span title="{{ $summary['total_kuning'] ?? 0 }}/{{ $summary['total_jukir'] }} Jukir Kuning"
+                                    class="inline-flex px-2 py-0.5 rounded-full bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300">
+                                    {{ $summary['persen_kuning_bulat'] ?? 0 }}%
+                                </span>
                             </td>
-                            <td class="px-2 py-2 text-center font-mono-num font-bold text-rose-600 dark:text-rose-400 bg-blue-50/30 dark:bg-blue-950/20">
-                                {{ number_format($summary['persen_merah']) }}%
+                            <td class="px-2 py-2.5 text-center font-mono-num font-bold bg-blue-50/30 dark:bg-blue-950/20">
+                                <span title="{{ $summary['total_merah'] ?? 0 }}/{{ $summary['total_jukir'] }} Jukir Merah"
+                                    class="inline-flex px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300">
+                                    {{ $summary['persen_merah_bulat'] ?? 0 }}%
+                                </span>
                             </td>
-                            <td class="px-3 py-2 text-center font-mono-num font-bold text-blue-700 dark:text-blue-300 border-l border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40">
-                                {{ number_format($summary['skor_akhir'], 2) }}
+
+                            <!-- Skor Periode -->
+                            <td class="px-3 py-2.5 text-center font-mono-num font-bold border-l border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-700/50">
+                                <span class="inline-flex px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">
+                                    {{ number_format($summary['skor_mutu'], 2) }}
+                                </span>
+                            </td>
+                            <td class="px-3 py-2.5 text-center font-mono-num font-bold bg-gray-50 dark:bg-gray-700/50">
+                                <span class="inline-flex px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300">
+                                    {{ number_format($summary['skor_beban'], 2) }}
+                                </span>
+                            </td>
+                            <td class="px-3 py-2.5 text-center font-mono-num font-bold bg-gray-50 dark:bg-gray-700/50">
+                                <span class="inline-flex px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800 dark:bg-purple-950/60 dark:text-purple-300">
+                                    {{ number_format($summary['skor_akhir'], 2) }}
+                                </span>
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="{{ count($selectedMonths) * 4 + 6 }}" class="py-12 text-center text-slate-400">
+                            <td colspan="{{ ($showMonthlyColumns ? count($months) * 7 : 0) + 8 }}"
+                                class="py-12 text-center text-gray-400">
                                 <svg class="w-10 h-10 mx-auto mb-2 opacity-30" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m8.5-3 1 3m0 0 .5 1.5m-.5-1.5h-9.5m0 0-.5 1.5" />
                                 </svg>
-                                Tidak ada data rekap tahunan yang ditemukan
+                                Tidak ada data rekap untuk periode {{ $periodeLabel }}.
                             </td>
                         </tr>
                     @endforelse
                 </tbody>
+                <tfoot class="sticky bottom-0 bg-white dark:bg-gray-800 z-10">
+                    <tr class="text-gray-700 dark:text-gray-200 border-t-2 border-indigo-300 dark:border-indigo-700">
+                        <td class="sticky left-0 px-3 sm:px-4 py-2.5 text-xs italic font-bold bg-white dark:bg-gray-800 z-10 border-r border-gray-200 dark:border-gray-700">
+                            # ({{ count($processedSummaries) }} Korlap)
+                        </td>
+                        <td colspan="{{ ($showMonthlyColumns ? count($months) * 7 : 0) + 7 }}" class="px-4 py-2.5"></td>
+                    </tr>
+                </tfoot>
             </table>
         </div>
     </x-card>

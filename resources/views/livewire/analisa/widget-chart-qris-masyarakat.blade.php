@@ -6,10 +6,10 @@
                 <span class="inline-block w-2 h-2 rounded-full bg-blue-600 dark:bg-blue-400"></span>
                 <span>Analisa Data QRIS</span>
             </div>
-            <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+            <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-gray-800 dark:text-white">
                 Analisa QRIS
             </h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
                 Monitoring tren dan volume transaksi pembayaran parkir non-tunai berbasis QRIS (Motor Rp 1.000, Mobil Rp 2.000, &amp; QRIS Dinamis).
             </p>
         </div>
@@ -18,19 +18,19 @@
     <!-- Main Card Container -->
     <x-card class="overflow-hidden">
         {{-- ─── Filter Bar ─────────────────────────────────────────────── --}}
-        <div class="p-4 sm:p-5 border-b border-slate-100 dark:border-slate-800/80 bg-slate-50/50 dark:bg-slate-900/50">
+        <div class="p-4 sm:p-5 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                 {{-- Group Left: Pengirim & Periode --}}
                 <div class="flex flex-wrap items-center gap-4">
                     {{-- Filter Pengirim --}}
                     <div>
                         <p
-                            class="text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">
+                            class="text-[11px] font-bold text-gray-500 dark:text-gray-400 mb-1.5 uppercase tracking-wider">
                             Pengirim
                         </p>
-                        <div class="inline-flex p-0.5 bg-slate-200/70 dark:bg-slate-800 rounded-xl">
+                        <div class="inline-flex p-0.5 bg-gray-200/70 dark:bg-gray-700 rounded-lg">
                             <button type="button" wire:click="setFilterSender('disensor')"
-                                class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $filterSender === 'disensor' ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-300 shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white' }}">
+                                class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $filterSender === 'disensor' ? 'bg-white dark:bg-gray-600 text-blue-600 dark:text-blue-300 shadow-xs' : 'text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-white' }}">
                                 <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2"
                                     stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round"
@@ -39,7 +39,7 @@
                                 Disensor
                             </button>
                             <button type="button" wire:click="setFilterSender('semua')"
-                                class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $filterSender === 'semua' ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-300 shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white' }}">
+                                class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $filterSender === 'semua' ? 'bg-white dark:bg-gray-600 text-blue-600 dark:text-blue-300 shadow-xs' : 'text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-white' }}">
                                 <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2"
                                     stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round"
@@ -53,24 +53,24 @@
                     {{-- Filter Periode --}}
                     <div>
                         <p
-                            class="text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">
+                            class="text-[11px] font-bold text-gray-500 dark:text-gray-400 mb-1.5 uppercase tracking-wider">
                             Periode
                         </p>
-                        <div class="inline-flex p-0.5 bg-slate-200/70 dark:bg-slate-800 rounded-xl">
+                        <div class="inline-flex p-0.5 bg-gray-200/70 dark:bg-gray-700 rounded-lg">
                             <button type="button" wire:click="setPeriode('7_hari')"
-                                class="px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $periode === '7_hari' ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-300 shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white' }}">
+                                class="px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $periode === '7_hari' ? 'bg-white dark:bg-gray-600 text-blue-600 dark:text-blue-300 shadow-xs' : 'text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-white' }}">
                                 7 Hari
                             </button>
                             <button type="button" wire:click="setPeriode('1_bulan')"
-                                class="px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $periode === '1_bulan' ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-300 shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white' }}">
+                                class="px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $periode === '1_bulan' ? 'bg-white dark:bg-gray-600 text-blue-600 dark:text-blue-300 shadow-xs' : 'text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-white' }}">
                                 1 Bulan
                             </button>
                             <button type="button" wire:click="setPeriode('1_tahun')"
-                                class="px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $periode === '1_tahun' ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-300 shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white' }}">
+                                class="px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $periode === '1_tahun' ? 'bg-white dark:bg-gray-600 text-blue-600 dark:text-blue-300 shadow-xs' : 'text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-white' }}">
                                 1 Tahun
                             </button>
                             <button type="button" wire:click="setPeriode('kustom')"
-                                class="px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $periode === 'kustom' ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-300 shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white' }}">
+                                class="px-3 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $periode === 'kustom' ? 'bg-white dark:bg-gray-600 text-blue-600 dark:text-blue-300 shadow-xs' : 'text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-white' }}">
                                 Kustom
                             </button>
                         </div>
@@ -82,12 +82,12 @@
                     {{-- Tipe Grafik --}}
                     <div>
                         <p
-                            class="text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">
+                            class="text-[11px] font-bold text-gray-500 dark:text-gray-400 mb-1.5 uppercase tracking-wider">
                             Tipe Grafik
                         </p>
-                        <div class="inline-flex p-0.5 bg-slate-200/70 dark:bg-slate-800 rounded-xl">
+                        <div class="inline-flex p-0.5 bg-gray-200/70 dark:bg-gray-700 rounded-lg">
                             <button type="button" wire:click="setChartType('bar')" title="Diagram Batang"
-                                class="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $chartType === 'bar' ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-300 shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white' }}">
+                                class="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $chartType === 'bar' ? 'bg-white dark:bg-gray-600 text-blue-600 dark:text-blue-300 shadow-xs' : 'text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-white' }}">
                                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2"
                                     stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round"
@@ -96,7 +96,7 @@
                                 <span>Batang</span>
                             </button>
                             <button type="button" wire:click="setChartType('line')" title="Diagram Garis"
-                                class="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $chartType === 'line' ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-300 shadow-xs' : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white' }}">
+                                class="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-lg transition-all cursor-pointer {{ $chartType === 'line' ? 'bg-white dark:bg-gray-600 text-blue-600 dark:text-blue-300 shadow-xs' : 'text-gray-600 dark:text-gray-300 hover:text-gray-800 dark:hover:text-white' }}">
                                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2"
                                     stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round"
@@ -111,11 +111,11 @@
                     @if ($periode === '1_tahun')
                         <div>
                             <p
-                                class="text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">
+                                class="text-[11px] font-bold text-gray-500 dark:text-gray-400 mb-1.5 uppercase tracking-wider">
                                 Komparasi
                             </p>
                             <button type="button" wire:click="toggleComparing"
-                                class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl border transition-all cursor-pointer {{ $isComparing ? 'bg-amber-500 hover:bg-amber-600 text-white border-amber-500 shadow-xs' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700' }}">
+                                class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg border transition-all cursor-pointer {{ $isComparing ? 'bg-amber-500 hover:bg-amber-600 text-white border-amber-500 shadow-xs' : 'bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-600' }}">
                                 <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2"
                                     stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round"
@@ -134,19 +134,19 @@
                         @if ($periode === '1_tahun')
                             @if ($isComparing)
                                 <p
-                                    class="text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">
+                                    class="text-[11px] font-bold text-gray-500 dark:text-gray-400 mb-1.5 uppercase tracking-wider">
                                     Pilih Tahun
                                 </p>
                                 <div class="flex items-center gap-2">
                                     <select wire:model.live="tahun"
-                                        class="form-select text-xs py-1.5 px-2.5 rounded-xl border-purple-300 dark:border-purple-600 font-semibold text-purple-700 dark:text-purple-300 bg-white dark:bg-slate-800">
+                                        class="form-select text-xs py-1.5 px-2.5 rounded-lg border-purple-300 dark:border-purple-600 font-semibold text-purple-700 dark:text-purple-300 bg-white dark:bg-gray-700">
                                         @foreach ($availableYears as $yr)
                                             <option value="{{ $yr }}">{{ $yr }}</option>
                                         @endforeach
                                     </select>
-                                    <span class="text-xs font-black text-slate-400">VS</span>
+                                    <span class="text-xs font-black text-gray-400">VS</span>
                                     <select wire:model.live="tahunPembanding"
-                                        class="form-select text-xs py-1.5 px-2.5 rounded-xl border-amber-300 dark:border-amber-600 font-semibold text-amber-700 dark:text-amber-300 bg-white dark:bg-slate-800">
+                                        class="form-select text-xs py-1.5 px-2.5 rounded-lg border-amber-300 dark:border-amber-600 font-semibold text-amber-700 dark:text-amber-300 bg-white dark:bg-gray-700">
                                         @foreach ($availableYears as $yr)
                                             <option value="{{ $yr }}"
                                                 {{ (int) $yr === (int) $tahun ? 'disabled' : '' }}>{{ $yr }}
@@ -156,11 +156,11 @@
                                 </div>
                             @else
                                 <p
-                                    class="text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">
+                                    class="text-[11px] font-bold text-gray-500 dark:text-gray-400 mb-1.5 uppercase tracking-wider">
                                     Tahun
                                 </p>
                                 <select wire:model.live="tahun"
-                                    class="form-select text-xs py-1.5 px-3 rounded-xl border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 font-semibold text-slate-800 dark:text-slate-200">
+                                    class="form-select text-xs py-1.5 px-3 rounded-lg border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 font-semibold text-gray-700 dark:text-gray-200">
                                     @foreach ($availableYears as $yr)
                                         <option value="{{ $yr }}">{{ $yr }}</option>
                                     @endforeach
@@ -168,23 +168,23 @@
                             @endif
                         @elseif ($periode === 'kustom')
                             <p
-                                class="text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">
+                                class="text-[11px] font-bold text-gray-500 dark:text-gray-400 mb-1.5 uppercase tracking-wider">
                                 Rentang Tanggal
                             </p>
                             <div class="flex items-center gap-2">
                                 <input type="date" wire:model.live="startDate" max="{{ $maxAvailableDate }}"
-                                    class="form-input text-xs py-1.5 px-2.5 rounded-xl border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
-                                <span class="text-xs font-bold text-slate-400">s/d</span>
+                                    class="form-input text-xs py-1.5 px-2.5 rounded-lg border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700">
+                                <span class="text-xs font-bold text-gray-400">s/d</span>
                                 <input type="date" wire:model.live="endDate" max="{{ $maxAvailableDate }}"
-                                    class="form-input text-xs py-1.5 px-2.5 rounded-xl border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
+                                    class="form-input text-xs py-1.5 px-2.5 rounded-lg border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700">
                             </div>
                         @else
                             <p
-                                class="text-[11px] font-bold text-slate-500 dark:text-slate-400 mb-1.5 uppercase tracking-wider">
+                                class="text-[11px] font-bold text-gray-500 dark:text-gray-400 mb-1.5 uppercase tracking-wider">
                                 Tanggal Acuan
                             </p>
                             <input type="date" wire:model.live="referenceDate" max="{{ $maxAvailableDate }}"
-                                class="form-input text-xs py-1.5 px-3 rounded-xl border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800">
+                                class="form-input text-xs py-1.5 px-3 rounded-lg border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700">
                         @endif
                     </div>
                 </div>
@@ -194,7 +194,7 @@
         {{-- Notice jika data filter disensor tidak tersedia di tahun historis --}}
         @if (!empty($summary['notice']))
             <div
-                class="mx-4 sm:mx-6 mt-4 p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 flex items-center gap-2.5 text-xs text-amber-800 dark:text-amber-300">
+                class="mx-4 sm:mx-6 mt-4 p-3 rounded-lg bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 flex items-center gap-2.5 text-xs text-amber-800 dark:text-amber-300">
                 <svg class="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0" fill="none" viewBox="0 0 24 24"
                     stroke-width="2" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round"
@@ -210,7 +210,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
                     {{-- Card 1: Total Transaksi YoY --}}
                     <div
-                        class="rounded-2xl border border-purple-200/80 dark:border-purple-900/50 bg-purple-50/40 dark:bg-slate-800/60 p-4 relative overflow-hidden">
+                        class="rounded-lg border border-purple-200/80 dark:border-purple-900/50 bg-purple-50/40 dark:bg-gray-700 p-4 relative overflow-hidden">
                         <div class="flex items-center justify-between">
                             <span
                                 class="text-xs font-bold text-purple-700 dark:text-purple-300 uppercase tracking-wider">Total
@@ -231,22 +231,22 @@
                             <div class="flex items-baseline justify-between">
                                 <span
                                     class="text-xs font-semibold text-purple-600 dark:text-purple-400">{{ $summary['year1'] }}:</span>
-                                <span class="text-lg font-black text-slate-900 dark:text-white font-mono-num">
+                                <span class="text-lg font-black text-gray-800 dark:text-white font-mono-num">
                                     {{ number_format($summary['tot1Trx']) }} <span
-                                        class="text-xs font-normal text-slate-500">trx</span>
+                                        class="text-xs font-normal text-gray-500">trx</span>
                                 </span>
                             </div>
                             <div
-                                class="flex items-baseline justify-between border-t border-purple-100 dark:border-slate-700/80 pt-1.5">
+                                class="flex items-baseline justify-between border-t border-purple-100 dark:border-gray-600/80 pt-1.5">
                                 <span
                                     class="text-xs font-semibold text-amber-600 dark:text-amber-400">{{ $summary['year2'] }}:</span>
-                                <span class="text-sm font-bold text-slate-700 dark:text-slate-300 font-mono-num">
+                                <span class="text-sm font-bold text-gray-700 dark:text-gray-300 font-mono-num">
                                     {{ number_format($summary['tot2Trx']) }} <span
-                                        class="text-xs font-normal text-slate-500">trx</span>
+                                        class="text-xs font-normal text-gray-500">trx</span>
                                 </span>
                             </div>
                         </div>
-                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-2 font-medium">
+                        <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-2 font-medium">
                             Selisih: <strong
                                 class="{{ $summary['diffTotalTrx'] >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400' }} font-mono-num">{{ $summary['diffTotalTrx'] >= 0 ? '+' : '' }}{{ number_format($summary['diffTotalTrx']) }}
                                 trx</strong>
@@ -255,7 +255,7 @@
 
                     {{-- Card 2: Total Pendapatan YoY --}}
                     <div
-                        class="rounded-2xl border border-amber-200/80 dark:border-amber-900/50 bg-amber-50/40 dark:bg-slate-800/60 p-4 relative overflow-hidden">
+                        class="rounded-lg border border-amber-200/80 dark:border-amber-900/50 bg-amber-50/40 dark:bg-gray-700 p-4 relative overflow-hidden">
                         <div class="flex items-center justify-between">
                             <span
                                 class="text-xs font-bold text-amber-700 dark:text-amber-300 uppercase tracking-wider">Total
@@ -276,20 +276,20 @@
                             <div class="flex items-baseline justify-between">
                                 <span
                                     class="text-xs font-semibold text-purple-600 dark:text-purple-400">{{ $summary['year1'] }}:</span>
-                                <span class="text-lg font-black text-slate-900 dark:text-white font-mono-num">
+                                <span class="text-lg font-black text-gray-800 dark:text-white font-mono-num">
                                     Rp {{ number_format($summary['tot1Rp']) }}
                                 </span>
                             </div>
                             <div
-                                class="flex items-baseline justify-between border-t border-amber-100 dark:border-slate-700/80 pt-1.5">
+                                class="flex items-baseline justify-between border-t border-amber-100 dark:border-gray-600/80 pt-1.5">
                                 <span
                                     class="text-xs font-semibold text-amber-600 dark:text-amber-400">{{ $summary['year2'] }}:</span>
-                                <span class="text-sm font-bold text-slate-700 dark:text-slate-300 font-mono-num">
+                                <span class="text-sm font-bold text-gray-700 dark:text-gray-300 font-mono-num">
                                     Rp {{ number_format($summary['tot2Rp']) }}
                                 </span>
                             </div>
                         </div>
-                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-2 font-medium">
+                        <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-2 font-medium">
                             Selisih: <strong
                                 class="{{ $summary['diffTotalRp'] >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400' }} font-mono-num">{{ $summary['diffTotalRp'] >= 0 ? '+' : '' }}Rp
                                 {{ number_format($summary['diffTotalRp']) }}</strong>
@@ -298,7 +298,7 @@
 
                     {{-- Card 3: Motor (1k) YoY --}}
                     <div
-                        class="rounded-2xl border border-cyan-200/80 dark:border-cyan-900/50 bg-cyan-50/40 dark:bg-slate-800/60 p-4 relative overflow-hidden">
+                        class="rounded-lg border border-cyan-200/80 dark:border-cyan-900/50 bg-cyan-50/40 dark:bg-gray-700 p-4 relative overflow-hidden">
                         <div class="flex items-center justify-between">
                             <span
                                 class="text-xs font-bold text-cyan-700 dark:text-cyan-300 uppercase tracking-wider">Motor
@@ -319,22 +319,22 @@
                             <div class="flex items-baseline justify-between">
                                 <span
                                     class="text-xs font-semibold text-purple-600 dark:text-purple-400">{{ $summary['year1'] }}:</span>
-                                <span class="text-base font-black text-slate-900 dark:text-white font-mono-num">
+                                <span class="text-base font-black text-gray-800 dark:text-white font-mono-num">
                                     {{ number_format($summary['tot1MotorTrx']) }} <span
-                                        class="text-xs font-normal text-slate-500">trx</span>
+                                        class="text-xs font-normal text-gray-500">trx</span>
                                 </span>
                             </div>
                             <div
-                                class="flex items-baseline justify-between border-t border-cyan-100 dark:border-slate-700/80 pt-1.5">
+                                class="flex items-baseline justify-between border-t border-cyan-100 dark:border-gray-600/80 pt-1.5">
                                 <span
                                     class="text-xs font-semibold text-amber-600 dark:text-amber-400">{{ $summary['year2'] }}:</span>
-                                <span class="text-sm font-semibold text-slate-700 dark:text-slate-300 font-mono-num">
+                                <span class="text-sm font-semibold text-gray-700 dark:text-gray-300 font-mono-num">
                                     {{ number_format($summary['tot2MotorTrx']) }} <span
-                                        class="text-xs font-normal text-slate-500">trx</span>
+                                        class="text-xs font-normal text-gray-500">trx</span>
                                 </span>
                             </div>
                         </div>
-                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-2 font-medium">
+                        <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-2 font-medium">
                             Selisih: <strong
                                 class="{{ $summary['diffMotorTrx'] >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400' }} font-mono-num">{{ $summary['diffMotorTrx'] >= 0 ? '+' : '' }}{{ number_format($summary['diffMotorTrx']) }}
                                 trx</strong>
@@ -343,7 +343,7 @@
 
                     {{-- Card 4: Mobil (2k) YoY --}}
                     <div
-                        class="rounded-2xl border border-indigo-200/80 dark:border-indigo-900/50 bg-indigo-50/40 dark:bg-slate-800/60 p-4 relative overflow-hidden">
+                        class="rounded-lg border border-indigo-200/80 dark:border-indigo-900/50 bg-indigo-50/40 dark:bg-gray-700 p-4 relative overflow-hidden">
                         <div class="flex items-center justify-between">
                             <span
                                 class="text-xs font-bold text-indigo-700 dark:text-indigo-300 uppercase tracking-wider">Mobil
@@ -364,22 +364,22 @@
                             <div class="flex items-baseline justify-between">
                                 <span
                                     class="text-xs font-semibold text-purple-600 dark:text-purple-400">{{ $summary['year1'] }}:</span>
-                                <span class="text-base font-black text-slate-900 dark:text-white font-mono-num">
+                                <span class="text-base font-black text-gray-800 dark:text-white font-mono-num">
                                     {{ number_format($summary['tot1MobilTrx']) }} <span
-                                        class="text-xs font-normal text-slate-500">trx</span>
+                                        class="text-xs font-normal text-gray-500">trx</span>
                                 </span>
                             </div>
                             <div
-                                class="flex items-baseline justify-between border-t border-indigo-100 dark:border-slate-700/80 pt-1.5">
+                                class="flex items-baseline justify-between border-t border-indigo-100 dark:border-gray-600/80 pt-1.5">
                                 <span
                                     class="text-xs font-semibold text-amber-600 dark:text-amber-400">{{ $summary['year2'] }}:</span>
-                                <span class="text-sm font-semibold text-slate-700 dark:text-slate-300 font-mono-num">
+                                <span class="text-sm font-semibold text-gray-700 dark:text-gray-300 font-mono-num">
                                     {{ number_format($summary['tot2MobilTrx']) }} <span
-                                        class="text-xs font-normal text-slate-500">trx</span>
+                                        class="text-xs font-normal text-gray-500">trx</span>
                                 </span>
                             </div>
                         </div>
-                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-2 font-medium">
+                        <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-2 font-medium">
                             Selisih: <strong
                                 class="{{ $summary['diffMobilTrx'] >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400' }} font-mono-num">{{ $summary['diffMobilTrx'] >= 0 ? '+' : '' }}{{ number_format($summary['diffMobilTrx']) }}
                                 trx</strong>
@@ -388,7 +388,7 @@
 
                     {{-- Card 5: QRIS Dinamis YoY --}}
                     <div
-                        class="rounded-2xl border border-amber-200/80 dark:border-amber-900/50 bg-amber-50/40 dark:bg-slate-800/60 p-4 relative overflow-hidden">
+                        class="rounded-lg border border-amber-200/80 dark:border-amber-900/50 bg-amber-50/40 dark:bg-gray-700 p-4 relative overflow-hidden">
                         <div class="flex items-center justify-between">
                             <span
                                 class="text-xs font-bold text-amber-700 dark:text-amber-300 uppercase tracking-wider">QRIS Dinamis</span>
@@ -408,22 +408,22 @@
                             <div class="flex items-baseline justify-between">
                                 <span
                                     class="text-xs font-semibold text-purple-600 dark:text-purple-400">{{ $summary['year1'] }}:</span>
-                                <span class="text-base font-black text-slate-900 dark:text-white font-mono-num">
+                                <span class="text-base font-black text-gray-800 dark:text-white font-mono-num">
                                     {{ number_format($summary['tot1DinamisTrx'] ?? 0) }} <span
-                                        class="text-xs font-normal text-slate-500">trx</span>
+                                        class="text-xs font-normal text-gray-500">trx</span>
                                 </span>
                             </div>
                             <div
-                                class="flex items-baseline justify-between border-t border-amber-100 dark:border-slate-700/80 pt-1.5">
+                                class="flex items-baseline justify-between border-t border-amber-100 dark:border-gray-600/80 pt-1.5">
                                 <span
                                     class="text-xs font-semibold text-amber-600 dark:text-amber-400">{{ $summary['year2'] }}:</span>
-                                <span class="text-sm font-semibold text-slate-700 dark:text-slate-300 font-mono-num">
+                                <span class="text-sm font-semibold text-gray-700 dark:text-gray-300 font-mono-num">
                                     {{ number_format($summary['tot2DinamisTrx'] ?? 0) }} <span
-                                        class="text-xs font-normal text-slate-500">trx</span>
+                                        class="text-xs font-normal text-gray-500">trx</span>
                                 </span>
                             </div>
                         </div>
-                        <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-2 font-medium">
+                        <p class="text-[11px] text-gray-500 dark:text-gray-400 mt-2 font-medium">
                             Selisih: <strong
                                 class="{{ ($summary['diffDinamisTrx'] ?? 0) >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400' }} font-mono-num">{{ ($summary['diffDinamisTrx'] ?? 0) >= 0 ? '+' : '' }}{{ number_format($summary['diffDinamisTrx'] ?? 0) }}
                                 trx</strong>
@@ -438,11 +438,11 @@
                             style="background-color: #9333ea;"></div>
                         <div class="flex items-center justify-between">
                             <span
-                                class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                                class="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                                 {{ $filterSender === 'disensor' ? 'Trx Masyarakat' : 'Semua Trx' }}
                             </span>
                             <span
-                                class="p-1.5 rounded-lg bg-purple-50 text-purple-600 dark:bg-purple-950/60 dark:text-purple-400">
+                                class="p-2 rounded-full bg-purple-100 text-purple-500 dark:bg-purple-500 dark:text-purple-100">
                                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
                                     stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round"
@@ -451,9 +451,9 @@
                             </span>
                         </div>
                         <div class="mt-3">
-                            <div class="text-xl font-extrabold text-slate-900 dark:text-white font-mono-num">
+                            <div class="text-xl font-extrabold text-gray-800 dark:text-white font-mono-num">
                                 {{ number_format($summary['totTrx']) }} <span
-                                    class="text-xs font-normal text-slate-500">trx</span>
+                                    class="text-xs font-normal text-gray-500">trx</span>
                             </div>
                             <p class="text-xs font-bold text-purple-600 dark:text-purple-400 mt-1 font-mono-num">
                                 Rp {{ number_format($summary['totRp']) }}
@@ -467,7 +467,7 @@
                         </div>
                         <div class="flex items-center justify-between">
                             <span
-                                class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Motor
+                                class="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Motor
                                 (Rp 1.000)</span>
                             <span
                                 class="text-xs font-extrabold text-cyan-700 dark:text-cyan-300 bg-cyan-50 dark:bg-cyan-950/60 px-2 py-0.5 rounded-full font-mono-num">
@@ -475,13 +475,13 @@
                             </span>
                         </div>
                         <div class="mt-3">
-                            <div class="text-xl font-extrabold text-slate-900 dark:text-white font-mono-num">
+                            <div class="text-xl font-extrabold text-gray-800 dark:text-white font-mono-num">
                                 {{ number_format($summary['totMotor']) }} <span
-                                    class="text-xs font-normal text-slate-500">trx</span>
+                                    class="text-xs font-normal text-gray-500">trx</span>
                             </div>
                             <p class="text-xs font-bold text-cyan-600 dark:text-cyan-400 mt-1 font-mono-num">
                                 Rp {{ number_format($summary['totMotorRp']) }}
-                                <span class="text-slate-400 font-normal">({{ $summary['pctMotorRp'] }}%)</span>
+                                <span class="text-gray-400 font-normal">({{ $summary['pctMotorRp'] }}%)</span>
                             </p>
                         </div>
                     </x-card>
@@ -492,7 +492,7 @@
                             style="background-color: #a855f7;"></div>
                         <div class="flex items-center justify-between">
                             <span
-                                class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Mobil
+                                class="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">Mobil
                                 (Rp 2.000)</span>
                             <span
                                 class="text-xs font-extrabold text-purple-700 dark:text-purple-300 bg-purple-50 dark:bg-purple-950/60 px-2 py-0.5 rounded-full font-mono-num">
@@ -500,13 +500,13 @@
                             </span>
                         </div>
                         <div class="mt-3">
-                            <div class="text-xl font-extrabold text-slate-900 dark:text-white font-mono-num">
+                            <div class="text-xl font-extrabold text-gray-800 dark:text-white font-mono-num">
                                 {{ number_format($summary['totMobil']) }} <span
-                                    class="text-xs font-normal text-slate-500">trx</span>
+                                    class="text-xs font-normal text-gray-500">trx</span>
                             </div>
                             <p class="text-xs font-bold text-purple-600 dark:text-purple-400 mt-1 font-mono-num">
                                 Rp {{ number_format($summary['totMobilRp']) }}
-                                <span class="text-slate-400 font-normal">({{ $summary['pctMobilRp'] }}%)</span>
+                                <span class="text-gray-400 font-normal">({{ $summary['pctMobilRp'] }}%)</span>
                             </p>
                         </div>
                     </x-card>
@@ -517,36 +517,36 @@
                             style="background-color: #f59e0b;"></div>
                         <div class="flex items-center justify-between">
                             <span
-                                class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">QRIS Dinamis</span>
+                                class="text-xs font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">QRIS Dinamis</span>
                             <span
                                 class="text-xs font-extrabold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/60 px-2 py-0.5 rounded-full font-mono-num">
                                 {{ $summary['pctDinamis'] }}%
                             </span>
                         </div>
                         <div class="mt-3">
-                            <div class="text-xl font-extrabold text-slate-900 dark:text-white font-mono-num">
+                            <div class="text-xl font-extrabold text-gray-800 dark:text-white font-mono-num">
                                 {{ number_format($summary['totDinamis']) }} <span
-                                    class="text-xs font-normal text-slate-500">trx</span>
+                                    class="text-xs font-normal text-gray-500">trx</span>
                             </div>
                             <p class="text-xs font-bold text-amber-600 dark:text-amber-400 mt-1 font-mono-num">
                                 Rp {{ number_format($summary['totDinamisRp']) }}
-                                <span class="text-slate-400 font-normal">({{ $summary['pctDinamisRp'] }}%)</span>
+                                <span class="text-gray-400 font-normal">({{ $summary['pctDinamisRp'] }}%)</span>
                             </p>
                         </div>
                     </x-card>
                 </div>
 
                 {{-- Rasio Bar 3 Kategori --}}
-                <div class="mt-4 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/40">
+                <div class="mt-4 p-4 rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800">
                     <div class="flex items-center justify-between mb-2">
-                        <span class="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
+                        <span class="text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider">
                             Rasio Komparasi: Motor (1k) vs Mobil (2k) vs QRIS Dinamis
                         </span>
-                        <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">
+                        <span class="text-xs text-gray-500 dark:text-gray-400 font-medium">
                             {{ $summary['periodeLabel'] }}
                         </span>
                     </div>
-                    <div class="w-full rounded-full overflow-hidden flex bg-slate-200 dark:bg-slate-800 h-2.5">
+                    <div class="w-full rounded-full overflow-hidden flex bg-gray-200 dark:bg-gray-700 h-2.5">
                         <div class="transition-all rounded-l-full"
                             style="width:{{ $summary['pctMotor'] }}%; background:#06b6d4;"
                             title="Motor (1k): {{ $summary['pctMotor'] }}% Trx"></div>
@@ -561,17 +561,17 @@
                         <div class="flex items-center gap-1.5">
                             <span class="w-2.5 h-2.5 rounded-full bg-cyan-500 inline-block"></span>
                             <span class="font-bold text-cyan-600 dark:text-cyan-400">Motor (1k): {{ $summary['pctMotor'] }}% Trx</span>
-                            <span class="text-slate-400 text-xs">({{ $summary['pctMotorRp'] }}% Rp)</span>
+                            <span class="text-gray-400 text-xs">({{ $summary['pctMotorRp'] }}% Rp)</span>
                         </div>
                         <div class="flex items-center gap-1.5">
                             <span class="w-2.5 h-2.5 rounded-full bg-purple-500 inline-block"></span>
                             <span class="font-bold text-purple-600 dark:text-purple-400">Mobil (2k): {{ $summary['pctMobil'] }}% Trx</span>
-                            <span class="text-slate-400 text-xs">({{ $summary['pctMobilRp'] }}% Rp)</span>
+                            <span class="text-gray-400 text-xs">({{ $summary['pctMobilRp'] }}% Rp)</span>
                         </div>
                         <div class="flex items-center gap-1.5">
                             <span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span>
                             <span class="font-bold text-amber-600 dark:text-amber-400">QRIS Dinamis: {{ $summary['pctDinamis'] }}% Trx</span>
-                            <span class="text-slate-400 text-xs">({{ $summary['pctDinamisRp'] }}% Rp)</span>
+                            <span class="text-gray-400 text-xs">({{ $summary['pctDinamisRp'] }}% Rp)</span>
                         </div>
                     </div>
                 </div>
@@ -582,22 +582,22 @@
         <div class="px-4 sm:px-6 pb-6">
             @if (!empty($summary['isComparing']))
                 <div
-                    class="rounded-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden bg-slate-50/40 dark:bg-slate-900/40">
+                    class="rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden bg-gray-50 dark:bg-gray-800">
                     <div
-                        class="flex items-center gap-2 px-4 py-3 bg-slate-100/60 dark:bg-slate-800/60 border-b border-slate-200/80 dark:border-slate-800">
+                        class="flex items-center gap-2 px-4 py-3 bg-gray-100/60 dark:bg-gray-700 border-b border-gray-200 dark:border-gray-700">
                         <svg class="w-4 h-4 text-purple-600 dark:text-purple-400 shrink-0" fill="none"
                             viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                         </svg>
-                        <h4 class="text-xs font-bold text-slate-800 dark:text-white uppercase tracking-wider flex-1">
+                        <h4 class="text-xs font-bold text-gray-700 dark:text-white uppercase tracking-wider flex-1">
                             Perbandingan Kontribusi QRIS terhadap Total Pendapatan
                         </h4>
                         <span
-                            class="text-xs text-slate-500 dark:text-slate-400 font-medium">{{ $summary['periodeLabel'] }}</span>
+                            class="text-xs text-gray-500 dark:text-gray-400 font-medium">{{ $summary['periodeLabel'] }}</span>
                     </div>
                     <div
-                        class="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-slate-200/80 dark:divide-slate-800 p-4 gap-4">
+                        class="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-gray-200/80 dark:divide-gray-700 p-4 gap-4">
                         {{-- Year 1 --}}
                         <div>
                             <div class="flex items-center justify-between mb-2">
@@ -606,17 +606,17 @@
                                     <span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span> Tahun
                                     {{ $summary['year1'] }}
                                 </span>
-                                <span class="text-xs font-bold text-slate-800 dark:text-slate-200 font-mono-num">
-                                    {{ $summary['pct1KontribusiRp'] }}% <span class="text-slate-400 font-normal">dari
+                                <span class="text-xs font-bold text-gray-700 dark:text-gray-200 font-mono-num">
+                                    {{ $summary['pct1KontribusiRp'] }}% <span class="text-gray-400 font-normal">dari
                                         total non-tunai</span>
                                 </span>
                             </div>
-                            <div class="w-full rounded-full overflow-hidden bg-slate-200 dark:bg-slate-800 h-2 mb-2">
+                            <div class="w-full rounded-full overflow-hidden bg-gray-200 dark:bg-gray-700 h-2 mb-2">
                                 <div class="h-2 rounded-full bg-purple-500 transition-all"
                                     style="width:{{ min(100, $summary['pct1KontribusiRp']) }}%;"></div>
                             </div>
-                            <div class="flex justify-between text-xs text-slate-500 dark:text-slate-400 font-mono-num">
-                                <span>QRIS Parkir: <strong class="text-slate-800 dark:text-white font-mono-num">Rp
+                            <div class="flex justify-between text-xs text-gray-500 dark:text-gray-400 font-mono-num">
+                                <span>QRIS Parkir: <strong class="text-gray-700 dark:text-white font-mono-num">Rp
                                         {{ number_format($summary['tot1Rp']) }}</strong>
                                     ({{ number_format($summary['tot1Trx']) }} Trx)</span>
                                 <span>Total: Rp {{ number_format($summary['totAll1Rp']) }}</span>
@@ -631,17 +631,17 @@
                                     <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Tahun
                                     {{ $summary['year2'] }}
                                 </span>
-                                <span class="text-xs font-bold text-slate-800 dark:text-slate-200 font-mono-num">
-                                    {{ $summary['pct2KontribusiRp'] }}% <span class="text-slate-400 font-normal">dari
+                                <span class="text-xs font-bold text-gray-700 dark:text-gray-200 font-mono-num">
+                                    {{ $summary['pct2KontribusiRp'] }}% <span class="text-gray-400 font-normal">dari
                                         total non-tunai</span>
                                 </span>
                             </div>
-                            <div class="w-full rounded-full overflow-hidden bg-slate-200 dark:bg-slate-800 h-2 mb-2">
+                            <div class="w-full rounded-full overflow-hidden bg-gray-200 dark:bg-gray-700 h-2 mb-2">
                                 <div class="h-2 rounded-full bg-amber-500 transition-all"
                                     style="width:{{ min(100, $summary['pct2KontribusiRp']) }}%;"></div>
                             </div>
-                            <div class="flex justify-between text-xs text-slate-500 dark:text-slate-400 font-mono-num">
-                                <span>QRIS Parkir: <strong class="text-slate-800 dark:text-white font-mono-num">Rp
+                            <div class="flex justify-between text-xs text-gray-500 dark:text-gray-400 font-mono-num">
+                                <span>QRIS Parkir: <strong class="text-gray-700 dark:text-white font-mono-num">Rp
                                         {{ number_format($summary['tot2Rp']) }}</strong>
                                     ({{ number_format($summary['tot2Trx']) }} Trx)</span>
                                 <span>Total: Rp {{ number_format($summary['totAll2Rp']) }}</span>
@@ -651,32 +651,32 @@
                 </div>
             @else
                 <div
-                    class="rounded-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden bg-slate-50/40 dark:bg-slate-900/40">
+                    class="rounded-lg border border-gray-200 dark:border-gray-700 overflow-hidden bg-gray-50 dark:bg-gray-800">
                     <div
-                        class="flex items-center gap-2 px-4 py-3 bg-slate-100/60 dark:bg-slate-800/60 border-b border-slate-200/80 dark:border-slate-800">
+                        class="flex items-center gap-2 px-4 py-3 bg-gray-100/60 dark:bg-gray-700 border-b border-gray-200 dark:border-gray-700">
                         <svg class="w-4 h-4 text-purple-600 dark:text-purple-400 shrink-0" fill="none"
                             viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                         </svg>
-                        <h4 class="text-xs font-bold text-slate-800 dark:text-white uppercase tracking-wider flex-1">
+                        <h4 class="text-xs font-bold text-gray-700 dark:text-white uppercase tracking-wider flex-1">
                             Kontribusi terhadap Total Pendapatan Non-Tunai
                         </h4>
                         <span
-                            class="text-xs text-slate-500 dark:text-slate-400 font-medium">{{ $summary['periodeLabel'] }}</span>
+                            class="text-xs text-gray-500 dark:text-gray-400 font-medium">{{ $summary['periodeLabel'] }}</span>
                     </div>
 
-                    <div class="p-4 space-y-4 bg-white dark:bg-slate-900">
+                    <div class="p-4 space-y-4 bg-white dark:bg-gray-800">
                         {{-- Baris acuan: Total semua pendapatan --}}
                         <div
-                            class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
-                            <span class="text-xs font-semibold text-slate-600 dark:text-slate-400">Total Seluruh
+                            class="flex items-center justify-between pb-3 border-b border-gray-200 dark:border-gray-700">
+                            <span class="text-xs font-semibold text-gray-600 dark:text-gray-400">Total Seluruh
                                 Transaksi Non-Tunai</span>
                             <div class="text-right">
-                                <span class="text-xs font-extrabold text-slate-900 dark:text-white font-mono-num">Rp
+                                <span class="text-xs font-extrabold text-gray-800 dark:text-white font-mono-num">Rp
                                     {{ number_format($summary['totAllRp']) }}</span>
                                 <span
-                                    class="text-xs text-slate-400 dark:text-slate-500 ml-1 font-mono-num">({{ number_format($summary['totAllTrx']) }}
+                                    class="text-xs text-gray-400 dark:text-gray-400 ml-1 font-mono-num">({{ number_format($summary['totAllTrx']) }}
                                     trx)</span>
                             </div>
                         </div>
@@ -701,7 +701,7 @@
 
                         <div>
                             <p
-                                class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">
+                                class="text-[11px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">
                                 Kontribusi Nominal (Rp)
                             </p>
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -709,13 +709,13 @@
                                 <div>
                                     <div class="flex items-center justify-between mb-1 text-xs">
                                         <span
-                                            class="font-medium text-slate-600 dark:text-slate-400 font-mono-num">Motor:
+                                            class="font-medium text-gray-600 dark:text-gray-400 font-mono-num">Motor:
                                             Rp {{ number_format($summary['totMotorRp']) }}</span>
                                         <span
                                             class="font-bold text-cyan-600 dark:text-cyan-400 font-mono-num">{{ $summary['pctMotorKontribusiRp'] }}%</span>
                                     </div>
                                     <div
-                                        class="w-full rounded-full overflow-hidden bg-slate-100 dark:bg-slate-800 h-2">
+                                        class="w-full rounded-full overflow-hidden bg-gray-100 dark:bg-gray-700 h-2">
                                         <div class="h-2 rounded-full transition-all"
                                             style="width:{{ $motorRpBarW }}%; background:#06b6d4;"></div>
                                     </div>
@@ -724,13 +724,13 @@
                                 <div>
                                     <div class="flex items-center justify-between mb-1 text-xs">
                                         <span
-                                            class="font-medium text-slate-600 dark:text-slate-400 font-mono-num">Mobil:
+                                            class="font-medium text-gray-600 dark:text-gray-400 font-mono-num">Mobil:
                                             Rp {{ number_format($summary['totMobilRp']) }}</span>
                                         <span
                                             class="font-bold text-purple-600 dark:text-purple-400 font-mono-num">{{ $summary['pctMobilKontribusiRp'] }}%</span>
                                     </div>
                                     <div
-                                        class="w-full rounded-full overflow-hidden bg-slate-100 dark:bg-slate-800 h-2">
+                                        class="w-full rounded-full overflow-hidden bg-gray-100 dark:bg-gray-700 h-2">
                                         <div class="h-2 rounded-full transition-all"
                                             style="width:{{ $mobilRpBarW }}%; background:#a855f7;"></div>
                                     </div>
@@ -739,13 +739,13 @@
                                 <div>
                                     <div class="flex items-center justify-between mb-1 text-xs">
                                         <span
-                                            class="font-medium text-slate-600 dark:text-slate-400 font-mono-num">Dinamis:
+                                            class="font-medium text-gray-600 dark:text-gray-400 font-mono-num">Dinamis:
                                             Rp {{ number_format($summary['totDinamisRp'] ?? 0) }}</span>
                                         <span
                                             class="font-bold text-amber-600 dark:text-amber-400 font-mono-num">{{ $summary['pctDinamisKontribusiRp'] ?? 0 }}%</span>
                                     </div>
                                     <div
-                                        class="w-full rounded-full overflow-hidden bg-slate-100 dark:bg-slate-800 h-2">
+                                        class="w-full rounded-full overflow-hidden bg-gray-100 dark:bg-gray-700 h-2">
                                         <div class="h-2 rounded-full transition-all"
                                             style="width:{{ $dinamisRpBarW }}%; background:#f59e0b;"></div>
                                     </div>
@@ -755,7 +755,7 @@
 
                         <div>
                             <p
-                                class="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">
+                                class="text-[11px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-2">
                                 Kontribusi Frekuensi (Trx)
                             </p>
                             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -763,13 +763,13 @@
                                 <div>
                                     <div class="flex items-center justify-between mb-1 text-xs">
                                         <span
-                                            class="font-medium text-slate-600 dark:text-slate-400 font-mono-num">Motor:
+                                            class="font-medium text-gray-600 dark:text-gray-400 font-mono-num">Motor:
                                             {{ number_format($summary['totMotor']) }} trx</span>
                                         <span
                                             class="font-bold text-cyan-600 dark:text-cyan-400 font-mono-num">{{ $summary['pctMotorKontribusiTrx'] }}%</span>
                                     </div>
                                     <div
-                                        class="w-full rounded-full overflow-hidden bg-slate-100 dark:bg-slate-800 h-2">
+                                        class="w-full rounded-full overflow-hidden bg-gray-100 dark:bg-gray-700 h-2">
                                         <div class="h-2 rounded-full transition-all"
                                             style="width:{{ $motorTrxBarW }}%; background:#06b6d4;"></div>
                                     </div>
@@ -778,13 +778,13 @@
                                 <div>
                                     <div class="flex items-center justify-between mb-1 text-xs">
                                         <span
-                                            class="font-medium text-slate-600 dark:text-slate-400 font-mono-num">Mobil:
+                                            class="font-medium text-gray-600 dark:text-gray-400 font-mono-num">Mobil:
                                             {{ number_format($summary['totMobil']) }} trx</span>
                                         <span
                                             class="font-bold text-purple-600 dark:text-purple-400 font-mono-num">{{ $summary['pctMobilKontribusiTrx'] }}%</span>
                                     </div>
                                     <div
-                                        class="w-full rounded-full overflow-hidden bg-slate-100 dark:bg-slate-800 h-2">
+                                        class="w-full rounded-full overflow-hidden bg-gray-100 dark:bg-gray-700 h-2">
                                         <div class="h-2 rounded-full transition-all"
                                             style="width:{{ $mobilTrxBarW }}%; background:#a855f7;"></div>
                                     </div>
@@ -793,13 +793,13 @@
                                 <div>
                                     <div class="flex items-center justify-between mb-1 text-xs">
                                         <span
-                                            class="font-medium text-slate-600 dark:text-slate-400 font-mono-num">Dinamis:
+                                            class="font-medium text-gray-600 dark:text-gray-400 font-mono-num">Dinamis:
                                             {{ number_format($summary['totDinamis'] ?? 0) }} trx</span>
                                         <span
                                             class="font-bold text-amber-600 dark:text-amber-400 font-mono-num">{{ $summary['pctDinamisKontribusiTrx'] ?? 0 }}%</span>
                                     </div>
                                     <div
-                                        class="w-full rounded-full overflow-hidden bg-slate-100 dark:bg-slate-800 h-2">
+                                        class="w-full rounded-full overflow-hidden bg-gray-100 dark:bg-gray-700 h-2">
                                         <div class="h-2 rounded-full transition-all"
                                             style="width:{{ $dinamisTrxBarW }}%; background:#f59e0b;"></div>
                                     </div>
@@ -809,13 +809,13 @@
 
                         {{-- Ringkasan Gabungan --}}
                         <div
-                            class="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs">
-                            <span class="font-semibold text-slate-600 dark:text-slate-400">Total QRIS Parkir (Motor + Mobil + Dinamis):</span>
-                            <div class="font-bold text-slate-900 dark:text-white font-mono-num">
+                            class="pt-3 border-t border-gray-200 dark:border-gray-700 flex flex-wrap items-center justify-between gap-2 text-xs">
+                            <span class="font-semibold text-gray-600 dark:text-gray-400">Total QRIS Parkir (Motor + Mobil + Dinamis):</span>
+                            <div class="font-bold text-gray-800 dark:text-white font-mono-num">
                                 Rp {{ number_format($summary['totRp']) }}
                                 <span
                                     class="text-purple-600 dark:text-purple-400">({{ $summary['pctKontribusiRp'] }}%)</span>
-                                <span class="text-slate-300 dark:text-slate-600 mx-1.5">|</span>
+                                <span class="text-gray-300 dark:text-gray-500 mx-1.5">|</span>
                                 {{ number_format($summary['totTrx']) }} Trx
                                 <span
                                     class="text-cyan-600 dark:text-cyan-400">({{ $summary['pctKontribusiTrx'] }}%)</span>
@@ -829,16 +829,16 @@
         {{-- ─── Chart Canvas ─────────────────────────────────────────── --}}
         <div class="px-4 sm:px-6 pb-6 mt-6">
             <div wire:ignore
-                class="relative w-full rounded-xl bg-slate-50/60 dark:bg-slate-900/60 p-3 border border-slate-100 dark:border-slate-800"
+                class="relative w-full rounded-lg bg-gray-50/60 dark:bg-gray-800 p-3 border border-gray-200 dark:border-gray-700"
                 style="height: 320px;">
                 <canvas id="chartQrisMasyarakat"></canvas>
             </div>
         </div>
 
         {{-- ─── Collapsible Detail Table ─────────────────────────────── --}}
-        <div x-data="{ openTable: false }" class="border-t border-slate-200/80 dark:border-slate-800 mt-4">
+        <div x-data="{ openTable: false }" class="border-t border-gray-200 dark:border-gray-700 mt-4">
             <button type="button" @click="openTable = !openTable"
-                class="w-full flex items-center justify-between px-4 sm:px-6 py-3.5 text-xs font-bold text-blue-600 dark:text-blue-400 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer">
+                class="w-full flex items-center justify-between px-4 sm:px-6 py-3.5 text-xs font-bold text-blue-600 dark:text-blue-400 hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors cursor-pointer">
                 <span class="flex items-center gap-2">
                     <svg class="w-4 h-4 transition-transform duration-200" :class="{ 'rotate-90': openTable }"
                         fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
@@ -847,18 +847,18 @@
                     <span
                         x-text="openTable ? 'Sembunyikan Rincian Data Tabel' : 'Tampilkan Rincian Data Tabel'"></span>
                 </span>
-                <span class="text-xs text-slate-400 font-normal">
+                <span class="text-xs text-gray-400 font-normal">
                     {{ count($chartData['labels']) }} data baris
                 </span>
             </button>
 
-            <div x-show="openTable" x-cloak class="overflow-x-auto border-t border-slate-100 dark:border-slate-800">
+            <div x-show="openTable" x-cloak class="overflow-x-auto border-t border-gray-200 dark:border-gray-700">
                 @if (!empty($summary['isComparing']))
-                    <table class="w-full text-xs text-left text-slate-600 dark:text-slate-300">
+                    <table class="w-full text-xs text-left text-gray-600 dark:text-gray-300">
                         <thead
-                            class="bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold uppercase tracking-wider text-[11px] border-b border-slate-200/80 dark:border-slate-700">
+                            class="bg-gray-50 dark:bg-gray-700 text-gray-700 dark:text-gray-200 font-bold uppercase tracking-wider text-[11px] border-b border-gray-200 dark:border-gray-600">
                             <tr>
-                                <th class="px-4 py-3 whitespace-nowrap sticky left-0 bg-slate-50 dark:bg-slate-800">
+                                <th class="px-4 py-3 whitespace-nowrap sticky left-0 bg-gray-50 dark:bg-gray-700">
                                     Bulan</th>
                                 <th
                                     class="px-4 py-3 text-right text-purple-600 dark:text-purple-300 whitespace-nowrap">
@@ -871,37 +871,37 @@
                                 <th class="px-4 py-3 text-right text-amber-600 dark:text-amber-300 whitespace-nowrap">
                                     {{ $summary['year2'] }} (Rp)</th>
                                 <th
-                                    class="px-4 py-3 text-right font-bold text-slate-800 dark:text-white whitespace-nowrap">
+                                    class="px-4 py-3 text-right font-bold text-gray-700 dark:text-white whitespace-nowrap">
                                     Selisih Trx</th>
                                 <th
-                                    class="px-4 py-3 text-right font-bold text-slate-800 dark:text-white whitespace-nowrap">
+                                    class="px-4 py-3 text-right font-bold text-gray-700 dark:text-white whitespace-nowrap">
                                     YoY Trx (%)</th>
                                 <th
-                                    class="px-4 py-3 text-right font-bold text-slate-800 dark:text-white whitespace-nowrap">
+                                    class="px-4 py-3 text-right font-bold text-gray-700 dark:text-white whitespace-nowrap">
                                     Selisih Rp</th>
                                 <th
-                                    class="px-4 py-3 text-right font-bold text-slate-800 dark:text-white whitespace-nowrap">
+                                    class="px-4 py-3 text-right font-bold text-gray-700 dark:text-white whitespace-nowrap">
                                     YoY Rp (%)</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-slate-100 dark:divide-slate-800 font-mono-num">
+                        <tbody class="divide-y divide-gray-200 dark:divide-gray-700 font-mono-num">
                             @foreach ($summary['comparisonMonthly'] as $item)
-                                <tr class="hover:bg-blue-50/20 dark:hover:bg-slate-800/40 transition-colors">
+                                <tr class="hover:bg-blue-50/20 dark:hover:bg-gray-700/50 transition-colors">
                                     <td
-                                        class="px-4 py-2.5 font-bold whitespace-nowrap sticky left-0 bg-white dark:bg-slate-900 font-sans text-slate-800 dark:text-slate-200">
+                                        class="px-4 py-2.5 font-bold whitespace-nowrap sticky left-0 bg-white dark:bg-gray-800 font-sans text-gray-700 dark:text-gray-200">
                                         {{ $item['bulan'] }}
                                     </td>
                                     <td
                                         class="px-4 py-2.5 text-right font-semibold text-purple-600 dark:text-purple-300">
                                         {{ number_format($item['y1Trx']) }}</td>
                                     <td
-                                        class="px-4 py-2.5 text-right whitespace-nowrap text-slate-700 dark:text-slate-300">
+                                        class="px-4 py-2.5 text-right whitespace-nowrap text-gray-700 dark:text-gray-300">
                                         Rp {{ number_format($item['y1Rp']) }}</td>
                                     <td
                                         class="px-4 py-2.5 text-right font-semibold text-amber-600 dark:text-amber-300">
                                         {{ number_format($item['y2Trx']) }}</td>
                                     <td
-                                        class="px-4 py-2.5 text-right whitespace-nowrap text-slate-700 dark:text-slate-300">
+                                        class="px-4 py-2.5 text-right whitespace-nowrap text-gray-700 dark:text-gray-300">
                                         Rp {{ number_format($item['y2Rp']) }}</td>
                                     <td
                                         class="px-4 py-2.5 text-right font-bold {{ $item['diffTrx'] >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-rose-600 dark:text-rose-400' }}">
@@ -923,10 +923,10 @@
                             @endforeach
                         </tbody>
                         <tfoot
-                            class="bg-slate-100 dark:bg-slate-800/80 font-bold text-slate-900 dark:text-white border-t border-slate-200 dark:border-slate-700 font-mono-num">
+                            class="bg-gray-100 dark:bg-gray-700/80 font-bold text-gray-800 dark:text-white border-t border-gray-200 dark:border-gray-600 font-mono-num">
                             <tr>
                                 <td
-                                    class="px-4 py-3 whitespace-nowrap sticky left-0 bg-slate-100 dark:bg-slate-800 font-sans">
+                                    class="px-4 py-3 whitespace-nowrap sticky left-0 bg-gray-100 dark:bg-gray-700 font-sans">
                                     TOTAL</td>
                                 <td class="px-4 py-3 text-right text-purple-600 dark:text-purple-300">
                                     {{ number_format($summary['tot1Trx']) }}</td>
@@ -957,11 +957,11 @@
                         </tfoot>
                     </table>
                 @else
-                    <table class="w-full text-xs text-left text-slate-600 dark:text-slate-300">
+                    <table class="w-full text-xs text-left text-gray-600 dark:text-gray-300">
                         <thead
-                            class="bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-bold uppercase tracking-wider text-[11px] border-b border-slate-200/80 dark:border-slate-700">
+                            class="bg-gray-50 dark:bg-gray-700 text-gray-700 dark:text-gray-200 font-bold uppercase tracking-wider text-[11px] border-b border-gray-200 dark:border-gray-600">
                             <tr>
-                                <th class="px-4 py-3 whitespace-nowrap sticky left-0 bg-slate-50 dark:bg-slate-800">
+                                <th class="px-4 py-3 whitespace-nowrap sticky left-0 bg-gray-50 dark:bg-gray-700">
                                     Waktu</th>
                                 <th class="px-4 py-3 text-right text-cyan-600 dark:text-cyan-400 whitespace-nowrap">
                                     Motor Trx</th>
@@ -980,14 +980,14 @@
                                     class="px-4 py-3 text-right text-amber-600 dark:text-amber-400 whitespace-nowrap">
                                     Dinamis (Rp)</th>
                                 <th
-                                    class="px-4 py-3 text-right font-bold text-slate-800 dark:text-white whitespace-nowrap">
+                                    class="px-4 py-3 text-right font-bold text-gray-700 dark:text-white whitespace-nowrap">
                                     Total Trx</th>
                                 <th
-                                    class="px-4 py-3 text-right font-bold text-slate-800 dark:text-white whitespace-nowrap">
+                                    class="px-4 py-3 text-right font-bold text-gray-700 dark:text-white whitespace-nowrap">
                                     Total Rp</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-slate-100 dark:divide-slate-800 font-mono-num">
+                        <tbody class="divide-y divide-gray-200 dark:divide-gray-700 font-mono-num">
                             @foreach ($chartData['labels'] as $idx => $label)
                                 @php
                                     $mCnt = $chartData['datasets'][0]['data'][$idx] ?? 0;
@@ -999,41 +999,41 @@
                                     $rowTotCnt = $mCnt + $cCnt + $dCnt;
                                     $rowTotRp = $mRp + $cRp + $dRp;
                                 @endphp
-                                <tr class="hover:bg-blue-50/20 dark:hover:bg-slate-800/40 transition-colors">
+                                <tr class="hover:bg-blue-50/20 dark:hover:bg-gray-700/50 transition-colors">
                                     <td
-                                        class="px-4 py-2.5 font-bold whitespace-nowrap sticky left-0 bg-white dark:bg-slate-900 font-sans text-slate-800 dark:text-slate-200">
+                                        class="px-4 py-2.5 font-bold whitespace-nowrap sticky left-0 bg-white dark:bg-gray-800 font-sans text-gray-700 dark:text-gray-200">
                                         {{ $label }}
                                     </td>
                                     <td class="px-4 py-2.5 text-right font-semibold text-cyan-600 dark:text-cyan-400">
                                         {{ number_format($mCnt) }}</td>
                                     <td
-                                        class="px-4 py-2.5 text-right whitespace-nowrap text-slate-700 dark:text-slate-300">
+                                        class="px-4 py-2.5 text-right whitespace-nowrap text-gray-700 dark:text-gray-300">
                                         Rp {{ number_format($mRp) }}</td>
                                     <td
                                         class="px-4 py-2.5 text-right font-semibold text-purple-600 dark:text-purple-400">
                                         {{ number_format($cCnt) }}</td>
                                     <td
-                                        class="px-4 py-2.5 text-right whitespace-nowrap text-slate-700 dark:text-slate-300">
+                                        class="px-4 py-2.5 text-right whitespace-nowrap text-gray-700 dark:text-gray-300">
                                         Rp {{ number_format($cRp) }}</td>
                                     <td
                                         class="px-4 py-2.5 text-right font-semibold text-amber-600 dark:text-amber-400">
                                         {{ number_format($dCnt) }}</td>
                                     <td
-                                        class="px-4 py-2.5 text-right whitespace-nowrap text-slate-700 dark:text-slate-300">
+                                        class="px-4 py-2.5 text-right whitespace-nowrap text-gray-700 dark:text-gray-300">
                                         Rp {{ number_format($dRp) }}</td>
-                                    <td class="px-4 py-2.5 text-right font-bold text-slate-800 dark:text-white">
+                                    <td class="px-4 py-2.5 text-right font-bold text-gray-700 dark:text-white">
                                         {{ number_format($rowTotCnt) }}</td>
                                     <td
-                                        class="px-4 py-2.5 text-right font-bold text-slate-800 dark:text-white whitespace-nowrap">
+                                        class="px-4 py-2.5 text-right font-bold text-gray-700 dark:text-white whitespace-nowrap">
                                         Rp {{ number_format($rowTotRp) }}</td>
                                 </tr>
                             @endforeach
                         </tbody>
                         <tfoot
-                            class="bg-slate-100 dark:bg-slate-800/80 font-bold text-slate-900 dark:text-white border-t border-slate-200 dark:border-slate-700 font-mono-num">
+                            class="bg-gray-100 dark:bg-gray-700/80 font-bold text-gray-800 dark:text-white border-t border-gray-200 dark:border-gray-600 font-mono-num">
                             <tr>
                                 <td
-                                    class="px-4 py-3 whitespace-nowrap sticky left-0 bg-slate-100 dark:bg-slate-800 font-sans">
+                                    class="px-4 py-3 whitespace-nowrap sticky left-0 bg-gray-100 dark:bg-gray-700 font-sans">
                                     TOTAL</td>
                                 <td class="px-4 py-3 text-right text-cyan-600 dark:text-cyan-400">
                                     {{ number_format($summary['totMotor']) }}</td>
@@ -1159,7 +1159,7 @@
                                     font: {
                                         size: isMobile ? 10 : 11,
                                         weight: '600',
-                                        family: "'Plus Jakarta Sans', sans-serif"
+                                        family: "'Inter', sans-serif"
                                     },
                                     padding: isMobile ? 8 : 12,
                                 }
@@ -1173,11 +1173,11 @@
                                 titleFont: {
                                     size: 12,
                                     weight: 'bold',
-                                    family: "'Plus Jakarta Sans', sans-serif"
+                                    family: "'Inter', sans-serif"
                                 },
                                 bodyFont: {
                                     size: 11,
-                                    family: "'Plus Jakarta Sans', sans-serif"
+                                    family: "'Inter', sans-serif"
                                 },
                                 callbacks: {
                                     label: function(ctx) {
@@ -1200,7 +1200,7 @@
                                     precision: 0,
                                     font: {
                                         size: isMobile ? 9 : 10,
-                                        family: "'Plus Jakarta Sans', sans-serif"
+                                        family: "'Inter', sans-serif"
                                     },
                                     callback: function(val) {
                                         return val >= 1000 ? (val / 1000) + 'k' : val;
@@ -1216,7 +1216,7 @@
                                     color: theme.textColor,
                                     font: {
                                         size: isMobile ? 9 : 10,
-                                        family: "'Plus Jakarta Sans', sans-serif"
+                                        family: "'Inter', sans-serif"
                                     },
                                     maxRotation: 45,
                                     minRotation: 0,

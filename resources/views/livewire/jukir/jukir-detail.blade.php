@@ -9,12 +9,12 @@
     @endphp
     <!-- Center Screen Blur Loading Overlay saat Filter Tahun -->
     <div wire:loading.flex wire:target="perYear"
-        class="fixed inset-0 z-[100] m-0 flex items-center justify-center w-screen h-screen min-h-dvh bg-slate-900/50 dark:bg-slate-950/70 backdrop-blur-sm transition-all duration-200"
+        class="fixed inset-0 z-[100] m-0 flex items-center justify-center w-screen h-screen min-h-dvh bg-black/50 transition-all duration-200"
         style="margin: 0 !important;">
         <div
-            class="flex flex-col items-center gap-3 p-6 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-200/80 dark:border-slate-800 max-w-xs text-center mx-4">
+            class="flex flex-col items-center gap-3 p-6 bg-white dark:bg-gray-800 rounded-lg shadow-2xl border border-gray-200 dark:border-gray-700 max-w-xs text-center mx-4">
             <div
-                class="w-12 h-12 rounded-2xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shadow-xs">
+                class="w-12 h-12 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shadow-xs">
                 <svg class="w-6 h-6 animate-spin" fill="none" viewBox="0 0 24 24">
                     <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor"
                         stroke-width="4"></circle>
@@ -24,8 +24,8 @@
                 </svg>
             </div>
             <div>
-                <h4 class="text-sm font-bold text-slate-900 dark:text-white">Memuat Data Rincian</h4>
-                <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Memperbarui rincian perolehan bulanan...
+                <h4 class="text-sm font-bold text-gray-800 dark:text-white">Memuat Data Rincian</h4>
+                <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Memperbarui rincian perolehan bulanan...
                 </p>
             </div>
         </div>
@@ -40,15 +40,15 @@
                         <span class="inline-block w-2 h-2 rounded-full bg-blue-600 dark:bg-blue-400"></span>
                         <span>Data Juru Parkir</span>
                     </a>
-                    <span class="text-slate-300 dark:text-slate-600">/</span>
-                    <span class="text-slate-500 dark:text-slate-400">Profil & Rekap Detail</span>
+                    <span class="text-gray-300 dark:text-gray-500">/</span>
+                    <span class="text-gray-500 dark:text-gray-400">Profil & Rekap Detail</span>
                 </div>
             </div>
 
             <div class="flex items-center gap-2">
                 <a href="{{ route('jukir.index') }}"
-                    class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200/80 hover:bg-slate-50 dark:bg-slate-900 dark:border-slate-800 dark:text-slate-200 dark:hover:bg-slate-800 rounded-xl shadow-xs transition-all cursor-pointer">
-                    <svg class="w-4 h-4 text-slate-400" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                    class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-gray-700 bg-white border border-gray-200 hover:bg-gray-50 dark:bg-gray-800 dark:border-gray-700 dark:text-gray-200 dark:hover:bg-gray-700 rounded-lg shadow-xs transition-all cursor-pointer">
+                    <svg class="w-4 h-4 text-gray-400" fill="none" viewBox="0 0 24 24" stroke-width="2"
                         stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5 3 12m0 0 7.5-7.5M3 12h18" />
                     </svg>
@@ -57,7 +57,7 @@
 
                 @if (Gate::allows('manage-data'))
                     <button @click="openModal" wire:click="getJukir({{ $jukir->id }})"
-                        class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 rounded-xl shadow-xs shadow-blue-500/20 transition-all cursor-pointer">
+                        class="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold text-white bg-purple-600 hover:bg-purple-700 active:bg-purple-600 focus:outline-none focus:shadow-outline-purple rounded-lg shadow-xs transition-all cursor-pointer">
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Z" />
@@ -75,18 +75,18 @@
                 <div class="relative shrink-0">
                     @if ($jukir->hasFoto())
                         <a href="{{ $jukir->foto_url }}" target="_blank" class="block cursor-pointer group">
-                            <img class="w-32 h-32 sm:w-40 sm:h-40 rounded-2xl object-cover object-top border-2 border-slate-200/80 dark:border-slate-700 shadow-md ring-4 ring-slate-100 dark:ring-slate-800 group-hover:opacity-95 transition-opacity"
+                            <img class="w-32 h-32 sm:w-40 sm:h-40 rounded-lg object-cover object-top border-2 border-gray-200 dark:border-gray-600 shadow-md ring-4 ring-gray-100 dark:ring-gray-700 group-hover:opacity-95 transition-opacity"
                                 src="{{ $jukir->foto_url }}"
                                 onerror="this.onerror=null;this.src='{{ asset('img/noimage.jpg') }}';"
                                 alt="{{ $jukir->nama_jukir }}">
                         </a>
                     @else
-                        <img class="w-32 h-32 sm:w-40 sm:h-40 rounded-2xl object-cover object-top border-2 border-slate-200/80 dark:border-slate-700 shadow-md ring-4 ring-slate-100 dark:ring-slate-800"
+                        <img class="w-32 h-32 sm:w-40 sm:h-40 rounded-lg object-cover object-top border-2 border-gray-200 dark:border-gray-600 shadow-md ring-4 ring-gray-100 dark:ring-gray-700"
                             src="{{ asset('img/noimage.jpg') }}" alt="{{ $jukir->nama_jukir }}">
                     @endif
                     <div class="absolute -bottom-2 -right-2">
                         <span
-                            class="inline-flex items-center justify-center p-1.5 rounded-xl text-white shadow-sm {{ $jukir->status == 'Non-Tunai' ? 'bg-blue-600' : 'bg-amber-600' }}"
+                            class="inline-flex items-center justify-center p-1.5 rounded-lg text-white shadow-sm {{ $jukir->status == 'Non-Tunai' ? 'bg-blue-600' : 'bg-amber-600' }}"
                             title="{{ $jukir->status }}">
                             @if ($jukir->status == 'Non-Tunai')
                                 <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2"
@@ -113,7 +113,7 @@
                 <div class="flex-1 text-center md:text-left min-w-0">
                     <!-- Baris Nama & Status Badge -->
                     <div class="flex flex-wrap items-center justify-center md:justify-start gap-2.5">
-                        <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+                        <h3 class="text-xl sm:text-2xl font-bold tracking-tight text-gray-800 dark:text-white">
                             {{ $jukir->nama_jukir }}
                         </h3>
                         @php
@@ -127,7 +127,7 @@
                             ];
                             $statusStyle =
                                 $statusStyles[$jukir->ket_jukir] ??
-                                'bg-slate-100 text-slate-700 border border-slate-200';
+                                'bg-gray-100 text-gray-700 border border-gray-200';
                         @endphp
                         <span
                             class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold {{ $statusStyle }}">
@@ -140,7 +140,7 @@
                             @endif
                         </span>
                         <span
-                            class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold {{ $jukir->status == 'Non-Tunai' ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-400 border border-blue-200/80 dark:border-blue-800' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 border border-slate-200 dark:border-slate-700' }}">
+                            class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold {{ $jukir->status == 'Non-Tunai' ? 'bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-400 border border-blue-200/80 dark:border-blue-800' : 'bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-600' }}">
                             {{ $jukir->status }}
                         </span>
 
@@ -159,8 +159,8 @@
                     <!-- Lokasi Penugasan -->
                     <div class="mt-2 flex items-center justify-center md:justify-start">
                         <a href="/admin/lokasi/{{ $jukir->lokasi->id }}" target="_blank"
-                            class="inline-flex items-center gap-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors group">
-                            <svg class="w-4 h-4 text-slate-400 group-hover:text-blue-500 transition-colors shrink-0"
+                            class="inline-flex items-center gap-1.5 text-xs sm:text-sm text-gray-600 dark:text-gray-400 hover:text-purple-600 dark:hover:text-purple-400 transition-colors group">
+                            <svg class="w-4 h-4 text-gray-400 group-hover:text-blue-500 transition-colors shrink-0"
                                 fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round"
                                     d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
@@ -168,10 +168,10 @@
                                     d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
                             </svg>
                             <span
-                                class="font-semibold text-slate-800 dark:text-slate-200 group-hover:underline">{{ $jukir->lokasi->titik_parkir }}</span>
-                            <span class="text-slate-400">•</span>
+                                class="font-semibold text-gray-700 dark:text-gray-200 group-hover:underline">{{ $jukir->lokasi->titik_parkir }}</span>
+                            <span class="text-gray-400">•</span>
                             <span>{{ $jukir->lokasi->lokasi_parkir }}</span>
-                            <svg class="w-3 h-3 text-slate-400 group-hover:text-blue-500 transition-colors shrink-0"
+                            <svg class="w-3 h-3 text-gray-400 group-hover:text-blue-500 transition-colors shrink-0"
                                 fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round"
                                     d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
@@ -182,8 +182,8 @@
                     <!-- Info Merchant / Kode Jukir & Korlap -->
                     <div class="mt-2.5 flex flex-wrap items-center justify-center md:justify-start gap-2">
                         <span
-                            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-mono text-[11px] font-semibold bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700">
-                            <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24"
+                            class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-mono text-[11px] font-semibold bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-600">
+                            <svg class="w-3.5 h-3.5 text-gray-400 shrink-0" fill="none" viewBox="0 0 24 24"
                                 stroke-width="1.8" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round"
                                     d="M5.25 8.25h13.5m-13.5 7.5h13.5" />
@@ -191,24 +191,24 @@
                             <span>
                                 @if ($jukir->status == 'Non-Tunai')
                                     Merchant: <strong
-                                        class="font-bold text-slate-900 dark:text-white">{{ $jukir->merchant->merchant_name ?? '-' }}</strong>
+                                        class="font-bold text-gray-800 dark:text-white">{{ $jukir->merchant->merchant_name ?? '-' }}</strong>
                                 @else
                                     Kode: <strong
-                                        class="font-bold text-slate-900 dark:text-white">{{ $jukir->kode_jukir ?? '-' }}</strong>
+                                        class="font-bold text-gray-800 dark:text-white">{{ $jukir->kode_jukir ?? '-' }}</strong>
                                 @endif
                             </span>
                         </span>
 
                         @if (optional($jukir->lokasi)->korlap)
                             <span
-                                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] bg-slate-50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-400 border border-slate-200/70 dark:border-slate-700/70">
-                                <svg class="w-3.5 h-3.5 text-slate-400 shrink-0" fill="none" viewBox="0 0 24 24"
+                                class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] bg-gray-50 dark:bg-gray-700 text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-gray-600">
+                                <svg class="w-3.5 h-3.5 text-gray-400 shrink-0" fill="none" viewBox="0 0 24 24"
                                     stroke-width="1.8" stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round"
                                         d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
                                 </svg>
                                 <span>Korlap: <strong
-                                        class="font-semibold text-slate-800 dark:text-slate-200">{{ $jukir->lokasi->korlap->nama }}</strong></span>
+                                        class="font-semibold text-gray-700 dark:text-gray-200">{{ $jukir->lokasi->korlap->nama }}</strong></span>
                             </span>
                         @endif
                     </div>
@@ -216,10 +216,10 @@
                     <!-- Tombol Berkas Dokumen & QRIS -->
                     @if (($jukir->document && in_array(Auth::user()->role, ['admin', 'user'], true)) || ($jukir->status == 'Non-Tunai' && optional($jukir->merchant)->qris))
                         <div
-                            class="mt-4 pt-3.5 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center justify-center md:justify-start gap-2.5">
+                            class="mt-4 pt-3.5 border-t border-gray-200 dark:border-gray-700 flex flex-wrap items-center justify-center md:justify-start gap-2.5">
                             @if ($jukir->document && in_array(Auth::user()->role, ['admin', 'user'], true))
                                 <a href="{{ route('admin.berkas', ['path' => $jukir->document]) }}" target="_blank"
-                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100/80 dark:bg-indigo-950/60 dark:text-indigo-300 dark:hover:bg-indigo-900/50 border border-indigo-200/80 dark:border-indigo-800 shadow-2xs transition-all cursor-pointer">
+                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100/80 dark:bg-indigo-950/60 dark:text-indigo-300 dark:hover:bg-indigo-900/50 border border-indigo-200/80 dark:border-indigo-800 shadow-2xs transition-all cursor-pointer">
                                     <svg class="w-4 h-4 text-indigo-500 shrink-0" fill="none" viewBox="0 0 24 24"
                                         stroke-width="2" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round"
@@ -231,7 +231,7 @@
 
                             @if ($jukir->status == 'Non-Tunai' && optional($jukir->merchant)->qris)
                                 <a href="{{ asset('/storage/' . $jukir->merchant->qris) }}" target="_blank"
-                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100/80 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-900/50 border border-emerald-200/80 dark:border-emerald-800 shadow-2xs transition-all cursor-pointer">
+                                    class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100/80 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-900/50 border border-emerald-200/80 dark:border-emerald-800 shadow-2xs transition-all cursor-pointer">
                                     <svg class="w-4 h-4 text-emerald-500 shrink-0" fill="none" viewBox="0 0 24 24"
                                         stroke-width="2" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round"
@@ -252,24 +252,24 @@
 
         <!-- Section Biodata & Kontrak Kerja -->
         <x-card class="overflow-hidden">
-            <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+            <div class="px-5 py-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
                     <div
-                        class="w-7 h-7 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                        class="w-7 h-7 rounded-full bg-purple-100 dark:bg-purple-500 text-purple-600 dark:text-purple-100 flex items-center justify-center">
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
                         </svg>
                     </div>
-                    <h3 class="text-sm font-bold text-slate-900 dark:text-white">
+                    <h3 class="text-sm font-bold text-gray-800 dark:text-white">
                         Biodata Lengkap & Legalitas Kontrak
                     </h3>
                 </div>
                 <div class="flex items-center gap-2">
                     @if (Gate::allows('manage-data'))
                         <button @click="openModal" wire:click="getPotensi({{ $jukir->id }})"
-                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-slate-700 bg-white border border-slate-200/80 hover:bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200 transition-all cursor-pointer">
+                            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-700 bg-white border border-gray-200 hover:bg-gray-50 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 transition-all cursor-pointer">
                             <svg class="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" fill="none"
                                 viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round"
@@ -282,19 +282,19 @@
             </div>
 
             <div
-                class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-slate-100 dark:divide-slate-800">
+                class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-gray-200 dark:divide-gray-700">
                 <!-- Data Pribadi -->
                 <div class="p-5 space-y-3.5 text-xs">
-                    <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Identitas Personal
+                    <h4 class="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-2">Identitas Personal
                     </h4>
                     <div class="flex justify-between items-center py-1">
-                        <span class="text-slate-500 dark:text-slate-400">Nama Lengkap</span>
-                        <span class="font-semibold text-slate-800 dark:text-slate-200">{{ $jukir->nama_jukir }}</span>
+                        <span class="text-gray-500 dark:text-gray-400">Nama Lengkap</span>
+                        <span class="font-semibold text-gray-700 dark:text-gray-200">{{ $jukir->nama_jukir }}</span>
                     </div>
                     <div
-                        class="flex justify-between items-center py-1 border-t border-slate-100 dark:border-slate-800/60">
-                        <span class="text-slate-500 dark:text-slate-400">NIK (KTP)</span>
-                        <span class="font-mono font-semibold text-slate-800 dark:text-slate-200">
+                        class="flex justify-between items-center py-1 border-t border-gray-200 dark:border-gray-700">
+                        <span class="text-gray-500 dark:text-gray-400">NIK (KTP)</span>
+                        <span class="font-mono font-semibold text-gray-700 dark:text-gray-200">
                             @if (Gate::allows('manage-data'))
                                 {{ $jukir->nik_jukir }}
                             @else
@@ -303,82 +303,82 @@
                         </span>
                     </div>
                     <div
-                        class="flex justify-between items-center py-1 border-t border-slate-100 dark:border-slate-800/60">
-                        <span class="text-slate-500 dark:text-slate-400">Jenis Kelamin</span>
+                        class="flex justify-between items-center py-1 border-t border-gray-200 dark:border-gray-700">
+                        <span class="text-gray-500 dark:text-gray-400">Jenis Kelamin</span>
                         <span
-                            class="font-semibold text-slate-800 dark:text-slate-200">{{ $jukir->jenis_kelamin }}</span>
+                            class="font-semibold text-gray-700 dark:text-gray-200">{{ $jukir->jenis_kelamin }}</span>
                     </div>
                     <div
-                        class="flex justify-between items-center py-1 border-t border-slate-100 dark:border-slate-800/60">
-                        <span class="text-slate-500 dark:text-slate-400">Tempat, Tanggal Lahir</span>
-                        <span class="font-semibold text-slate-800 dark:text-slate-200">{{ $jukir->tempat_lahir }},
+                        class="flex justify-between items-center py-1 border-t border-gray-200 dark:border-gray-700">
+                        <span class="text-gray-500 dark:text-gray-400">Tempat, Tanggal Lahir</span>
+                        <span class="font-semibold text-gray-700 dark:text-gray-200">{{ $jukir->tempat_lahir }},
                             {{ $jukir->tgl_lahir ? date('d F Y', strtotime($jukir->tgl_lahir)) : '-' }}</span>
                     </div>
                     <div
-                        class="flex justify-between items-center py-1 border-t border-slate-100 dark:border-slate-800/60">
-                        <span class="text-slate-500 dark:text-slate-400">Nomor Telepon / WhatsApp</span>
+                        class="flex justify-between items-center py-1 border-t border-gray-200 dark:border-gray-700">
+                        <span class="text-gray-500 dark:text-gray-400">Nomor Telepon / WhatsApp</span>
                         <span
-                            class="font-semibold text-slate-800 dark:text-slate-200">{{ in_array(Auth::user()->role, ['admin', 'user'], true) ? ($jukir->telepon ?? '-') : \App\Support\PdpMasker::maskPhone($jukir->telepon) }}</span>
+                            class="font-semibold text-gray-700 dark:text-gray-200">{{ in_array(Auth::user()->role, ['admin', 'user'], true) ? ($jukir->telepon ?? '-') : \App\Support\PdpMasker::maskPhone($jukir->telepon) }}</span>
                     </div>
                     <div
-                        class="flex justify-between items-center py-1 border-t border-slate-100 dark:border-slate-800/60">
-                        <span class="text-slate-500 dark:text-slate-400">Alamat Domisili</span>
+                        class="flex justify-between items-center py-1 border-t border-gray-200 dark:border-gray-700">
+                        <span class="text-gray-500 dark:text-gray-400">Alamat Domisili</span>
                         <span
-                            class="font-semibold text-slate-800 dark:text-slate-200 text-right uppercase">{{ $jukir->alamat ?? '-' }},
+                            class="font-semibold text-gray-700 dark:text-gray-200 text-right uppercase">{{ $jukir->alamat ?? '-' }},
                             {{ $jukir->kec_alamat }}, {{ $jukir->kab_kota_alamat }}</span>
                     </div>
                 </div>
 
                 <!-- Ketetapan Kontrak & Operasional -->
                 <div class="p-5 space-y-3.5 text-xs">
-                    <h4 class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-2">Administrasi
+                    <h4 class="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-2">Administrasi
                         Perjanjian
                     </h4>
                     <div class="flex justify-between items-center py-1">
-                        <span class="text-slate-500 dark:text-slate-400">Nomor Surat Perjanjian</span>
+                        <span class="text-gray-500 dark:text-gray-400">Nomor Surat Perjanjian</span>
                         <span
-                            class="font-mono font-semibold text-slate-800 dark:text-slate-200">{{ $jukir->no_perjanjian ?? '-' }}</span>
+                            class="font-mono font-semibold text-gray-700 dark:text-gray-200">{{ $jukir->no_perjanjian ?? '-' }}</span>
                     </div>
                     <div
-                        class="flex justify-between items-center py-1 border-t border-slate-100 dark:border-slate-800/60">
-                        <span class="text-slate-500 dark:text-slate-400">Tanggal Surat Perjanjian</span>
-                        <span class="font-semibold text-slate-800 dark:text-slate-200">
+                        class="flex justify-between items-center py-1 border-t border-gray-200 dark:border-gray-700">
+                        <span class="text-gray-500 dark:text-gray-400">Tanggal Surat Perjanjian</span>
+                        <span class="font-semibold text-gray-700 dark:text-gray-200">
                             {{ $jukir->tgl_perjanjian ? date('d F Y', strtotime($jukir->tgl_perjanjian)) : '-' }}
                         </span>
                     </div>
                     <div
-                        class="flex justify-between items-center py-1 border-t border-slate-100 dark:border-slate-800/60">
-                        <span class="text-slate-500 dark:text-slate-400">Tanggal Awal Tapping (QRIS)</span>
-                        <span class="font-semibold text-slate-800 dark:text-slate-200">
+                        class="flex justify-between items-center py-1 border-t border-gray-200 dark:border-gray-700">
+                        <span class="text-gray-500 dark:text-gray-400">Tanggal Awal Tapping (QRIS)</span>
+                        <span class="font-semibold text-gray-700 dark:text-gray-200">
                             {{ $jukir->tgl_terbit_qr ? date('d F Y', strtotime($jukir->tgl_terbit_qr)) : '-' }}
                         </span>
                     </div>
                     <div
-                        class="flex justify-between items-center py-1 border-t border-slate-100 dark:border-slate-800/60">
-                        <span class="text-slate-500 dark:text-slate-400">Hari Libur Mingguan</span>
-                        <span class="font-semibold text-slate-800 dark:text-slate-200">
+                        class="flex justify-between items-center py-1 border-t border-gray-200 dark:border-gray-700">
+                        <span class="text-gray-500 dark:text-gray-400">Hari Libur Mingguan</span>
+                        <span class="font-semibold text-gray-700 dark:text-gray-200">
                             @if ($jukir->jml_hari_kerja != 7 && !empty($hariLibur))
                                 @foreach ($hariLibur as $hari)
                                     <span
-                                        class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-[11px]">{{ $hari }}</span>
+                                        class="px-1.5 py-0.5 rounded bg-gray-100 dark:bg-gray-700 text-[11px]">{{ $hari }}</span>
                                 @endforeach
                             @else
-                                <span class="text-slate-400">Tidak Ada Libur (7 Hari)</span>
+                                <span class="text-gray-400">Tidak Ada Libur (7 Hari)</span>
                             @endif
                         </span>
                     </div>
                     @if ($jukir->old_merchant_id)
                         <div
-                            class="flex justify-between items-center py-1 border-t border-slate-100 dark:border-slate-800/60">
-                            <span class="text-slate-500 dark:text-slate-400">Merchant Lama</span>
-                            <span class="font-semibold text-slate-800 dark:text-slate-200">
+                            class="flex justify-between items-center py-1 border-t border-gray-200 dark:border-gray-700">
+                            <span class="text-gray-500 dark:text-gray-400">Merchant Lama</span>
+                            <span class="font-semibold text-gray-700 dark:text-gray-200">
                                 {{ optional($jukir->oldMerchant)->merchant_name }} ({{ $jukir->old_merchant_id }})
                             </span>
                         </div>
                     @endif
                     <div
-                        class="flex justify-between items-center py-1 border-t border-slate-100 dark:border-slate-800/60">
-                        <span class="text-slate-500 dark:text-slate-400">Koordinator Wilayah</span>
+                        class="flex justify-between items-center py-1 border-t border-gray-200 dark:border-gray-700">
+                        <span class="text-gray-500 dark:text-gray-400">Koordinator Wilayah</span>
                         <span class="font-semibold text-blue-600 dark:text-blue-400">
                             {{ $jukir->lokasi->korlap->nama ?? '-' }}
                         </span>
@@ -392,7 +392,7 @@
             <!-- Card 1: Hari & Jam Kerja -->
             <x-card class="p-4 flex items-center gap-3.5">
                 <div
-                    class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+                    class="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-500 text-blue-500 dark:text-blue-100 flex items-center justify-center shrink-0">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
                         stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round"
@@ -400,12 +400,12 @@
                     </svg>
                 </div>
                 <div class="min-w-0">
-                    <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                    <p class="text-[11px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                         Jadwal
                         Kerja</p>
-                    <h4 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">
+                    <h4 class="text-sm sm:text-base font-bold text-gray-800 dark:text-white truncate">
                         {{ $jukir->jml_hari_kerja }} Hari <span
-                            class="text-xs font-normal text-slate-400">/minggu</span>
+                            class="text-xs font-normal text-gray-400">/minggu</span>
                     </h4>
                 </div>
             </x-card>
@@ -413,7 +413,7 @@
             <!-- Card 2: Hari Kerja per Bulan -->
             <x-card class="p-4 flex items-center gap-3.5">
                 <div
-                    class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+                    class="w-10 h-10 rounded-full bg-orange-100 dark:bg-orange-500 text-orange-500 dark:text-orange-100 flex items-center justify-center shrink-0">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
                         stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round"
@@ -421,12 +421,12 @@
                     </svg>
                 </div>
                 <div class="min-w-0">
-                    <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                    <p class="text-[11px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                         Hari
                         Kerja / Bulan</p>
-                    <h4 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">
+                    <h4 class="text-sm sm:text-base font-bold text-gray-800 dark:text-white truncate">
                         {{ $jukir->hari_kerja_bulan ?? 0 }} Hari <span
-                            class="text-xs font-normal text-slate-400">/bulan</span>
+                            class="text-xs font-normal text-gray-400">/bulan</span>
                     </h4>
                 </div>
             </x-card>
@@ -434,7 +434,7 @@
             <!-- Card 3: Waktu Kerja -->
             <x-card class="p-4 flex items-center gap-3.5">
                 <div
-                    class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                    class="w-10 h-10 rounded-full bg-green-100 dark:bg-green-500 text-green-500 dark:text-green-100 flex items-center justify-center shrink-0">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
                         stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round"
@@ -442,9 +442,9 @@
                     </svg>
                 </div>
                 <div class="min-w-0">
-                    <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                    <p class="text-[11px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                         Waktu Kerja</p>
-                    <h4 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">
+                    <h4 class="text-sm sm:text-base font-bold text-gray-800 dark:text-white truncate">
                         {{ $jukir->waktu_kerja ?? 'Reguler' }}
                     </h4>
                 </div>
@@ -453,7 +453,7 @@
             <!-- Card 4: Hari Libur -->
             <x-card class="p-4 flex items-center gap-3.5">
                 <div
-                    class="w-10 h-10 rounded-xl bg-violet-50 dark:bg-violet-950/60 text-violet-600 dark:text-violet-400 flex items-center justify-center shrink-0">
+                    class="w-10 h-10 rounded-full bg-purple-100 dark:bg-purple-500 text-purple-500 dark:text-purple-100 flex items-center justify-center shrink-0">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
                         stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round"
@@ -461,7 +461,7 @@
                     </svg>
                 </div>
                 <div class="min-w-0">
-                    <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                    <p class="text-[11px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                         Hari Libur</p>
                     @if (!empty($hariLibur))
                         <h4 class="text-sm sm:text-base font-bold text-emerald-600 dark:text-emerald-400 truncate"
@@ -469,7 +469,7 @@
                             {{ implode(', ', $hariLibur) }}
                         </h4>
                     @else
-                        <h4 class="text-sm sm:text-base font-bold text-slate-400">Tidak Ada</h4>
+                        <h4 class="text-sm sm:text-base font-bold text-gray-400">Tidak Ada</h4>
                     @endif
                 </div>
             </x-card>
@@ -477,7 +477,7 @@
             <!-- Card 5: Potensi Harian -->
             <x-card class="p-4 flex items-center gap-3.5">
                 <div
-                    class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                    class="w-10 h-10 rounded-full bg-green-100 dark:bg-green-500 text-green-500 dark:text-green-100 flex items-center justify-center shrink-0">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
                         stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round"
@@ -485,9 +485,9 @@
                     </svg>
                 </div>
                 <div class="min-w-0">
-                    <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                    <p class="text-[11px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                         Potensi Harian</p>
-                    <h4 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">
+                    <h4 class="text-sm sm:text-base font-bold text-gray-800 dark:text-white truncate">
                         Rp {{ number_format($jukir->potensi_harian) }}
                     </h4>
                 </div>
@@ -496,7 +496,7 @@
             <!-- Card 6: Potensi Bulanan -->
             <x-card class="p-4 flex items-center gap-3.5">
                 <div
-                    class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+                    class="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-500 text-blue-500 dark:text-blue-100 flex items-center justify-center shrink-0">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
                         stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round"
@@ -504,9 +504,9 @@
                     </svg>
                 </div>
                 <div class="min-w-0">
-                    <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                    <p class="text-[11px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                         Potensi Bulanan</p>
-                    <h4 class="text-sm sm:text-base font-bold text-slate-900 dark:text-white truncate">
+                    <h4 class="text-sm sm:text-base font-bold text-gray-800 dark:text-white truncate">
                         Rp {{ number_format($jukir->potensi_bulanan) }}
                     </h4>
                 </div>
@@ -515,7 +515,7 @@
             <!-- Card 7: Potensi UPL (Uji Petik) -->
             <x-card class="p-4 flex items-center gap-3.5">
                 <div
-                    class="w-10 h-10 rounded-xl bg-violet-50 dark:bg-violet-950/60 text-violet-600 dark:text-violet-400 flex items-center justify-center shrink-0">
+                    class="w-10 h-10 rounded-full bg-purple-100 dark:bg-purple-500 text-purple-500 dark:text-purple-100 flex items-center justify-center shrink-0">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
                         stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round"
@@ -523,22 +523,22 @@
                     </svg>
                 </div>
                 <div class="min-w-0">
-                    <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                    <p class="text-[11px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                         Potensi Harian UPL</p>
                     @if ($jukir->uji_petik > 0)
                         <h4 class="text-sm sm:text-base font-bold text-emerald-600 dark:text-emerald-400 truncate">
                             Rp {{ number_format($jukir->uji_petik) }}
                         </h4>
                     @else
-                        <h4 class="text-sm sm:text-base font-bold text-slate-400">Rp 0</h4>
-                        <p class="text-[11px] text-slate-400">Belum ada uji petik</p>
+                        <h4 class="text-sm sm:text-base font-bold text-gray-400">Rp 0</h4>
+                        <p class="text-[11px] text-gray-400">Belum ada uji petik</p>
                     @endif
                 </div>
             </x-card>
 
             <x-card class="p-4 flex items-center gap-3.5">
                 <div
-                    class="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+                    class="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-500 text-blue-500 dark:text-blue-100 flex items-center justify-center shrink-0">
                     <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="1.8"
                         stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round"
@@ -546,15 +546,15 @@
                     </svg>
                 </div>
                 <div class="min-w-0">
-                    <p class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                    <p class="text-[11px] font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
                         Potensi Bulanan UPL</p>
                     @if ($jukir->uji_petik > 0)
                         <h4 class="text-sm sm:text-base font-bold text-emerald-600 dark:text-emerald-400 truncate">
                             Rp {{ number_format($jukir->potensi_bulanan_upl) }}
                         </h4>
                     @else
-                        <h4 class="text-sm sm:text-base font-bold text-slate-400">Rp 0</h4>
-                        <p class="text-[11px] text-slate-400">Belum ada uji petik</p>
+                        <h4 class="text-sm sm:text-base font-bold text-gray-400">Rp 0</h4>
+                        <p class="text-[11px] text-gray-400">Belum ada uji petik</p>
                     @endif
                 </div>
             </x-card>
@@ -565,10 +565,10 @@
             <!-- Card Histori Jukir -->
             <x-card class="overflow-hidden flex flex-col">
                 <div
-                    class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                    class="px-5 py-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
                     <div class="flex items-center gap-2">
                         <div
-                            class="w-7 h-7 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                            class="w-7 h-7 rounded-full bg-purple-100 dark:bg-purple-500 text-purple-600 dark:text-purple-100 flex items-center justify-center">
                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2"
                                 stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round"
@@ -576,7 +576,7 @@
                             </svg>
                         </div>
                         <div>
-                            <h3 class="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">
+                            <h3 class="text-xs font-bold text-gray-800 dark:text-white uppercase tracking-wider">
                                 Histori Perjalanan & Izin Jukir
                             </h3>
                         </div>
@@ -595,18 +595,18 @@
 
                 <div class="p-5 flex-1 max-h-96 overflow-y-auto">
                     @if ($jukir->histori_Jukir && $jukir->histori_Jukir->count() > 0)
-                        <div class="relative border-l-2 border-slate-200 dark:border-slate-800 ml-3 space-y-6">
+                        <div class="relative border-l-2 border-gray-200 dark:border-gray-700 ml-3 space-y-6">
                             @foreach ($jukir->histori_Jukir as $data)
                                 <div class="relative pl-6">
                                     <span
-                                        class="absolute -left-[9px] top-1 w-4 h-4 rounded-full border-2 border-white dark:border-slate-900 bg-blue-600 dark:bg-blue-500"></span>
+                                        class="absolute -left-[9px] top-1 w-4 h-4 rounded-full border-2 border-white dark:border-gray-800 bg-blue-600 dark:bg-blue-500"></span>
                                     <div class="flex items-center justify-between gap-2">
                                         <div class="flex flex-wrap items-center gap-2">
-                                            <span class="text-xs font-bold text-slate-900 dark:text-white">
+                                            <span class="text-xs font-bold text-gray-800 dark:text-white">
                                                 {{ date('d M Y', strtotime($data->tgl_histori)) }}
                                             </span>
                                             <span
-                                                class="px-2 py-0.5 rounded text-[11px] font-semibold {{ $data->jenis_histori == 'Jukir Libur' ? 'bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-400 border border-amber-200/80 dark:border-amber-800' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300' }}">
+                                                class="px-2 py-0.5 rounded text-[11px] font-semibold {{ $data->jenis_histori == 'Jukir Libur' ? 'bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-400 border border-amber-200/80 dark:border-amber-800' : 'bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-300' }}">
                                                 {{ $data->jenis_histori }}
                                                 @if ($data->jenis_histori == 'Jukir Libur')
                                                     ({{ $data->jml_hari_libur }} Hari)
@@ -617,7 +617,7 @@
                                             <div class="flex items-center gap-1 shrink-0">
                                                 <button @click="openModal"
                                                     wire:click="getHistori({{ $data->id }})"
-                                                    class="p-1 rounded text-slate-400 hover:text-blue-600 transition-colors"
+                                                    class="p-1 rounded text-gray-400 hover:text-purple-600 transition-colors"
                                                     title="Edit">
                                                     <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24"
                                                         stroke-width="2" stroke="currentColor">
@@ -627,7 +627,7 @@
                                                 </button>
                                                 <button @click="openModal"
                                                     wire:click="deleteHistori({{ $data->id }})"
-                                                    class="p-1 rounded text-slate-400 hover:text-rose-600 transition-colors"
+                                                    class="p-1 rounded text-gray-400 hover:text-rose-600 transition-colors"
                                                     title="Hapus">
                                                     <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24"
                                                         stroke-width="2" stroke="currentColor">
@@ -639,12 +639,12 @@
                                         @endif
                                     </div>
                                     @if ($data->histori)
-                                        <p class="text-xs text-slate-600 dark:text-slate-400 mt-1">
+                                        <p class="text-xs text-gray-600 dark:text-gray-400 mt-1">
                                             {{ $data->histori }}
                                         </p>
                                     @endif
                                     @if ($data->no_surat)
-                                        <p class="text-[11px] text-slate-400 font-mono mt-0.5">
+                                        <p class="text-[11px] text-gray-400 font-mono mt-0.5">
                                             No Surat: {{ $data->no_surat }}
                                         </p>
                                     @endif
@@ -652,15 +652,15 @@
                             @endforeach
                         </div>
                     @else
-                        <div class="flex flex-col items-center justify-center py-8 text-center text-slate-400">
-                            <svg class="w-8 h-8 text-slate-300 dark:text-slate-600 mb-2" fill="none"
+                        <div class="flex flex-col items-center justify-center py-8 text-center text-gray-400">
+                            <svg class="w-8 h-8 text-gray-300 dark:text-gray-500 mb-2" fill="none"
                                 viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round"
                                     d="M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                             </svg>
-                            <p class="text-xs font-semibold text-slate-600 dark:text-slate-300">Belum ada histori jukir
+                            <p class="text-xs font-semibold text-gray-600 dark:text-gray-300">Belum ada histori jukir
                             </p>
-                            <p class="text-[11px] text-slate-400">Catatan libur/mutasi akan muncul di sini</p>
+                            <p class="text-[11px] text-gray-400">Catatan libur/mutasi akan muncul di sini</p>
                         </div>
                     @endif
                 </div>
@@ -669,10 +669,10 @@
             <!-- Card Jukir Pembantu -->
             <x-card class="overflow-hidden flex flex-col">
                 <div
-                    class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                    class="px-5 py-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
                     <div class="flex items-center gap-2">
                         <div
-                            class="w-7 h-7 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                            class="w-7 h-7 rounded-full bg-green-100 dark:bg-green-500 text-green-500 dark:text-green-100 flex items-center justify-center">
                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2"
                                 stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round"
@@ -680,7 +680,7 @@
                             </svg>
                         </div>
                         <div>
-                            <h3 class="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">
+                            <h3 class="text-xs font-bold text-gray-800 dark:text-white uppercase tracking-wider">
                                 Personel Jukir Pembantu
                             </h3>
                         </div>
@@ -702,17 +702,17 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             @foreach ($jukir->jukir_pembantu as $data)
                                 <div
-                                    class="p-3 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30 flex items-center justify-between gap-3">
+                                    class="p-3 rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-700/50 flex items-center justify-between gap-3">
                                     <div class="flex items-center gap-3 min-w-0">
                                         <a href="/storage/{{ $data->foto }}" target="_blank" class="shrink-0">
                                             @if ($data->foto)
-                                                <img class="w-11 h-11 rounded-xl object-cover border border-slate-200 dark:border-slate-700"
+                                                <img class="w-11 h-11 rounded-lg object-cover border border-gray-200 dark:border-gray-600"
                                                     src="/storage/{{ $data->foto }}"
                                                     onerror="this.onerror=null;this.src='{{ asset('img/noimage.jpg') }}';"
                                                     alt="{{ $data->nama }}">
                                             @else
                                                 <div
-                                                    class="w-11 h-11 rounded-xl bg-slate-200 dark:bg-slate-700 flex items-center justify-center font-bold text-slate-500 text-xs">
+                                                    class="w-11 h-11 rounded-lg bg-gray-200 dark:bg-gray-600 flex items-center justify-center font-bold text-gray-500 text-xs">
                                                     {{ strtoupper(substr($data->nama, 0, 2)) }}
                                                 </div>
                                             @endif
@@ -720,21 +720,21 @@
                                         <div class="min-w-0">
                                             @if (Gate::allows('manage-data'))
                                                 <button @click="openModal" wire:click="getJukpem({{ $data->id }})"
-                                                    class="text-xs font-bold text-slate-900 dark:text-white hover:text-blue-600 truncate block text-left">
+                                                    class="text-xs font-bold text-gray-800 dark:text-white hover:text-purple-600 truncate block text-left">
                                                     {{ $data->nama }}
                                                 </button>
                                             @else
-                                                <span class="text-xs font-bold text-slate-900 dark:text-white truncate block text-left">
+                                                <span class="text-xs font-bold text-gray-800 dark:text-white truncate block text-left">
                                                     {{ $data->nama }}
                                                 </span>
                                             @endif
-                                            <span class="text-[11px] text-slate-400 font-mono block truncate">NIK:
+                                            <span class="text-[11px] text-gray-400 font-mono block truncate">NIK:
                                                 {{ in_array(Auth::user()->role, ['admin', 'user'], true) ? ($data->nik ?? '-') : \App\Support\PdpMasker::maskNik($data->nik) }}</span>
                                         </div>
                                     </div>
                                     @if (Gate::allows('manage-data'))
                                         <button @click="openModal" wire:click="deleteJukpem({{ $data->id }})"
-                                            class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors shrink-0"
+                                            class="p-1.5 rounded-lg text-gray-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors shrink-0"
                                             title="Hapus">
                                             <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2"
                                                 stroke="currentColor">
@@ -747,16 +747,16 @@
                             @endforeach
                         </div>
                     @else
-                        <div class="flex flex-col items-center justify-center py-8 text-center text-slate-400">
-                            <svg class="w-8 h-8 text-slate-300 dark:text-slate-600 mb-2" fill="none"
+                        <div class="flex flex-col items-center justify-center py-8 text-center text-gray-400">
+                            <svg class="w-8 h-8 text-gray-300 dark:text-gray-500 mb-2" fill="none"
                                 viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round"
                                     d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
                             </svg>
-                            <p class="text-xs font-semibold text-slate-600 dark:text-slate-300">Belum ada jukir
+                            <p class="text-xs font-semibold text-gray-600 dark:text-gray-300">Belum ada jukir
                                 pembantu
                             </p>
-                            <p class="text-[11px] text-slate-400">Klik tombol Tambah Pembantu jika jukir memiliki
+                            <p class="text-[11px] text-gray-400">Klik tombol Tambah Pembantu jika jukir memiliki
                                 pembantu
                             </p>
                         </div>
@@ -767,10 +767,10 @@
 
         <!-- Riwayat Surat Peringatan (SP) & Klarifikasi -->
         <x-card class="overflow-hidden">
-            <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+            <div class="px-5 py-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
                     <div
-                        class="w-7 h-7 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                        class="w-7 h-7 rounded-full bg-orange-100 dark:bg-orange-500 text-orange-500 dark:text-orange-100 flex items-center justify-center">
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round"
@@ -778,16 +778,16 @@
                         </svg>
                     </div>
                     <div>
-                        <h3 class="text-sm font-bold text-slate-900 dark:text-white">
+                        <h3 class="text-sm font-bold text-gray-800 dark:text-white">
                             Riwayat Surat Peringatan (SP) & Klarifikasi
                         </h3>
-                        <p class="text-[11px] text-slate-400">Rekam jejak teguran administratif dan status pelunasan
+                        <p class="text-[11px] text-gray-400">Rekam jejak teguran administratif dan status pelunasan
                             kurang
                             setor</p>
                     </div>
                 </div>
                 <span
-                    class="px-2 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                    class="px-2 py-0.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-300">
                     {{ $jukir->suratPeringatan->count() }} Surat
                 </span>
             </div>
@@ -796,7 +796,7 @@
                 <table class="w-full text-left text-xs">
                     <thead>
                         <tr
-                            class="bg-slate-50/75 dark:bg-slate-800/50 text-slate-500 dark:text-slate-400 font-semibold border-b border-slate-100 dark:border-slate-800 uppercase tracking-wider text-[11px]">
+                            class="bg-gray-50 dark:bg-gray-700 text-gray-500 dark:text-gray-400 font-semibold border-b border-gray-200 dark:border-gray-700 uppercase tracking-wider text-[11px]">
                             <th class="px-5 py-3">No.</th>
                             <th class="px-5 py-3">Tipe SP</th>
                             <th class="px-5 py-3">Nomor & Tgl Surat</th>
@@ -806,11 +806,11 @@
                             <th class="px-5 py-3 text-right">Detail</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                    <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
                         @forelse ($jukir->suratPeringatan as $index => $peringatan)
                             @php $klarifikasi = $peringatan->surat_klarifikasi; @endphp
-                            <tr class="hover:bg-slate-50/60 dark:hover:bg-slate-800/40 transition-colors">
-                                <td class="px-5 py-3 text-slate-400 font-mono">{{ $index + 1 }}.</td>
+                            <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
+                                <td class="px-5 py-3 text-gray-400 font-mono">{{ $index + 1 }}.</td>
                                 <td class="px-5 py-3">
                                     <span
                                         class="px-2 py-0.5 rounded text-[11px] font-bold bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800">
@@ -819,14 +819,14 @@
                                 </td>
                                 <td class="px-5 py-3">
                                     <span
-                                        class="font-semibold text-slate-900 dark:text-white block">{{ $peringatan->no_sp }}</span>
+                                        class="font-semibold text-gray-800 dark:text-white block">{{ $peringatan->no_sp }}</span>
                                     <span
-                                        class="text-[11px] text-slate-400">{{ date('d M Y', strtotime($peringatan->tanggal_sp)) }}</span>
+                                        class="text-[11px] text-gray-400">{{ date('d M Y', strtotime($peringatan->tanggal_sp)) }}</span>
                                 </td>
                                 <td class="px-5 py-3">
                                     @if ($peringatan->is_confirmed)
                                         <span
-                                            class="text-slate-700 dark:text-slate-300">{{ date('d M Y', strtotime($peringatan->surat_klarifikasi->tgl_klarifikasi)) }}</span>
+                                            class="text-gray-700 dark:text-gray-300">{{ date('d M Y', strtotime($peringatan->surat_klarifikasi->tgl_klarifikasi)) }}</span>
                                     @else
                                         <span
                                             class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-400 border border-amber-200/80 dark:border-amber-800">
@@ -834,11 +834,11 @@
                                         </span>
                                     @endif
                                 </td>
-                                <td class="px-5 py-3 font-semibold text-slate-800 dark:text-slate-200">
+                                <td class="px-5 py-3 font-semibold text-gray-700 dark:text-gray-200">
                                     @if ($peringatan->is_confirmed)
                                         Rp {{ number_format($peringatan->surat_klarifikasi->jml_kurang_setor) }}
                                     @else
-                                        <span class="text-slate-400">-</span>
+                                        <span class="text-gray-400">-</span>
                                     @endif
                                 </td>
                                 <td class="px-5 py-3">
@@ -858,7 +858,7 @@
                                             </span>
                                         @endif
                                     @else
-                                        <span class="text-slate-400 italic text-[11px]">-</span>
+                                        <span class="text-gray-400 italic text-[11px]">-</span>
                                     @endif
                                 </td>
                                 <td class="px-5 py-3 text-right">
@@ -874,23 +874,23 @@
                                             </svg>
                                         </a>
                                     @else
-                                        <span class="text-slate-400 text-xs">-</span>
+                                        <span class="text-gray-400 text-xs">-</span>
                                     @endif
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="7" class="px-5 py-8 text-center text-slate-400">
+                                <td colspan="7" class="px-5 py-8 text-center text-gray-400">
                                     <div class="flex flex-col items-center justify-center">
-                                        <svg class="w-8 h-8 text-slate-300 dark:text-slate-600 mb-2" fill="none"
+                                        <svg class="w-8 h-8 text-gray-300 dark:text-gray-500 mb-2" fill="none"
                                             viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
                                             <path stroke-linecap="round" stroke-linejoin="round"
                                                 d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                                         </svg>
-                                        <p class="font-medium text-slate-500 dark:text-slate-400">Tidak ada riwayat
+                                        <p class="font-medium text-gray-500 dark:text-gray-400">Tidak ada riwayat
                                             surat
                                             peringatan</p>
-                                        <p class="text-[11px] text-slate-400">Juru parkir memiliki catatan disiplin
+                                        <p class="text-[11px] text-gray-400">Juru parkir memiliki catatan disiplin
                                             yang
                                             baik</p>
                                     </div>
@@ -904,10 +904,10 @@
 
         <!-- Rekapitulasi Perolehan Tahunan -->
         <x-card class="overflow-hidden">
-            <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+            <div class="px-5 py-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
                 <div class="flex items-center gap-2.5">
                     <div
-                        class="w-7 h-7 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                        class="w-7 h-7 rounded-full bg-purple-100 dark:bg-purple-500 text-purple-600 dark:text-purple-100 flex items-center justify-center">
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round"
@@ -915,10 +915,10 @@
                         </svg>
                     </div>
                     <div>
-                        <h3 class="text-sm font-bold text-slate-900 dark:text-white">
+                        <h3 class="text-sm font-bold text-gray-800 dark:text-white">
                             Perolehan & Setoran Tahunan
                         </h3>
-                        <p class="text-[11px] text-slate-400">
+                        <p class="text-[11px] text-gray-400">
                             @if ($jukir->status == 'Non-Tunai')
                                 Merchant: {{ $jukir->merchant->merchant_name ?? '-' }}
                             @else
@@ -927,7 +927,7 @@
                         </p>
                     </div>
                 </div>
-                <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">
+                <span class="text-xs font-semibold text-gray-500 dark:text-gray-400">
                     Arsip Rekap Setoran
                 </span>
             </div>
@@ -936,7 +936,7 @@
                 <table class="w-full text-left text-xs">
                     <thead>
                         <tr
-                            class="bg-slate-50/75 dark:bg-slate-800/50 text-slate-500 dark:text-slate-400 font-semibold border-b border-slate-100 dark:border-slate-800 uppercase tracking-wider text-[11px]">
+                            class="bg-gray-50 dark:bg-gray-700 text-gray-500 dark:text-gray-400 font-semibold border-b border-gray-200 dark:border-gray-700 uppercase tracking-wider text-[11px]">
                             <th class="px-5 py-3">Tahun</th>
                             <th class="px-5 py-3 text-right">Jumlah Trx</th>
                             <th class="px-5 py-3 text-right">Potensi Tahunan</th>
@@ -946,26 +946,26 @@
                             <th class="px-5 py-3 text-right">Kurang Setor</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                    <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
                         @php $rekapTahunList = $this->rekapTahunan; @endphp
                         @foreach ($rekapTahunList as $data)
-                            <tr class="hover:bg-slate-50/60 dark:hover:bg-slate-800/40 transition-colors">
-                                <td class="px-5 py-3 font-bold text-slate-900 dark:text-white">
+                            <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
+                                <td class="px-5 py-3 font-bold text-gray-800 dark:text-white">
                                     {{ $data->tahun }}
                                 </td>
-                                <td class="px-5 py-3 text-right font-mono text-slate-700 dark:text-slate-300">
+                                <td class="px-5 py-3 text-right font-mono text-gray-700 dark:text-gray-300">
                                     {{ number_format($data->Jml_Trx) }}
                                 </td>
-                                <td class="px-5 py-3 text-right font-semibold text-slate-800 dark:text-slate-200">
+                                <td class="px-5 py-3 text-right font-semibold text-gray-700 dark:text-gray-200">
                                     Rp {{ number_format($data->Potensi) }}
                                 </td>
                                 <td class="px-5 py-3 text-right font-semibold text-blue-600 dark:text-blue-400">
                                     Rp {{ number_format($data->NonTunai) }}
                                 </td>
-                                <td class="px-5 py-3 text-right text-slate-700 dark:text-slate-300">
+                                <td class="px-5 py-3 text-right text-gray-700 dark:text-gray-300">
                                     Rp {{ number_format($jukir->jmlBayarKurangSetor($data->tahun)) }}
                                 </td>
-                                <td class="px-5 py-3 text-right text-slate-700 dark:text-slate-300">
+                                <td class="px-5 py-3 text-right text-gray-700 dark:text-gray-300">
                                     Rp {{ number_format($jukir->jmlKompensasi($data->tahun)) }}
                                 </td>
                                 <td class="px-5 py-3 text-right">
@@ -974,9 +974,15 @@
                                             $data->tahun < 2025
                                                 ? $data->Kurang_Setor + $jukir->jmlKompensasi($data->tahun)
                                                 : $data->Kurang_Setor;
+                                        $badgeTahunClass =
+                                            (float) $data->NonTunai == 0
+                                                ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-400 border border-rose-200/80 dark:border-rose-800'
+                                                : ($kurangSetorVal >= 0
+                                                    ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-800'
+                                                    : 'bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-400 border border-amber-200/80 dark:border-amber-800');
                                     @endphp
                                     <span
-                                        class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold {{ $kurangSetorVal >= 0 ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-800' : 'bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-400 border border-amber-200/80 dark:border-amber-800' }}">
+                                        class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold {{ $badgeTahunClass }}">
                                         Rp
                                         {{ $kurangSetorVal >= 0 ? '+' . number_format($kurangSetorVal) : number_format($kurangSetorVal) }}
                                     </span>
@@ -985,7 +991,7 @@
                         @endforeach
                     </tbody>
                     <tfoot
-                        class="bg-slate-50/75 dark:bg-slate-800/60 border-t border-slate-200 dark:border-slate-800 font-bold text-slate-900 dark:text-white">
+                        class="bg-gray-50 dark:bg-gray-700 border-t border-gray-200 dark:border-gray-700 font-bold text-gray-800 dark:text-white">
                         <tr>
                             <td class="px-5 py-3.5">Total Keseluruhan</td>
                             <td class="px-5 py-3.5 text-right font-mono">
@@ -1007,7 +1013,7 @@
                 </table>
             </div>
             <div
-                class="px-5 py-3 bg-slate-50/50 dark:bg-slate-900/50 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400">
+                class="px-5 py-3 bg-gray-50 dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 text-[11px] text-gray-500 dark:text-gray-400">
                 Catatan: Jumlah hari izin sebanyak <b>{{ $jukir->totalHariLibur() }} hari</b> dengan total kompensasi
                 <b>Rp
                     {{ number_format($jukir->totalKompensasi()) }}</b>
@@ -1017,10 +1023,10 @@
         <!-- Rekapitulasi Perolehan Bulanan -->
         <x-card class="overflow-hidden">
             <div
-                class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                class="px-5 py-4 border-b border-gray-200 dark:border-gray-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div class="flex items-center gap-2.5">
                     <div
-                        class="w-7 h-7 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                        class="w-7 h-7 rounded-full bg-green-100 dark:bg-green-500 text-green-500 dark:text-green-100 flex items-center justify-center">
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round"
@@ -1028,21 +1034,21 @@
                         </svg>
                     </div>
                     <div>
-                        <h3 class="text-sm font-bold text-slate-900 dark:text-white">
+                        <h3 class="text-sm font-bold text-gray-800 dark:text-white">
                             Rincian Perolehan Bulanan
                         </h3>
-                        <p class="text-[11px] text-slate-400">Monitoring kepatuhan setoran per bulan</p>
+                        <p class="text-[11px] text-gray-400">Monitoring kepatuhan setoran per bulan</p>
                     </div>
                 </div>
 
                 @if ($jukir->status == 'Non-Tunai')
                     <!-- Dropdown Pilihan Tahun -->
                     <div class="flex items-center gap-2.5">
-                        <span class="text-xs text-slate-500 dark:text-slate-400">Pilih Tahun:</span>
+                        <span class="text-xs text-gray-500 dark:text-gray-400">Pilih Tahun:</span>
                         <div class="flex items-center gap-2">
                             <select name="perYear" wire:model.live="perYear" wire:loading.attr="disabled"
                                 wire:target="perYear"
-                                class="px-3 py-1.5 text-xs font-semibold rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+                                class="px-3 py-1.5 text-xs font-semibold rounded-lg border border-gray-200 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200 focus:outline-none focus:border-purple-400 focus:shadow-outline-purple transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
                                 <option value="2022">2022</option>
                                 <option value="2023">2023</option>
                                 <option value="2024">2024</option>
@@ -1071,7 +1077,7 @@
                     <table class="w-full text-left text-xs">
                         <thead>
                             <tr
-                                class="bg-slate-50/75 dark:bg-slate-800/50 text-slate-500 dark:text-slate-400 font-semibold border-b border-slate-100 dark:border-slate-800 uppercase tracking-wider text-[11px]">
+                                class="bg-gray-50 dark:bg-gray-700 text-gray-500 dark:text-gray-400 font-semibold border-b border-gray-200 dark:border-gray-700 uppercase tracking-wider text-[11px]">
                                 <th class="px-5 py-3">Bulan</th>
                                 <th class="px-5 py-3 text-right">Jumlah Trx</th>
                                 <th class="px-5 py-3 text-right">Potensi Bulanan</th>
@@ -1080,23 +1086,23 @@
                                 <th class="px-5 py-3 text-right">Kurang Setor</th>
                             </tr>
                         </thead>
-                        <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+                        <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
                             @php $rekapBulanList = $this->rekapBulanan; @endphp
                             @foreach ($rekapBulanList as $data)
-                                <tr class="hover:bg-slate-50/60 dark:hover:bg-slate-800/40 transition-colors">
-                                    <td class="px-5 py-3 font-semibold text-slate-900 dark:text-white">
+                                <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
+                                    <td class="px-5 py-3 font-semibold text-gray-800 dark:text-white">
                                         {{ date('F', mktime(0, 0, 0, $data->bulan, 1)) }} {{ $data->tahun }}
                                     </td>
-                                    <td class="px-5 py-3 text-right font-mono text-slate-700 dark:text-slate-300">
+                                    <td class="px-5 py-3 text-right font-mono text-gray-700 dark:text-gray-300">
                                         {{ number_format($data->jml_trx) }}
                                     </td>
-                                    <td class="px-5 py-3 text-right text-slate-800 dark:text-slate-200">
+                                    <td class="px-5 py-3 text-right text-gray-700 dark:text-gray-200">
                                         Rp {{ number_format($data->potensi) }}
                                     </td>
                                     <td class="px-5 py-3 text-right font-semibold text-blue-600 dark:text-blue-400">
                                         Rp {{ number_format($data->non_tunai) }}
                                     </td>
-                                    <td class="px-5 py-3 text-right text-slate-700 dark:text-slate-300">
+                                    <td class="px-5 py-3 text-right text-gray-700 dark:text-gray-300">
                                         Rp {{ number_format($jukir->jmlKompensasiMonth($data->bulan, $data->tahun)) }}
                                     </td>
                                     <td class="px-5 py-3 text-right">
@@ -1106,9 +1112,15 @@
                                                     ? $data->kurang_setor
                                                     : $data->kurang_setor +
                                                         $jukir->jmlKompensasiMonth($data->bulan, $data->tahun);
+                                            $badgeBulanClass =
+                                                (float) $data->non_tunai == 0
+                                                    ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-400 border border-rose-200/80 dark:border-rose-800'
+                                                    : ($kurangSetorBulan >= 0
+                                                        ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-800'
+                                                        : 'bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-400 border border-amber-200/80 dark:border-amber-800');
                                         @endphp
                                         <span
-                                            class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold {{ $kurangSetorBulan >= 0 ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-800' : 'bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-400 border border-amber-200/80 dark:border-amber-800' }}">
+                                            class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold {{ $badgeBulanClass }}">
                                             Rp
                                             {{ $kurangSetorBulan >= 0 ? '+' . number_format($kurangSetorBulan) : number_format($kurangSetorBulan) }}
                                         </span>
@@ -1117,15 +1129,15 @@
                             @endforeach
                         </tbody>
                         <tfoot
-                            class="bg-slate-50/75 dark:bg-slate-800/60 border-t border-slate-200 dark:border-slate-800 font-bold text-slate-900 dark:text-white">
+                            class="bg-gray-50 dark:bg-gray-700 border-t border-gray-200 dark:border-gray-700 font-bold text-gray-800 dark:text-white">
                             <tr>
                                 <td class="px-5 py-3.5">Total Tahun {{ $perYear }}</td>
                                 <td class="px-5 py-3.5 text-right font-mono">
                                     {{ number_format($rekapBulanList->sum('jml_trx')) }}</td>
-                                <td class="px-5 py-3.5 text-right text-blue-600 dark:text-blue-400">Rp
-                                    {{ number_format($rekapBulanList->sum('non_tunai')) }}</td>
                                 <td class="px-5 py-3.5 text-right">Rp
                                     {{ number_format($rekapBulanList->sum('potensi')) }}</td>
+                                <td class="px-5 py-3.5 text-right text-blue-600 dark:text-blue-400">Rp
+                                    {{ number_format($rekapBulanList->sum('non_tunai')) }}</td>
                                 <td class="px-5 py-3.5 text-right">Rp
                                     {{ number_format($this->jukir->jmlKompensasi($perYear)) }}</td>
                                 @php
@@ -1140,17 +1152,17 @@
                     </table>
                 </div>
                 <div
-                    class="px-5 py-3 bg-slate-50/50 dark:bg-slate-900/50 border-t border-slate-100 dark:border-slate-800 text-[11px] text-slate-500 dark:text-slate-400">
+                    class="px-5 py-3 bg-gray-50 dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 text-[11px] text-gray-500 dark:text-gray-400">
                     Catatan: Jumlah hari izin tahun {{ $perYear }} sebanyak
                     <b>{{ $jukir->jmlHariLibur($perYear) }}
                         hari</b> dengan total kompensasi <b>Rp
                         {{ number_format($jukir->jmlKompensasi($perYear)) }}</b>
                 </div>
             @else
-                <div class="p-6 text-center text-slate-400">
-                    <p class="text-xs font-semibold text-slate-600 dark:text-slate-300">Juru Parkir Masih Menggunakan
+                <div class="p-6 text-center text-gray-400">
+                    <p class="text-xs font-semibold text-gray-600 dark:text-gray-300">Juru Parkir Masih Menggunakan
                         Sistem Tunai</p>
-                    <p class="text-[11px] text-slate-400 mt-0.5">Rincian per bulan otomatis aktif saat dialihkan ke
+                    <p class="text-[11px] text-gray-400 mt-0.5">Rincian per bulan otomatis aktif saat dialihkan ke
                         metode
                         Non-Tunai (QRIS)</p>
                 </div>
@@ -1185,19 +1197,19 @@
                 x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
                 x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100"
                 x-transition:leave-end="opacity-0"
-                class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs">
+                class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/50">
                 <div @histori-deleted.window="closeModal" x-show="isModalOpen"
                     x-transition:enter="transition ease-out duration-200"
                     x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
                     x-transition:leave="transition ease-in duration-150"
                     x-transition:leave-start="opacity-100 scale-100" x-transition:leave-end="opacity-0 scale-95"
                     @keydown.escape.window="closeModal"
-                    class="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xl overflow-hidden"
+                    class="w-full max-w-md bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-xl overflow-hidden"
                     role="dialog" id="modal">
                     <form wire:submit.prevent="destroyHistori({{ $historiId }})" class="p-6">
                         <div class="flex items-start gap-4">
                             <div
-                                class="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+                                class="w-10 h-10 rounded-full bg-red-100 dark:bg-red-500 text-red-500 dark:text-red-100 flex items-center justify-center shrink-0">
                                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2"
                                     stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round"
@@ -1205,10 +1217,10 @@
                                 </svg>
                             </div>
                             <div>
-                                <h3 class="text-sm font-bold text-slate-900 dark:text-white">
+                                <h3 class="text-sm font-bold text-gray-800 dark:text-white">
                                     Hapus Data Histori Jukir?
                                 </h3>
-                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
                                     Data riwayat yang dihapus tidak dapat dipulihkan kembali. Anda yakin ingin
                                     melanjutkan
                                     tindakan ini?
@@ -1216,13 +1228,13 @@
                             </div>
                         </div>
                         <div
-                            class="flex items-center justify-end gap-3 mt-6 pt-4 border-t border-slate-100 dark:border-slate-800">
+                            class="flex items-center justify-end gap-3 mt-6 pt-4 border-t border-gray-200 dark:border-gray-700">
                             <button type="button" @click="closeModal"
-                                class="px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200/80 hover:bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200 rounded-xl transition-all cursor-pointer">
+                                class="px-3.5 py-2 text-xs font-semibold text-gray-700 bg-white border border-gray-200 hover:bg-gray-50 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 rounded-lg transition-all cursor-pointer">
                                 Batal
                             </button>
                             <button type="submit"
-                                class="px-4 py-2 text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 active:bg-rose-800 rounded-xl shadow-xs shadow-rose-500/20 transition-all cursor-pointer">
+                                class="px-4 py-2 text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 active:bg-rose-800 rounded-lg shadow-xs shadow-rose-500/20 transition-all cursor-pointer">
                                 Ya, Hapus Histori
                             </button>
                         </div>
@@ -1239,19 +1251,19 @@
                 x-transition:enter-start="opacity-0" x-transition:enter-end="opacity-100"
                 x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100"
                 x-transition:leave-end="opacity-0"
-                class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs">
+                class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/50">
                 <div @jukpem-deleted.window="closeModal" x-show="isModalOpen"
                     x-transition:enter="transition ease-out duration-200"
                     x-transition:enter-start="opacity-0 scale-95" x-transition:enter-end="opacity-100 scale-100"
                     x-transition:leave="transition ease-in duration-150"
                     x-transition:leave-start="opacity-100 scale-100" x-transition:leave-end="opacity-0 scale-95"
                     @keydown.escape.window="closeModal"
-                    class="w-full max-w-md bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xl overflow-hidden"
+                    class="w-full max-w-md bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-xl overflow-hidden"
                     role="dialog" id="modal">
                     <form wire:submit.prevent="destroy({{ $jukpemId }})" class="p-6">
                         <div class="flex items-start gap-4">
                             <div
-                                class="w-10 h-10 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 flex items-center justify-center shrink-0">
+                                class="w-10 h-10 rounded-full bg-red-100 dark:bg-red-500 text-red-500 dark:text-red-100 flex items-center justify-center shrink-0">
                                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke-width="2"
                                     stroke="currentColor">
                                     <path stroke-linecap="round" stroke-linejoin="round"
@@ -1259,10 +1271,10 @@
                                 </svg>
                             </div>
                             <div>
-                                <h3 class="text-sm font-bold text-slate-900 dark:text-white">
+                                <h3 class="text-sm font-bold text-gray-800 dark:text-white">
                                     Hapus Jukir Pembantu?
                                 </h3>
-                                <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                                <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
                                     Yakin ingin menghapus data <b>{{ $jukpemName }}</b>? Data yang sudah dihapus
                                     akan
                                     hilang secara permanen.
@@ -1270,13 +1282,13 @@
                             </div>
                         </div>
                         <div
-                            class="flex items-center justify-end gap-3 mt-6 pt-4 border-t border-slate-100 dark:border-slate-800">
+                            class="flex items-center justify-end gap-3 mt-6 pt-4 border-t border-gray-200 dark:border-gray-700">
                             <button type="button" @click="closeModal"
-                                class="px-3.5 py-2 text-xs font-semibold text-slate-700 bg-white border border-slate-200/80 hover:bg-slate-50 dark:bg-slate-800 dark:border-slate-700 dark:text-slate-200 rounded-xl transition-all cursor-pointer">
+                                class="px-3.5 py-2 text-xs font-semibold text-gray-700 bg-white border border-gray-200 hover:bg-gray-50 dark:bg-gray-700 dark:border-gray-600 dark:text-gray-200 rounded-lg transition-all cursor-pointer">
                                 Batal
                             </button>
                             <button type="submit"
-                                class="px-4 py-2 text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 active:bg-rose-800 rounded-xl shadow-xs shadow-rose-500/20 transition-all cursor-pointer">
+                                class="px-4 py-2 text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 active:bg-rose-800 rounded-lg shadow-xs shadow-rose-500/20 transition-all cursor-pointer">
                                 Ya, Hapus Pembantu
                             </button>
                         </div>

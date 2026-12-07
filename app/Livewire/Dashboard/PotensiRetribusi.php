@@ -14,17 +14,13 @@ class PotensiRetribusi extends Component
     public function placeholder()
     {
         return <<<'HTML'
-        <div class="space-y-4 animate-pulse">
-            <div class="h-4 w-32 bg-slate-100 dark:bg-slate-800 rounded"></div>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                <div class="h-28 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800"></div>
-                <div class="h-28 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800"></div>
-                <div class="h-28 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800"></div>
-                <div class="h-28 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800"></div>
-            </div>
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                <div class="h-44 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800"></div>
-                <div class="h-44 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800"></div>
+        <div class="space-y-4 animate-pulse mb-6">
+            <div class="h-5 w-32 bg-gray-200 dark:bg-gray-700 rounded"></div>
+            <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+                <div class="h-20 bg-white dark:bg-gray-800 rounded-lg shadow-md"></div>
+                <div class="h-20 bg-white dark:bg-gray-800 rounded-lg shadow-md"></div>
+                <div class="h-20 bg-white dark:bg-gray-800 rounded-lg shadow-md"></div>
+                <div class="h-20 bg-white dark:bg-gray-800 rounded-lg shadow-md"></div>
             </div>
         </div>
         HTML;

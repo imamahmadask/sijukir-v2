@@ -193,7 +193,7 @@ window.data = function () {
         },
 
         // Submenu state
-        isPagesMenuOpen: false,
+        isPagesMenuOpen: window.location.pathname.startsWith('/admin/analisa'),
         togglePagesMenu() {
             this.isPagesMenuOpen = !this.isPagesMenuOpen;
         },

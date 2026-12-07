@@ -1,201 +1,207 @@
-<div class="space-y-6">
-    <!-- Header Page -->
-    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-            <div class="flex items-center gap-2 text-xs font-semibold text-blue-600 dark:text-blue-400 mb-1">
-                <span class="inline-block w-2 h-2 rounded-full bg-blue-600 dark:bg-blue-400"></span>
-                <span>Rekapitulasi Data Titik Parkir</span>
-            </div>
-            <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-                Statistik & Dinamika Titik Parkir
-            </h2>
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                Perkembangan jumlah titik parkir tahunan dan rincian registrasi titik baru per bulan.
-            </p>
-        </div>
-    </div>
-
-    <!-- Stat Cards Per Tahun (2022 - 2026) -->
-    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
-        @foreach (['2022', '2023', '2024', '2025', '2026'] as $year)
-            <x-card class="p-4">
-                <div class="flex items-center justify-between">
-                    <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Tahun {{ $year }}</span>
-                    <div class="w-7 h-7 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center">
-                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" />
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" />
+<div>
+    <div class="container grid mx-auto">
+        <!-- Stat Cards Per Tahun (2022 - 2026) -->
+        <div class="grid gap-6 mb-6 md:grid-cols-2 xl:grid-cols-5">
+            @foreach (['2022', '2023', '2024', '2025', '2026'] as $year)
+                <div class="flex items-center p-4 bg-white rounded-lg shadow-md dark:bg-gray-800">
+                    <div class="p-3 mr-4 text-purple-500 bg-purple-100 rounded-full dark:text-purple-100 dark:bg-purple-500">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z">
+                            </path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
                         </svg>
                     </div>
+                    <div>
+                        <p class="mb-2 text-sm font-medium text-gray-600 dark:text-gray-200">
+                            Jumlah Titik {{ $year }}
+                        </p>
+                        <p class="font-semibold text-gray-700 text-md dark:text-gray-200">
+                            {{ $this->countTitik((int) $year) }}
+                        </p>
+                    </div>
                 </div>
-                <div class="mt-2 text-xl font-bold font-mono-num text-slate-900 dark:text-white">
-                    {{ $this->countTitik((int)$year) }} <span class="text-xs font-normal text-slate-400">Titik</span>
-                </div>
-            </x-card>
-        @endforeach
-    </div>
+            @endforeach
+        </div>
 
-    <!-- Section 1: Rekap Bulanan Titik Parkir -->
-    <x-card class="overflow-hidden">
-        <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/50 dark:bg-slate-900/50">
-            <div class="flex items-center gap-2">
-                <h3 class="text-sm font-bold text-slate-900 dark:text-white">
-                    Rekapitulasi Bulanan Titik Parkir
-                </h3>
-            </div>
-            <div class="flex items-center gap-2">
-                <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Tahun:</span>
-                <select wire:model.live="tahun" class="form-select text-xs py-1.5 px-3">
-                    @for ($y = date('Y') + 1; $y >= 2022; $y--)
-                        <option value="{{ $y }}">{{ $y }}</option>
-                    @endfor
-                </select>
+        <!-- Filter Tahun -->
+        <div class="p-2 mb-2 rounded-lg shadow-md flex-nowrap bg-white dark:bg-gray-800">
+            <div class="grid grid-cols-1 gap-2 lg:grid-cols-4 lg:gap-4 lg:mx-5">
+                <div class="flex items-center w-full p-1 rounded-md bg-cyan-400 lg:w-40">
+                    <select name="tahun" wire:model.live="tahun"
+                        class="block w-full text-sm dark:text-gray-300 dark:border-gray-600 dark:bg-gray-700 form-select focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:focus:shadow-outline-gray">
+                        @for ($y = date('Y') + 1; $y >= 2022; $y--)
+                            <option value="{{ $y }}">{{ $y }}</option>
+                        @endfor
+                    </select>
+                </div>
             </div>
         </div>
 
-        <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs">
-                <thead>
-                    <tr class="border-b border-slate-200/80 dark:border-slate-800 bg-slate-50/75 dark:bg-slate-900/50 text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-                        <th class="py-3 px-4 w-32">Tahun</th>
-                        <th class="py-3 px-4">Bulan</th>
-                        <th class="py-3 px-4 text-center w-40">Jumlah Titik</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
-                    @forelse ($lokasiData as $index => $data)
-                        <tr wire:key="titik-stat-{{ $data->tahun }}-{{ $data->bulan }}-{{ $index }}" class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
-                            <td class="py-3 px-4 font-mono-num font-semibold text-slate-600 dark:text-slate-300">
-                                {{ $data->tahun }}
-                            </td>
-                            <td class="py-3 px-4 font-medium text-slate-900 dark:text-white">
-                                {{ \Carbon\Carbon::create()->month($data->bulan)->translatedFormat('F') }}
-                            </td>
-                            <td class="py-3 px-4 text-center font-mono-num font-bold text-blue-600 dark:text-blue-400">
-                                {{ $data->jumlah_titik }}
+        <!-- Tabel Rekap Bulanan Titik Parkir -->
+        <div class="w-full mb-4 overflow-hidden bg-white rounded-lg shadow-md dark:bg-gray-800">
+            <div class="w-full overflow-x-auto">
+                <div class="flex items-center justify-between">
+                    <h3 class="m-2 text-sm font-semibold text-gray-700 dark:text-gray-200">
+                        Rekap Bulanan Titik Parkir
+                    </h3>
+                </div>
+                <hr class="border-gray-200 dark:border-gray-700">
+                <table class="w-full whitespace-nowrap">
+                    <thead>
+                        <tr
+                            class="text-xs font-semibold tracking-wide text-left text-gray-500 uppercase border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:text-gray-200 dark:bg-gray-800">
+                            <th class="px-4 py-3">Tahun</th>
+                            <th class="px-4 py-3">Bulan</th>
+                            <th class="px-4 py-3 text-center">Jml Titik</th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200 dark:divide-gray-700 dark:bg-gray-800">
+                        @forelse ($lokasiData as $index => $data)
+                            <tr wire:key="titik-stat-{{ $data->tahun }}-{{ $data->bulan }}-{{ $index }}"
+                                class="text-gray-700 dark:text-gray-200">
+                                <td class="px-4 py-3 text-sm">
+                                    {{ $data->tahun }}
+                                </td>
+                                <td class="px-4 py-3 text-sm">
+                                    {{ \Carbon\Carbon::create()->month($data->bulan)->translatedFormat('F') }}
+                                </td>
+                                <td class="px-4 py-3 text-sm text-center">
+                                    {{ $data->jumlah_titik }}
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="3" class="px-4 py-6 text-sm text-center text-gray-500 dark:text-gray-400">
+                                    Tidak ada data titik parkir pada tahun {{ $tahun }}
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                    <tfoot>
+                        <tr class="italic font-bold text-gray-700 border-t border-gray-200 dark:border-gray-700 dark:text-gray-200">
+                            <td class="px-4 py-3 text-sm font-bold italic">#Total</td>
+                            <td class="px-4 py-3 text-sm"></td>
+                            <td class="px-4 py-3 text-sm font-bold italic text-center">
+                                {{ $lokasiData->sum('jumlah_titik') }} Titik
                             </td>
                         </tr>
-                    @empty
-                        <tr>
-                            <td colspan="3" class="py-8 text-center text-slate-400">
-                                Tidak ada data titik parkir pada tahun {{ $tahun }}
-                            </td>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+
+        <!-- Filter Bulan -->
+        <div class="p-2 mb-2 rounded-lg shadow-md flex-nowrap bg-white dark:bg-gray-800">
+            <div class="grid grid-cols-1 gap-2 lg:grid-cols-4 lg:gap-4 lg:mx-5">
+                <div class="flex items-center w-full p-1 rounded-md bg-cyan-400 lg:w-40">
+                    <select name="bulan" wire:model.live="bulan"
+                        class="block w-full text-sm dark:text-gray-300 dark:border-gray-600 dark:bg-gray-700 form-select focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:focus:shadow-outline-gray">
+                        <option value="">All Bulan</option>
+                        <option value="1">Januari</option>
+                        <option value="2">Februari</option>
+                        <option value="3">Maret</option>
+                        <option value="4">April</option>
+                        <option value="5">Mei</option>
+                        <option value="6">Juni</option>
+                        <option value="7">Juli</option>
+                        <option value="8">Agustus</option>
+                        <option value="9">September</option>
+                        <option value="10">Oktober</option>
+                        <option value="11">November</option>
+                        <option value="12">Desember</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- List Data Titik Baru Per Bulan -->
+        <div class="w-full mb-3 overflow-hidden bg-white rounded-lg shadow-md dark:bg-gray-800">
+            <div class="w-full overflow-x-auto">
+                <div
+                    class="flex items-center justify-between border-b-2 border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800">
+                    <h3 class="ml-4 text-sm font-semibold text-gray-700 dark:text-gray-100">
+                        List Data Titik Baru Per Bulan
+                    </h3>
+                    <button
+                        class="px-2 py-1.5 m-2 text-sm font-medium leading-5 text-white transition-colors duration-150 bg-green-600 border border-transparent rounded-md active:bg-green-600 hover:bg-green-700 focus:outline-none focus:shadow-outline-green"
+                        type="button" wire:click="exportTitik" title="Export Excel">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
+                            class="w-5 h-5">
+                            <path fill-rule="evenodd"
+                                d="M4.5 2A1.5 1.5 0 003 3.5v13A1.5 1.5 0 004.5 18h11a1.5 1.5 0 001.5-1.5V7.621a1.5 1.5 0 00-.44-1.06l-4.12-4.122A1.5 1.5 0 0011.378 2H4.5zm4.75 6.75a.75.75 0 011.5 0v2.546l.943-1.048a.75.75 0 011.114 1.004l-2.25 2.5a.75.75 0 01-1.114 0l-2.25-2.5a.75.75 0 111.114-1.004l.943 1.048V8.75z"
+                                clip-rule="evenodd" />
+                        </svg>
+                    </button>
+                </div>
+                <table class="w-full whitespace-nowrap">
+                    <thead>
+                        <tr
+                            class="text-xs font-semibold tracking-wide text-left text-gray-500 uppercase border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:text-gray-200 dark:bg-gray-800">
+                            <th class="px-4 py-3">Bulan</th>
+                            <th class="px-4 py-3">Titik Parkir</th>
+                            <th class="px-4 py-3">Kecamatan</th>
+                            <th class="px-4 py-3">Korlap</th>
+                            <th class="px-4 py-3">Nama Jukir</th>
                         </tr>
-                    @endforelse
-                </tbody>
-                <tfoot>
-                    <tr class="border-t border-slate-200 dark:border-slate-800 bg-slate-50/75 dark:bg-slate-900/50 text-xs font-bold text-slate-900 dark:text-white">
-                        <td colspan="2" class="py-3 px-4">Total Titik (Tahun {{ $tahun }})</td>
-                        <td class="py-3 px-4 text-center font-mono-num text-blue-600 dark:text-blue-400">
-                            {{ $lokasiData->sum('jumlah_titik') }} Titik
-                        </td>
-                    </tr>
-                </tfoot>
-            </table>
-        </div>
-    </x-card>
-
-    <!-- Section 2: Data Titik Baru Per Bulan -->
-    <x-card class="overflow-hidden">
-        <div class="p-4 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/50 dark:bg-slate-900/50">
-            <div>
-                <h3 class="text-sm font-bold text-slate-900 dark:text-white">
-                    Rincian Titik Parkir Baru Terdaftar
-                </h3>
-                <p class="text-[11px] text-slate-400">Daftar lokasi dan juru parkir yang baru teregistrasi pada periode terpilih</p>
-            </div>
-            <div class="flex items-center gap-2">
-                <select wire:model.live="bulan" class="form-select text-xs py-1.5 px-3">
-                    <option value="">Semua Bulan</option>
-                    <option value="1">Januari</option>
-                    <option value="2">Februari</option>
-                    <option value="3">Maret</option>
-                    <option value="4">April</option>
-                    <option value="5">Mei</option>
-                    <option value="6">Juni</option>
-                    <option value="7">Juli</option>
-                    <option value="8">Agustus</option>
-                    <option value="9">September</option>
-                    <option value="10">Oktober</option>
-                    <option value="11">November</option>
-                    <option value="12">Desember</option>
-                </select>
-
-                <button wire:click="exportTitik" type="button"
-                    class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 rounded-xl shadow-xs transition-all cursor-pointer">
-                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3" />
-                    </svg>
-                    <span>Export Excel</span>
-                </button>
-            </div>
-        </div>
-
-        <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse text-xs">
-                <thead>
-                    <tr class="border-b border-slate-200/80 dark:border-slate-800 bg-slate-50/75 dark:bg-slate-900/50 text-[11px] font-bold text-slate-500 uppercase tracking-wider whitespace-nowrap">
-                        <th class="py-3 px-4 w-28">Bulan Reg</th>
-                        <th class="py-3 px-4">Titik & Lokasi Parkir</th>
-                        <th class="py-3 px-4">Kecamatan</th>
-                        <th class="py-3 px-4">Korlap</th>
-                        <th class="py-3 px-4">Nama Jukir</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
-                    @forelse ($detailTitik as $data)
-                        <tr wire:key="detail-titik-{{ $data->id }}" class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
-                            <td class="py-3 px-4 font-mono-num text-slate-500 whitespace-nowrap">
-                                {{ \Carbon\Carbon::parse($data->tgl_registrasi)->format('M Y') }}
-                            </td>
-                            <td class="py-3 px-4">
-                                <a href="{{ url('/admin/lokasi/' . $data->id) }}" target="_blank"
-                                    class="font-semibold text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
-                                    {{ $data->titik_parkir }}
-                                </a>
-                                <div class="text-[11px] text-slate-400 mt-0.5">
-                                    {{ $data->lokasi_parkir }}
-                                </div>
-                            </td>
-                            <td class="py-3 px-4 text-slate-700 dark:text-slate-300">
-                                {{ $data->area->Kecamatan ?? '-' }}
-                            </td>
-                            <td class="py-3 px-4 font-medium text-slate-800 dark:text-slate-200">
-                                {{ $data->korlap->nama ?? '-' }}
-                            </td>
-                            <td class="py-3 px-4">
-                                @if($data->jukir && $data->jukir->count() > 0)
-                                    <div class="space-y-1">
-                                        @foreach ($data->jukir as $jukir)
-                                            <div>
-                                                <a href="{{ url('/admin/jukir/' . $jukir->id) }}" target="_blank"
-                                                    class="font-medium text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 hover:underline">
-                                                    {{ $jukir->nama_jukir }}
-                                                </a>
-                                            </div>
-                                        @endforeach
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200 dark:divide-gray-700 dark:bg-gray-800">
+                        @forelse ($detailTitik as $data)
+                            <tr wire:key="detail-titik-{{ $data->id }}" class="text-gray-700 dark:text-gray-200">
+                                <td class="px-4 py-3 text-sm">
+                                    {{ \Carbon\Carbon::parse($data->tgl_registrasi)->format('M-Y') }}
+                                </td>
+                                <td class="px-4 py-3 text-sm">
+                                    <div>
+                                        <p class="text-sm font-semibold hover:text-purple-600">
+                                            <a href="{{ url('/admin/lokasi/' . $data->id) }}" target="_blank">
+                                                {{ $data->titik_parkir }}
+                                            </a>
+                                        </p>
+                                        <p class="text-xs italic text-gray-500 dark:text-gray-300">
+                                            ({{ $data->lokasi_parkir }})
+                                        </p>
                                     </div>
-                                @else
-                                    <span class="text-slate-400 italic">Belum ada jukir</span>
-                                @endif
-                            </td>
+                                </td>
+                                <td class="px-4 py-3 text-sm">
+                                    {{ $data->area->Kecamatan ?? '-' }}
+                                </td>
+                                <td class="px-4 py-3 text-sm">
+                                    {{ $data->korlap->nama ?? '-' }}
+                                </td>
+                                <td class="px-4 py-3 text-sm">
+                                    @if ($data->jukir && $data->jukir->count() > 0)
+                                        <ul class="list-disc list-inside">
+                                            @foreach ($data->jukir as $jukir)
+                                                <li class="text-sm font-semibold hover:text-purple-600">
+                                                    <a href="{{ url('/admin/jukir/' . $jukir->id) }}" target="_blank">
+                                                        {{ $jukir->nama_jukir }}
+                                                    </a>
+                                                </li>
+                                            @endforeach
+                                        </ul>
+                                    @else
+                                        <span class="text-xs italic text-gray-400">-</span>
+                                    @endif
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="5" class="px-4 py-6 text-sm text-center text-gray-500 dark:text-gray-400">
+                                    Tidak ada data titik baru untuk filter yang dipilih
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                    <tfoot>
+                        <tr class="italic font-bold text-gray-700 border-t border-gray-200 dark:border-gray-700 dark:text-gray-200">
+                            <td class="px-4 py-3 text-sm font-bold italic">#Total : {{ $detailTitik->count() }} Titik</td>
+                            <td colspan="4" class="px-4 py-3 text-sm"></td>
                         </tr>
-                    @empty
-                        <tr>
-                            <td colspan="5" class="py-10 text-center text-slate-400">
-                                Tidak ada data titik baru untuk filter yang dipilih
-                            </td>
-                        </tr>
-                    @endforelse
-                </tbody>
-                <tfoot>
-                    <tr class="border-t border-slate-200 dark:border-slate-800 bg-slate-50/75 dark:bg-slate-900/50 text-xs font-bold text-slate-900 dark:text-white">
-                        <td colspan="5" class="py-3 px-4">
-                            Total Titik Baru: {{ $detailTitik->count() }} Titik
-                        </td>
-                    </tr>
-                </tfoot>
-            </table>
+                    </tfoot>
+                </table>
+            </div>
         </div>
-    </x-card>
+    </div>
 </div>

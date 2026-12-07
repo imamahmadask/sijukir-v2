@@ -2,7 +2,7 @@
     <div x-show="isModalOpen" x-transition:enter="transition ease-out duration-200" x-transition:enter-start="opacity-0"
         x-transition:enter-end="opacity-100" x-transition:leave="transition ease-in duration-150"
         x-transition:leave-start="opacity-100" x-transition:leave-end="opacity-0"
-        class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/60 backdrop-blur-xs">
+        class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/50">
 
         <!-- Modal Dialog -->
         <div x-show="isModalOpen" x-transition:enter="transition ease-out duration-200"
@@ -10,25 +10,25 @@
             x-transition:leave="transition ease-in duration-150" x-transition:leave-start="opacity-100 scale-100"
             x-transition:leave-end="opacity-0 scale-95" @korlap-added.window="closeModal"
             role="dialog" id="modal" aria-modal="true" @keydown.escape.window="closeModal"
-            class="w-full max-w-lg bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-xl overflow-hidden flex flex-col max-h-[90vh]">
+            class="w-full max-w-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg shadow-xl overflow-hidden flex flex-col max-h-[90vh]">
 
             <!-- Modal Header -->
-            <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50">
+            <div class="flex items-center justify-between px-5 py-4 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800">
                 <div class="flex items-center gap-2.5">
-                    <div class="w-8 h-8 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0">
+                    <div class="w-8 h-8 rounded-full bg-purple-100 dark:bg-purple-500 text-purple-600 dark:text-purple-100 flex items-center justify-center shrink-0">
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
                         </svg>
                     </div>
                     <div>
-                        <h3 class="text-sm font-bold text-slate-900 dark:text-white leading-tight">
+                        <h3 class="text-sm font-bold text-gray-800 dark:text-white leading-tight">
                             Tambah Koordinator Lapangan
                         </h3>
-                        <p class="text-[11px] text-slate-400">Registrasi personel penanggung jawab wilayah</p>
+                        <p class="text-[11px] text-gray-400">Registrasi personel penanggung jawab wilayah</p>
                     </div>
                 </div>
                 <button type="button" @click="closeModal"
-                    class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 dark:hover:text-slate-200 dark:hover:bg-slate-800 transition-colors">
+                    class="p-1.5 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-100 dark:hover:text-gray-200 dark:hover:bg-gray-700 transition-colors">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
                     </svg>
@@ -40,7 +40,7 @@
                 <div class="p-5 overflow-y-auto space-y-4 text-xs">
                     <!-- Nama Lengkap -->
                     <div>
-                        <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                        <label class="block font-semibold text-gray-700 dark:text-gray-200 mb-1.5">
                             Nama Lengkap <span class="text-rose-500">*</span>
                         </label>
                         <input wire:model="nama" type="text" placeholder="Masukkan nama lengkap..."
@@ -53,7 +53,7 @@
                     <!-- Grid NIK & Telepon -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                         <div>
-                            <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                            <label class="block font-semibold text-gray-700 dark:text-gray-200 mb-1.5">
                                 NIK <span class="text-rose-500">*</span>
                             </label>
                             <input wire:model="nik" type="text" placeholder="16 digit NIK..."
@@ -64,7 +64,7 @@
                         </div>
 
                         <div>
-                            <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                            <label class="block font-semibold text-gray-700 dark:text-gray-200 mb-1.5">
                                 No. Telepon / WA <span class="text-rose-500">*</span>
                             </label>
                             <input wire:model="telepon" type="text" placeholder="08xxxxxxxxxx"
@@ -77,7 +77,7 @@
 
                     <!-- Alamat -->
                     <div>
-                        <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                        <label class="block font-semibold text-gray-700 dark:text-gray-200 mb-1.5">
                             Alamat Domisili
                         </label>
                         <input wire:model="alamat" type="text" placeholder="Alamat domisili lengkap..."
@@ -89,7 +89,7 @@
 
                     <!-- Status ASN -->
                     <div>
-                        <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1.5">
+                        <label class="block font-semibold text-gray-700 dark:text-gray-200 mb-1.5">
                             Status Kepegawaian <span class="text-rose-500">*</span>
                         </label>
                         <select name="status" wire:model="status" class="form-select text-xs">
@@ -104,31 +104,31 @@
 
                     <!-- Foto Korlap -->
                     <div>
-                        <label class="block font-semibold text-slate-700 dark:text-slate-200 mb-1">
-                            Foto Profil Korlap <span class="text-[11px] font-normal text-slate-400">(Maks. 2MB)</span>
+                        <label class="block font-semibold text-gray-700 dark:text-gray-200 mb-1">
+                            Foto Profil Korlap <span class="text-[11px] font-normal text-gray-400">(Maks. 2MB)</span>
                         </label>
                         <input wire:model="foto" type="file"
-                            class="form-input text-xs file:mr-4 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 dark:file:bg-blue-950/60 dark:file:text-blue-300 cursor-pointer" />
+                            class="form-input text-xs file:mr-4 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-purple-50 file:text-purple-700 hover:file:bg-purple-100 dark:file:bg-purple-900/50 dark:file:text-purple-200 cursor-pointer" />
                         @error('foto')
                             <span class="text-[11px] text-rose-500 mt-1 block"> {{ $message }} </span>
                         @enderror
                         @if ($foto)
-                            <div class="mt-2 flex items-center gap-3 p-2 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-100 dark:border-slate-800">
-                                <img src="{{ $foto->temporaryUrl() }}" class="w-14 h-14 rounded-lg object-cover border border-slate-200 dark:border-slate-700" alt="Preview Foto">
-                                <span class="text-[11px] text-slate-500 dark:text-slate-400">Pratinjau foto terpilih</span>
+                            <div class="mt-2 flex items-center gap-3 p-2 bg-gray-50 dark:bg-gray-700 rounded-lg border border-gray-200 dark:border-gray-700">
+                                <img src="{{ $foto->temporaryUrl() }}" class="w-14 h-14 rounded-lg object-cover border border-gray-200 dark:border-gray-600" alt="Preview Foto">
+                                <span class="text-[11px] text-gray-500 dark:text-gray-400">Pratinjau foto terpilih</span>
                             </div>
                         @endif
                     </div>
                 </div>
 
                 <!-- Modal Footer -->
-                <div class="flex items-center justify-end gap-2.5 px-5 py-3.5 border-t border-slate-100 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 shrink-0">
+                <div class="flex items-center justify-end gap-2.5 px-5 py-3.5 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 shrink-0">
                     <button @click="closeModal" type="button"
-                        class="px-4 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl transition-colors cursor-pointer">
+                        class="px-4 py-2 text-xs font-semibold text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-700 rounded-lg transition-colors cursor-pointer">
                         Batal
                     </button>
                     <button type="submit"
-                        class="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 active:bg-blue-800 rounded-xl shadow-xs shadow-blue-500/20 transition-all cursor-pointer">
+                        class="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-purple-600 hover:bg-purple-700 active:bg-purple-600 focus:outline-none focus:shadow-outline-purple rounded-lg shadow-xs transition-all cursor-pointer">
                         <svg wire:loading wire:target="addKorlap" class="w-3.5 h-3.5 text-white animate-spin" fill="none" viewBox="0 0 24 24">
                             <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                             <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>

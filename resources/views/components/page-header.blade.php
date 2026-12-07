@@ -1,25 +1,19 @@
 @props(['title', 'eyebrow' => null, 'description' => null])
 
-<div {{ $attributes->merge(['class' => 'flex flex-col sm:flex-row sm:items-center justify-between gap-4']) }}>
+<div {{ $attributes->merge(['class' => 'flex flex-col sm:flex-row sm:items-center justify-between gap-3 my-6']) }}>
     <div>
-        @if ($eyebrow)
-            <div class="flex items-center gap-2 text-xs font-semibold text-blue-600 dark:text-blue-400 mb-1">
-                <span class="inline-block w-2 h-2 rounded-full bg-blue-600 dark:bg-blue-400"></span>
-                <span>{{ $eyebrow }}</span>
-            </div>
-        @endif
-        <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+        <h2 class="text-2xl font-semibold text-gray-700 dark:text-gray-200">
             {{ $title }}
         </h2>
         @if ($description)
-            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            <p class="text-xs text-gray-500 dark:text-gray-400 mt-1">
                 {{ $description }}
             </p>
         @endif
     </div>
 
     @if (! $slot->isEmpty())
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
             {{ $slot }}
         </div>
     @endif
