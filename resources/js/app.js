@@ -166,12 +166,22 @@ window.data = function () {
 
         // Desktop Sidebar collapse/expand state
         isDesktopSidebarOpen: (function () {
-            const saved = window.localStorage.getItem('desktopSidebar');
-            return saved !== null ? JSON.parse(saved) : true;
+            try {
+                const saved = window.localStorage.getItem('desktopSidebar');
+                const isOpen = saved !== null ? JSON.parse(saved) : true;
+                document.documentElement.classList.toggle('desktop-sidebar-collapsed', !isOpen);
+                return isOpen;
+            } catch (e) {
+                return true;
+            }
         })(),
         toggleDesktopSidebar() {
             this.isDesktopSidebarOpen = !this.isDesktopSidebarOpen;
             window.localStorage.setItem('desktopSidebar', JSON.stringify(this.isDesktopSidebarOpen));
+            document.documentElement.classList.toggle('desktop-sidebar-collapsed', !this.isDesktopSidebarOpen);
+            setTimeout(() => {
+                window.dispatchEvent(new Event('resize'));
+            }, 220);
         },
 
         // Profile menu state

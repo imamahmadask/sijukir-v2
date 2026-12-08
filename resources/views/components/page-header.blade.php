@@ -1,6 +1,6 @@
 @props(['title', 'eyebrow' => null, 'description' => null])
 
-<div {{ $attributes->merge(['class' => 'flex flex-col sm:flex-row sm:items-center justify-between gap-3 my-6']) }}>
+<div {{ $attributes->merge(['class' => 'flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6']) }}>
     <div>
         <h2 class="text-2xl font-semibold text-gray-700 dark:text-gray-200">
             {{ $title }}

@@ -1,5 +1,5 @@
 <div>
-    <div class="container grid mx-auto">
+    <div class="w-full min-w-0">
         <div class="p-2 mb-2 rounded-lg shadow-md flex-nowrap bg-gray-50 dark:bg-gray-800">
             <div class="grid grid-cols-1 gap-2 lg:grid-cols-4 lg:gap-4 lg:mx-4">
                 <div class="flex items-center justify-start w-full p-1 rounded-md bg-cyan-400 lg:w-64">

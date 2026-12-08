@@ -63,86 +63,86 @@
     @endif
 
     <!-- 4 Stats Cards -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <!-- Card 1: Total Anomali -->
-        <x-card class="p-4 relative overflow-hidden flex flex-col justify-between">
+        <x-card class="p-3 sm:p-4 relative overflow-hidden flex flex-col justify-between">
             <div class="absolute top-0 left-0 right-0 h-1 bg-gray-600"></div>
-            <div class="flex items-center justify-between">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400">Total Anomali</span>
-                <span class="p-1.5 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300">
+            <div class="flex items-center justify-between gap-1.5">
+                <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-gray-500 dark:text-gray-400 leading-tight">Total Anomali</span>
+                <span class="p-1.5 rounded-lg bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 shrink-0">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
                     </svg>
                 </span>
             </div>
             <div class="mt-2">
-                <div class="text-2xl font-extrabold text-gray-800 dark:text-white font-mono-num">
+                <div class="text-xl sm:text-2xl font-extrabold text-gray-800 dark:text-white font-mono-num">
                     {{ number_format($summary['total'] ?? 0) }}
                 </div>
-                <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                <div class="text-[11px] sm:text-xs text-gray-500 dark:text-gray-400 mt-1">
                     Jukir memerlukan tindak lanjut
                 </div>
             </div>
         </x-card>
 
         <!-- Card 2: Berhenti Setor 7 Hari (Critical) -->
-        <x-card class="p-4 relative overflow-hidden flex flex-col justify-between border-rose-200/60 dark:border-rose-900/60">
+        <x-card class="p-3 sm:p-4 relative overflow-hidden flex flex-col justify-between border-rose-200/60 dark:border-rose-900/60">
             <div class="absolute top-0 left-0 right-0 h-1 bg-rose-500"></div>
-            <div class="flex items-center justify-between">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">Berhenti Setor 7 Hari</span>
-                <span class="p-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400">
+            <div class="flex items-center justify-between gap-1.5">
+                <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400 leading-tight">Berhenti Setor 7 Hari</span>
+                <span class="p-1.5 rounded-lg bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 shrink-0">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
                     </svg>
                 </span>
             </div>
             <div class="mt-2">
-                <div class="text-2xl font-extrabold text-rose-600 dark:text-rose-400 font-mono-num">
+                <div class="text-xl sm:text-2xl font-extrabold text-rose-600 dark:text-rose-400 font-mono-num">
                     {{ number_format($summary['stop_paying'] ?? 0) }}
                 </div>
-                <div class="text-xs text-rose-700/80 dark:text-rose-400/80 mt-1">
+                <div class="text-[11px] sm:text-xs text-rose-700/80 dark:text-rose-400/80 mt-1">
                     Sebelumnya aktif &ge; 1 trx
                 </div>
             </div>
         </x-card>
 
         <!-- Card 3: Anomali Kronis >35 Hari -->
-        <x-card class="p-4 relative overflow-hidden flex flex-col justify-between border-red-200/60 dark:border-red-900/60">
+        <x-card class="p-3 sm:p-4 relative overflow-hidden flex flex-col justify-between border-red-200/60 dark:border-red-900/60">
             <div class="absolute top-0 left-0 right-0 h-1 bg-red-600"></div>
-            <div class="flex items-center justify-between">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-red-600 dark:text-red-400">Anomali Kronis</span>
-                <span class="p-1.5 rounded-lg bg-red-50 dark:bg-red-950/60 text-red-600 dark:text-red-400">
+            <div class="flex items-center justify-between gap-1.5">
+                <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-red-600 dark:text-red-400 leading-tight">Anomali Kronis</span>
+                <span class="p-1.5 rounded-lg bg-red-50 dark:bg-red-950/60 text-red-600 dark:text-red-400 shrink-0">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
                 </span>
             </div>
             <div class="mt-2">
-                <div class="text-2xl font-extrabold text-red-700 dark:text-red-400 font-mono-num">
+                <div class="text-xl sm:text-2xl font-extrabold text-red-700 dark:text-red-400 font-mono-num">
                     {{ number_format($summary['chronic'] ?? 0) }}
                 </div>
-                <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                <div class="text-[11px] sm:text-xs text-gray-500 dark:text-gray-400 mt-1">
                     Nihil transaksi &gt; 35 hari
                 </div>
             </div>
         </x-card>
 
         <!-- Card 4: Drop 50% & Estimasi Risiko -->
-        <x-card class="p-4 relative overflow-hidden flex flex-col justify-between border-amber-200/60 dark:border-amber-900/60">
+        <x-card class="p-3 sm:p-4 relative overflow-hidden flex flex-col justify-between border-amber-200/60 dark:border-amber-900/60">
             <div class="absolute top-0 left-0 right-0 h-1 bg-amber-500"></div>
-            <div class="flex items-center justify-between">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Drop Setoran &ge; 50%</span>
-                <span class="p-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400">
+            <div class="flex items-center justify-between gap-1.5">
+                <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 leading-tight">Drop Setoran &ge; 50%</span>
+                <span class="p-1.5 rounded-lg bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 shrink-0">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 17h8m0 0V9m0 8l-8-8-4 4-6-6" />
                     </svg>
                 </span>
             </div>
             <div class="mt-2">
-                <div class="text-2xl font-extrabold text-amber-600 dark:text-amber-400 font-mono-num">
+                <div class="text-xl sm:text-2xl font-extrabold text-amber-600 dark:text-amber-400 font-mono-num">
                     {{ number_format($summary['drop_50'] ?? 0) }}
                 </div>
-                <div class="text-xs text-gray-500 dark:text-gray-400 mt-1">
+                <div class="text-[11px] sm:text-xs text-gray-500 dark:text-gray-400 mt-1 break-words">
                     Est. risiko: <span class="font-bold text-gray-700 dark:text-gray-200 font-mono-num">Rp {{ number_format($summary['total_weekly_risk'] ?? 0) }}/minggu</span>
                 </div>
             </div>
@@ -150,10 +150,10 @@
     </div>
 
     <!-- Filters & Search Toolbar -->
-    <x-card class="p-4">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+    <x-card class="p-3 sm:p-4">
+        <div class="grid grid-cols-2 lg:grid-cols-5 gap-2.5 sm:gap-3">
             <!-- Search -->
-            <div class="lg:col-span-2 relative">
+            <div class="col-span-2 lg:col-span-2 relative">
                 <input type="text" wire:model.live.debounce.300ms="search"
                     placeholder="Cari jukir, titik, merchant, atau korlap..."
                     class="w-full pl-9 pr-4 py-2 text-xs rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-800 dark:text-white placeholder-gray-400 focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all">
@@ -163,7 +163,7 @@
             </div>
 
             <!-- Rule Filter -->
-            <div>
+            <div class="col-span-2 sm:col-span-1">
                 <select wire:model.live="filterRule"
                     class="w-full py-2 px-3 text-xs rounded-lg border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-800 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all">
                     <option value="">Semua Kategori Anomali</option>
@@ -202,7 +202,7 @@
         <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
                 <thead>
-                    <tr class="border-b border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 font-semibold uppercase tracking-wider bg-gray-50 dark:bg-gray-700/60">
+                    <tr class="border-b border-gray-200 dark:border-gray-700 text-gray-600 dark:text-gray-300 font-semibold uppercase tracking-wider bg-gray-50 dark:bg-gray-700">
                         <th class="py-3 px-4 text-center w-28">Status</th>
                         <th class="py-3 px-4 cursor-pointer hover:text-purple-600" wire:click="sortBy('nama_jukir')">
                             <div class="flex items-center gap-1">

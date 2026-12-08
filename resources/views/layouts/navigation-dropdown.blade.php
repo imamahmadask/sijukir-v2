@@ -1,9 +1,23 @@
-<header class="z-10 py-4 bg-white shadow-md dark:bg-gray-800">
-    <div class="container flex items-center justify-between h-full px-6 mx-auto text-purple-600 dark:text-purple-300">
+<header class="z-10 py-3.5 sm:py-4 bg-white shadow-md dark:bg-gray-800">
+    <div class="container flex items-center justify-between h-full px-4 sm:px-6 mx-auto text-purple-600 dark:text-purple-300">
         <!-- Mobile hamburger -->
-        <button
-            class="p-1 mr-3 sm:mr-5 -ml-1 rounded-md md:hidden shrink-0 focus:outline-none focus:shadow-outline-purple cursor-pointer"
+        <button type="button"
+            class="p-1 mr-3 sm:mr-5 -ml-1 rounded-md md:hidden shrink-0 hover:bg-purple-50 dark:hover:bg-gray-700 transition-colors focus:outline-none focus:shadow-outline-purple cursor-pointer"
             @click="toggleSideMenu" aria-label="Menu">
+            <svg class="w-6 h-6" aria-hidden="true" fill="currentColor" viewBox="0 0 20 20">
+                <path fill-rule="evenodd"
+                    d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"
+                    clip-rule="evenodd"></path>
+            </svg>
+        </button>
+
+        <!-- Desktop sidebar toggle -->
+        <button type="button"
+            class="hidden md:inline-flex items-center justify-center p-1 mr-4 -ml-1 rounded-md shrink-0 hover:bg-purple-50 dark:hover:bg-gray-700 transition-colors focus:outline-none focus:shadow-outline-purple cursor-pointer"
+            @click="toggleDesktopSidebar"
+            :aria-expanded="isDesktopSidebarOpen"
+            :title="isDesktopSidebarOpen ? 'Sembunyikan Sidebar' : 'Tampilkan Sidebar'"
+            aria-label="Toggle Sidebar">
             <svg class="w-6 h-6" aria-hidden="true" fill="currentColor" viewBox="0 0 20 20">
                 <path fill-rule="evenodd"
                     d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"

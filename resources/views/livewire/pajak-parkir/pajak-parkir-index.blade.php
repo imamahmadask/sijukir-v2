@@ -1,6 +1,6 @@
 <div>
-    <div class="grid mx-auto">
-        <h2 class="my-6 text-xl font-semibold text-gray-700 dark:text-gray-200">
+    <div class="w-full min-w-0">
+        <h2 class="mb-6 text-xl font-semibold text-gray-700 dark:text-gray-200">
             Pajak Parkir
         </h2>
 
@@ -20,107 +20,107 @@
         @endif
 
         <!-- Summary Cards (8 Kartu Windmill) -->
-        <div class="grid gap-5 mb-6 grid-cols-1 sm:grid-cols-2 xl:grid-cols-4">
+        <div class="grid gap-3 sm:gap-5 mb-6 grid-cols-2 xl:grid-cols-4">
             <!-- Card 1: Total -->
-            <div class="flex items-center p-4 bg-white rounded-lg shadow-md dark:bg-gray-800">
-                <div class="p-3 mr-4 text-blue-500 bg-blue-100 rounded-full dark:text-blue-100 dark:bg-blue-500 shrink-0">
+            <div class="flex items-center p-3 sm:p-4 bg-white rounded-lg shadow-md dark:bg-gray-800">
+                <div class="p-2 sm:p-3 mr-2.5 sm:mr-4 text-blue-500 bg-blue-100 rounded-full dark:text-blue-100 dark:bg-blue-500 shrink-0">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
                     </svg>
                 </div>
-                <div>
-                    <p class="mb-1 text-sm font-medium text-gray-600 dark:text-gray-400">Total Objek</p>
+                <div class="min-w-0">
+                    <p class="mb-0.5 sm:mb-1 text-xs sm:text-sm font-medium text-gray-600 dark:text-gray-400 leading-tight">Total Objek</p>
                     <p class="text-xl font-semibold text-gray-700 dark:text-gray-200">{{ $stats['total'] }}</p>
                 </div>
             </div>
 
             <!-- Card 2: Perorangan -->
-            <div class="flex items-center p-4 bg-white rounded-lg shadow-md dark:bg-gray-800">
-                <div class="p-3 mr-4 text-green-500 bg-green-100 rounded-full dark:text-green-100 dark:bg-green-500 shrink-0">
+            <div class="flex items-center p-3 sm:p-4 bg-white rounded-lg shadow-md dark:bg-gray-800">
+                <div class="p-2 sm:p-3 mr-2.5 sm:mr-4 text-green-500 bg-green-100 rounded-full dark:text-green-100 dark:bg-green-500 shrink-0">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
                     </svg>
                 </div>
-                <div>
-                    <p class="mb-1 text-sm font-medium text-gray-600 dark:text-gray-400">Perorangan</p>
+                <div class="min-w-0">
+                    <p class="mb-0.5 sm:mb-1 text-xs sm:text-sm font-medium text-gray-600 dark:text-gray-400 leading-tight">Perorangan</p>
                     <p class="text-xl font-semibold text-gray-700 dark:text-gray-200">{{ $stats['perorangan'] }}</p>
                 </div>
             </div>
 
             <!-- Card 3: Pihak Ketiga -->
-            <div class="flex items-center p-4 bg-white rounded-lg shadow-md dark:bg-gray-800">
-                <div class="p-3 mr-4 text-orange-500 bg-orange-100 rounded-full dark:text-orange-100 dark:bg-orange-500 shrink-0">
+            <div class="flex items-center p-3 sm:p-4 bg-white rounded-lg shadow-md dark:bg-gray-800">
+                <div class="p-2 sm:p-3 mr-2.5 sm:mr-4 text-orange-500 bg-orange-100 rounded-full dark:text-orange-100 dark:bg-orange-500 shrink-0">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
                     </svg>
                 </div>
-                <div>
-                    <p class="mb-1 text-sm font-medium text-gray-600 dark:text-gray-400">Pihak Ketiga</p>
+                <div class="min-w-0">
+                    <p class="mb-0.5 sm:mb-1 text-xs sm:text-sm font-medium text-gray-600 dark:text-gray-400 leading-tight">Pihak Ketiga</p>
                     <p class="text-xl font-semibold text-gray-700 dark:text-gray-200">{{ $stats['pihak_ketiga'] }}</p>
                 </div>
             </div>
 
             <!-- Card 4: Pemilik Usaha -->
-            <div class="flex items-center p-4 bg-white rounded-lg shadow-md dark:bg-gray-800">
-                <div class="p-3 mr-4 text-gray-500 bg-gray-100 rounded-full dark:text-gray-100 dark:bg-gray-600 shrink-0">
+            <div class="flex items-center p-3 sm:p-4 bg-white rounded-lg shadow-md dark:bg-gray-800">
+                <div class="p-2 sm:p-3 mr-2.5 sm:mr-4 text-gray-500 bg-gray-100 rounded-full dark:text-gray-100 dark:bg-gray-600 shrink-0">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
                     </svg>
                 </div>
-                <div>
-                    <p class="mb-1 text-sm font-medium text-gray-600 dark:text-gray-400">Pemilik Usaha</p>
+                <div class="min-w-0">
+                    <p class="mb-0.5 sm:mb-1 text-xs sm:text-sm font-medium text-gray-600 dark:text-gray-400 leading-tight">Pemilik Usaha</p>
                     <p class="text-xl font-semibold text-gray-700 dark:text-gray-200">{{ $stats['pemilik_usaha'] }}</p>
                 </div>
             </div>
 
             <!-- Card 5: Rekomendasi Pihak Ketiga -->
-            <div class="flex items-center p-4 bg-white rounded-lg shadow-md dark:bg-gray-800">
-                <div class="p-3 mr-4 text-purple-500 bg-purple-100 rounded-full dark:text-purple-100 dark:bg-purple-500 shrink-0">
+            <div class="flex items-center p-3 sm:p-4 bg-white rounded-lg shadow-md dark:bg-gray-800">
+                <div class="p-2 sm:p-3 mr-2.5 sm:mr-4 text-purple-500 bg-purple-100 rounded-full dark:text-purple-100 dark:bg-purple-500 shrink-0">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                     </svg>
                 </div>
-                <div>
-                    <p class="mb-1 text-sm font-medium text-gray-600 dark:text-gray-400">Rekomendasi Pihak Ketiga</p>
+                <div class="min-w-0">
+                    <p class="mb-0.5 sm:mb-1 text-xs sm:text-sm font-medium text-gray-600 dark:text-gray-400 leading-tight">Rekomendasi Pihak Ketiga</p>
                     <p class="text-xl font-semibold text-gray-700 dark:text-gray-200">{{ $stats['rekomendasi_pihak_ketiga'] }}</p>
                 </div>
             </div>
 
             <!-- Card 6: Rekomendasi Perorangan -->
-            <div class="flex items-center p-4 bg-white rounded-lg shadow-md dark:bg-gray-800">
-                <div class="p-3 mr-4 text-purple-500 bg-purple-100 rounded-full dark:text-purple-100 dark:bg-purple-500 shrink-0">
+            <div class="flex items-center p-3 sm:p-4 bg-white rounded-lg shadow-md dark:bg-gray-800">
+                <div class="p-2 sm:p-3 mr-2.5 sm:mr-4 text-purple-500 bg-purple-100 rounded-full dark:text-purple-100 dark:bg-purple-500 shrink-0">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                     </svg>
                 </div>
-                <div>
-                    <p class="mb-1 text-sm font-medium text-gray-600 dark:text-gray-400">Rekomendasi Perorangan</p>
+                <div class="min-w-0">
+                    <p class="mb-0.5 sm:mb-1 text-xs sm:text-sm font-medium text-gray-600 dark:text-gray-400 leading-tight">Rekomendasi Perorangan</p>
                     <p class="text-xl font-semibold text-gray-700 dark:text-gray-200">{{ $stats['rekomendasi_perorangan'] }}</p>
                 </div>
             </div>
 
             <!-- Card 7: Tidak Ada Rekomendasi Pihak Ketiga -->
-            <div class="flex items-center p-4 bg-white rounded-lg shadow-md dark:bg-gray-800">
-                <div class="p-3 mr-4 text-red-500 bg-red-100 rounded-full dark:text-red-100 dark:bg-red-500 shrink-0">
+            <div class="flex items-center p-3 sm:p-4 bg-white rounded-lg shadow-md dark:bg-gray-800">
+                <div class="p-2 sm:p-3 mr-2.5 sm:mr-4 text-red-500 bg-red-100 rounded-full dark:text-red-100 dark:bg-red-500 shrink-0">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                     </svg>
                 </div>
-                <div>
-                    <p class="mb-1 text-sm font-medium text-gray-600 dark:text-gray-400">Tidak Ada Rekomendasi Pihak Ketiga</p>
+                <div class="min-w-0">
+                    <p class="mb-0.5 sm:mb-1 text-xs sm:text-sm font-medium text-gray-600 dark:text-gray-400 leading-tight">Tidak Ada Rekomendasi Pihak Ketiga</p>
                     <p class="text-xl font-semibold text-gray-700 dark:text-gray-200">{{ $stats['tidak_rekomendasi_pihak_ketiga'] }}</p>
                 </div>
             </div>
 
             <!-- Card 8: Tidak Ada Rekomendasi Perorangan -->
-            <div class="flex items-center p-4 bg-white rounded-lg shadow-md dark:bg-gray-800">
-                <div class="p-3 mr-4 text-red-500 bg-red-100 rounded-full dark:text-red-100 dark:bg-red-500 shrink-0">
+            <div class="flex items-center p-3 sm:p-4 bg-white rounded-lg shadow-md dark:bg-gray-800">
+                <div class="p-2 sm:p-3 mr-2.5 sm:mr-4 text-red-500 bg-red-100 rounded-full dark:text-red-100 dark:bg-red-500 shrink-0">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                     </svg>
                 </div>
-                <div>
-                    <p class="mb-1 text-sm font-medium text-gray-600 dark:text-gray-400">Tidak Ada Rekomendasi Perorangan</p>
+                <div class="min-w-0">
+                    <p class="mb-0.5 sm:mb-1 text-xs sm:text-sm font-medium text-gray-600 dark:text-gray-400 leading-tight">Tidak Ada Rekomendasi Perorangan</p>
                     <p class="text-xl font-semibold text-gray-700 dark:text-gray-200">{{ $stats['tidak_rekomendasi_perorangan'] }}</p>
                 </div>
             </div>

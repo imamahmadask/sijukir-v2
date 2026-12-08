@@ -46,7 +46,7 @@
         </p>
     </div>
 
-    <div class="grid gap-6 mb-6 md:grid-cols-2 xl:grid-cols-4">
+    <div class="grid gap-3 sm:gap-6 mb-6 grid-cols-1 sm:grid-cols-2 xl:grid-cols-4">
         {{-- Card 1: Target --}}
         <div @click.outside="openInfoTarget = false"
             class="relative flex items-center p-4 bg-white rounded-lg shadow-md dark:bg-gray-800">
@@ -88,7 +88,7 @@
 
                 @if (! empty($d['is_perubahan']))
                     <div x-show="openInfoTarget" x-cloak
-                        class="absolute right-0 top-10 z-30 w-72 p-3 mt-1 mr-2 bg-white border border-gray-200 rounded-lg shadow-xl dark:bg-gray-800 dark:border-gray-600 text-xs">
+                        class="absolute right-0 top-10 z-30 w-72 max-w-[calc(100vw-3rem)] p-3 mt-1 mr-2 bg-white border border-gray-200 rounded-lg shadow-xl dark:bg-gray-800 dark:border-gray-600 text-xs">
                         <div class="flex items-center justify-between pb-2 mb-2 border-b border-gray-100 dark:border-gray-700">
                             <span class="font-bold text-gray-800 dark:text-gray-100 flex items-center">
                                 <svg xmlns="http://www.w3.org/2000/svg"
@@ -160,7 +160,7 @@
                             </svg>
                         </button>
                         <div x-show="isOpen" x-cloak @click.outside="isOpen = false"
-                            class="absolute right-0 top-10 z-20 w-64 p-3 mr-2 bg-white border border-gray-200 rounded-lg shadow-lg dark:bg-gray-800 dark:border-gray-600">
+                            class="absolute right-0 top-10 z-20 w-64 max-w-[calc(100vw-3rem)] p-3 mr-2 bg-white border border-gray-200 rounded-lg shadow-lg dark:bg-gray-800 dark:border-gray-600">
                             <p class="text-xs font-medium text-gray-700 dark:text-gray-200 leading-relaxed">
                                 Termasuk Pendapatan yang ditangguhkan tahun sebelumnya sebesar <b>(Rp.
                                     {{ number_format($d['ditangguhkan_sebelum'] ?? 0) }})</b> <br>

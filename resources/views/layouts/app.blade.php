@@ -16,7 +16,7 @@
     <link href="https://fonts.googleapis.com/css?family=Nunito:400,600,700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-    <!-- Theme Initialization Script (Avoid Flicker & Guarantee Early Load) -->
+    <!-- Theme & Sidebar Initialization Script (Avoid Flicker & Guarantee Early Load) -->
     <script>
         (function() {
             try {
@@ -26,6 +26,13 @@
                     document.documentElement.classList.add('dark', 'theme-dark');
                 } else {
                     document.documentElement.classList.remove('dark', 'theme-dark');
+                }
+
+                const savedSidebar = localStorage.getItem('desktopSidebar');
+                if (savedSidebar !== null && JSON.parse(savedSidebar) === false) {
+                    document.documentElement.classList.add('desktop-sidebar-collapsed');
+                } else {
+                    document.documentElement.classList.remove('desktop-sidebar-collapsed');
                 }
             } catch (e) {}
         })();
@@ -57,8 +64,8 @@
 
         <div class="flex flex-col flex-1 w-full min-w-0">
             @include('layouts.navigation-dropdown')
-            <main class="h-full pb-16 overflow-y-auto">
-                <div class="container px-6 mx-auto grid min-w-0">
+            <main class="h-full pb-16 overflow-y-auto overflow-x-hidden">
+                <div class="container px-4 sm:px-6 pt-4 sm:pt-6 mx-auto w-full min-w-0">
                     {{ $slot }}
                 </div>
             </main>

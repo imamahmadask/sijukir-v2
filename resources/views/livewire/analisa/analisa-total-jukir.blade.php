@@ -1,6 +1,6 @@
-<div class="container grid mx-auto">
+<div class="w-full min-w-0">
     <!-- Header Page -->
-    <div class="my-4">
+    <div class="mb-4">
         <h2 class="text-xl font-semibold text-gray-700 dark:text-gray-200">
             Akumulasi Total &amp; Kepatuhan Jukir
         </h2>

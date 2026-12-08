@@ -72,7 +72,7 @@
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse text-xs">
                         <thead>
-                            <tr class="border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-700/50 text-[11px] font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider whitespace-nowrap">
+                            <tr class="border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-700 text-[11px] font-semibold text-gray-600 dark:text-gray-300 uppercase tracking-wider whitespace-nowrap">
                                 <th class="py-3 px-4">Kategori Lokasi</th>
                                 <th class="py-3 px-3 text-center">Jml Jukir</th>
                                 <th class="py-3 px-3 text-center">Jml Titik</th>

@@ -1,6 +1,6 @@
 <div>
-    <div class="grid mx-auto">
-        <h2 class="my-6 text-xl font-semibold text-gray-700 dark:text-gray-200">
+    <div class="w-full min-w-0">
+        <h2 class="mb-6 text-xl font-semibold text-gray-700 dark:text-gray-200">
             Lokasi Parkir
         </h2>
 
@@ -25,9 +25,9 @@
         @endif
 
         <!-- 5 Kartu Metrik Lokasi bergaya Windmill -->
-        <div class="grid gap-3 mb-5 sm:grid-cols-2 lg:grid-cols-5">
-            <div class="flex items-center p-4 bg-white rounded-lg shadow-md dark:bg-gray-800">
-                <div class="p-3 mr-3 text-blue-500 bg-blue-100 rounded-full dark:text-blue-100 dark:bg-blue-500 shrink-0">
+        <div class="grid grid-cols-2 gap-3 mb-5 sm:grid-cols-3 lg:grid-cols-5">
+            <div class="flex items-center p-3 sm:p-4 bg-white rounded-lg shadow-md dark:bg-gray-800">
+                <div class="p-2 sm:p-3 mr-2.5 sm:mr-3 text-blue-500 bg-blue-100 rounded-full dark:text-blue-100 dark:bg-blue-500 shrink-0">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
@@ -35,8 +35,8 @@
                             d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
                     </svg>
                 </div>
-                <div>
-                    <p class="mb-1 text-sm font-semibold text-gray-600 dark:text-gray-300">
+                <div class="min-w-0">
+                    <p class="mb-0.5 sm:mb-1 text-xs sm:text-sm font-semibold text-gray-600 dark:text-gray-300 truncate">
                         Total Titik
                     </p>
                     <p class="text-lg font-bold text-gray-700 dark:text-gray-200">
@@ -45,8 +45,8 @@
                 </div>
             </div>
 
-            <div class="flex items-center p-4 bg-white rounded-lg shadow-md dark:bg-gray-800">
-                <div class="p-3 mr-3 text-yellow-500 bg-yellow-100 rounded-full dark:text-yellow-100 dark:bg-yellow-500 shrink-0">
+            <div class="flex items-center p-3 sm:p-4 bg-white rounded-lg shadow-md dark:bg-gray-800">
+                <div class="p-2 sm:p-3 mr-2.5 sm:mr-3 text-yellow-500 bg-yellow-100 rounded-full dark:text-yellow-100 dark:bg-yellow-500 shrink-0">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
@@ -54,8 +54,8 @@
                             d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
                     </svg>
                 </div>
-                <div>
-                    <p class="mb-1 text-sm font-semibold text-gray-600 dark:text-gray-300">
+                <div class="min-w-0">
+                    <p class="mb-0.5 sm:mb-1 text-xs sm:text-sm font-semibold text-gray-600 dark:text-gray-300 truncate">
                         TKP
                     </p>
                     <p class="text-lg font-bold text-gray-700 dark:text-gray-200">
@@ -64,8 +64,8 @@
                 </div>
             </div>
 
-            <div class="flex items-center p-4 bg-white rounded-lg shadow-md dark:bg-gray-800">
-                <div class="p-3 mr-3 text-teal-500 bg-teal-100 rounded-full dark:text-teal-100 dark:bg-teal-500 shrink-0">
+            <div class="flex items-center p-3 sm:p-4 bg-white rounded-lg shadow-md dark:bg-gray-800">
+                <div class="p-2 sm:p-3 mr-2.5 sm:mr-3 text-teal-500 bg-teal-100 rounded-full dark:text-teal-100 dark:bg-teal-500 shrink-0">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
@@ -73,8 +73,8 @@
                             d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
                     </svg>
                 </div>
-                <div>
-                    <p class="mb-1 text-sm font-semibold text-gray-600 dark:text-gray-300">
+                <div class="min-w-0">
+                    <p class="mb-0.5 sm:mb-1 text-xs sm:text-sm font-semibold text-gray-600 dark:text-gray-300 truncate">
                         TJU
                     </p>
                     <p class="text-lg font-bold text-gray-700 dark:text-gray-200">
@@ -83,8 +83,8 @@
                 </div>
             </div>
 
-            <div class="flex items-center p-4 bg-white rounded-lg shadow-md dark:bg-gray-800">
-                <div class="p-3 mr-3 text-green-500 bg-green-100 rounded-full dark:text-green-100 dark:bg-green-500 shrink-0">
+            <div class="flex items-center p-3 sm:p-4 bg-white rounded-lg shadow-md dark:bg-gray-800">
+                <div class="p-2 sm:p-3 mr-2.5 sm:mr-3 text-green-500 bg-green-100 rounded-full dark:text-green-100 dark:bg-green-500 shrink-0">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
@@ -92,8 +92,8 @@
                             d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
                     </svg>
                 </div>
-                <div>
-                    <p class="mb-1 text-sm font-semibold text-gray-600 dark:text-gray-300">
+                <div class="min-w-0">
+                    <p class="mb-0.5 sm:mb-1 text-xs sm:text-sm font-semibold text-gray-600 dark:text-gray-300 truncate">
                         Active
                     </p>
                     <p class="text-lg font-bold text-gray-700 dark:text-gray-200">
@@ -102,8 +102,8 @@
                 </div>
             </div>
 
-            <div class="flex items-center p-4 bg-white rounded-lg shadow-md dark:bg-gray-800">
-                <div class="p-3 mr-3 text-red-500 bg-red-100 rounded-full dark:text-red-100 dark:bg-red-500 shrink-0">
+            <div class="flex items-center p-3 sm:p-4 bg-white rounded-lg shadow-md dark:bg-gray-800">
+                <div class="p-2 sm:p-3 mr-2.5 sm:mr-3 text-red-500 bg-red-100 rounded-full dark:text-red-100 dark:bg-red-500 shrink-0">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                             d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
@@ -111,8 +111,8 @@
                             d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
                     </svg>
                 </div>
-                <div>
-                    <p class="mb-1 text-sm font-semibold text-gray-600 dark:text-gray-300">
+                <div class="min-w-0">
+                    <p class="mb-0.5 sm:mb-1 text-xs sm:text-sm font-semibold text-gray-600 dark:text-gray-300 truncate">
                         Non-Active
                     </p>
                     <p class="text-lg font-bold text-gray-700 dark:text-gray-200">

@@ -188,28 +188,28 @@
                 </div>
             </div>
 
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                <div class="p-3.5 rounded-lg bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-700">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+                <div class="p-3 sm:p-3.5 rounded-lg bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-700">
                     <span class="text-[11px] text-gray-400 block">Potensi Roda 2 / Hari</span>
-                    <span class="text-base font-bold font-mono-num text-gray-800 dark:text-white mt-1 block">
+                    <span class="text-sm sm:text-base font-bold font-mono-num text-gray-800 dark:text-white mt-1 block break-words">
                         {{ number_format($insidentil->r2) }} knd
                     </span>
                 </div>
-                <div class="p-3.5 rounded-lg bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-700">
+                <div class="p-3 sm:p-3.5 rounded-lg bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-700">
                     <span class="text-[11px] text-gray-400 block">Potensi Roda 4 / Hari</span>
-                    <span class="text-base font-bold font-mono-num text-gray-800 dark:text-white mt-1 block">
+                    <span class="text-sm sm:text-base font-bold font-mono-num text-gray-800 dark:text-white mt-1 block break-words">
                         {{ number_format($insidentil->r4) }} knd
                     </span>
                 </div>
-                <div class="p-3.5 rounded-lg bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-700">
+                <div class="p-3 sm:p-3.5 rounded-lg bg-gray-50 dark:bg-gray-700 border border-gray-200 dark:border-gray-700">
                     <span class="text-[11px] text-gray-400 block">Total Potensi ({{ $insidentil->jumlah_hari }} Hari)</span>
-                    <span class="text-base font-bold font-mono-num text-gray-800 dark:text-white mt-1 block">
+                    <span class="text-sm sm:text-base font-bold font-mono-num text-gray-800 dark:text-white mt-1 block break-words">
                         Rp {{ number_format($insidentil->potensi) }}
                     </span>
                 </div>
-                <div class="p-3.5 rounded-lg bg-blue-50/70 dark:bg-blue-950/40 border border-blue-100 dark:border-blue-900/50">
+                <div class="p-3 sm:p-3.5 rounded-lg bg-blue-50/70 dark:bg-blue-950/40 border border-blue-100 dark:border-blue-900/50">
                     <span class="text-[11px] text-blue-600 dark:text-blue-400 font-semibold block">Wajib Setor Kas Daerah</span>
-                    <span class="text-base font-bold font-mono-num text-blue-700 dark:text-blue-300 mt-1 block">
+                    <span class="text-sm sm:text-base font-bold font-mono-num text-blue-700 dark:text-blue-300 mt-1 block break-words">
                         Rp {{ number_format($insidentil->setoran) }}
                     </span>
                 </div>
@@ -217,7 +217,7 @@
 
             <!-- Tabel Riwayat Pembayaran / Transaksi Insidentil -->
             <div class="mt-6 pt-6 border-t border-gray-200 dark:border-gray-700">
-                <div class="flex items-center justify-between mb-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                     <h4 class="text-xs font-bold text-gray-800 dark:text-white uppercase tracking-wider">
                         Riwayat Pembayaran Retribusi
                     </h4>
@@ -243,36 +243,38 @@
                     </div>
                 @else
                     <div class="border border-gray-200 dark:border-gray-700 rounded-lg overflow-hidden">
-                        <table class="w-full text-left border-collapse text-xs">
-                            <thead>
-                                <tr class="bg-gray-50 dark:bg-gray-700 border-b border-gray-200 dark:border-gray-700 text-[11px] font-bold text-gray-500 uppercase">
-                                    <th class="py-2.5 px-4">Tgl Transaksi</th>
-                                    <th class="py-2.5 px-4">ID Transaksi / Ref</th>
-                                    <th class="py-2.5 px-4">Penerbit (Issuer)</th>
-                                    <th class="py-2.5 px-4 text-right">Nominal Setor</th>
-                                    <th class="py-2.5 px-4 text-center">Status</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
-                                @forelse ($insidentil->trans_insidentil as $trx)
-                                    <tr>
-                                        <td class="py-2.5 px-4 font-mono-num text-gray-700 dark:text-gray-300">{{ $trx->tgl_transaksi }}</td>
-                                        <td class="py-2.5 px-4 font-mono-num text-gray-500">{{ $trx->trx_id }}</td>
-                                        <td class="py-2.5 px-4 text-gray-700 dark:text-gray-200">{{ $trx->issuer ?? '-' }}</td>
-                                        <td class="py-2.5 px-4 text-right font-mono-num font-bold text-gray-800 dark:text-white">Rp {{ number_format($trx->jumlah) }}</td>
-                                        <td class="py-2.5 px-4 text-center">
-                                            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
-                                                {{ $trx->status }}
-                                            </span>
-                                        </td>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-xs">
+                                <thead>
+                                    <tr class="bg-gray-50 dark:bg-gray-700 border-b border-gray-200 dark:border-gray-700 text-[11px] font-bold text-gray-500 uppercase whitespace-nowrap">
+                                        <th class="py-2.5 px-4">Tgl Transaksi</th>
+                                        <th class="py-2.5 px-4">ID Transaksi / Ref</th>
+                                        <th class="py-2.5 px-4">Penerbit (Issuer)</th>
+                                        <th class="py-2.5 px-4 text-right">Nominal Setor</th>
+                                        <th class="py-2.5 px-4 text-center">Status</th>
                                     </tr>
-                                @empty
-                                    <tr>
-                                        <td colspan="5" class="py-6 text-center text-gray-400">Belum ada rincian transaksi</td>
-                                    </tr>
-                                @endforelse
-                            </tbody>
-                        </table>
+                                </thead>
+                                <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
+                                    @forelse ($insidentil->trans_insidentil as $trx)
+                                        <tr>
+                                            <td class="py-2.5 px-4 font-mono-num text-gray-700 dark:text-gray-300 whitespace-nowrap">{{ $trx->tgl_transaksi }}</td>
+                                            <td class="py-2.5 px-4 font-mono-num text-gray-500 whitespace-nowrap">{{ $trx->trx_id }}</td>
+                                            <td class="py-2.5 px-4 text-gray-700 dark:text-gray-200 whitespace-nowrap">{{ $trx->issuer ?? '-' }}</td>
+                                            <td class="py-2.5 px-4 text-right font-mono-num font-bold text-gray-800 dark:text-white whitespace-nowrap">Rp {{ number_format($trx->jumlah) }}</td>
+                                            <td class="py-2.5 px-4 text-center whitespace-nowrap">
+                                                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300">
+                                                    {{ $trx->status }}
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    @empty
+                                        <tr>
+                                            <td colspan="5" class="py-6 text-center text-gray-400">Belum ada rincian transaksi</td>
+                                        </tr>
+                                    @endforelse
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
                 @endif
             </div>

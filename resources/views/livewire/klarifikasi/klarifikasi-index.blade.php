@@ -29,7 +29,7 @@
                         </svg>
                     </button>
                     <div x-show="openTemplate" @click.away="openTemplate = false" x-cloak
-                        class="absolute right-0 z-30 mt-1 w-52 py-1 bg-white border border-gray-200 rounded-lg shadow-lg dark:bg-gray-800 dark:border-gray-700 text-xs">
+                        class="absolute left-0 sm:left-auto sm:right-0 z-30 mt-1 w-52 py-1 bg-white border border-gray-200 rounded-lg shadow-lg dark:bg-gray-800 dark:border-gray-700 text-xs">
                         <div class="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-gray-400">Download Master (.docx)</div>
                         <a href="{{ route('peringatan.template', 'sp1') }}" class="block px-3 py-1.5 hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 font-medium">📄 Template SP 1</a>
                         <a href="{{ route('peringatan.template', 'sp2') }}" class="block px-3 py-1.5 hover:bg-gray-50 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 font-medium">📄 Template SP 2</a>
@@ -88,91 +88,91 @@
     <x-flash-message />
 
     <!-- Executive Stat Cards (Dashboard Pattern) -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <!-- Total SP -->
-        <x-card class="p-5">
-            <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Total
+        <x-card class="p-3.5 sm:p-5">
+            <div class="flex items-center justify-between gap-1.5">
+                <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 leading-tight">Total
                     Surat SP</span>
                 <span
-                    class="p-2.5 rounded-full bg-blue-100 dark:bg-blue-500 text-blue-500 dark:text-blue-100">
+                    class="p-2 sm:p-2.5 rounded-full bg-blue-100 dark:bg-blue-500 text-blue-500 dark:text-blue-100 shrink-0">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round"
                             d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
                     </svg>
                 </span>
             </div>
-            <div class="mt-3 flex items-baseline gap-2">
+            <div class="mt-2.5 sm:mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
                 <span
-                    class="text-2xl font-black tracking-tight text-gray-800 dark:text-white font-mono-num">{{ number_format($stats['total']) }}</span>
-                <span class="text-xs text-gray-400 font-medium">Surat Diterbitkan</span>
+                    class="text-xl sm:text-2xl font-black tracking-tight text-gray-800 dark:text-white font-mono-num">{{ number_format($stats['total']) }}</span>
+                <span class="text-[11px] sm:text-xs text-gray-400 font-medium">Surat Diterbitkan</span>
             </div>
         </x-card>
 
         <!-- Belum Klarifikasi -->
-        <x-card class="p-5">
-            <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Belum
+        <x-card class="p-3.5 sm:p-5">
+            <div class="flex items-center justify-between gap-1.5">
+                <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 leading-tight">Belum
                     Klarifikasi</span>
                 <span
-                    class="p-2.5 rounded-full bg-red-100 dark:bg-red-500 text-red-500 dark:text-red-100">
+                    class="p-2 sm:p-2.5 rounded-full bg-red-100 dark:bg-red-500 text-red-500 dark:text-red-100 shrink-0">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round"
                             d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" />
                     </svg>
                 </span>
             </div>
-            <div class="mt-3 flex items-baseline gap-2">
+            <div class="mt-2.5 sm:mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
                 <span
-                    class="text-2xl font-black tracking-tight text-rose-600 dark:text-rose-400 font-mono-num">{{ number_format($stats['belum']) }}</span>
-                <span class="text-xs text-rose-500 font-medium">Perlu Tindak Lanjut</span>
+                    class="text-xl sm:text-2xl font-black tracking-tight text-rose-600 dark:text-rose-400 font-mono-num">{{ number_format($stats['belum']) }}</span>
+                <span class="text-[11px] sm:text-xs text-rose-500 font-medium">Perlu Tindak Lanjut</span>
             </div>
         </x-card>
 
         <!-- Sudah Klarifikasi -->
-        <x-card class="p-5">
-            <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Sudah
+        <x-card class="p-3.5 sm:p-5">
+            <div class="flex items-center justify-between gap-1.5">
+                <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 leading-tight">Sudah
                     Klarifikasi</span>
                 <span
-                    class="p-2.5 rounded-full bg-green-100 dark:bg-green-500 text-green-500 dark:text-green-100">
+                    class="p-2 sm:p-2.5 rounded-full bg-green-100 dark:bg-green-500 text-green-500 dark:text-green-100 shrink-0">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round"
                             d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                     </svg>
                 </span>
             </div>
-            <div class="mt-3 flex items-baseline gap-2">
+            <div class="mt-2.5 sm:mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
                 <span
-                    class="text-2xl font-black tracking-tight text-emerald-600 dark:text-emerald-400 font-mono-num">{{ number_format($stats['sudah']) }}</span>
-                <span class="text-xs text-emerald-600 dark:text-emerald-400 font-medium">Terverifikasi</span>
+                    class="text-xl sm:text-2xl font-black tracking-tight text-emerald-600 dark:text-emerald-400 font-mono-num">{{ number_format($stats['sudah']) }}</span>
+                <span class="text-[11px] sm:text-xs text-emerald-600 dark:text-emerald-400 font-medium">Terverifikasi</span>
             </div>
         </x-card>
 
         <!-- Kurang Setor -->
-        <x-card class="p-5">
-            <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Total
+        <x-card class="p-3.5 sm:p-5">
+            <div class="flex items-center justify-between gap-1.5">
+                <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 leading-tight">Total
                     Kurang Setor</span>
                 <span
-                    class="p-2.5 rounded-full bg-orange-100 dark:bg-orange-500 text-orange-500 dark:text-orange-100">
+                    class="p-2 sm:p-2.5 rounded-full bg-orange-100 dark:bg-orange-500 text-orange-500 dark:text-orange-100 shrink-0">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round"
                             d="M12 6v12m-3-2.818.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
                     </svg>
                 </span>
             </div>
-            <div class="mt-3 flex items-baseline gap-1">
+            <div class="mt-2.5 sm:mt-3 flex flex-wrap items-baseline gap-1">
                 <span class="text-xs font-semibold text-gray-400">Rp</span>
                 <span
-                    class="text-xl sm:text-2xl font-black tracking-tight text-gray-800 dark:text-white font-mono-num">{{ number_format($stats['kurang_setor']) }}</span>
+                    class="text-base sm:text-2xl font-black tracking-tight text-gray-800 dark:text-white font-mono-num break-words">{{ number_format($stats['kurang_setor']) }}</span>
             </div>
         </x-card>
     </div>
 
     <!-- Filter Bar Card -->
-    <x-card class="p-4">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3">
+    <x-card class="p-3 sm:p-4">
+        <div class="grid grid-cols-2 lg:grid-cols-6 gap-2.5 sm:gap-3">
             <div>
                 <label
                     class="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1">Tampilkan</label>
@@ -228,7 +228,7 @@
                 </select>
             </div>
 
-            <div>
+            <div class="col-span-2 lg:col-span-1">
                 <label class="block text-[10px] font-bold uppercase tracking-wider text-gray-400 mb-1">Cari
                     Data</label>
                 <div class="relative">

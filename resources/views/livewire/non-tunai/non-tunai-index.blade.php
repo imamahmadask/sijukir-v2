@@ -1,6 +1,6 @@
 <div>
-    <div class="grid mx-auto">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 my-5">
+    <div class="w-full min-w-0">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
             <h2 class="text-xl font-semibold text-gray-700 dark:text-gray-200">
                 Rekap Transaksi Non-Tunai
             </h2>

@@ -1,6 +1,6 @@
 <div>
-    <div class="grid mx-auto">
-        <h2 class="my-5 text-xl font-semibold text-gray-700 dark:text-gray-200">
+    <div class="w-full min-w-0">
+        <h2 class="mb-5 text-xl font-semibold text-gray-700 dark:text-gray-200">
             Juru Parkir
         </h2>
 
@@ -23,9 +23,9 @@
         @endif
 
         <!-- 8 Kartu Metrik Jukir bergaya Windmill -->
-        <div class="grid gap-5 mb-5 sm:grid-cols-2 lg:grid-cols-4">
-            <div class="flex items-center p-4 bg-white rounded-lg shadow-md dark:bg-gray-800">
-                <div class="p-3 mr-4 text-blue-500 bg-blue-100 rounded-full dark:text-blue-100 dark:bg-blue-500 shrink-0">
+        <div class="grid grid-cols-2 gap-3 sm:gap-5 mb-5 lg:grid-cols-4">
+            <div class="flex items-center p-3 sm:p-4 bg-white rounded-lg shadow-md dark:bg-gray-800">
+                <div class="p-2 sm:p-3 mr-2.5 sm:mr-4 text-blue-500 bg-blue-100 rounded-full dark:text-blue-100 dark:bg-blue-500 shrink-0">
                     <svg class="w-5 h-5" aria-hidden="true" fill="none" stroke-linecap="round"
                         stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -33,8 +33,8 @@
                         </path>
                     </svg>
                 </div>
-                <div>
-                    <p class="mb-1 text-sm font-semibold text-gray-600 dark:text-gray-300">
+                <div class="min-w-0">
+                    <p class="mb-0.5 sm:mb-1 text-xs sm:text-sm font-semibold text-gray-600 dark:text-gray-300 truncate">
                         Total Jukir
                     </p>
                     <p class="text-lg font-bold text-gray-700 dark:text-gray-200">
@@ -43,8 +43,8 @@
                 </div>
             </div>
 
-            <div class="flex items-center p-4 bg-white rounded-lg shadow-md dark:bg-gray-800">
-                <div class="p-3 mr-4 text-green-500 bg-green-100 rounded-full dark:text-green-100 dark:bg-green-500 shrink-0">
+            <div class="flex items-center p-3 sm:p-4 bg-white rounded-lg shadow-md dark:bg-gray-800">
+                <div class="p-2 sm:p-3 mr-2.5 sm:mr-4 text-green-500 bg-green-100 rounded-full dark:text-green-100 dark:bg-green-500 shrink-0">
                     <svg class="w-5 h-5" aria-hidden="true" fill="none" stroke-linecap="round"
                         stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -52,8 +52,8 @@
                         </path>
                     </svg>
                 </div>
-                <div>
-                    <p class="mb-1 text-sm font-semibold text-gray-600 dark:text-gray-300">
+                <div class="min-w-0">
+                    <p class="mb-0.5 sm:mb-1 text-xs sm:text-sm font-semibold text-gray-600 dark:text-gray-300 truncate">
                         Active
                     </p>
                     <p class="text-lg font-bold text-gray-700 dark:text-gray-200">
@@ -62,8 +62,8 @@
                 </div>
             </div>
 
-            <div class="flex items-center p-4 bg-white rounded-lg shadow-md dark:bg-gray-800">
-                <div class="p-3 mr-4 text-orange-500 bg-orange-100 rounded-full dark:text-orange-100 dark:bg-orange-500 shrink-0">
+            <div class="flex items-center p-3 sm:p-4 bg-white rounded-lg shadow-md dark:bg-gray-800">
+                <div class="p-2 sm:p-3 mr-2.5 sm:mr-4 text-orange-500 bg-orange-100 rounded-full dark:text-orange-100 dark:bg-orange-500 shrink-0">
                     <svg class="w-5 h-5" aria-hidden="true" fill="none" stroke-linecap="round"
                         stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -71,8 +71,8 @@
                         </path>
                     </svg>
                 </div>
-                <div>
-                    <p class="mb-1 text-sm font-semibold text-gray-600 dark:text-gray-300">
+                <div class="min-w-0">
+                    <p class="mb-0.5 sm:mb-1 text-xs sm:text-sm font-semibold text-gray-600 dark:text-gray-300 truncate">
                         Pending
                     </p>
                     <p class="text-lg font-bold text-gray-700 dark:text-gray-200">
@@ -81,8 +81,8 @@
                 </div>
             </div>
 
-            <div class="flex items-center p-4 bg-white rounded-lg shadow-md dark:bg-gray-800">
-                <div class="p-3 mr-4 text-red-500 bg-red-100 rounded-full dark:text-red-100 dark:bg-red-500 shrink-0">
+            <div class="flex items-center p-3 sm:p-4 bg-white rounded-lg shadow-md dark:bg-gray-800">
+                <div class="p-2 sm:p-3 mr-2.5 sm:mr-4 text-red-500 bg-red-100 rounded-full dark:text-red-100 dark:bg-red-500 shrink-0">
                     <svg class="w-5 h-5" aria-hidden="true" fill="none" stroke-linecap="round"
                         stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -90,8 +90,8 @@
                         </path>
                     </svg>
                 </div>
-                <div>
-                    <p class="mb-1 text-sm font-semibold text-gray-600 dark:text-gray-300">
+                <div class="min-w-0">
+                    <p class="mb-0.5 sm:mb-1 text-xs sm:text-sm font-semibold text-gray-600 dark:text-gray-300 truncate">
                         Non-Active
                     </p>
                     <p class="text-lg font-bold text-gray-700 dark:text-gray-200">
@@ -100,8 +100,8 @@
                 </div>
             </div>
 
-            <div class="flex items-center p-4 bg-white rounded-lg shadow-md dark:bg-gray-800">
-                <div class="p-3 mr-4 text-teal-500 bg-teal-100 rounded-full dark:text-teal-100 dark:bg-teal-500 shrink-0">
+            <div class="flex items-center p-3 sm:p-4 bg-white rounded-lg shadow-md dark:bg-gray-800">
+                <div class="p-2 sm:p-3 mr-2.5 sm:mr-4 text-teal-500 bg-teal-100 rounded-full dark:text-teal-100 dark:bg-teal-500 shrink-0">
                     <svg class="w-5 h-5" aria-hidden="true" fill="none" stroke-linecap="round"
                         stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -109,8 +109,8 @@
                         </path>
                     </svg>
                 </div>
-                <div>
-                    <p class="mb-1 text-sm font-semibold text-gray-600 dark:text-gray-300">
+                <div class="min-w-0">
+                    <p class="mb-0.5 sm:mb-1 text-xs sm:text-sm font-semibold text-gray-600 dark:text-gray-300 truncate">
                         Non Tunai
                     </p>
                     <p class="text-lg font-bold text-gray-700 dark:text-gray-200">
@@ -119,8 +119,8 @@
                 </div>
             </div>
 
-            <div class="flex items-center p-4 bg-white rounded-lg shadow-md dark:bg-gray-800">
-                <div class="p-3 mr-4 text-yellow-500 bg-yellow-100 rounded-full dark:text-yellow-100 dark:bg-yellow-500 shrink-0">
+            <div class="flex items-center p-3 sm:p-4 bg-white rounded-lg shadow-md dark:bg-gray-800">
+                <div class="p-2 sm:p-3 mr-2.5 sm:mr-4 text-yellow-500 bg-yellow-100 rounded-full dark:text-yellow-100 dark:bg-yellow-500 shrink-0">
                     <svg class="w-5 h-5" aria-hidden="true" fill="none" stroke-linecap="round"
                         stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
@@ -128,8 +128,8 @@
                         </path>
                     </svg>
                 </div>
-                <div>
-                    <p class="mb-1 text-sm font-semibold text-gray-600 dark:text-gray-300">
+                <div class="min-w-0">
+                    <p class="mb-0.5 sm:mb-1 text-xs sm:text-sm font-semibold text-gray-600 dark:text-gray-300 truncate">
                         Tunai
                     </p>
                     <p class="text-lg font-bold text-gray-700 dark:text-gray-200">
@@ -138,8 +138,8 @@
                 </div>
             </div>
 
-            <div class="flex items-center p-4 bg-white rounded-lg shadow-md dark:bg-gray-800">
-                <div class="p-3 mr-4 text-red-500 bg-red-100 rounded-full dark:text-red-100 dark:bg-red-500 shrink-0">
+            <div class="flex items-center p-3 sm:p-4 bg-white rounded-lg shadow-md dark:bg-gray-800">
+                <div class="p-2 sm:p-3 mr-2.5 sm:mr-4 text-red-500 bg-red-100 rounded-full dark:text-red-100 dark:bg-red-500 shrink-0">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                         stroke="currentColor" class="w-5 h-5">
                         <path stroke-linecap="round" stroke-linejoin="round"
@@ -148,8 +148,8 @@
                             d="M6.75 6.75h.75v.75h-.75v-.75zM6.75 16.5h.75v.75h-.75v-.75zM16.5 6.75h.75v.75h-.75v-.75zM13.5 13.5h.75v.75h-.75v-.75zM13.5 19.5h.75v.75h-.75v-.75zM19.5 13.5h.75v.75h-.75v-.75zM19.5 19.5h.75v.75h-.75v-.75zM16.5 16.5h.75v.75h-.75v-.75z" />
                     </svg>
                 </div>
-                <div>
-                    <p class="mb-1 text-sm font-semibold text-gray-600 dark:text-gray-300">
+                <div class="min-w-0">
+                    <p class="mb-0.5 sm:mb-1 text-xs sm:text-sm font-semibold text-gray-600 dark:text-gray-300 truncate">
                         QREN
                     </p>
                     <p class="text-lg font-bold text-gray-700 dark:text-gray-200">
@@ -158,8 +158,8 @@
                 </div>
             </div>
 
-            <div class="flex items-center p-4 bg-white rounded-lg shadow-md dark:bg-gray-800">
-                <div class="p-3 mr-4 text-green-500 bg-green-100 rounded-full dark:text-green-100 dark:bg-green-500 shrink-0">
+            <div class="flex items-center p-3 sm:p-4 bg-white rounded-lg shadow-md dark:bg-gray-800">
+                <div class="p-2 sm:p-3 mr-2.5 sm:mr-4 text-green-500 bg-green-100 rounded-full dark:text-green-100 dark:bg-green-500 shrink-0">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
                         stroke="currentColor" class="w-5 h-5">
                         <path stroke-linecap="round" stroke-linejoin="round"
@@ -168,8 +168,8 @@
                             d="M6.75 6.75h.75v.75h-.75v-.75zM6.75 16.5h.75v.75h-.75v-.75zM16.5 6.75h.75v.75h-.75v-.75zM13.5 13.5h.75v.75h-.75v-.75zM13.5 19.5h.75v.75h-.75v-.75zM19.5 13.5h.75v.75h-.75v-.75zM19.5 19.5h.75v.75h-.75v-.75zM16.5 16.5h.75v.75h-.75v-.75z" />
                     </svg>
                 </div>
-                <div>
-                    <p class="mb-1 text-sm font-semibold text-gray-600 dark:text-gray-300">
+                <div class="min-w-0">
+                    <p class="mb-0.5 sm:mb-1 text-xs sm:text-sm font-semibold text-gray-600 dark:text-gray-300 truncate">
                         BNTBS
                     </p>
                     <p class="text-lg font-bold text-gray-700 dark:text-gray-200">

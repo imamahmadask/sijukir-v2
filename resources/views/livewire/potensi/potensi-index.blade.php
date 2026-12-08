@@ -1,7 +1,7 @@
 <div>
-    <div class="container grid mx-auto">
+    <div class="w-full min-w-0">
         @if (session()->has('message'))
-            <div class="flex items-center px-4 py-3 my-3 text-sm font-bold text-green-700 bg-green-200 rounded-full dark:bg-green-200"
+            <div class="flex items-center px-4 py-3 mb-3 text-sm font-bold text-green-700 bg-green-200 rounded-full dark:bg-green-200"
                 role="alert">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-6 h-6">
                     <path fill-rule="evenodd"

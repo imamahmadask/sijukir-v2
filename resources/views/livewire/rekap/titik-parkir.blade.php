@@ -1,7 +1,7 @@
 <div>
-    <div class="container grid mx-auto">
+    <div class="w-full min-w-0">
         <!-- Stat Cards Per Tahun (2022 - 2026) -->
-        <div class="grid gap-6 mb-6 md:grid-cols-2 xl:grid-cols-5">
+        <div class="grid grid-cols-2 gap-3 sm:gap-6 mb-6 md:grid-cols-3 xl:grid-cols-5">
             @foreach (['2022', '2023', '2024', '2025', '2026'] as $year)
                 <div class="flex items-center p-4 bg-white rounded-lg shadow-md dark:bg-gray-800">
                     <div class="p-3 mr-4 text-purple-500 bg-purple-100 rounded-full dark:text-purple-100 dark:bg-purple-500">
@@ -41,13 +41,12 @@
 
         <!-- Tabel Rekap Bulanan Titik Parkir -->
         <div class="w-full mb-4 overflow-hidden bg-white rounded-lg shadow-md dark:bg-gray-800">
+            <div class="flex items-center justify-between px-4 py-2.5 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800">
+                <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-200">
+                    Rekap Bulanan Titik Parkir
+                </h3>
+            </div>
             <div class="w-full overflow-x-auto">
-                <div class="flex items-center justify-between">
-                    <h3 class="m-2 text-sm font-semibold text-gray-700 dark:text-gray-200">
-                        Rekap Bulanan Titik Parkir
-                    </h3>
-                </div>
-                <hr class="border-gray-200 dark:border-gray-700">
                 <table class="w-full whitespace-nowrap">
                     <thead>
                         <tr
@@ -118,23 +117,23 @@
 
         <!-- List Data Titik Baru Per Bulan -->
         <div class="w-full mb-3 overflow-hidden bg-white rounded-lg shadow-md dark:bg-gray-800">
+            <div
+                class="flex items-center justify-between gap-2 px-4 py-2 border-b-2 border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800">
+                <h3 class="text-sm font-semibold text-gray-700 dark:text-gray-100">
+                    List Data Titik Baru Per Bulan
+                </h3>
+                <button
+                    class="px-2 py-1.5 text-sm font-medium leading-5 text-white transition-colors duration-150 bg-green-600 border border-transparent rounded-md active:bg-green-600 hover:bg-green-700 focus:outline-none focus:shadow-outline-green shrink-0 cursor-pointer"
+                    type="button" wire:click="exportTitik" title="Export Excel">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
+                        class="w-5 h-5">
+                        <path fill-rule="evenodd"
+                            d="M4.5 2A1.5 1.5 0 003 3.5v13A1.5 1.5 0 004.5 18h11a1.5 1.5 0 001.5-1.5V7.621a1.5 1.5 0 00-.44-1.06l-4.12-4.122A1.5 1.5 0 0011.378 2H4.5zm4.75 6.75a.75.75 0 011.5 0v2.546l.943-1.048a.75.75 0 011.114 1.004l-2.25 2.5a.75.75 0 01-1.114 0l-2.25-2.5a.75.75 0 111.114-1.004l.943 1.048V8.75z"
+                            clip-rule="evenodd" />
+                    </svg>
+                </button>
+            </div>
             <div class="w-full overflow-x-auto">
-                <div
-                    class="flex items-center justify-between border-b-2 border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800">
-                    <h3 class="ml-4 text-sm font-semibold text-gray-700 dark:text-gray-100">
-                        List Data Titik Baru Per Bulan
-                    </h3>
-                    <button
-                        class="px-2 py-1.5 m-2 text-sm font-medium leading-5 text-white transition-colors duration-150 bg-green-600 border border-transparent rounded-md active:bg-green-600 hover:bg-green-700 focus:outline-none focus:shadow-outline-green"
-                        type="button" wire:click="exportTitik" title="Export Excel">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
-                            class="w-5 h-5">
-                            <path fill-rule="evenodd"
-                                d="M4.5 2A1.5 1.5 0 003 3.5v13A1.5 1.5 0 004.5 18h11a1.5 1.5 0 001.5-1.5V7.621a1.5 1.5 0 00-.44-1.06l-4.12-4.122A1.5 1.5 0 0011.378 2H4.5zm4.75 6.75a.75.75 0 011.5 0v2.546l.943-1.048a.75.75 0 011.114 1.004l-2.25 2.5a.75.75 0 01-1.114 0l-2.25-2.5a.75.75 0 111.114-1.004l.943 1.048V8.75z"
-                                clip-rule="evenodd" />
-                        </svg>
-                    </button>
-                </div>
                 <table class="w-full whitespace-nowrap">
                     <thead>
                         <tr

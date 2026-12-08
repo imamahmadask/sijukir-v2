@@ -58,7 +58,7 @@
     </div>
 
     <!-- Executive Stat Cards (Key Metrics) -->
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <!-- Card 1: Jumlah Titik Parkir -->
         <x-card class="p-4 flex items-center gap-3.5">
             <div class="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-500 text-blue-500 dark:text-blue-100 flex items-center justify-center shrink-0">

@@ -1,5 +1,5 @@
 <div>
-    <div class="container grid mx-auto">
+    <div class="w-full min-w-0">
 
         {{-- Header: back button --}}
         <div class="flex flex-wrap items-center justify-between gap-2 mb-4">

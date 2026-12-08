@@ -31,79 +31,79 @@
     <x-flash-message />
 
     <!-- Executive Stat Cards (Dashboard Pattern) -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <!-- Total Kegiatan -->
-        <x-card class="p-5">
-            <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Total Dokumentasi</span>
-                <span class="p-2.5 rounded-full bg-blue-100 dark:bg-blue-500 text-blue-500 dark:text-blue-100">
+        <x-card class="p-3.5 sm:p-5">
+            <div class="flex items-center justify-between gap-1.5">
+                <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 leading-tight">Total Dokumentasi</span>
+                <span class="p-2 sm:p-2.5 rounded-full bg-blue-100 dark:bg-blue-500 text-blue-500 dark:text-blue-100 shrink-0">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="m2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5H3.75A1.5 1.5 0 0 0 2.25 6v12a1.5 1.5 0 0 0 1.5 1.5Zm10.5-11.25h.008v.008h-.008V8.25Zm.375 0a.375.375 0 1 1-.75 0 .375.375 0 0 1 .75 0Z" />
                     </svg>
                 </span>
             </div>
-            <div class="mt-3 flex items-baseline gap-2">
-                <span class="text-2xl font-black tracking-tight text-gray-800 dark:text-white font-mono-num">{{ number_format($stats['total']) }}</span>
-                <span class="text-xs text-gray-400 font-medium">Kegiatan Tercatat</span>
+            <div class="mt-2.5 sm:mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                <span class="text-xl sm:text-2xl font-black tracking-tight text-gray-800 dark:text-white font-mono-num">{{ number_format($stats['total']) }}</span>
+                <span class="text-[11px] sm:text-xs text-gray-400 font-medium">Kegiatan Tercatat</span>
             </div>
         </x-card>
 
         <!-- Total Foto Terarsip -->
-        <x-card class="p-5">
-            <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Total Foto Berkas</span>
-                <span class="p-2.5 rounded-full bg-green-100 dark:bg-green-500 text-green-500 dark:text-green-100">
+        <x-card class="p-3.5 sm:p-5">
+            <div class="flex items-center justify-between gap-1.5">
+                <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 leading-tight">Total Foto Berkas</span>
+                <span class="p-2 sm:p-2.5 rounded-full bg-green-100 dark:bg-green-500 text-green-500 dark:text-green-100 shrink-0">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 0 1 5.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 0 0-1.134-.175 2.31 2.31 0 0 1-1.64-1.055l-.822-1.316a2.192 2.192 0 0 0-1.736-1.039 48.774 48.774 0 0 0-5.232 0 2.192 2.192 0 0 0-1.736 1.039l-.821 1.316Z" />
                     </svg>
                 </span>
             </div>
-            <div class="mt-3 flex items-baseline gap-2">
-                <span class="text-2xl font-black tracking-tight text-emerald-600 dark:text-emerald-400 font-mono-num">{{ number_format($stats['foto_count']) }}</span>
-                <span class="text-xs text-emerald-600 dark:text-emerald-400 font-medium">Foto Terarsip</span>
+            <div class="mt-2.5 sm:mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                <span class="text-xl sm:text-2xl font-black tracking-tight text-emerald-600 dark:text-emerald-400 font-mono-num">{{ number_format($stats['foto_count']) }}</span>
+                <span class="text-[11px] sm:text-xs text-emerald-600 dark:text-emerald-400 font-medium">Foto Terarsip</span>
             </div>
         </x-card>
 
         <!-- Ragam Kategori -->
-        <x-card class="p-5">
-            <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Ragam Kategori</span>
-                <span class="p-2.5 rounded-full bg-purple-100 dark:bg-purple-500 text-purple-500 dark:text-purple-100">
+        <x-card class="p-3.5 sm:p-5">
+            <div class="flex items-center justify-between gap-1.5">
+                <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 leading-tight">Ragam Kategori</span>
+                <span class="p-2 sm:p-2.5 rounded-full bg-purple-100 dark:bg-purple-500 text-purple-500 dark:text-purple-100 shrink-0">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M9.568 3H5.25A2.25 2.25 0 0 0 3 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 0 0 5.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 0 0 9.568 3Z" />
                     </svg>
                 </span>
             </div>
-            <div class="mt-3 flex items-baseline gap-2">
-                <span class="text-2xl font-black tracking-tight text-purple-600 dark:text-purple-400 font-mono-num">{{ number_format($stats['kategori_count']) }}</span>
-                <span class="text-xs text-purple-600 dark:text-purple-400 font-medium">Jenis Kegiatan</span>
+            <div class="mt-2.5 sm:mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                <span class="text-xl sm:text-2xl font-black tracking-tight text-purple-600 dark:text-purple-400 font-mono-num">{{ number_format($stats['kategori_count']) }}</span>
+                <span class="text-[11px] sm:text-xs text-purple-600 dark:text-purple-400 font-medium">Jenis Kegiatan</span>
             </div>
         </x-card>
 
         <!-- Kegiatan Terkini -->
-        <x-card class="p-5">
-            <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">Kegiatan Terkini</span>
-                <span class="p-2.5 rounded-full bg-orange-100 dark:bg-orange-500 text-orange-500 dark:text-orange-100">
+        <x-card class="p-3.5 sm:p-5">
+            <div class="flex items-center justify-between gap-1.5">
+                <span class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400 leading-tight">Kegiatan Terkini</span>
+                <span class="p-2 sm:p-2.5 rounded-full bg-orange-100 dark:bg-orange-500 text-orange-500 dark:text-orange-100 shrink-0">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 9v7.5" />
                     </svg>
                 </span>
             </div>
-            <div class="mt-3 flex items-baseline gap-2">
-                <span class="text-lg font-black tracking-tight text-gray-800 dark:text-white font-mono">
+            <div class="mt-2.5 sm:mt-3 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+                <span class="text-base sm:text-lg font-black tracking-tight text-gray-800 dark:text-white font-mono">
                     {{ $stats['latest_date'] ? date('d M Y', strtotime($stats['latest_date'])) : '-' }}
                 </span>
-                <span class="text-xs text-gray-400 font-medium">Update Terakhir</span>
+                <span class="text-[11px] sm:text-xs text-gray-400 font-medium">Update Terakhir</span>
             </div>
         </x-card>
     </div>
 
-    <!-- Filter Bar Strictly Horizontal Toolbar -->
-    <x-card class="p-4">
-        <div class="flex flex-row items-center gap-3 overflow-x-auto">
-            <!-- Search Kolom (Horizontal Expand) -->
-            <div class="relative flex-1 min-w-[200px]">
+    <!-- Filter Bar Responsive Toolbar -->
+    <x-card class="p-3 sm:p-4">
+        <div class="grid grid-cols-2 sm:flex sm:flex-row sm:items-center gap-2.5 sm:gap-3">
+            <!-- Search Kolom -->
+            <div class="relative col-span-2 sm:flex-1 min-w-0">
                 <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
                     <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
@@ -123,8 +123,8 @@
                 @endif
             </div>
 
-            <!-- Kategori Filter Dropdown (Horizontal) -->
-            <div class="w-44 sm:w-52 shrink-0">
+            <!-- Kategori Filter Dropdown -->
+            <div class="w-full sm:w-52 sm:shrink-0">
                 <select name="filterKategori" wire:model.live="filterKategori" class="form-select text-xs w-full">
                     <option value="">Semua Kategori</option>
                     @foreach ($categories as $cat)
@@ -133,8 +133,8 @@
                 </select>
             </div>
 
-            <!-- Per Page Selector Dropdown (Horizontal) -->
-            <div class="w-24 sm:w-28 shrink-0">
+            <!-- Per Page Selector Dropdown -->
+            <div class="w-full sm:w-28 sm:shrink-0">
                 <select name="perPage" wire:model.live="perPage" class="form-select text-xs w-full">
                     <option value="10">10 Baris</option>
                     <option value="25">25 Baris</option>
@@ -143,10 +143,10 @@
                 </select>
             </div>
 
-            <!-- Reset Filter Button (Horizontal) -->
+            <!-- Reset Filter Button -->
             @if(!empty($search) || !empty($filterKategori))
                 <button type="button" wire:click="resetFilter" title="Reset Filter"
-                    class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-gray-600 dark:text-gray-300 hover:text-rose-600 dark:hover:text-rose-400 bg-gray-100 dark:bg-gray-700 hover:bg-rose-50 dark:hover:bg-rose-950/30 rounded-lg transition-all cursor-pointer shrink-0">
+                    class="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold text-gray-600 dark:text-gray-300 hover:text-rose-600 dark:hover:text-rose-400 bg-gray-100 dark:bg-gray-700 hover:bg-rose-50 dark:hover:bg-rose-950/30 rounded-lg transition-all cursor-pointer shrink-0">
                     <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" />
                     </svg>

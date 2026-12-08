@@ -1,6 +1,6 @@
 <div>
-    <div class="grid mx-auto">
-        <h2 class="my-5 text-xl font-semibold text-gray-700 dark:text-gray-200">
+    <div class="w-full min-w-0">
+        <h2 class="mb-5 text-xl font-semibold text-gray-700 dark:text-gray-200">
             Transaksi Tunai
         </h2>
 

@@ -56,6 +56,110 @@ html.windmill-admin body {
     font-family: var(--font-windmill);
 }
 
+/* Desktop Sidebar Initial Collapsed State (Avoid Flicker Before Alpine Boots) */
+html.desktop-sidebar-collapsed aside[data-desktop-sidebar] {
+    width: 0;
+    border-color: transparent;
+}
+
+/* Mobile Responsive Table & Card Ergonomics (Scoped to Admin) */
+html.windmill-admin .overflow-x-auto {
+    -webkit-overflow-scrolling: touch;
+}
+
+@layer base {
+    @media (max-width: 767px) {
+        html.windmill-admin .overflow-x-auto > table thead {
+            background-color: #f9fafb;
+        }
+
+        html.windmill-admin.dark .overflow-x-auto > table thead,
+        html.windmill-admin.theme-dark .overflow-x-auto > table thead {
+            background-color: #1a1c23;
+        }
+
+        html.windmill-admin .overflow-x-auto > table tbody {
+            background-color: #ffffff;
+        }
+
+        html.windmill-admin.dark .overflow-x-auto > table tbody,
+        html.windmill-admin.theme-dark .overflow-x-auto > table tbody {
+            background-color: #1a1c23;
+        }
+
+        html.windmill-admin .overflow-x-auto > table tfoot {
+            background-color: #f9fafb;
+        }
+
+        html.windmill-admin.dark .overflow-x-auto > table tfoot,
+        html.windmill-admin.theme-dark .overflow-x-auto > table tfoot {
+            background-color: #1a1c23;
+        }
+
+        html.windmill-admin .overflow-x-auto > table thead > tr,
+        html.windmill-admin .overflow-x-auto > table tbody > tr,
+        html.windmill-admin .overflow-x-auto > table tfoot > tr {
+            background-color: inherit;
+        }
+
+        /* Freeze leftmost column on mobile viewports (< md) */
+        html.windmill-admin .overflow-x-auto > table th:first-child:not([colspan]),
+        html.windmill-admin .overflow-x-auto > table td:first-child:not([colspan]) {
+            position: sticky;
+            left: 0;
+            background-color: inherit;
+            max-width: 45vw;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            box-shadow: inset -1px 0 0 0 rgba(209, 213, 219, 0.85), 4px 0 8px -4px rgba(0, 0, 0, 0.1);
+        }
+
+        html.windmill-admin.dark .overflow-x-auto > table th:first-child:not([colspan]),
+        html.windmill-admin.dark .overflow-x-auto > table td:first-child:not([colspan]),
+        html.windmill-admin.theme-dark .overflow-x-auto > table th:first-child:not([colspan]),
+        html.windmill-admin.theme-dark .overflow-x-auto > table td:first-child:not([colspan]) {
+            box-shadow: inset -1px 0 0 0 rgba(75, 85, 99, 0.85), 4px 0 8px -4px rgba(0, 0, 0, 0.35);
+        }
+
+        html.windmill-admin .overflow-x-auto > table tbody > tr > td:first-child:not([colspan]) {
+            z-index: 1;
+        }
+
+        html.windmill-admin.dark .overflow-x-auto > table tbody > tr:hover > td:first-child:not([colspan]),
+        html.windmill-admin.theme-dark .overflow-x-auto > table tbody > tr:hover > td:first-child:not([colspan]) {
+            background-color: #24262d;
+        }
+
+        html.windmill-admin .overflow-x-auto > table tfoot > tr > td:first-child:not([colspan]),
+        html.windmill-admin .overflow-x-auto > table tfoot > tr > th:first-child:not([colspan]) {
+            z-index: 2;
+        }
+
+        html.windmill-admin .overflow-x-auto > table thead > tr > th:first-child:not([colspan]) {
+            z-index: 3;
+        }
+
+        html.windmill-admin .overflow-x-auto > table td:first-child:not([colspan]) > a,
+        html.windmill-admin .overflow-x-auto > table td:first-child:not([colspan]) > p {
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+    }
+}
+
+@media (max-width: 639px) {
+    html.windmill-admin .overflow-x-auto > table th {
+        white-space: nowrap;
+    }
+
+    html.windmill-admin .overflow-x-auto > table th,
+    html.windmill-admin .overflow-x-auto > table td {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+    }
+}
+
 /* Base custom styles */
 @layer base {
     [x-cloak],

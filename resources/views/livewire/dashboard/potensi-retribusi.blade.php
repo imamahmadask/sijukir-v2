@@ -5,7 +5,7 @@
 
     <h3 class="text-lg font-semibold mb-2 text-gray-700 dark:text-white">Potensi Total</h3>
 
-    <div class="grid gap-6 mb-6 md:grid-cols-2 xl:grid-cols-4">
+    <div class="grid gap-3 sm:gap-6 mb-6 grid-cols-1 sm:grid-cols-2 xl:grid-cols-4">
         <div class="flex items-center p-4 bg-white rounded-lg shadow-md dark:bg-gray-800">
             <div class="p-3 mr-4 text-purple-500 bg-purple-100 rounded-full dark:text-purple-100 dark:bg-purple-500 shrink-0">
                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
@@ -87,7 +87,7 @@
 
     <h3 class="text-lg font-semibold mb-2 text-gray-700 dark:text-white">Potensi Per Kategori</h3>
 
-    <div class="grid gap-6 mb-6 md:grid-cols-2 xl:grid-cols-2">
+    <div class="grid gap-3 sm:gap-6 mb-6 grid-cols-1 sm:grid-cols-2 xl:grid-cols-2">
         <!-- TJU -->
         <div x-data="{ isOpen: false }" class="relative">
             <div class="flex items-center p-4 bg-white rounded-lg shadow-md dark:bg-gray-800">
@@ -120,7 +120,7 @@
                     </svg>
                 </button>
                 <div x-show="isOpen" x-cloak @click.outside="isOpen = false"
-                    class="absolute z-10 w-64 p-3 bg-white border border-gray-200 rounded-lg shadow-lg dark:bg-gray-800 dark:border-gray-600 right-0 mt-1 mr-2">
+                    class="absolute z-10 w-64 max-w-[calc(100vw-3rem)] p-3 bg-white border border-gray-200 rounded-lg shadow-lg dark:bg-gray-800 dark:border-gray-600 right-0 mt-1 mr-2">
                     <p class="text-xs font-semibold text-gray-500 dark:text-gray-400 mb-2 border-b border-gray-100 dark:border-gray-700 pb-1">
                         Detail Potensi TJU
                     </p>
@@ -168,7 +168,7 @@
                     </svg>
                 </button>
                 <div x-show="isOpen" x-cloak @click.outside="isOpen = false"
-                    class="absolute z-10 w-64 p-3 bg-white border border-gray-200 rounded-lg shadow-lg dark:bg-gray-800 dark:border-gray-600 right-0 mt-1 mr-2">
+                    class="absolute z-10 w-64 max-w-[calc(100vw-3rem)] p-3 bg-white border border-gray-200 rounded-lg shadow-lg dark:bg-gray-800 dark:border-gray-600 right-0 mt-1 mr-2">
                     <p class="text-xs font-semibold text-gray-500 dark:text-gray-400 mb-2 border-b border-gray-100 dark:border-gray-700 pb-1">
                         Detail Potensi TKP
                     </p>
@@ -218,7 +218,7 @@
                     </svg>
                 </button>
                 <div x-show="isOpen" x-cloak @click.outside="isOpen = false"
-                    class="absolute z-10 w-64 p-3 bg-white border border-gray-200 rounded-lg shadow-lg dark:bg-gray-800 dark:border-gray-600 right-0 mt-1 mr-2">
+                    class="absolute z-10 w-64 max-w-[calc(100vw-3rem)] p-3 bg-white border border-gray-200 rounded-lg shadow-lg dark:bg-gray-800 dark:border-gray-600 right-0 mt-1 mr-2">
                     <p class="text-xs font-semibold text-gray-500 dark:text-gray-400 mb-2 border-b border-gray-100 dark:border-gray-700 pb-1">
                         Detail Potensi Pasar - TKP
                     </p>
@@ -266,7 +266,7 @@
                     </svg>
                 </button>
                 <div x-show="isOpen" x-cloak @click.outside="isOpen = false"
-                    class="absolute z-10 w-64 p-3 bg-white border border-gray-200 rounded-lg shadow-lg dark:bg-gray-800 dark:border-gray-600 right-0 mt-1 mr-2">
+                    class="absolute z-10 w-64 max-w-[calc(100vw-3rem)] p-3 bg-white border border-gray-200 rounded-lg shadow-lg dark:bg-gray-800 dark:border-gray-600 right-0 mt-1 mr-2">
                     <p class="text-xs font-semibold text-gray-500 dark:text-gray-400 mb-2 border-b border-gray-100 dark:border-gray-700 pb-1">
                         Detail Potensi Taman - TKP
                     </p>
@@ -314,7 +314,7 @@
                     </svg>
                 </button>
                 <div x-show="isOpen" x-cloak @click.outside="isOpen = false"
-                    class="absolute z-10 w-64 p-3 bg-white border border-gray-200 rounded-lg shadow-lg dark:bg-gray-800 dark:border-gray-600 right-0 mt-1 mr-2">
+                    class="absolute z-10 w-64 max-w-[calc(100vw-3rem)] p-3 bg-white border border-gray-200 rounded-lg shadow-lg dark:bg-gray-800 dark:border-gray-600 right-0 mt-1 mr-2">
                     <p class="text-xs font-semibold text-gray-500 dark:text-gray-400 mb-2 border-b border-gray-100 dark:border-gray-700 pb-1">
                         Detail Potensi Pelataran Toko
                     </p>
