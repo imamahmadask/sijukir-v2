@@ -64,22 +64,33 @@
             </div>
         </div>
 
-        <div class="flex items-center p-4 bg-white rounded-lg shadow-md dark:bg-gray-800">
-            <div class="p-3 mr-4 text-teal-500 bg-teal-100 rounded-full dark:text-teal-100 dark:bg-teal-500">
+        <a href="{{ route('pengaduan') }}"
+            class="flex items-center p-4 bg-white rounded-lg shadow-md dark:bg-gray-800 hover:ring-1 hover:ring-blue-400/50 transition-all">
+            <div class="relative p-3 mr-4 text-teal-500 bg-teal-100 rounded-full dark:text-teal-100 dark:bg-teal-500">
                 <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24"
                     stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round"
                         d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
                 </svg>
+                @if (($unreadPengaduan ?? 0) > 0)
+                    <span class="absolute -top-0.5 -right-0.5 w-3 h-3 bg-rose-600 rounded-full ring-2 ring-white dark:ring-gray-800"></span>
+                @endif
             </div>
-            <div>
+            <div class="min-w-0 flex-1">
                 <p class="mb-2 text-sm font-medium text-gray-600 dark:text-gray-200">
                     Jumlah Pengaduan
                 </p>
-                <p class="font-semibold text-gray-700 text-base dark:text-gray-200">
-                    {{ $d['countPengaduan'] }}
-                </p>
+                <div class="flex flex-wrap items-center gap-2">
+                    <p class="font-semibold text-gray-700 text-base dark:text-gray-200">
+                        {{ $d['countPengaduan'] }}
+                    </p>
+                    @if (($unreadPengaduan ?? 0) > 0)
+                        <span class="inline-flex items-center px-2 py-0.5 text-[10px] font-bold text-white bg-rose-600 rounded-full">
+                            {{ $unreadPengaduan > 99 ? '99+' : $unreadPengaduan }} belum dibaca
+                        </span>
+                    @endif
+                </div>
             </div>
-        </div>
+        </a>
     </div>
 </div>

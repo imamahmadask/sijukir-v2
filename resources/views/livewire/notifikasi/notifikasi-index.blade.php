@@ -10,27 +10,8 @@
                 Notifikasi Transaksi
             </h2>
             <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-                Monitoring notifikasi transaksi parkir masuk secara real-time.
+                Monitoring notifikasi transaksi parkir masuk QRIS Non-Tunai.
             </p>
-        </div>
-
-        <div x-data="{
-            pusherStatus: 'connecting',
-            statusLabel() {
-                if (this.pusherStatus === 'connected') return 'Webhook Listener Aktif';
-                if (this.pusherStatus === 'connecting') return 'Menghubungkan Pusher...';
-                return 'Webhook Listener Terputus';
-            }
-        }"
-            @pusher-status-change.window="pusherStatus = $event.detail"
-            class="flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 px-3 py-1.5 rounded-lg shadow-xs">
-            <span class="w-2 h-2 rounded-full"
-                :class="{
-                    'bg-emerald-500 animate-pulse': pusherStatus === 'connected',
-                    'bg-amber-500 animate-pulse': pusherStatus === 'connecting',
-                    'bg-gray-400': pusherStatus === 'disconnected'
-                }"></span>
-            <span x-text="statusLabel()"></span>
         </div>
     </div>
 
@@ -131,58 +112,62 @@
         </x-card>
 
         <!-- 5. Vol Trx 1.000 (R2) -->
-        <x-card class="p-3 sm:p-4 relative overflow-hidden">
-            <div class="absolute top-0 left-0 right-0 h-1 bg-amber-500" style="background-color: #f59e0b;"></div>
-            <div class="flex items-center justify-between gap-1.5">
-                <span class="text-[11px] sm:text-xs font-semibold text-gray-500 dark:text-gray-400 leading-tight">Vol Trx 1.000 (R2)</span>
-                <span class="p-1.5 sm:p-2 rounded-full bg-orange-100 text-orange-500 dark:bg-orange-500 dark:text-orange-100 shrink-0">
-                    <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M16.5 6v.75m0 3v.75m0 3v.75m0 3V18m-9-5.25h5.25M7.5 15h3M3.375 5.25c-.621 0-1.125.504-1.125 1.125v3.026a2.999 2.999 0 0 1 0 5.198v3.026c0 .621.504 1.125 1.125 1.125h17.25c.621 0 1.125-.504 1.125-1.125v-3.026a2.999 2.999 0 0 1 0-5.198V6.375c0-.621-.504-1.125-1.125-1.125H3.375Z" />
-                    </svg>
-                </span>
-            </div>
-            <div class="mt-2.5 sm:mt-3">
-                <div class="text-base sm:text-xl font-extrabold text-gray-800 dark:text-white font-mono-num">
-                    {{ number_format($this->rekap['count_r2'] ?? 0) }} <span
-                        class="text-xs font-normal text-gray-500 dark:text-gray-400">trx</span>
-                </div>
-                <div class="flex flex-wrap items-center justify-between text-[10px] sm:text-[11px] text-gray-500 dark:text-gray-400 mt-1 gap-x-2 gap-y-0.5">
-                    <span class="truncate">Filter Periode</span>
-                    <span class="font-mono-num text-[11px] sm:text-xs text-amber-600 dark:text-amber-400 shrink-0 font-medium"
-                        title="Total volume transaksi Rp 1.000 hari ini">
-                        Hari ini: {{ number_format($this->rekap['count_today_1000'] ?? 0) }}
+        <button type="button" wire:click="toggleFilterStatis(1000)" class="text-left w-full cursor-pointer focus:outline-none">
+            <x-card class="p-3 sm:p-4 relative overflow-hidden h-full transition-all {{ $filterStatis === '1000' ? 'ring-2 ring-amber-500/80' : 'hover:ring-1 hover:ring-amber-300' }}">
+                <div class="absolute top-0 left-0 right-0 h-1 bg-amber-500" style="background-color: #f59e0b;"></div>
+                <div class="flex items-center justify-between gap-1.5">
+                    <span class="text-[11px] sm:text-xs font-semibold text-gray-500 dark:text-gray-400 leading-tight">Vol Trx 1.000 (R2)</span>
+                    <span class="p-1.5 sm:p-2 rounded-full bg-orange-100 text-orange-500 dark:bg-orange-500 dark:text-orange-100 shrink-0">
+                        <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M16.5 6v.75m0 3v.75m0 3v.75m0 3V18m-9-5.25h5.25M7.5 15h3M3.375 5.25c-.621 0-1.125.504-1.125 1.125v3.026a2.999 2.999 0 0 1 0 5.198v3.026c0 .621.504 1.125 1.125 1.125h17.25c.621 0 1.125-.504 1.125-1.125v-3.026a2.999 2.999 0 0 1 0-5.198V6.375c0-.621-.504-1.125-1.125-1.125H3.375Z" />
+                        </svg>
                     </span>
                 </div>
-            </div>
-        </x-card>
+                <div class="mt-2.5 sm:mt-3">
+                    <div class="text-base sm:text-xl font-extrabold text-gray-800 dark:text-white font-mono-num">
+                        {{ number_format($this->rekap['count_r2'] ?? 0) }} <span
+                            class="text-xs font-normal text-gray-500 dark:text-gray-400">trx</span>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between text-[10px] sm:text-[11px] text-gray-500 dark:text-gray-400 mt-1 gap-x-2 gap-y-0.5">
+                        <span class="truncate">{{ $filterStatis === '1000' ? 'Filter aktif' : 'Klik untuk filter' }}</span>
+                        <span class="font-mono-num text-[11px] sm:text-xs text-amber-600 dark:text-amber-400 shrink-0 font-medium"
+                            title="Total volume transaksi Rp 1.000 hari ini">
+                            Hari ini: {{ number_format($this->rekap['count_today_1000'] ?? 0) }}
+                        </span>
+                    </div>
+                </div>
+            </x-card>
+        </button>
 
         <!-- 6. Vol Trx 2.000 (R4) -->
-        <x-card class="p-3 sm:p-4 relative overflow-hidden">
-            <div class="absolute top-0 left-0 right-0 h-1 bg-purple-500" style="background-color: #8b5cf6;"></div>
-            <div class="flex items-center justify-between gap-1.5">
-                <span class="text-[11px] sm:text-xs font-semibold text-gray-500 dark:text-gray-400 leading-tight">Vol Trx 2.000 (R4)</span>
-                <span class="p-1.5 sm:p-2 rounded-full bg-purple-100 text-purple-500 dark:bg-purple-500 dark:text-purple-100 shrink-0">
-                    <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 0 1-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 0 0-3.213-9.193 2.056 2.056 0 0 0-1.58-.86H14.25M16.5 18.75h-2.25m0-11.25V3.75m0 3.75h3.75m-3.75 0H7.5m9 0V3.75m-9 3.75V3.75m0 3.75H4.125c-.621 0-1.125.504-1.125 1.125v5.625" />
-                    </svg>
-                </span>
-            </div>
-            <div class="mt-2.5 sm:mt-3">
-                <div class="text-base sm:text-xl font-extrabold text-gray-800 dark:text-white font-mono-num">
-                    {{ number_format($this->rekap['count_r4'] ?? 0) }} <span
-                        class="text-xs font-normal text-gray-500 dark:text-gray-400">trx</span>
-                </div>
-                <div class="flex flex-wrap items-center justify-between text-[10px] sm:text-[11px] text-gray-500 dark:text-gray-400 mt-1 gap-x-2 gap-y-0.5">
-                    <span class="truncate">Filter Periode</span>
-                    <span class="font-mono-num text-[11px] sm:text-xs text-purple-600 dark:text-purple-400 shrink-0 font-medium"
-                        title="Total volume transaksi Rp 2.000 hari ini">
-                        Hari ini: {{ number_format($this->rekap['count_today_2000'] ?? 0) }}
+        <button type="button" wire:click="toggleFilterStatis(2000)" class="text-left w-full cursor-pointer focus:outline-none">
+            <x-card class="p-3 sm:p-4 relative overflow-hidden h-full transition-all {{ $filterStatis === '2000' ? 'ring-2 ring-purple-500/80' : 'hover:ring-1 hover:ring-purple-300' }}">
+                <div class="absolute top-0 left-0 right-0 h-1 bg-purple-500" style="background-color: #8b5cf6;"></div>
+                <div class="flex items-center justify-between gap-1.5">
+                    <span class="text-[11px] sm:text-xs font-semibold text-gray-500 dark:text-gray-400 leading-tight">Vol Trx 2.000 (R4)</span>
+                    <span class="p-1.5 sm:p-2 rounded-full bg-purple-100 text-purple-500 dark:bg-purple-500 dark:text-purple-100 shrink-0">
+                        <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" fill="none" viewBox="0 0 24 24" stroke-width="1.8" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 0 1-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 0 0-3.213-9.193 2.056 2.056 0 0 0-1.58-.86H14.25M16.5 18.75h-2.25m0-11.25V3.75m0 3.75h3.75m-3.75 0H7.5m9 0V3.75m-9 3.75V3.75m0 3.75H4.125c-.621 0-1.125.504-1.125 1.125v5.625" />
+                        </svg>
                     </span>
                 </div>
-            </div>
-        </x-card>
+                <div class="mt-2.5 sm:mt-3">
+                    <div class="text-base sm:text-xl font-extrabold text-gray-800 dark:text-white font-mono-num">
+                        {{ number_format($this->rekap['count_r4'] ?? 0) }} <span
+                            class="text-xs font-normal text-gray-500 dark:text-gray-400">trx</span>
+                    </div>
+                    <div class="flex flex-wrap items-center justify-between text-[10px] sm:text-[11px] text-gray-500 dark:text-gray-400 mt-1 gap-x-2 gap-y-0.5">
+                        <span class="truncate">{{ $filterStatis === '2000' ? 'Filter aktif' : 'Klik untuk filter' }}</span>
+                        <span class="font-mono-num text-[11px] sm:text-xs text-purple-600 dark:text-purple-400 shrink-0 font-medium"
+                            title="Total volume transaksi Rp 2.000 hari ini">
+                            Hari ini: {{ number_format($this->rekap['count_today_2000'] ?? 0) }}
+                        </span>
+                    </div>
+                </div>
+            </x-card>
+        </button>
 
         <!-- 7. Pendapatan TJU -->
         <x-card class="p-3 sm:p-4 relative overflow-hidden">
@@ -269,7 +254,15 @@
                     </svg>
                 </div>
                 <input type="text" wire:model.live.debounce.300ms="search"
-                    placeholder="Cari nama jukir, merchant, titik..." class="form-input !pl-10 text-xs" />
+                    placeholder="Cari nama jukir, merchant, titik..." class="form-input !pl-10 pr-8 text-xs" />
+                @if ($search !== '')
+                    <button type="button" wire:click="clearSearch" aria-label="Hapus pencarian"
+                        class="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-400 hover:text-gray-600 dark:hover:text-gray-200 cursor-pointer">
+                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                @endif
             </div>
         </div>
     </x-card>
@@ -277,98 +270,144 @@
     <!-- Data Table Container -->
     <x-card class="overflow-hidden">
         <div
-            class="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-gray-200 dark:border-gray-700 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            class="px-4 sm:px-6 py-3.5 sm:py-4 border-b border-gray-200 dark:border-gray-700 flex flex-wrap items-center justify-between gap-2">
             <div>
-                <h3 class="text-sm font-bold text-gray-800 dark:text-white">Daftar Notifikasi Transaksi QRIS</h3>
-                <p class="text-xs text-gray-500 dark:text-gray-400">
-                    Periode: <span
-                        class="font-semibold text-blue-600 dark:text-blue-400">{{ date('d M Y', strtotime($start_date)) }}</span>
-                    s/d <span
-                        class="font-semibold text-blue-600 dark:text-blue-400">{{ date('d M Y', strtotime($finish_date)) }}</span>
+                <h3 class="text-sm font-bold text-gray-800 dark:text-white">
+                    List Data Notifikasi Transaksi Non-Tunai
+                    <span class="block sm:inline text-xs sm:text-sm italic text-rose-600 dark:text-amber-400">
+                        ({{ date('d-m-Y', strtotime($start_date)) }}) s/d ({{ date('d-m-Y', strtotime($finish_date)) }})
+                    </span>
+                </h3>
+                <p class="hidden md:block text-xs text-gray-500 dark:text-gray-400 mt-0.5">
+                    Menampilkan <span class="font-semibold text-gray-700 dark:text-gray-200">{{ $notifikasis->count() }}</span> data pada halaman ini
                 </p>
             </div>
-            <div class="text-xs text-gray-500 dark:text-gray-400">
-                Menampilkan <span
-                    class="font-semibold text-gray-700 dark:text-gray-200">{{ $notifikasis->count() }}</span> data
-                pada halaman ini
+            <div class="flex flex-wrap items-center gap-2">
+                @if ($notifikasis->count() > 0)
+                    <div class="block md:hidden"
+                        wire:key="toggle-all-{{ $notifikasis->currentPage() }}-{{ md5($start_date . $finish_date . $search . $filterStatis . $perPage) }}"
+                        x-data="{ allExpanded: false }">
+                        <button type="button"
+                            @click="allExpanded = !allExpanded; $dispatch(allExpanded ? 'notif-expand-all' : 'notif-collapse-all')"
+                            class="px-2.5 py-1 text-xs font-semibold text-gray-700 bg-gray-100 border border-gray-300 rounded-md hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-200 dark:border-gray-600 cursor-pointer whitespace-nowrap">
+                            <span x-text="allExpanded ? 'Tutup Semua' : 'Buka Semua'">Buka Semua</span>
+                        </button>
+                    </div>
+                @endif
+                <span
+                    class="inline-flex items-center px-2.5 py-1 text-xs font-semibold text-purple-700 bg-purple-100 rounded-full dark:bg-purple-700 dark:text-white font-mono-num">
+                    Total: Rp. {{ number_format($notifikasis->sum('jumlah')) }}
+                </span>
             </div>
         </div>
 
-        <!-- Tampilan Mobile: Card List (< md) -->
+        <!-- Tampilan Mobile: Compact Accordion List (Minimalis tanpa duplikasi data) -->
         <div class="md:hidden divide-y divide-gray-200 dark:divide-gray-700">
             @forelse ($notifikasis as $notifikasi)
-                <div class="p-3.5 space-y-2 hover:bg-gray-50/70 dark:hover:bg-gray-700/30 transition-colors">
-                    <div class="flex items-start justify-between gap-2">
-                        <div class="min-w-0">
-                            @if ($notifikasi->jukir_id)
-                                <a href="{{ url('admin/jukir/' . $notifikasi->jukir_id) }}" target="_blank"
-                                    class="text-xs font-bold text-gray-800 dark:text-white hover:text-purple-600 dark:hover:text-purple-400 block truncate">
-                                    {{ $notifikasi->nama_jukir }}
-                                </a>
-                            @else
-                                <span class="text-xs font-semibold text-gray-500 dark:text-gray-400 italic block truncate">
-                                    {{ $notifikasi->nama_jukir ?: '(Jukir belum dipetakan)' }}
-                                </span>
-                            @endif
-                            <p class="text-[10px] text-gray-500 dark:text-gray-400 font-mono-num truncate">
-                                {{ $notifikasi->merchant_name }}
+                <div wire:key="notif-mobile-{{ $notifikasis->currentPage() }}-{{ $loop->index }}-{{ $notifikasi->syslog ?? $notifikasi->tgl_transaksi }}"
+                    x-data="{ open: false }"
+                    @notif-expand-all.window="open = true"
+                    @notif-collapse-all.window="open = false"
+                    class="bg-white dark:bg-gray-800">
+                    <!-- Baris Utama (Hanya Nama Jukir, Titik Parkir, Jumlah & Waktu) -->
+                    <button type="button" @click="open = !open"
+                        class="flex items-center justify-between w-full gap-2 px-3.5 py-2.5 text-left transition-colors duration-150 hover:bg-gray-50 dark:hover:bg-gray-700 cursor-pointer">
+                        <div class="min-w-0 flex-1">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full shrink-0 {{ $notifikasi->status == 0 ? 'bg-emerald-500' : 'bg-rose-500' }}"></span>
+                                <p class="text-xs font-bold text-gray-800 dark:text-gray-100"
+                                    :class="{ 'truncate': !open, 'break-words': open }">
+                                    {{ $notifikasi->nama_jukir ?: '-' }}
+                                </p>
+                            </div>
+                            <p class="mt-0.5 text-xs text-gray-500 dark:text-gray-400"
+                                :class="{ 'truncate': !open, 'break-words': open }">
+                                {{ $notifikasi->titik_parkir ?: '-' }}
                             </p>
                         </div>
-                        <div class="text-right shrink-0">
-                            <div class="text-sm font-extrabold font-mono-num text-gray-800 dark:text-white">
-                                Rp. {{ number_format($notifikasi->jumlah) }}
+
+                        <div class="flex items-center gap-2 shrink-0">
+                            <div class="text-right">
+                                <p class="text-sm font-bold font-mono-num text-purple-700 dark:text-purple-400">
+                                    Rp. {{ number_format($notifikasi->jumlah) }}
+                                </p>
+                                <p class="mt-0.5 text-[11px] text-gray-500 whitespace-nowrap dark:text-gray-400">
+                                    {{ \Carbon\Carbon::parse($notifikasi->tgl_transaksi)->format('d-m-Y H:i:s') }}
+                                </p>
                             </div>
-                            @if ($notifikasi->status == 0)
-                                <span
-                                    class="inline-flex items-center gap-1 px-2 py-0.5 mt-0.5 rounded-full text-[9px] font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/70 dark:text-emerald-300 border border-emerald-200/50 dark:border-emerald-800/50">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> SUCCEED
-                                </span>
-                            @else
-                                <span
-                                    class="inline-flex items-center gap-1 px-2 py-0.5 mt-0.5 rounded-full text-[9px] font-bold bg-rose-50 text-rose-700 dark:bg-rose-950/70 dark:text-rose-300 border border-rose-200/50 dark:border-rose-800/50">
-                                    <span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span> FAILED
-                                </span>
-                            @endif
+                            <svg class="w-4 h-4 text-gray-400 transition-transform duration-200 shrink-0"
+                                :class="open ? 'rotate-180' : ''" fill="none" stroke="currentColor"
+                                stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+                            </svg>
                         </div>
-                    </div>
+                    </button>
 
-                    <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
-                        <span class="font-semibold text-gray-700 dark:text-gray-200">{{ $notifikasi->titik_parkir ?: '-' }}</span>
-                        @if (!empty($notifikasi->jenis_lokasi))
-                            <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold {{ $notifikasi->jenis_lokasi === 'TJU' ? 'bg-blue-100 text-blue-700 dark:bg-blue-950/70 dark:text-blue-300 border border-blue-200/60 dark:border-blue-800/60' : 'bg-teal-100 text-teal-700 dark:bg-teal-950/70 dark:text-teal-300 border border-teal-200/60 dark:border-teal-800/60' }}">
-                                {{ $notifikasi->jenis_lokasi }}
-                            </span>
-                        @endif
-                    </div>
+                    <!-- Panel Detail (Hanya data tambahan yang belum tampil di baris utama) -->
+                    <div x-show="open" x-cloak
+                        class="px-3.5 py-2.5 space-y-2 text-xs border-t border-gray-100 bg-gray-50 dark:bg-gray-900/60 dark:border-gray-700">
+                        <div class="grid grid-cols-2 gap-2">
+                            <div class="min-w-0">
+                                <p class="text-gray-500 dark:text-gray-400">Merchant</p>
+                                <p class="mt-0.5 font-semibold font-mono-num text-gray-800 break-words dark:text-gray-100">
+                                    {{ $notifikasi->merchant_name ?: '-' }}
+                                </p>
+                            </div>
 
-                    <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-gray-100 dark:border-gray-700/60 text-[10px] text-gray-500 dark:text-gray-400">
-                        <span class="font-mono-num">
-                            {{ \Carbon\Carbon::parse($notifikasi->tgl_transaksi)->format('d M Y, H:i:s') }} WITA
-                        </span>
-                        <div class="flex items-center gap-1.5 flex-wrap">
-                            <span class="inline-flex items-center px-1.5 py-0.5 rounded bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-gray-600">
-                                {{ Str::limit($notifikasi->issuer_name, 14) }}
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="text-gray-500 dark:text-gray-400">Lokasi</span>
+                                    @if (!empty($notifikasi->jenis_lokasi))
+                                        <span class="px-1.5 py-0.5 text-[10px] font-semibold leading-none rounded {{ $notifikasi->jenis_lokasi === 'TJU' ? 'text-blue-700 bg-blue-100 dark:bg-blue-700 dark:text-white' : 'text-teal-700 bg-teal-100 dark:bg-teal-700 dark:text-white' }}">
+                                            {{ $notifikasi->jenis_lokasi }}
+                                        </span>
+                                    @endif
+                                </div>
+                                <p class="mt-0.5 font-semibold text-gray-800 break-words dark:text-gray-100">
+                                    {{ $notifikasi->lokasi_parkir ?: '-' }}
+                                </p>
+                            </div>
+
+                            <div class="min-w-0">
+                                <p class="text-gray-500 dark:text-gray-400">Issuer</p>
+                                <p class="mt-0.5 font-semibold text-gray-800 break-words dark:text-gray-100">
+                                    {{ $notifikasi->issuer_name ?: '-' }}
+                                </p>
+                            </div>
+
+                            <div class="min-w-0">
+                                <p class="text-gray-500 dark:text-gray-400">Sender</p>
+                                <p class="mt-0.5 font-semibold text-gray-800 break-words dark:text-gray-100">
+                                    {{ in_array(Auth::user()?->role, ['admin', 'user'], true) ? ($notifikasi->sender_name ?: '-') : \App\Support\PdpMasker::maskName($notifikasi->sender_name) }}
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-1.5 border-t border-gray-200 dark:border-gray-700">
+                            <span class="px-2 py-0.5 text-[10px] font-semibold leading-tight rounded-full {{ $notifikasi->status == 0 ? 'text-emerald-700 bg-emerald-100 dark:text-emerald-100 dark:bg-emerald-700' : 'text-rose-700 bg-rose-100 dark:text-rose-100 dark:bg-rose-700' }}">
+                                {{ $notifikasi->status == 0 ? 'SUCCEED' : 'FAILED' }}
                             </span>
-                            <span class="truncate max-w-[120px]">
-                                {{ Str::limit(in_array(Auth::user()?->role, ['admin', 'user'], true) ? ($notifikasi->sender_name ?: '-') : \App\Support\PdpMasker::maskName($notifikasi->sender_name), 16) }}
-                            </span>
+
+                            @if ($notifikasi->jukir_id)
+                                <a href="{{ url('admin/jukir/' . $notifikasi->jukir_id) }}" target="_blank"
+                                    class="font-semibold text-purple-700 hover:underline dark:text-purple-400">
+                                    Detail Jukir &rarr;
+                                </a>
+                            @endif
                         </div>
                     </div>
                 </div>
             @empty
-                <div class="px-4 py-8 text-center text-xs text-gray-500 dark:text-gray-400">
-                    Tidak ada data notifikasi transaksi pada periode ini.
+                <div class="px-4 py-8 text-xs text-center text-gray-500 dark:text-gray-400">
+                    Tidak ada data notifikasi transaksi ditemukan.
                 </div>
             @endforelse
 
-            @if ($notifikasis->isNotEmpty())
-                <div class="px-4 py-3 bg-gray-50 dark:bg-gray-800/80 flex items-center justify-between text-xs font-bold">
-                    <span class="text-gray-700 dark:text-gray-200"># Subtotal Halaman Ini</span>
-                    <span class="font-mono-num text-blue-600 dark:text-blue-400">
-                        Rp. {{ number_format($notifikasis->sum('jumlah')) }}
-                    </span>
-                </div>
-            @endif
+            <!-- Footer Total Mobile -->
+            <div class="flex items-center justify-between px-4 py-3 text-sm italic font-bold text-gray-700 bg-gray-50 dark:bg-gray-800 dark:text-gray-200">
+                <span>#Total ({{ number_format($notifikasis->count()) }} trx)</span>
+                <span class="font-mono-num">Rp. {{ number_format($notifikasis->sum('jumlah')) }}</span>
+            </div>
         </div>
 
         <!-- Tampilan Desktop: Tabel Lengkap (>= md) -->
@@ -485,142 +524,3 @@
         </div>
     </x-card>
 </div>
-
-@push('scripts')
-    <script>
-        (function() {
-            async function bootQrisPusher() {
-                if (!window.loadPusher) {
-                    setTimeout(bootQrisPusher, 50);
-                    return;
-                }
-                if (window._qrisPusherInitialized) {
-                    return;
-                }
-                window._qrisPusherInitialized = true;
-
-                const pusherKey = @json(config('broadcasting.connections.pusher.key'));
-                const pusherCluster = @json(config('broadcasting.connections.pusher.options.cluster') ?: 'ap1');
-
-                if (!pusherKey) {
-                    console.error('[Pusher] PUSHER_APP_KEY belum dikonfigurasi di server!');
-                    window.dispatchEvent(new CustomEvent('pusher-status-change', {
-                        detail: 'disconnected'
-                    }));
-                    return;
-                }
-
-                const Pusher = await window.loadPusher();
-                const pusherClient = new Pusher(pusherKey, {
-                    cluster: pusherCluster,
-                    forceTLS: true
-                });
-
-                // Pantau status koneksi untuk indikator UI
-                pusherClient.connection.bind('connected', function() {
-                    window.dispatchEvent(new CustomEvent('pusher-status-change', {
-                        detail: 'connected'
-                    }));
-                });
-
-                pusherClient.connection.bind('connecting', function() {
-                    window.dispatchEvent(new CustomEvent('pusher-status-change', {
-                        detail: 'connecting'
-                    }));
-                });
-
-                pusherClient.connection.bind('disconnected', function() {
-                    window.dispatchEvent(new CustomEvent('pusher-status-change', {
-                        detail: 'disconnected'
-                    }));
-                });
-
-                pusherClient.connection.bind('failed', function() {
-                    window.dispatchEvent(new CustomEvent('pusher-status-change', {
-                        detail: 'disconnected'
-                    }));
-                });
-
-                // Fungsi pemutar nada dering notifikasi transaksi (Web Audio API sintetis)
-                function playNotificationSound() {
-                    try {
-                        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-                        if (!AudioContextClass) return;
-                        const ctx = new AudioContextClass();
-                        const now = ctx.currentTime;
-
-                        const osc1 = ctx.createOscillator();
-                        const osc2 = ctx.createOscillator();
-                        const gain = ctx.createGain();
-
-                        osc1.type = 'sine';
-                        osc1.frequency.setValueAtTime(587.33, now); // D5
-                        osc1.frequency.exponentialRampToValueAtTime(880, now + 0.12); // A5
-
-                        osc2.type = 'sine';
-                        osc2.frequency.setValueAtTime(880, now + 0.12); // A5
-                        osc2.frequency.exponentialRampToValueAtTime(1174.66, now + 0.28); // D6
-
-                        gain.gain.setValueAtTime(0.2, now);
-                        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.45);
-
-                        osc1.connect(gain);
-                        osc2.connect(gain);
-                        gain.connect(ctx.destination);
-
-                        osc1.start(now);
-                        osc1.stop(now + 0.15);
-                        osc2.start(now + 0.12);
-                        osc2.stop(now + 0.45);
-                    } catch (e) {
-                        console.warn('[Pusher Audio] Web Audio blocked or not permitted:', e);
-                    }
-                }
-
-                // Tampilkan Toast Notifikasi via komponen x-toast-notification
-                function showTransactionToast(payload) {
-                    const notif = payload?.notifikasi || payload || {};
-                    const nominal = notif.jumlah ? 'Rp ' + Number(notif.jumlah).toLocaleString('id-ID') : 'Rp -';
-                    const merchant = notif.merchant_name || 'Merchant Parkir';
-                    const sender = notif.sender_name ? ' • Pengirim: ' + notif.sender_name : '';
-
-                    window.dispatchEvent(new CustomEvent('toast', {
-                        detail: {
-                            type: 'success',
-                            title: 'Transaksi QRIS Masuk: ' + nominal,
-                            message: merchant + sender,
-                            duration: 6000
-                        }
-                    }));
-                }
-
-                // Callback ketika event QRIS diterima
-                function handleQrisNotification(eventName, data) {
-                    playNotificationSound();
-                    showTransactionToast(data);
-
-                    if (window.Livewire) {
-                        window.Livewire.dispatch('qris-notif-received', data);
-                    }
-                }
-
-                // Berlangganan channel public qris-notifications
-                const channel = pusherClient.subscribe('qris-notifications');
-
-                channel.bind('notif.qris', function(data) {
-                    handleQrisNotification('notif.qris', data);
-                });
-
-                channel.bind('App\\Events\\QrisNotificationReceived', function(data) {
-                    handleQrisNotification('App\\Events\\QrisNotificationReceived', data);
-                });
-            }
-
-            if (document.readyState === 'loading') {
-                document.addEventListener('DOMContentLoaded', bootQrisPusher);
-            } else {
-                bootQrisPusher();
-            }
-        })();
-    </script>
-@endpush

@@ -184,7 +184,7 @@
         </div>
 
         <!-- Tabel Matriks Responsif -->
-        <div class="analisa-tahun-table-scroll w-full overflow-auto max-h-[68vh] min-h-[360px] lg:max-h-[680px]">
+        <div class="analisa-tahun-table-scroll relative z-0 isolate w-full overflow-auto max-h-[68vh] min-h-[360px] lg:max-h-[680px]">
             <table wire:key="rekap-table-{{ $tahun }}-{{ $startMonth }}-{{ $endMonth }}-{{ $showMonthlyColumns ? 'full' : 'compact' }}"
                 class="w-full text-left border-collapse text-xs whitespace-nowrap">
                 <thead class="sticky top-0 z-20 bg-gray-50/95 dark:bg-gray-800/95 backdrop-blur-xs border-b border-gray-200 dark:border-gray-700">

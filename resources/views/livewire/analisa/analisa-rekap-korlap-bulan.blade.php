@@ -136,30 +136,212 @@
     </x-card>
 
     <!-- Data Table Card -->
-    <x-card class="overflow-hidden">
-        <div class="overflow-x-auto">
+    <x-card class="overflow-hidden" x-data="{ mobileView: 'accordion' }">
+        {{-- Card Header: Rekap Bulan & Status Versi --}}
+        <div class="flex items-center justify-between gap-2 px-3 py-2.5 sm:px-4 sm:py-3 bg-gray-50 dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700">
+            <div class="min-w-0">
+                <span class="block text-[11px] font-medium text-gray-500 dark:text-gray-400">
+                    Rekap Bulan
+                </span>
+                <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
+                    <span class="inline-block px-2.5 py-0.5 text-xs sm:text-sm font-semibold italic leading-tight text-rose-600 bg-rose-50 rounded-full dark:bg-gray-700 dark:text-amber-400 whitespace-nowrap">
+                        {{ date('M-Y', strtotime($bulan)) }}
+                    </span>
+                    @if ($is_locked)
+                        <span class="inline-block px-2 py-0.5 text-[11px] font-bold leading-tight text-white bg-rose-500 rounded-full whitespace-nowrap">
+                            LOCKED (V{{ $version }})
+                        </span>
+                    @else
+                        <span class="inline-block px-2 py-0.5 text-[11px] font-bold leading-tight text-white bg-emerald-500 rounded-full whitespace-nowrap">
+                            OPEN (V{{ $version }})
+                        </span>
+                    @endif
+                </div>
+            </div>
+            <div class="text-xs font-semibold text-blue-600 dark:text-blue-400 shrink-0">
+                {{ count($data) }} Korlap
+            </div>
+        </div>
+
+        {{-- Toolbar: Title + Mobile View Controls --}}
+        <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 sm:px-4 sm:py-2.5 bg-white dark:bg-gray-800">
+            <h3 class="text-xs sm:text-sm font-semibold text-gray-700 dark:text-gray-200 whitespace-nowrap">
+                List Data Korlap
+            </h3>
+            <div class="flex items-center gap-1.5 md:hidden">
+                @if (count($data) > 0)
+                    <button type="button"
+                        wire:key="toggle-all-rekap-bulan-{{ md5($bulan . $filterKecamatan . $filterStatus . $search) }}"
+                        x-data="{ allExpanded: false }"
+                        x-show="mobileView === 'accordion'"
+                        @click="allExpanded = !allExpanded; $dispatch(allExpanded ? 'rekap-bulan-expand-all' : 'rekap-bulan-collapse-all')"
+                        class="h-8 px-2.5 inline-flex items-center text-xs font-medium text-gray-700 bg-gray-100 border border-gray-300 rounded-md hover:bg-gray-200 dark:bg-gray-700 dark:text-gray-200 dark:border-gray-600 whitespace-nowrap cursor-pointer">
+                        <span x-text="allExpanded ? 'Tutup Semua' : 'Buka Semua'">Buka Semua</span>
+                    </button>
+                @endif
+                <div class="inline-flex h-8 rounded-md border border-gray-300 dark:border-gray-600 overflow-hidden">
+                    <button type="button" @click="mobileView = 'accordion'"
+                        :class="mobileView === 'accordion' ? 'bg-blue-600 text-white' : 'bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200'"
+                        class="h-full px-2.5 inline-flex items-center text-xs font-medium cursor-pointer">
+                        List
+                    </button>
+                    <button type="button" @click="mobileView = 'table'"
+                        :class="mobileView === 'table' ? 'bg-blue-600 text-white' : 'bg-white dark:bg-gray-700 text-gray-700 dark:text-gray-200'"
+                        class="h-full px-2.5 inline-flex items-center text-xs font-medium border-l border-gray-300 dark:border-gray-600 cursor-pointer">
+                        Tabel
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Compact Accordion List -->
+        <div class="md:hidden" x-show="mobileView === 'accordion'">
+            <div class="max-h-[60vh] overflow-y-auto bg-white dark:bg-gray-800 divide-y divide-gray-200 dark:divide-gray-700 border-t border-b border-gray-200 dark:border-gray-700">
+                @forelse ($data as $index => $row)
+                    @php
+                        $rowKey = ($row->korlap_id ?? $row->id ?? $index) . '-' . md5((string) $row->wilayah);
+                        $skorAkhirVal = (float) $row->skor_akhir;
+                        if ($skorAkhirVal >= 7.0) {
+                            $tierBorder = 'border-l-[3px] border-l-emerald-600';
+                            $tierText = 'text-emerald-700 dark:text-emerald-400';
+                        } elseif ($skorAkhirVal >= 4.0) {
+                            $tierBorder = 'border-l-[3px] border-l-amber-500';
+                            $tierText = 'text-amber-700 dark:text-amber-400';
+                        } else {
+                            $tierBorder = 'border-l-[3px] border-l-rose-600';
+                            $tierText = 'text-rose-700 dark:text-rose-400';
+                        }
+
+                        if ($row->jml_jukir > 0) {
+                            $wH = min(100, max(0, round((float) $row->ach_hijau, 2)));
+                            $wK = min(100, max(0, round((float) $row->ach_kuning, 2)));
+                            $wM = min(100, max(0, round((float) $row->ach_merah, 2)));
+                        } else {
+                            $wH = 0;
+                            $wK = 0;
+                            $wM = 0;
+                        }
+                    @endphp
+                    <div wire:key="korlap-bulan-acc-{{ $rowKey }}"
+                        x-data="{ open: false }"
+                        @rekap-bulan-expand-all.window="open = true"
+                        @rekap-bulan-collapse-all.window="open = false"
+                        class="{{ $tierBorder }}">
+                        <div role="button" tabindex="0"
+                            @click="open = !open"
+                            @keydown.enter.self="open = !open"
+                            @keydown.space.prevent.self="open = !open"
+                            :aria-expanded="open.toString()"
+                            class="px-3 py-2.5 cursor-pointer select-none hover:bg-gray-50 dark:hover:bg-gray-700/30">
+                            <div class="flex items-center justify-between gap-2 min-w-0">
+                                <div class="flex items-center gap-1.5 min-w-0">
+                                    <span class="text-xs font-bold tabular-nums font-mono-num text-gray-500 dark:text-gray-400 shrink-0">#{{ $index + 1 }}</span>
+                                    <span class="text-sm font-semibold text-gray-800 dark:text-gray-100 truncate">{{ $row->korlap }}</span>
+                                    <span class="text-xs italic text-gray-500 dark:text-gray-400 shrink-0">({{ $row->status }})</span>
+                                </div>
+                                <span class="px-2 py-0.5 text-xs font-bold tabular-nums font-mono-num leading-tight text-purple-700 bg-purple-100 rounded-full dark:bg-purple-800 dark:text-purple-100 shrink-0">
+                                    {{ number_format($row->skor_akhir, 2) }}
+                                </span>
+                            </div>
+                            <div class="flex items-center justify-between gap-2 mt-1 min-w-0">
+                                <span class="text-xs text-gray-500 dark:text-gray-400 truncate">
+                                    {{ $row->wilayah }} · {{ $row->jml_jukir }} Jukir
+                                </span>
+                                <span class="inline-flex items-center gap-1 shrink-0 text-xs tabular-nums font-mono-num">
+                                    <span class="px-1.5 py-0.5 font-semibold leading-tight text-emerald-700 bg-emerald-100 rounded-full dark:bg-emerald-800 dark:text-emerald-100">{{ $row->hijau }}</span>
+                                    <span class="px-1.5 py-0.5 font-semibold leading-tight text-amber-700 bg-amber-100 rounded-full dark:bg-amber-700 dark:text-amber-100">{{ $row->kuning }}</span>
+                                    <span class="px-1.5 py-0.5 font-semibold leading-tight text-rose-700 bg-rose-100 rounded-full dark:bg-rose-800 dark:text-rose-100">{{ $row->merah }}</span>
+                                    <svg class="w-4 h-4 text-gray-500 dark:text-gray-400 transition-transform duration-150"
+                                        :class="open ? 'rotate-180' : ''"
+                                        viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                                        <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+                                    </svg>
+                                </span>
+                            </div>
+                        </div>
+
+                        <div x-show="open" x-cloak class="px-3 pb-3 pt-2 border-t border-gray-100 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 space-y-2">
+                            <div class="w-full h-[6px] rounded-full bg-gray-200 dark:bg-gray-700 overflow-hidden flex">
+                                <div class="h-full bg-emerald-600" style="width: {{ $wH }}%;"></div>
+                                <div class="h-full bg-amber-500" style="width: {{ $wK }}%;"></div>
+                                <div class="h-full bg-rose-600" style="width: {{ $wM }}%;"></div>
+                            </div>
+
+                            <div class="grid grid-cols-3 gap-2 text-xs">
+                                <div class="min-w-0">
+                                    <div class="text-gray-500 dark:text-gray-400">Hijau</div>
+                                    <span class="inline-block mt-0.5 px-1.5 py-0.5 font-semibold tabular-nums font-mono-num leading-tight text-emerald-700 bg-emerald-100 rounded-full dark:bg-emerald-800 dark:text-emerald-100">
+                                        {{ $row->hijau }}
+                                        <span class="italic font-normal">({{ $row->jml_jukir > 0 ? number_format($row->ach_hijau, 2) . '%' : '0 %' }})</span>
+                                    </span>
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="text-gray-500 dark:text-gray-400">Kuning</div>
+                                    <span class="inline-block mt-0.5 px-1.5 py-0.5 font-semibold tabular-nums font-mono-num leading-tight text-amber-700 bg-amber-100 rounded-full dark:bg-amber-700 dark:text-amber-100">
+                                        {{ $row->kuning }}
+                                        <span class="italic font-normal">({{ $row->jml_jukir > 0 ? number_format($row->ach_kuning, 2) . '%' : '0 %' }})</span>
+                                    </span>
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="text-gray-500 dark:text-gray-400">Merah</div>
+                                    <span class="inline-block mt-0.5 px-1.5 py-0.5 font-semibold tabular-nums font-mono-num leading-tight text-rose-700 bg-rose-100 rounded-full dark:bg-rose-800 dark:text-rose-100">
+                                        {{ $row->merah }}
+                                        <span class="italic font-normal">({{ $row->jml_jukir > 0 ? number_format($row->ach_merah, 2) . '%' : '0 %' }})</span>
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-3 gap-2 pt-1.5 border-t border-gray-200 dark:border-gray-700 text-xs">
+                                <div class="min-w-0">
+                                    <div class="text-gray-500 dark:text-gray-400">Skor Mutu</div>
+                                    <div class="font-semibold tabular-nums font-mono-num text-blue-700 dark:text-blue-400">{{ number_format($row->skor_mutu, 2) }}</div>
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="text-gray-500 dark:text-gray-400">Skor Beban</div>
+                                    <div class="font-semibold tabular-nums font-mono-num text-indigo-700 dark:text-indigo-400">{{ number_format($row->skor_beban, 2) }}</div>
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="text-gray-500 dark:text-gray-400">Skor Akhir</div>
+                                    <div class="font-bold tabular-nums font-mono-num {{ $tierText }}">{{ number_format($row->skor_akhir, 2) }}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                @empty
+                    <div class="px-4 py-8 text-center text-xs italic text-gray-500 dark:text-gray-400">
+                        Tidak ada data rekap untuk bulan ini.
+                    </div>
+                @endforelse
+            </div>
+            <div class="flex items-center justify-between px-3 py-2 text-xs bg-gray-50 dark:bg-gray-800 text-gray-700 dark:text-gray-300">
+                <span class="italic font-bold">#Total : {{ count($data) }} Korlap</span>
+                <span class="text-gray-500 dark:text-gray-400">Ketuk baris untuk detail</span>
+            </div>
+        </div>
+
+        <div class="relative z-0 isolate overflow-auto max-h-[68vh] min-h-[280px]" :class="mobileView === 'accordion' ? 'hidden md:block' : 'block'">
             <table class="w-full text-left border-collapse">
-                <thead>
+                <thead class="sticky top-0 z-20 bg-gray-50 dark:bg-gray-800">
                     <tr class="border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-[11px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-                        <th class="py-3 px-4 w-12 text-center">Rank</th>
-                        <th class="py-3 px-4">Nama Korlap & Status</th>
-                        <th class="py-3 px-4">Wilayah Tugas</th>
-                        <th class="py-3 px-4 text-center">Total Jukir</th>
-                        <th class="py-3 px-4 text-center">Jukir Hijau</th>
-                        <th class="py-3 px-4 text-center">Jukir Kuning</th>
-                        <th class="py-3 px-4 text-center">Jukir Merah</th>
-                        <th class="py-3 px-4 text-center">Skor Mutu</th>
-                        <th class="py-3 px-4 text-center">Skor Beban</th>
-                        <th class="py-3 px-4 text-center">Skor Akhir</th>
+                        <th class="sticky left-0 z-30 bg-gray-50 dark:bg-gray-800 py-3 px-3 w-12 text-center border-r border-gray-200 dark:border-gray-700">Rank</th>
+                        <th class="sticky left-12 z-30 bg-gray-50 dark:bg-gray-800 py-3 px-4 min-w-[160px] border-r border-gray-200 dark:border-gray-700">Nama Korlap &amp; Status</th>
+                        <th class="py-3 px-4 whitespace-nowrap">Wilayah Tugas</th>
+                        <th class="py-3 px-4 text-center whitespace-nowrap">Total Jukir</th>
+                        <th class="py-3 px-4 text-center whitespace-nowrap">Jukir Hijau</th>
+                        <th class="py-3 px-4 text-center whitespace-nowrap">Jukir Kuning</th>
+                        <th class="py-3 px-4 text-center whitespace-nowrap">Jukir Merah</th>
+                        <th class="py-3 px-4 text-center whitespace-nowrap">Skor Mutu</th>
+                        <th class="py-3 px-4 text-center whitespace-nowrap">Skor Beban</th>
+                        <th class="py-3 px-4 text-center whitespace-nowrap">Skor Akhir</th>
                     </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-200 dark:divide-gray-700 text-xs">
                     @forelse ($data as $index => $row)
-                        <tr wire:key="korlap-bulan-{{ $row->korlap_id ?? $row->id ?? $index }}" class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
-                            <td class="py-3.5 px-4 text-center font-mono-num font-bold {{ $index < 3 ? 'text-blue-600 dark:text-blue-400' : 'text-gray-400' }}">
+                        <tr wire:key="korlap-bulan-{{ $row->korlap_id ?? $row->id ?? $index }}" class="group hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
+                            <td class="sticky left-0 z-10 bg-white dark:bg-gray-800 group-hover:bg-gray-50 dark:group-hover:bg-gray-700 border-r border-gray-200 dark:border-gray-700 py-3.5 px-3 w-12 text-center font-mono-num font-bold {{ $index < 3 ? 'text-blue-600 dark:text-blue-400' : 'text-gray-400' }}">
                                 {{ $index + 1 }}
                             </td>
-                            <td class="py-3.5 px-4">
+                            <td class="sticky left-12 z-10 bg-white dark:bg-gray-800 group-hover:bg-gray-50 dark:group-hover:bg-gray-700 border-r border-gray-200 dark:border-gray-700 py-3.5 px-4 min-w-[160px]">
                                 <div class="font-semibold text-gray-800 dark:text-white">{{ $row->korlap }}</div>
                                 <span class="text-[10px] px-1.5 py-0.5 mt-1 rounded bg-gray-100 dark:bg-gray-700 text-gray-500 dark:text-gray-400 font-medium">
                                     {{ $row->status }}

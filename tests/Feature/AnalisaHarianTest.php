@@ -19,12 +19,24 @@ class AnalisaHarianTest extends TestCase
 
     public function test_analisa_harian_component_initializes(): void
     {
-        Livewire::test(AnalisaHarian::class)
+        $component = Livewire::test(AnalisaHarian::class)
             ->assertStatus(200)
             ->assertSet('periode', '30_hari')
+            ->assertSee('max-md:max-w-none', false)
+            ->assertSee('max-md:overflow-visible', false)
+            ->assertSee('Total / Rerata')
             ->call('setPeriode', '7_hari')
             ->assertSet('periode', '7_hari')
             ->call('toggleHideEmptyDays')
             ->assertSet('hideEmptyDays', true);
+
+        $dailyRecords = $component->viewData('dailyRecords');
+        $first = collect($dailyRecords)->first();
+        $this->assertNotNull($first);
+
+        $component
+            ->assertSee($first['hari'].', '.$first['short_label'])
+            ->assertSee($first['label'])
+            ->assertSee($first['tanggal']);
     }
 }

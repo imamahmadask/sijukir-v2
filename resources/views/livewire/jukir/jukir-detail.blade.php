@@ -767,27 +767,26 @@
 
         <!-- Riwayat Surat Peringatan (SP) & Klarifikasi -->
         <x-card class="overflow-hidden">
-            <div class="px-5 py-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
-                <div class="flex items-center gap-2.5">
+            <div class="px-5 py-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 min-w-0">
                     <div
-                        class="w-7 h-7 rounded-full bg-orange-100 dark:bg-orange-500 text-orange-500 dark:text-orange-100 flex items-center justify-center">
+                        class="w-7 h-7 shrink-0 rounded-full bg-orange-100 dark:bg-orange-500 text-orange-500 dark:text-orange-100 flex items-center justify-center">
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.007v.008H12v-.008Z" />
                         </svg>
                     </div>
-                    <div>
+                    <div class="min-w-0">
                         <h3 class="text-sm font-bold text-gray-800 dark:text-white">
-                            Riwayat Surat Peringatan (SP) & Klarifikasi
+                            Riwayat Surat Peringatan (SP) &amp; Klarifikasi
                         </h3>
                         <p class="text-[11px] text-gray-400">Rekam jejak teguran administratif dan status pelunasan
-                            kurang
-                            setor</p>
+                            kurang setor</p>
                     </div>
                 </div>
                 <span
-                    class="px-2 py-0.5 rounded-full text-xs font-semibold bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-300">
+                    class="inline-flex items-center shrink-0 whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-300">
                     {{ $jukir->suratPeringatan->count() }} Surat
                 </span>
             </div>
@@ -797,77 +796,84 @@
                     <thead>
                         <tr
                             class="bg-gray-50 dark:bg-gray-700 text-gray-500 dark:text-gray-400 font-semibold border-b border-gray-200 dark:border-gray-700 uppercase tracking-wider text-[11px]">
-                            <th class="px-5 py-3">No.</th>
-                            <th class="px-5 py-3">Tipe SP</th>
-                            <th class="px-5 py-3">Nomor & Tgl Surat</th>
-                            <th class="px-5 py-3">Tgl Klarifikasi</th>
-                            <th class="px-5 py-3">Kurang Setor</th>
-                            <th class="px-5 py-3">Status Pembayaran</th>
-                            <th class="px-5 py-3 text-right">Detail</th>
+                            <th class="px-4 py-3 whitespace-nowrap">No.</th>
+                            <th class="px-4 py-3 whitespace-nowrap">Tipe SP</th>
+                            <th class="px-4 py-3 whitespace-nowrap">Nomor &amp; Tgl Surat</th>
+                            <th class="px-4 py-3 whitespace-nowrap">Tgl Klarifikasi</th>
+                            <th class="px-4 py-3 whitespace-nowrap text-right">Kurang Setor</th>
+                            <th class="px-4 py-3 whitespace-nowrap">Status Pembayaran</th>
+                            <th class="px-4 py-3 whitespace-nowrap text-right">Detail</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
                         @forelse ($jukir->suratPeringatan as $index => $peringatan)
-                            @php $klarifikasi = $peringatan->surat_klarifikasi; @endphp
+                            @php
+                                $klarifikasi = $peringatan->surat_klarifikasi;
+                                $tipeClass = match ($peringatan->tipe) {
+                                    'Surat Panggilan' => 'bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 border-rose-200 dark:border-rose-800',
+                                    'SP 2' => 'bg-orange-50 text-orange-700 dark:bg-orange-950/60 dark:text-orange-300 border-orange-200 dark:border-orange-800',
+                                    default => 'bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border-amber-200 dark:border-amber-800',
+                                };
+                            @endphp
                             <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
-                                <td class="px-5 py-3 text-gray-400 font-mono">{{ $index + 1 }}.</td>
-                                <td class="px-5 py-3">
+                                <td class="px-4 py-3 whitespace-nowrap text-gray-400 font-mono-num">{{ $index + 1 }}.</td>
+                                <td class="px-4 py-3 whitespace-nowrap">
                                     <span
-                                        class="px-2 py-0.5 rounded text-[11px] font-bold bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 border border-rose-200/80 dark:border-rose-800">
+                                        class="inline-flex items-center whitespace-nowrap px-2.5 py-0.5 rounded-full text-[11px] font-semibold border {{ $tipeClass }}">
                                         {{ $peringatan->tipe }}
                                     </span>
                                 </td>
-                                <td class="px-5 py-3">
+                                <td class="px-4 py-3 whitespace-nowrap">
                                     <span
                                         class="font-semibold text-gray-800 dark:text-white block">{{ $peringatan->no_sp }}</span>
                                     <span
                                         class="text-[11px] text-gray-400">{{ date('d M Y', strtotime($peringatan->tanggal_sp)) }}</span>
                                 </td>
-                                <td class="px-5 py-3">
+                                <td class="px-4 py-3 whitespace-nowrap">
                                     @if ($peringatan->is_confirmed)
                                         <span
                                             class="text-gray-700 dark:text-gray-300">{{ date('d M Y', strtotime($peringatan->surat_klarifikasi->tgl_klarifikasi)) }}</span>
                                     @else
                                         <span
-                                            class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-400 border border-amber-200/80 dark:border-amber-800">
+                                            class="inline-flex items-center whitespace-nowrap px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
+                                            <span class="w-1.5 h-1.5 rounded-full bg-amber-500 mr-1.5 shrink-0"></span>
                                             Belum Klarifikasi
                                         </span>
                                     @endif
                                 </td>
-                                <td class="px-5 py-3 font-semibold text-gray-700 dark:text-gray-200">
+                                <td class="px-4 py-3 whitespace-nowrap text-right font-semibold font-mono-num text-gray-700 dark:text-gray-200">
                                     @if ($peringatan->is_confirmed)
                                         Rp {{ number_format($peringatan->surat_klarifikasi->jml_kurang_setor) }}
                                     @else
                                         <span class="text-gray-400">-</span>
                                     @endif
                                 </td>
-                                <td class="px-5 py-3">
+                                <td class="px-4 py-3 whitespace-nowrap">
                                     @if ($peringatan->is_confirmed)
                                         @if ($peringatan->surat_klarifikasi->is_lunas == 1)
                                             <span
-                                                class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-800">
-                                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1.5"></span>
+                                                class="inline-flex items-center whitespace-nowrap px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1.5 shrink-0"></span>
                                                 Lunas
                                             </span>
                                         @else
                                             <span
-                                                class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-400 border border-amber-200/80 dark:border-amber-800">
-                                                <span class="w-1.5 h-1.5 rounded-full bg-amber-500 mr-1.5"></span>
-                                                Dalam
-                                                Proses
+                                                class="inline-flex items-center whitespace-nowrap px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
+                                                <span class="w-1.5 h-1.5 rounded-full bg-amber-500 mr-1.5 shrink-0"></span>
+                                                Dalam Proses
                                             </span>
                                         @endif
                                     @else
                                         <span class="text-gray-400 italic text-[11px]">-</span>
                                     @endif
                                 </td>
-                                <td class="px-5 py-3 text-right">
+                                <td class="px-4 py-3 whitespace-nowrap text-right">
                                     @if ($peringatan->is_confirmed)
                                         <a href="{{ url('admin/peringatan/' . $peringatan->surat_klarifikasi->id) }}"
                                             target="_blank"
-                                            class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-blue-600 hover:text-blue-700 hover:bg-blue-50 dark:text-blue-400 dark:hover:bg-blue-950/50 transition-colors">
+                                            class="inline-flex items-center whitespace-nowrap gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-blue-600 hover:text-blue-700 hover:bg-blue-50 dark:text-blue-400 dark:hover:bg-blue-950/50 transition-colors">
                                             <span>Buka Surat</span>
-                                            <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24"
+                                            <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24"
                                                 stroke-width="2" stroke="currentColor">
                                                 <path stroke-linecap="round" stroke-linejoin="round"
                                                     d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5A2.25 2.25 0 0 0 18 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
@@ -904,19 +910,19 @@
 
         <!-- Rekapitulasi Perolehan Tahunan -->
         <x-card class="overflow-hidden">
-            <div class="px-5 py-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between">
-                <div class="flex items-center gap-2.5">
+            <div class="px-5 py-4 border-b border-gray-200 dark:border-gray-700 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 min-w-0">
                     <div
-                        class="w-7 h-7 rounded-full bg-purple-100 dark:bg-purple-500 text-purple-600 dark:text-purple-100 flex items-center justify-center">
+                        class="w-7 h-7 shrink-0 rounded-full bg-purple-100 dark:bg-purple-500 text-purple-600 dark:text-purple-100 flex items-center justify-center">
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" />
                         </svg>
                     </div>
-                    <div>
+                    <div class="min-w-0">
                         <h3 class="text-sm font-bold text-gray-800 dark:text-white">
-                            Perolehan & Setoran Tahunan
+                            Perolehan &amp; Setoran Tahunan
                         </h3>
                         <p class="text-[11px] text-gray-400">
                             @if ($jukir->status == 'Non-Tunai')
@@ -927,7 +933,7 @@
                         </p>
                     </div>
                 </div>
-                <span class="text-xs font-semibold text-gray-500 dark:text-gray-400">
+                <span class="shrink-0 whitespace-nowrap text-xs font-semibold text-gray-500 dark:text-gray-400">
                     Arsip Rekap Setoran
                 </span>
             </div>
@@ -937,38 +943,38 @@
                     <thead>
                         <tr
                             class="bg-gray-50 dark:bg-gray-700 text-gray-500 dark:text-gray-400 font-semibold border-b border-gray-200 dark:border-gray-700 uppercase tracking-wider text-[11px]">
-                            <th class="px-5 py-3">Tahun</th>
-                            <th class="px-5 py-3 text-right">Jumlah Trx</th>
-                            <th class="px-5 py-3 text-right">Potensi Tahunan</th>
-                            <th class="px-5 py-3 text-right">Total Non-Tunai</th>
-                            <th class="px-5 py-3 text-right">Bayar Kurang Setor</th>
-                            <th class="px-5 py-3 text-right">Kompensasi</th>
-                            <th class="px-5 py-3 text-right">Kurang Setor</th>
+                            <th class="px-4 py-3 whitespace-nowrap max-md:max-w-none max-md:overflow-visible">Tahun</th>
+                            <th class="px-4 py-3 whitespace-nowrap text-right">Jumlah Trx</th>
+                            <th class="px-4 py-3 whitespace-nowrap text-right">Potensi Tahunan</th>
+                            <th class="px-4 py-3 whitespace-nowrap text-right">Total Non-Tunai</th>
+                            <th class="px-4 py-3 whitespace-nowrap text-right">Bayar Kurang Setor</th>
+                            <th class="px-4 py-3 whitespace-nowrap text-right">Kompensasi</th>
+                            <th class="px-4 py-3 whitespace-nowrap text-right">Kurang Setor</th>
                         </tr>
                     </thead>
                     <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
                         @php $rekapTahunList = $this->rekapTahunan; @endphp
                         @foreach ($rekapTahunList as $data)
                             <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
-                                <td class="px-5 py-3 font-bold text-gray-800 dark:text-white">
+                                <td class="px-4 py-3 whitespace-nowrap max-md:max-w-none max-md:overflow-visible font-bold text-gray-800 dark:text-white font-mono-num">
                                     {{ $data->tahun }}
                                 </td>
-                                <td class="px-5 py-3 text-right font-mono text-gray-700 dark:text-gray-300">
+                                <td class="px-4 py-3 whitespace-nowrap text-right font-mono-num text-gray-700 dark:text-gray-300">
                                     {{ number_format($data->Jml_Trx) }}
                                 </td>
-                                <td class="px-5 py-3 text-right font-semibold text-gray-700 dark:text-gray-200">
+                                <td class="px-4 py-3 whitespace-nowrap text-right font-mono-num font-semibold text-gray-700 dark:text-gray-200">
                                     Rp {{ number_format($data->Potensi) }}
                                 </td>
-                                <td class="px-5 py-3 text-right font-semibold text-blue-600 dark:text-blue-400">
+                                <td class="px-4 py-3 whitespace-nowrap text-right font-mono-num font-semibold text-blue-600 dark:text-blue-400">
                                     Rp {{ number_format($data->NonTunai) }}
                                 </td>
-                                <td class="px-5 py-3 text-right text-gray-700 dark:text-gray-300">
+                                <td class="px-4 py-3 whitespace-nowrap text-right font-mono-num text-gray-700 dark:text-gray-300">
                                     Rp {{ number_format($jukir->jmlBayarKurangSetor($data->tahun)) }}
                                 </td>
-                                <td class="px-5 py-3 text-right text-gray-700 dark:text-gray-300">
+                                <td class="px-4 py-3 whitespace-nowrap text-right font-mono-num text-gray-700 dark:text-gray-300">
                                     Rp {{ number_format($jukir->jmlKompensasi($data->tahun)) }}
                                 </td>
-                                <td class="px-5 py-3 text-right">
+                                <td class="px-4 py-3 whitespace-nowrap text-right">
                                     @php
                                         $kurangSetorVal =
                                             $data->tahun < 2025
@@ -982,9 +988,8 @@
                                                     : 'bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-400 border border-amber-200/80 dark:border-amber-800');
                                     @endphp
                                     <span
-                                        class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold {{ $badgeTahunClass }}">
-                                        Rp
-                                        {{ $kurangSetorVal >= 0 ? '+' . number_format($kurangSetorVal) : number_format($kurangSetorVal) }}
+                                        class="inline-flex items-center whitespace-nowrap font-mono-num px-2.5 py-0.5 rounded-full text-[11px] font-bold {{ $badgeTahunClass }}">
+                                        Rp {{ $kurangSetorVal >= 0 ? '+' . number_format($kurangSetorVal) : number_format($kurangSetorVal) }}
                                     </span>
                                 </td>
                             </tr>
@@ -993,19 +998,15 @@
                     <tfoot
                         class="bg-gray-50 dark:bg-gray-700 border-t border-gray-200 dark:border-gray-700 font-bold text-gray-800 dark:text-white">
                         <tr>
-                            <td class="px-5 py-3.5">Total Keseluruhan</td>
-                            <td class="px-5 py-3.5 text-right font-mono">
+                            <td class="px-4 py-3.5 whitespace-nowrap max-md:max-w-none max-md:overflow-visible">Total Keseluruhan</td>
+                            <td class="px-4 py-3.5 whitespace-nowrap text-right font-mono-num">
                                 {{ number_format($rekapTahunList->sum('Jml_Trx')) }}</td>
-                            <td class="px-5 py-3.5 text-right">Rp {{ number_format($rekapTahunList->sum('Potensi')) }}
-                            </td>
-                            <td class="px-5 py-3.5 text-right text-blue-600 dark:text-blue-400">Rp
-                                {{ number_format($rekapTahunList->sum('NonTunai')) }}</td>
-                            <td class="px-5 py-3.5 text-right">Rp
-                                {{ number_format($jukir->jmlBayarKurangSetorAll()) }}
-                            </td>
-                            <td class="px-5 py-3.5 text-right">Rp {{ number_format($jukir->totalKompensasi()) }}</td>
+                            <td class="px-4 py-3.5 whitespace-nowrap text-right font-mono-num">Rp {{ number_format($rekapTahunList->sum('Potensi')) }}</td>
+                            <td class="px-4 py-3.5 whitespace-nowrap text-right font-mono-num text-blue-600 dark:text-blue-400">Rp {{ number_format($rekapTahunList->sum('NonTunai')) }}</td>
+                            <td class="px-4 py-3.5 whitespace-nowrap text-right font-mono-num">Rp {{ number_format($jukir->jmlBayarKurangSetorAll()) }}</td>
+                            <td class="px-4 py-3.5 whitespace-nowrap text-right font-mono-num">Rp {{ number_format($jukir->totalKompensasi()) }}</td>
                             <td
-                                class="px-5 py-3.5 text-right font-bold {{ $this->kurangSetorWithKompensasi >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400' }}">
+                                class="px-4 py-3.5 whitespace-nowrap text-right font-mono-num font-bold {{ $this->kurangSetorWithKompensasi >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400' }}">
                                 Rp {{ number_format($this->kurangSetorWithKompensasi) }}
                             </td>
                         </tr>
@@ -1015,8 +1016,7 @@
             <div
                 class="px-5 py-3 bg-gray-50 dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 text-[11px] text-gray-500 dark:text-gray-400">
                 Catatan: Jumlah hari izin sebanyak <b>{{ $jukir->totalHariLibur() }} hari</b> dengan total kompensasi
-                <b>Rp
-                    {{ number_format($jukir->totalKompensasi()) }}</b>
+                <b>Rp {{ number_format($jukir->totalKompensasi()) }}</b>
             </div>
         </x-card>
 
@@ -1024,16 +1024,16 @@
         <x-card class="overflow-hidden">
             <div
                 class="px-5 py-4 border-b border-gray-200 dark:border-gray-700 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div class="flex items-center gap-2.5">
+                <div class="flex items-center gap-2.5 min-w-0">
                     <div
-                        class="w-7 h-7 rounded-full bg-green-100 dark:bg-green-500 text-green-500 dark:text-green-100 flex items-center justify-center">
+                        class="w-7 h-7 shrink-0 rounded-full bg-green-100 dark:bg-green-500 text-green-500 dark:text-green-100 flex items-center justify-center">
                         <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2"
                             stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round"
                                 d="M6.75 3v2.25M17.25 3v2.253M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5" />
                         </svg>
                     </div>
-                    <div>
+                    <div class="min-w-0">
                         <h3 class="text-sm font-bold text-gray-800 dark:text-white">
                             Rincian Perolehan Bulanan
                         </h3>
@@ -1043,8 +1043,8 @@
 
                 @if ($jukir->status == 'Non-Tunai')
                     <!-- Dropdown Pilihan Tahun -->
-                    <div class="flex items-center gap-2.5">
-                        <span class="text-xs text-gray-500 dark:text-gray-400">Pilih Tahun:</span>
+                    <div class="flex items-center gap-2.5 shrink-0">
+                        <span class="text-xs whitespace-nowrap text-gray-500 dark:text-gray-400">Pilih Tahun:</span>
                         <div class="flex items-center gap-2">
                             <select name="perYear" wire:model.live="perYear" wire:loading.attr="disabled"
                                 wire:target="perYear"
@@ -1078,34 +1078,34 @@
                         <thead>
                             <tr
                                 class="bg-gray-50 dark:bg-gray-700 text-gray-500 dark:text-gray-400 font-semibold border-b border-gray-200 dark:border-gray-700 uppercase tracking-wider text-[11px]">
-                                <th class="px-5 py-3">Bulan</th>
-                                <th class="px-5 py-3 text-right">Jumlah Trx</th>
-                                <th class="px-5 py-3 text-right">Potensi Bulanan</th>
-                                <th class="px-5 py-3 text-right">Non-Tunai</th>
-                                <th class="px-5 py-3 text-right">Kompensasi</th>
-                                <th class="px-5 py-3 text-right">Kurang Setor</th>
+                                <th class="px-4 py-3 whitespace-nowrap max-md:max-w-none max-md:overflow-visible">Bulan</th>
+                                <th class="px-4 py-3 whitespace-nowrap text-right">Jml Trx</th>
+                                <th class="px-4 py-3 whitespace-nowrap text-right">Potensi Bulanan</th>
+                                <th class="px-4 py-3 whitespace-nowrap text-right">Non-Tunai</th>
+                                <th class="px-4 py-3 whitespace-nowrap text-right">Kompensasi</th>
+                                <th class="px-4 py-3 whitespace-nowrap text-right">Kurang Setor</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-gray-200 dark:divide-gray-700">
                             @php $rekapBulanList = $this->rekapBulanan; @endphp
                             @foreach ($rekapBulanList as $data)
                                 <tr class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors">
-                                    <td class="px-5 py-3 font-semibold text-gray-800 dark:text-white">
+                                    <td class="px-4 py-3 whitespace-nowrap max-md:max-w-none max-md:overflow-visible font-semibold text-gray-800 dark:text-white">
                                         {{ date('F', mktime(0, 0, 0, $data->bulan, 1)) }} {{ $data->tahun }}
                                     </td>
-                                    <td class="px-5 py-3 text-right font-mono text-gray-700 dark:text-gray-300">
+                                    <td class="px-4 py-3 whitespace-nowrap text-right font-mono-num text-gray-700 dark:text-gray-300">
                                         {{ number_format($data->jml_trx) }}
                                     </td>
-                                    <td class="px-5 py-3 text-right text-gray-700 dark:text-gray-200">
+                                    <td class="px-4 py-3 whitespace-nowrap text-right font-mono-num text-gray-700 dark:text-gray-200">
                                         Rp {{ number_format($data->potensi) }}
                                     </td>
-                                    <td class="px-5 py-3 text-right font-semibold text-blue-600 dark:text-blue-400">
+                                    <td class="px-4 py-3 whitespace-nowrap text-right font-mono-num font-semibold text-blue-600 dark:text-blue-400">
                                         Rp {{ number_format($data->non_tunai) }}
                                     </td>
-                                    <td class="px-5 py-3 text-right text-gray-700 dark:text-gray-300">
+                                    <td class="px-4 py-3 whitespace-nowrap text-right font-mono-num text-gray-700 dark:text-gray-300">
                                         Rp {{ number_format($jukir->jmlKompensasiMonth($data->bulan, $data->tahun)) }}
                                     </td>
-                                    <td class="px-5 py-3 text-right">
+                                    <td class="px-4 py-3 whitespace-nowrap text-right">
                                         @php
                                             $kurangSetorBulan =
                                                 $data->tahun >= 2025
@@ -1120,9 +1120,8 @@
                                                         : 'bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-400 border border-amber-200/80 dark:border-amber-800');
                                         @endphp
                                         <span
-                                            class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold {{ $badgeBulanClass }}">
-                                            Rp
-                                            {{ $kurangSetorBulan >= 0 ? '+' . number_format($kurangSetorBulan) : number_format($kurangSetorBulan) }}
+                                            class="inline-flex items-center whitespace-nowrap font-mono-num px-2.5 py-0.5 rounded-full text-[11px] font-bold {{ $badgeBulanClass }}">
+                                            Rp {{ $kurangSetorBulan >= 0 ? '+' . number_format($kurangSetorBulan) : number_format($kurangSetorBulan) }}
                                         </span>
                                     </td>
                                 </tr>
@@ -1131,20 +1130,17 @@
                         <tfoot
                             class="bg-gray-50 dark:bg-gray-700 border-t border-gray-200 dark:border-gray-700 font-bold text-gray-800 dark:text-white">
                             <tr>
-                                <td class="px-5 py-3.5">Total Tahun {{ $perYear }}</td>
-                                <td class="px-5 py-3.5 text-right font-mono">
+                                <td class="px-4 py-3.5 whitespace-nowrap max-md:max-w-none max-md:overflow-visible">Total Tahun {{ $perYear }}</td>
+                                <td class="px-4 py-3.5 whitespace-nowrap text-right font-mono-num">
                                     {{ number_format($rekapBulanList->sum('jml_trx')) }}</td>
-                                <td class="px-5 py-3.5 text-right">Rp
-                                    {{ number_format($rekapBulanList->sum('potensi')) }}</td>
-                                <td class="px-5 py-3.5 text-right text-blue-600 dark:text-blue-400">Rp
-                                    {{ number_format($rekapBulanList->sum('non_tunai')) }}</td>
-                                <td class="px-5 py-3.5 text-right">Rp
-                                    {{ number_format($this->jukir->jmlKompensasi($perYear)) }}</td>
+                                <td class="px-4 py-3.5 whitespace-nowrap text-right font-mono-num">Rp {{ number_format($rekapBulanList->sum('potensi')) }}</td>
+                                <td class="px-4 py-3.5 whitespace-nowrap text-right font-mono-num text-blue-600 dark:text-blue-400">Rp {{ number_format($rekapBulanList->sum('non_tunai')) }}</td>
+                                <td class="px-4 py-3.5 whitespace-nowrap text-right font-mono-num">Rp {{ number_format($this->jukir->jmlKompensasi($perYear)) }}</td>
                                 @php
                                     $totalKurangSetorTahun = $this->kurangSetorWithKompensasiTahunan($perYear);
                                 @endphp
                                 <td
-                                    class="px-5 py-3.5 text-right font-bold {{ $totalKurangSetorTahun >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400' }}">
+                                    class="px-4 py-3.5 whitespace-nowrap text-right font-mono-num font-bold {{ $totalKurangSetorTahun >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400' }}">
                                     Rp {{ number_format($totalKurangSetorTahun) }}
                                 </td>
                             </tr>
@@ -1154,9 +1150,7 @@
                 <div
                     class="px-5 py-3 bg-gray-50 dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 text-[11px] text-gray-500 dark:text-gray-400">
                     Catatan: Jumlah hari izin tahun {{ $perYear }} sebanyak
-                    <b>{{ $jukir->jmlHariLibur($perYear) }}
-                        hari</b> dengan total kompensasi <b>Rp
-                        {{ number_format($jukir->jmlKompensasi($perYear)) }}</b>
+                    <b>{{ $jukir->jmlHariLibur($perYear) }} hari</b> dengan total kompensasi <b>Rp {{ number_format($jukir->jmlKompensasi($perYear)) }}</b>
                 </div>
             @else
                 <div class="p-6 text-center text-gray-400">

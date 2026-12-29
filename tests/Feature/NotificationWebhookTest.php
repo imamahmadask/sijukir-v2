@@ -2,22 +2,18 @@
 
 namespace Tests\Feature;
 
-use App\Events\QrisNotificationReceived;
 use App\Http\Controllers\NotificationController;
 use App\Livewire\Notifikasi\NotifikasiIndex;
 use App\Models\ReceiveNotifApi;
 use App\Models\User;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Event;
 use Livewire\Livewire;
 use Tests\TestCase;
 
 class NotificationWebhookTest extends TestCase
 {
-    public function test_it_dispatches_qris_notification_received_when_status_pay_is_zero(): void
+    public function test_it_stores_notification_when_status_pay_is_zero(): void
     {
-        Event::fake([QrisNotificationReceived::class]);
-
         $testSyslog = 'TEST-SYS-'.uniqid();
         $payload = [
             'transaksiID' => $testSyslog,
@@ -41,29 +37,24 @@ class NotificationWebhookTest extends TestCase
 
             $this->assertSame(200, $response->getStatusCode());
 
-            Event::assertDispatched(QrisNotificationReceived::class, function (QrisNotificationReceived $event) use ($testSyslog) {
-                return $event->notifikasi['syslog'] === $testSyslog
-                    && $event->notifikasi['merchant_name'] === 'PARKIR PANJITILAR'
-                    && $event->notifikasi['jumlah'] === '5000'
-                    && $event->notifikasi['issuer_name'] === 'BANK NTB SYARIAH'
-                    && $event->notifikasi['sender_name'] === 'JOHNDOE';
-            });
-
             $this->assertDatabaseHas('receive_notif_api', [
                 'syslog' => $testSyslog,
                 'merchant_id' => 999999,
+                'merchant_name' => 'PARKIR PANJITILAR',
+                'jumlah' => '5000',
+                'issuer_name' => 'BANK NTB SYARIAH',
+                'sender_name' => 'JOHNDOE',
             ]);
         } finally {
             ReceiveNotifApi::where('syslog', $testSyslog)->delete();
         }
     }
 
-    public function test_it_does_not_dispatch_event_when_status_pay_is_not_zero(): void
+    public function test_it_skips_storage_when_status_pay_is_not_zero(): void
     {
-        Event::fake([QrisNotificationReceived::class]);
-
+        $testSyslog = 'FAIL-SYS-'.uniqid();
         $payload = [
-            'transaksiID' => 'FAIL-SYS-'.uniqid(),
+            'transaksiID' => $testSyslog,
             'merchantID' => 'ID20240902',
             'paidTime' => '2026-09-03 12:00:00',
             'amount' => '5000',
@@ -80,23 +71,37 @@ class NotificationWebhookTest extends TestCase
         $response = $controller->receive($request);
 
         $this->assertSame(200, $response->getStatusCode());
-        Event::assertNotDispatched(QrisNotificationReceived::class);
+        $this->assertDatabaseMissing('receive_notif_api', ['syslog' => $testSyslog]);
     }
 
-    public function test_notifikasi_livewire_component_handles_qris_notif_received_event(): void
+    public function test_it_deduplicates_duplicate_webhook(): void
     {
-        $admin = User::first() ?? User::factory()->create(['role' => 'admin']);
+        $testSyslog = 'DEDUP-SYS-'.uniqid();
+        $payload = [
+            'transaksiID' => $testSyslog,
+            'merchantID' => 999998,
+            'paidTime' => '2026-09-03 12:00:00',
+            'amount' => '2000',
+            'statusPay' => 0,
+            'PesanNotif' => json_encode([
+                'Mname_' => 'PARKIR DEDUP',
+                'IssuerName' => 'BANK NTB SYARIAH',
+                'Nama_' => 'ALICE',
+            ]),
+            'notifTime' => '2026-09-03 12:00:05',
+        ];
 
-        $this->actingAs($admin);
+        try {
+            $controller = new NotificationController;
+            $first = $controller->receive(Request::create('/api/receive-notification', 'POST', $payload));
+            $second = $controller->receive(Request::create('/api/receive-notification', 'POST', $payload));
 
-        Livewire::test(NotifikasiIndex::class)
-            ->dispatch('qris-notif-received', [
-                'notifikasi' => [
-                    'merchant_name' => 'PARKIR PANJITILAR',
-                    'jumlah' => 2000,
-                ],
-            ])
-            ->assertStatus(200);
+            $this->assertSame(200, $first->getStatusCode());
+            $this->assertSame(200, $second->getStatusCode());
+            $this->assertSame(1, ReceiveNotifApi::where('syslog', $testSyslog)->count());
+        } finally {
+            ReceiveNotifApi::where('syslog', $testSyslog)->delete();
+        }
     }
 
     public function test_notifikasi_livewire_component_calculates_and_renders_volume_nominal_cards(): void

@@ -12,6 +12,7 @@ use App\Jobs\UpdateSummaryMonth;
 use App\Jobs\UpdateTarget;
 use Carbon\Carbon;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\Bus;
 
 class JobsSummaryUpdate extends Command
 {
@@ -38,9 +39,11 @@ class JobsSummaryUpdate extends Command
         $tahun = $this->argument('tahun') ?: Carbon::yesterday()->format('Y');
 
         UpdateSummaryArea::dispatch($tahun, $bulan);
-        UpdateSummaryMonth::dispatch($tahun, $bulan);
+        Bus::chain([
+            new UpdateSummaryMonth($tahun, $bulan),
+            new UpdateTarget($tahun),
+        ])->dispatch();
         UpdateSummaryDay::dispatch($tahun, $bulan);
-        UpdateTarget::dispatch($tahun);
         UpdateSummaryJukirTitikTahun::dispatch($tahun);
         UpdatePotensiJukirPerMonth::dispatch('BNTBS', $bulan, $tahun);
         // UpdateSummaryLombaKorlap::dispatch($tahun, $bulan);

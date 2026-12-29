@@ -23,7 +23,7 @@
                 <div class="text-xs text-gray-600 dark:text-gray-400">
                     Total Acara: <span class="font-bold text-purple-600 dark:text-purple-400">{{ $insidentils->total() }}</span>
                 </div>
-                <div class="w-full sm:w-72 p-1 rounded-md bg-cyan-400">
+                <div class="w-full sm:w-72">
                     <div class="relative w-full text-gray-500 focus-within:text-purple-600">
                         <div class="absolute inset-y-0 left-0 flex items-center pl-2 pointer-events-none">
                             <svg class="w-4 h-4" aria-hidden="true" fill="currentColor" viewBox="0 0 20 20">

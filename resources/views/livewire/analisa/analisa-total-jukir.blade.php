@@ -13,7 +13,7 @@
     <div class="p-2 mb-3 rounded-lg shadow-md flex-nowrap bg-white dark:bg-gray-800">
         <div class="grid grid-cols-1 gap-2 lg:grid-cols-4 lg:gap-4 lg:mx-4">
             {{-- Search --}}
-            <div class="flex items-center justify-end w-full p-1 rounded-md bg-cyan-400 lg:col-span-2">
+            <div class="flex items-center justify-end w-full lg:col-span-2">
                 <div class="relative w-full text-gray-500 focus-within:text-purple-600">
                     <div class="absolute inset-y-0 flex items-center pl-2 pointer-events-none">
                         <svg class="w-4 h-4" aria-hidden="true" fill="currentColor" viewBox="0 0 20 20">
@@ -29,7 +29,7 @@
             </div>
 
             {{-- Per Page --}}
-            <div class="flex items-center justify-center w-full p-1 rounded-md bg-cyan-400">
+            <div class="flex items-center justify-center w-full">
                 <select wire:model.live="perPage" name="perPage"
                     class="block w-full text-sm form-control dark:text-gray-200 dark:border-gray-600 dark:bg-gray-700 form-select focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:focus:shadow-outline-gray">
                     <option value="25">25 per halaman</option>
@@ -39,7 +39,7 @@
             </div>
 
             {{-- Export Button --}}
-            <div class="flex items-center justify-center w-full p-1 rounded-md bg-cyan-400">
+            <div class="flex items-center justify-center w-full">
                 <button wire:click="exportExcel" wire:loading.attr="disabled"
                     class="flex items-center justify-center w-full px-4 py-2 text-sm font-medium leading-5 text-white transition-colors duration-150 bg-green-600 border border-transparent rounded-lg active:bg-green-600 hover:bg-green-700 focus:outline-none focus:shadow-outline-green cursor-pointer disabled:opacity-50">
                     <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">

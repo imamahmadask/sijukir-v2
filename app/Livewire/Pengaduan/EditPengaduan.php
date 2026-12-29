@@ -5,45 +5,43 @@ namespace App\Livewire\Pengaduan;
 use App\Models\Pengaduan;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
+use Livewire\Attributes\On;
 use Livewire\Component;
 
 class EditPengaduan extends Component
 {
-    public $pengaduanId;
+    public ?int $pengaduanId = null;
 
     public $tgl_pengaduan;
 
-    public $nama;
+    public ?string $nama = null;
 
-    public $telepon;
+    public ?string $telepon = null;
 
-    public $titik;
+    public ?string $titik = null;
 
-    public $lokasi;
+    public ?string $lokasi = null;
 
-    public $foto;
+    public ?string $foto = null;
 
-    public $jenis;
+    public ?string $jenis = null;
 
-    public $status;
+    public ?string $status = null;
 
-    public $tgl_diproses;
+    public ?string $tgl_diproses = null;
 
-    public $tgl_selesai_proses;
+    public ?string $tgl_selesai_proses = null;
 
-    public $edited_by;
+    public ?string $edited_by = null;
 
-    public $pesan;
+    public ?string $pesan = null;
 
-    public $saran;
+    public ?string $saran = null;
 
     public function mount(?int $pengaduanId = null): void
     {
         if ($pengaduanId) {
-            $pengaduan = Pengaduan::find($pengaduanId);
-            if ($pengaduan) {
-                $this->showPengaduan($pengaduan);
-            }
+            $this->showPengaduan($pengaduanId);
         }
     }
 
@@ -52,54 +50,67 @@ class EditPengaduan extends Component
         return view('livewire.pengaduan.edit-pengaduan');
     }
 
-    protected $listeners = [
-        'getPengaduan' => 'showPengaduan',
-    ];
-
-    public function showPengaduan($pengaduan)
+    #[On('getPengaduan')]
+    public function showPengaduan(mixed $pengaduan): void
     {
-        abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
+        abort_unless(Auth::check() && in_array(Auth::user()->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
 
-        $this->pengaduanId = $pengaduan['id'];
-        $this->tgl_pengaduan = $pengaduan['created_at'];
-        $this->nama = $pengaduan['nama'];
-        $this->telepon = $pengaduan['telepon'];
-        $this->titik = $pengaduan['titik'];
-        $this->lokasi = $pengaduan['lokasi'];
-        $this->foto = $pengaduan['foto'];
-        $this->jenis = $pengaduan['jenis'];
-        $this->pesan = $pengaduan['pesan'];
-        $this->status = $pengaduan['status'];
-        $this->saran = $pengaduan['saran'];
-        $this->tgl_diproses = $pengaduan['tgl_diproses'];
-        $this->tgl_selesai_proses = $pengaduan['tgl_selesai_proses'];
-        $this->edited_by = $pengaduan['edited_by'];
+        $id = is_array($pengaduan) ? ($pengaduan['id'] ?? null) : (is_object($pengaduan) ? $pengaduan->id : $pengaduan);
+        $model = $id ? Pengaduan::find($id) : null;
+        if (! $model) {
+            return;
+        }
+
+        $this->pengaduanId = $model->id;
+        $this->tgl_pengaduan = $model->created_at;
+        $this->nama = $model->nama;
+        $this->telepon = $model->telepon;
+        $this->titik = $model->titik;
+        $this->lokasi = $model->lokasi;
+        $this->foto = $model->foto;
+        $this->jenis = $model->jenis;
+        $this->pesan = $model->pesan;
+        $this->status = $model->status;
+        $this->saran = $model->saran;
+        $this->tgl_diproses = $model->tgl_diproses;
+        $this->tgl_selesai_proses = $model->tgl_selesai_proses;
+        $this->edited_by = $model->edited_by;
     }
 
-    public function editPengaduan()
+    public function editPengaduan(): void
     {
-        abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
+        abort_unless(Auth::check() && in_array(Auth::user()->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
 
         if ($this->pengaduanId) {
-            $tgl_diproses = $this->tgl_diproses;
-            $tgl_selesai_proses = $this->tgl_selesai_proses;
+            $tglDiproses = $this->tgl_diproses;
+            $tglSelesaiProses = $this->tgl_selesai_proses;
 
             if ($this->status == 'Sedang Diproses') {
-                $tgl_diproses = Carbon::now()->toDateString();
+                $tglDiproses = Carbon::now()->toDateString();
             } elseif ($this->status == 'Selesai Diproses') {
-                $tgl_selesai_proses = Carbon::now()->toDateString();
+                $tglSelesaiProses = Carbon::now()->toDateString();
             }
 
             $pengaduan = Pengaduan::find($this->pengaduanId);
-            $pengaduan->update([
-                'status' => $this->status,
-                'saran' => $this->saran,
-                'tgl_diproses' => $tgl_diproses,
-                'tgl_selesai_proses' => $tgl_selesai_proses,
-                'edited_by' => Auth::user()->name,
-            ]);
+            if ($pengaduan) {
+                $data = [
+                    'status' => $this->status,
+                    'saran' => $this->saran,
+                    'tgl_diproses' => $tglDiproses,
+                    'tgl_selesai_proses' => $tglSelesaiProses,
+                    'edited_by' => Auth::user()->name,
+                ];
+
+                if (Auth::user()->role === 'admin' && $pengaduan->isUnread()) {
+                    $data['read_at'] = now();
+                    $data['read_by'] = Auth::user()->name;
+                }
+
+                $pengaduan->update($data);
+            }
 
             $this->dispatch('pengaduanEdited');
+            $this->dispatch('pengaduanRead');
 
             $this->clearForm();
 
@@ -109,7 +120,7 @@ class EditPengaduan extends Component
         }
     }
 
-    public function clearForm()
+    public function clearForm(): void
     {
         $this->status = '';
         $this->saran = '';

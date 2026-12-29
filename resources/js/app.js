@@ -107,20 +107,6 @@ window.loadLeaflet = function ({ fullscreen = false, heat = false, cluster = fal
     return Promise.all(loaders).then(([L]) => L);
 };
 
-let pusherPromise = null;
-window.loadPusher = function () {
-    if (window.Pusher) {
-        return Promise.resolve(window.Pusher);
-    }
-    if (!pusherPromise) {
-        pusherPromise = import('pusher-js').then((mod) => {
-            window.Pusher = mod.default || mod;
-            return window.Pusher;
-        });
-    }
-    return pusherPromise;
-};
-
 // Global Alpine Data Provider for Sijukir Layout
 window.data = function () {
     const getInitialTheme = () => {

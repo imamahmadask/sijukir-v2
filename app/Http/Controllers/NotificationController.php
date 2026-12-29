@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Events\QrisNotificationReceived;
 use App\Models\ReceiveNotifApi;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
@@ -55,17 +54,10 @@ class NotificationController extends Controller
                     'sender_name' => isset($decodedPesanNotif['Nama_']) ? trim(str_replace(',', '', $decodedPesanNotif['Nama_'])) : null,
                 ];
 
-                ReceiveNotifApi::create($data);
-
-                // Broadcast ke Pusher agar browser dan menu notifikasi refresh secara real-time
-                event(new QrisNotificationReceived([
-                    'syslog' => $data['syslog'],
-                    'merchant_name' => $data['merchant_name'],
-                    'jumlah' => $data['jumlah'],
-                    'tgl_transaksi' => $data['tgl_transaksi'],
-                    'issuer_name' => $data['issuer_name'],
-                    'sender_name' => $data['sender_name'],
-                ]));
+                ReceiveNotifApi::firstOrCreate(
+                    ['syslog' => $request->transaksiID],
+                    $data
+                );
 
                 return response()->json(['status' => 'success', 'message' => 'Notification received successfully'], 200);
             } elseif ($request->statusPay != 0) { // Jika statusPay sama dengan 0, lanjutkan proses menyimpan data

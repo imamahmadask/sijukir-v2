@@ -187,6 +187,9 @@ class DashboardReportController extends Controller
             if ($matchingItem) {
                 $item->jml_jukir = $matchingItem->jml_jukir;
                 $item->jml_titik = $matchingItem->jml_titik;
+            } else {
+                $item->jml_jukir = 0;
+                $item->jml_titik = 0;
             }
 
             return $item;
@@ -263,6 +266,9 @@ class DashboardReportController extends Controller
             if ($matchingItem) {
                 $item->jml_jukir = $matchingItem->jml_jukir;
                 $item->jml_titik = $matchingItem->jml_titik;
+            } else {
+                $item->jml_jukir = 0;
+                $item->jml_titik = 0;
             }
 
             return $item;

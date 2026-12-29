@@ -28,3 +28,6 @@ Thumbs.db
 *.xls
 *.xlsx
 *.csv
+*.sql.gz
+backup_*.sql*
+sijukirmataramko_*.sql

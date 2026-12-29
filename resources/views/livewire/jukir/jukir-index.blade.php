@@ -182,7 +182,7 @@
         <!-- Filter Bar -->
         <div class="p-2 mb-3 rounded-lg shadow-md bg-white dark:bg-gray-800">
             <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-6 lg:gap-3">
-                <div class="flex items-center w-full p-1 rounded-md bg-cyan-400">
+                <div class="flex items-center w-full">
                     <select name="perPage" wire:model.live="perPage"
                         class="block w-full text-sm dark:text-gray-300 dark:border-gray-600 dark:bg-gray-700 form-select focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:focus:shadow-outline-gray">
                         <option value="25">25</option>
@@ -192,7 +192,7 @@
                         <option value="1000">1000</option>
                     </select>
                 </div>
-                <div class="flex justify-center w-full p-1 rounded-md bg-cyan-400">
+                <div class="flex justify-center w-full">
                     <select wire:model.live="filterArea" name="filterArea"
                         class="block w-full text-sm dark:text-gray-200 dark:border-gray-600 dark:bg-gray-700 form-select focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:focus:shadow-outline-gray">
                         <option value="">Pilih Area</option>
@@ -204,7 +204,7 @@
                         <option value="SKB">Sekarbela</option>
                     </select>
                 </div>
-                <div class="flex justify-center w-full p-1 rounded-md bg-cyan-400">
+                <div class="flex justify-center w-full">
                     <select wire:model.live="filterKorlap" name="filterKorlap"
                         class="block w-full text-sm dark:text-gray-200 dark:border-gray-600 dark:bg-gray-700 form-select focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:focus:shadow-outline-gray">
                         <option value="">Pilih Korlap</option>
@@ -213,7 +213,7 @@
                         @endforeach
                     </select>
                 </div>
-                <div class="flex justify-center w-full p-1 rounded-md bg-cyan-400">
+                <div class="flex justify-center w-full">
                     <select wire:model.live="filter" name="filter"
                         class="block w-full text-sm dark:text-gray-200 dark:border-gray-600 dark:bg-gray-700 form-select focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:focus:shadow-outline-gray">
                         <option value="">Filter</option>
@@ -223,7 +223,7 @@
                         <option value="BNTBS">BNTBS</option>
                     </select>
                 </div>
-                <div class="flex justify-center w-full p-1 rounded-md bg-cyan-400">
+                <div class="flex justify-center w-full">
                     <select wire:model.live="active" name="active"
                         class="block w-full text-sm dark:text-gray-200 dark:border-gray-600 dark:bg-gray-700 form-select focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:focus:shadow-outline-gray">
                         <option value="">Status</option>
@@ -232,7 +232,7 @@
                         <option value="Non Active">Non-Active</option>
                     </select>
                 </div>
-                <div class="flex items-center justify-end w-full p-1 rounded-md bg-cyan-400">
+                <div class="flex items-center justify-end w-full">
                     <div class="relative w-full text-gray-500 focus-within:text-purple-600">
                         <div class="absolute inset-y-0 left-0 flex items-center pl-2 pointer-events-none">
                             <svg class="w-4 h-4" aria-hidden="true" fill="currentColor" viewBox="0 0 20 20">

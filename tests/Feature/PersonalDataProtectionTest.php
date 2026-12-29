@@ -2,7 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Events\QrisNotificationReceived;
 use App\Livewire\Jukir\JukirIndex;
 use App\Livewire\Klarifikasi\KlarifikasiIndex;
 use App\Livewire\Korlap\KorlapIndex;
@@ -35,24 +34,6 @@ class PersonalDataProtectionTest extends TestCase
         $this->assertSame('-', PdpMasker::maskName(null));
         $this->assertSame('Ah*** Fa***', PdpMasker::maskName('Ahmad Fauzi'));
         $this->assertSame('JO*****', PdpMasker::maskName('JOHNDOE'));
-    }
-
-    public function test_qris_notification_event_masks_sender_name_in_broadcast_with(): void
-    {
-        $payload = [
-            'syslog' => 'TRX999',
-            'merchant_name' => 'PARKIR TEST',
-            'jumlah' => 2000,
-            'tgl_transaksi' => '2026-09-29 10:00:00',
-            'issuer_name' => 'BANK NTB SYARIAH',
-            'sender_name' => 'BUDI SANTOSO',
-        ];
-
-        $event = new QrisNotificationReceived($payload);
-
-        $this->assertSame('BUDI SANTOSO', $event->notifikasi['sender_name']);
-        $broadcastData = $event->broadcastWith();
-        $this->assertSame('BU** SA*****', $broadcastData['notifikasi']['sender_name']);
     }
 
     public function test_user_profile_photo_url_uses_local_svg_data_uri_instead_of_external_service(): void

@@ -109,7 +109,7 @@
                     </div>
                 @endif
 
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
                     <div class="p-3 bg-gray-50/60 dark:bg-gray-700/50 rounded-lg border border-gray-200/60 dark:border-gray-700">
                         <span class="text-[10px] text-gray-400 uppercase tracking-wider block">Tgl Diproses</span>
                         <span class="font-mono font-medium text-gray-700 dark:text-gray-300 mt-0.5 block">
@@ -127,6 +127,17 @@
                         <span class="font-medium text-gray-700 dark:text-gray-300 mt-0.5 block truncate">
                             {{ $this->edited_by ?? '-' }}
                         </span>
+                    </div>
+                    <div class="p-3 bg-gray-50/60 dark:bg-gray-700/50 rounded-lg border border-gray-200/60 dark:border-gray-700">
+                        <span class="text-[10px] text-gray-400 uppercase tracking-wider block">Dibaca Oleh</span>
+                        <span class="font-medium text-gray-700 dark:text-gray-300 mt-0.5 block truncate">
+                            {{ $this->read_by ?? ($this->read_at ? 'Sudah dibaca' : 'Belum dibaca') }}
+                        </span>
+                        @if ($this->read_at)
+                            <span class="text-[10px] font-mono text-gray-400 block">
+                                {{ date('d M Y H:i', strtotime($this->read_at)) }}
+                            </span>
+                        @endif
                     </div>
                 </div>
 

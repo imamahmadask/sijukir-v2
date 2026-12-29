@@ -80,6 +80,177 @@
                 display: flex !important;
             }
         }
+
+        /* ─── Scoped Download Buttons, Popover & Toast ─── */
+        .hist-dl-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 6px 10px;
+            font-size: 12px;
+            font-weight: 600;
+            line-height: 1.25;
+            border-radius: 6px;
+            border: 1px solid #d1d5db;
+            background-color: #ffffff;
+            color: #374151;
+            cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+        }
+        .hist-dl-btn:hover {
+            background-color: #f3f4f6;
+            border-color: #9ca3af;
+            color: #111827;
+        }
+        .hist-dl-btn:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25);
+        }
+        .hist-dl-btn-sm {
+            padding: 4px 8px;
+            font-size: 11px;
+            gap: 4px;
+        }
+        .hist-dl-btn-top {
+            padding: 8px 14px;
+            font-size: 12px;
+            border-color: #2563eb;
+            color: #1d4ed8;
+            background-color: #eff6ff;
+        }
+        .hist-dl-btn-top:hover {
+            background-color: #dbeafe;
+            border-color: #1d4ed8;
+            color: #1e40af;
+        }
+        .dark .hist-dl-btn {
+            background-color: #374151;
+            border-color: #4b5563;
+            color: #e5e7eb;
+        }
+        .dark .hist-dl-btn:hover {
+            background-color: #4b5563;
+            border-color: #6b7280;
+            color: #ffffff;
+        }
+        .dark .hist-dl-btn-top {
+            background-color: rgba(37, 99, 235, 0.2);
+            border-color: #3b82f6;
+            color: #bfdbfe;
+        }
+        .dark .hist-dl-btn-top:hover {
+            background-color: rgba(37, 99, 235, 0.35);
+            color: #ffffff;
+        }
+        .hist-dl-menu {
+            position: fixed;
+            z-index: 9999;
+            background-color: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            box-shadow: 0 12px 28px rgba(17, 24, 39, 0.16), 0 2px 6px rgba(17, 24, 39, 0.08);
+            overflow: hidden;
+            font-family: Inter, Nunito, "Segoe UI", Arial, sans-serif;
+        }
+        .dark .hist-dl-menu {
+            background-color: #1f2937;
+            border-color: #374151;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+        }
+        .hist-dl-menu-head {
+            padding: 9px 12px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            color: #4b5563;
+            background-color: #f9fafb;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .dark .hist-dl-menu-head {
+            color: #d1d5db;
+            background-color: #111827;
+            border-bottom-color: #374151;
+        }
+        .hist-dl-menu-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 9px 12px;
+            border-bottom: 1px solid #f3f4f6;
+        }
+        .hist-dl-menu-row:last-child { border-bottom: none; }
+        .dark .hist-dl-menu-row { border-bottom-color: #374151; }
+        .hist-dl-menu-info { min-width: 0; }
+        .hist-dl-menu-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #111827;
+            line-height: 1.3;
+        }
+        .dark .hist-dl-menu-label { color: #f3f4f6; }
+        .hist-dl-menu-desc {
+            font-size: 10.5px;
+            color: #6b7280;
+            line-height: 1.3;
+            margin-top: 1px;
+        }
+        .dark .hist-dl-menu-desc { color: #9ca3af; }
+        .hist-dl-menu-formats {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+        .hist-dl-pill {
+            padding: 4px 7px;
+            font-size: 10.5px;
+            font-weight: 700;
+            border-radius: 5px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            line-height: 1.2;
+            transition: filter 0.12s ease, transform 0.08s ease;
+        }
+        .hist-dl-pill:hover { filter: brightness(0.95); }
+        .hist-dl-pill:active { transform: scale(0.96); }
+        .hist-dl-pill-pdf { background-color: #fee2e2; color: #b91c1c; border-color: #fecaca; }
+        .hist-dl-pill-png { background-color: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+        .hist-dl-pill-jpg { background-color: #fef3c7; color: #b45309; border-color: #fde68a; }
+        .dark .hist-dl-pill-pdf { background-color: rgba(220, 38, 38, 0.22); color: #fca5a5; border-color: rgba(248, 113, 113, 0.4); }
+        .dark .hist-dl-pill-png { background-color: rgba(2, 132, 199, 0.22); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.4); }
+        .dark .hist-dl-pill-jpg { background-color: rgba(217, 119, 6, 0.22); color: #fcd34d; border-color: rgba(251, 191, 36, 0.4); }
+        .hist-dl-toast {
+            position: fixed;
+            right: 16px;
+            bottom: 16px;
+            z-index: 10000;
+            max-width: 360px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #ffffff;
+            background-color: #1f2937;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+            opacity: 0;
+            transform: translateY(8px);
+            pointer-events: none;
+            transition: opacity 0.18s ease, transform 0.18s ease;
+        }
+        .hist-dl-toast.is-visible { opacity: 1; transform: translateY(0); }
+        .hist-dl-toast[data-type="success"] { background-color: #047857; }
+        .hist-dl-toast[data-type="error"] { background-color: #b91c1c; }
+        .hist-dl-toast[data-type="info"] { background-color: #4b5563; }
+        .hist-card-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+        }
     </style>
 
     <!-- Header Page -->
@@ -97,18 +268,25 @@
             </p>
         </div>
 
-        @if (auth()->check() && auth()->user()->role == 'admin')
-            <div>
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+            <button type="button" data-hist-export-menu="top" aria-haspopup="menu" aria-expanded="false"
+                class="hist-dl-btn hist-dl-btn-top">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                </svg>
+                <span>Unduh Laporan</span>
+            </button>
+            @if (auth()->check() && auth()->user()->role == 'admin')
                 <button wire:click="forceSync" wire:loading.attr="disabled"
-                    class="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-purple-600 hover:bg-purple-700 active:bg-purple-600 focus:outline-none focus:shadow-outline-purple rounded-lg shadow-xs transition-all cursor-pointer disabled:opacity-50">
+                    class="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-purple-600 hover:bg-purple-700 active:bg-purple-600 focus:outline-none focus:ring-2 focus:ring-purple-300 rounded-lg shadow-xs transition-all cursor-pointer disabled:opacity-50">
                     <svg class="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M16.023 9.348h4.992v-.001M2.985 19.644v-4.992m0 0h4.992m-4.993 0 3.181 3.183a8.25 8.25 0 0 0 13.803-3.7M4.031 9.865a8.25 8.25 0 0 1 13.803-3.7l3.181 3.182m0-4.991v4.99" />
                     </svg>
                     <span wire:loading.remove wire:target="forceSync">Sinkronisasi Ulang Data</span>
                     <span wire:loading wire:target="forceSync">Menyinkronkan...</span>
                 </button>
-            </div>
-        @endif
+            @endif
+        </div>
     </div>
 
     <!-- Flash Message for Sync -->
@@ -320,17 +498,26 @@
                     </p>
                 </div>
                 <!-- Filter Tahun Grafik MoM -->
-                <div class="flex flex-wrap items-center gap-1.5" id="momYearFilterGroup" wire:ignore>
-                    <button type="button" data-mom-year="all"
-                        class="mom-year-btn px-2.5 py-1 text-xs font-semibold rounded-lg border bg-blue-600 text-white border-blue-600 cursor-pointer">
-                        Semua
-                    </button>
-                    @foreach ($years as $y)
-                        <button type="button" data-mom-year="{{ $y }}"
-                            class="mom-year-btn px-2.5 py-1 text-xs font-semibold rounded-lg border bg-gray-50 text-gray-700 border-gray-200 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-600 cursor-pointer">
-                            {{ $y }}
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="flex flex-wrap items-center gap-1.5" id="momYearFilterGroup" wire:ignore>
+                        <button type="button" data-mom-year="all"
+                            class="mom-year-btn px-2.5 py-1 text-xs font-semibold rounded-lg border bg-blue-600 text-white border-blue-600 cursor-pointer">
+                            Semua
                         </button>
-                    @endforeach
+                        @foreach ($years as $y)
+                            <button type="button" data-mom-year="{{ $y }}"
+                                class="mom-year-btn px-2.5 py-1 text-xs font-semibold rounded-lg border bg-gray-50 text-gray-700 border-gray-200 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-600 cursor-pointer">
+                                {{ $y }}
+                            </button>
+                        @endforeach
+                    </div>
+                    <button type="button" data-hist-export-menu="chart_mom" aria-haspopup="menu" aria-expanded="false"
+                        class="hist-dl-btn hist-dl-btn-sm" title="Unduh grafik MoM (PDF/PNG/JPG)">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
+                        <span>Unduh</span>
+                    </button>
                 </div>
             </div>
             <div class="capaian-chart-lg" wire:ignore>
@@ -341,23 +528,45 @@
         <!-- 2. YoY per Bulan -->
         <div class="grid gap-4 sm:gap-6 md:grid-cols-2">
             <x-card class="p-4 sm:p-6 min-w-0 overflow-hidden">
-                <h3 class="mb-1 text-sm sm:text-base font-bold text-gray-800 dark:text-white">
-                    Perbandingan Bulanan Year on Year
-                </h3>
-                <p class="mb-3 text-xs text-gray-500 dark:text-gray-400">
-                    Perbandingan capaian bulan yang sama antar tahun (Jan &ndash; Des).
-                </p>
+                <div class="hist-card-head mb-3">
+                    <div class="min-w-0">
+                        <h3 class="mb-1 text-sm sm:text-base font-bold text-gray-800 dark:text-white">
+                            Perbandingan Bulanan Year on Year
+                        </h3>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">
+                            Perbandingan capaian bulan yang sama antar tahun (Jan &ndash; Des).
+                        </p>
+                    </div>
+                    <button type="button" data-hist-export-menu="chart_yoy_monthly" aria-haspopup="menu" aria-expanded="false"
+                        class="hist-dl-btn hist-dl-btn-sm" title="Unduh grafik perbandingan bulanan YoY (PDF/PNG/JPG)">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
+                        <span>Unduh</span>
+                    </button>
+                </div>
                 <div class="capaian-chart-md" wire:ignore>
                     <canvas id="chartCapaianYoYMonthly"></canvas>
                 </div>
             </x-card>
             <x-card class="p-4 sm:p-6 min-w-0 overflow-hidden">
-                <h3 class="mb-1 text-sm sm:text-base font-bold text-gray-800 dark:text-white">
-                    Pertumbuhan YoY per Bulan (%)
-                </h3>
-                <p class="mb-3 text-xs text-gray-500 dark:text-gray-400">
-                    Persentase kenaikan/penurunan dibanding bulan yang sama tahun sebelumnya.
-                </p>
+                <div class="hist-card-head mb-3">
+                    <div class="min-w-0">
+                        <h3 class="mb-1 text-sm sm:text-base font-bold text-gray-800 dark:text-white">
+                            Pertumbuhan YoY per Bulan (%)
+                        </h3>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">
+                            Persentase kenaikan/penurunan dibanding bulan yang sama tahun sebelumnya.
+                        </p>
+                    </div>
+                    <button type="button" data-hist-export-menu="chart_yoy_growth" aria-haspopup="menu" aria-expanded="false"
+                        class="hist-dl-btn hist-dl-btn-sm" title="Unduh grafik pertumbuhan YoY (PDF/PNG/JPG)">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
+                        <span>Unduh</span>
+                    </button>
+                </div>
                 <div class="capaian-chart-md" wire:ignore>
                     <canvas id="chartCapaianYoYGrowth"></canvas>
                 </div>
@@ -366,20 +575,40 @@
 
         <!-- 3. Year to Year (Grafik & Rekap Tahunan 2022 - Sekarang) -->
         <x-card class="p-4 sm:p-6 min-w-0 overflow-hidden">
-            <h3 class="mb-1 text-sm sm:text-base font-bold text-gray-800 dark:text-white">
-                Tren Tahunan: Capaian Year to Year{{ $jenis === 'total' ? ', Target & Potensi' : '' }} ({{ $yearsAll[0] }} &ndash; {{ end($yearsAll) }})
-            </h3>
-            <p class="mb-3 text-xs text-gray-500 dark:text-gray-400">
-                Perbandingan total setahun, periode {{ $ytdLabel }} (YTD){{ $jenis === 'total' ? ', Target, dan Potensi Tahunan' : '' }}.
-                Pertumbuhan tahun berjalan (*) dihitung menggunakan YTD agar sebanding.
-            </p>
+            <div class="hist-card-head mb-3">
+                <div class="min-w-0">
+                    <h3 class="mb-1 text-sm sm:text-base font-bold text-gray-800 dark:text-white">
+                        Tren Tahunan: Capaian Year to Year{{ $jenis === 'total' ? ', Target & Potensi' : '' }} ({{ $yearsAll[0] }} &ndash; {{ end($yearsAll) }})
+                    </h3>
+                    <p class="text-xs text-gray-500 dark:text-gray-400">
+                        Perbandingan total setahun, periode {{ $ytdLabel }} (YTD){{ $jenis === 'total' ? ', Target, dan Potensi Tahunan' : '' }}.
+                        Pertumbuhan tahun berjalan (*) dihitung menggunakan YTD agar sebanding.
+                    </p>
+                </div>
+                <button type="button" data-hist-export-menu="chart_yearly" aria-haspopup="menu" aria-expanded="false"
+                    class="hist-dl-btn hist-dl-btn-sm" title="Unduh grafik tren tahunan (PDF/PNG/JPG)">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                    </svg>
+                    <span>Unduh</span>
+                </button>
+            </div>
             <div class="capaian-chart-lg mb-6" wire:ignore>
                 <canvas id="chartCapaianYearly"></canvas>
             </div>
 
-            <h4 class="mb-3 text-sm font-bold text-gray-700 dark:text-gray-200">
-                Rekap Year to Year ({{ $yearsAll[0] }} &ndash; {{ end($yearsAll) }})
-            </h4>
+            <div class="hist-card-head mb-3">
+                <h4 class="text-sm font-bold text-gray-700 dark:text-gray-200">
+                    Rekap Year to Year ({{ $yearsAll[0] }} &ndash; {{ end($yearsAll) }})
+                </h4>
+                <button type="button" data-hist-export-menu="table_rekap_yearly" aria-haspopup="menu" aria-expanded="false"
+                    class="hist-dl-btn hist-dl-btn-sm" title="Unduh tabel rekap Year to Year (PDF/PNG/JPG)">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                    </svg>
+                    <span>Unduh</span>
+                </button>
+            </div>
 
             <!-- Tampilan Mobile: Kartu per Tahun (md:hidden) -->
             <div class="grid gap-3 md:hidden">
@@ -530,19 +759,28 @@
                 </div>
 
                 <!-- Filter Tahun Rincian -->
-                <div class="flex flex-wrap items-center gap-1.5">
-                    <button type="button" @click="filterTahun = 'all'"
-                        :class="{ 'bg-blue-600 text-white border-blue-600': filterTahun === 'all', 'bg-gray-50 text-gray-700 border-gray-200 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-600': filterTahun !== 'all' }"
-                        class="px-3 py-1 text-xs font-semibold rounded-lg border transition-colors duration-150 focus:outline-none cursor-pointer">
-                        Semua ({{ count($momReversed) }})
-                    </button>
-                    @foreach (array_reverse($years) as $y)
-                        <button type="button" @click="filterTahun = '{{ $y }}'"
-                            :class="{ 'bg-blue-600 text-white border-blue-600': filterTahun === '{{ $y }}', 'bg-gray-50 text-gray-700 border-gray-200 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-600': filterTahun !== '{{ $y }}' }"
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <button type="button" @click="filterTahun = 'all'; window.__historisRincianYear = 'all'"
+                            :class="{ 'bg-blue-600 text-white border-blue-600': filterTahun === 'all', 'bg-gray-50 text-gray-700 border-gray-200 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-600': filterTahun !== 'all' }"
                             class="px-3 py-1 text-xs font-semibold rounded-lg border transition-colors duration-150 focus:outline-none cursor-pointer">
-                            {{ $y }}
+                            Semua ({{ count($momReversed) }})
                         </button>
-                    @endforeach
+                        @foreach (array_reverse($years) as $y)
+                            <button type="button" @click="filterTahun = '{{ $y }}'; window.__historisRincianYear = '{{ $y }}'"
+                                :class="{ 'bg-blue-600 text-white border-blue-600': filterTahun === '{{ $y }}', 'bg-gray-50 text-gray-700 border-gray-200 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-600': filterTahun !== '{{ $y }}' }"
+                                class="px-3 py-1 text-xs font-semibold rounded-lg border transition-colors duration-150 focus:outline-none cursor-pointer">
+                                {{ $y }}
+                            </button>
+                        @endforeach
+                    </div>
+                    <button type="button" data-hist-export-menu="table_rincian_mom" aria-haspopup="menu" aria-expanded="false"
+                        class="hist-dl-btn hist-dl-btn-sm" title="Unduh tabel rincian MoM (PDF/PNG/JPG)">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
+                        <span>Unduh</span>
+                    </button>
                 </div>
             </div>
 
@@ -699,9 +937,18 @@
 
         <!-- 1. Tren Pertumbuhan Jukir & Titik Aktif -->
         <x-card class="p-4 sm:p-6 min-w-0 overflow-hidden">
-            <h3 class="mb-3 text-sm sm:text-base font-bold text-gray-800 dark:text-white">
-                Tren Pertumbuhan Jukir &amp; Titik Aktif ({{ $yearsAll[0] }} &ndash; {{ end($yearsAll) }})
-            </h3>
+            <div class="hist-card-head mb-3">
+                <h3 class="text-sm sm:text-base font-bold text-gray-800 dark:text-white">
+                    Tren Pertumbuhan Jukir &amp; Titik Aktif ({{ $yearsAll[0] }} &ndash; {{ end($yearsAll) }})
+                </h3>
+                <button type="button" data-hist-export-menu="op_growth" aria-haspopup="menu" aria-expanded="false"
+                    class="hist-dl-btn hist-dl-btn-sm" title="Unduh grafik &amp; tabel pertumbuhan jukir dan titik (PDF/PNG/JPG)">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                    </svg>
+                    <span>Unduh</span>
+                </button>
+            </div>
             <div class="capaian-chart-md mb-4" wire:ignore>
                 <canvas id="chartGrowth"></canvas>
             </div>
@@ -739,12 +986,23 @@
         <div class="grid gap-4 sm:gap-6 md:grid-cols-2">
             <!-- Tren Registrasi & Non-Aktif Juru Parkir -->
             <x-card class="p-4 sm:p-6 min-w-0 overflow-hidden">
-                <h3 class="mb-1 text-sm sm:text-base font-bold text-gray-800 dark:text-white">
-                    Tren Registrasi &amp; Non-Aktif Juru Parkir
-                </h3>
-                <p class="mb-3 text-xs text-gray-500 dark:text-gray-400">
-                    Klik angka pada tabel untuk melihat daftar detail jukir per tahun.
-                </p>
+                <div class="hist-card-head mb-3">
+                    <div class="min-w-0">
+                        <h3 class="mb-1 text-sm sm:text-base font-bold text-gray-800 dark:text-white">
+                            Tren Registrasi &amp; Non-Aktif Juru Parkir
+                        </h3>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">
+                            Klik angka pada tabel untuk melihat daftar detail jukir per tahun.
+                        </p>
+                    </div>
+                    <button type="button" data-hist-export-menu="op_jukir" aria-haspopup="menu" aria-expanded="false"
+                        class="hist-dl-btn hist-dl-btn-sm" title="Unduh grafik &amp; tabel registrasi/non-aktif jukir (PDF/PNG/JPG)">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
+                        <span>Unduh</span>
+                    </button>
+                </div>
                 <div class="capaian-chart-md mb-4" wire:ignore>
                     <canvas id="chartJukirActivity"></canvas>
                 </div>
@@ -784,12 +1042,23 @@
 
             <!-- Perbandingan Titik Baru vs Titik Dinonaktifkan -->
             <x-card class="p-4 sm:p-6 min-w-0 overflow-hidden">
-                <h3 class="mb-1 text-sm sm:text-base font-bold text-gray-800 dark:text-white">
-                    Perbandingan Titik Baru vs Dinonaktifkan
-                </h3>
-                <p class="mb-3 text-xs text-gray-500 dark:text-gray-400">
-                    Klik angka pada tabel untuk melihat daftar detail titik lokasi per tahun.
-                </p>
+                <div class="hist-card-head mb-3">
+                    <div class="min-w-0">
+                        <h3 class="mb-1 text-sm sm:text-base font-bold text-gray-800 dark:text-white">
+                            Perbandingan Titik Baru vs Dinonaktifkan
+                        </h3>
+                        <p class="text-xs text-gray-500 dark:text-gray-400">
+                            Klik angka pada tabel untuk melihat daftar detail titik lokasi per tahun.
+                        </p>
+                    </div>
+                    <button type="button" data-hist-export-menu="op_titik" aria-haspopup="menu" aria-expanded="false"
+                        class="hist-dl-btn hist-dl-btn-sm" title="Unduh grafik &amp; tabel titik baru vs dinonaktifkan (PDF/PNG/JPG)">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
+                        <span>Unduh</span>
+                    </button>
+                </div>
                 <div class="capaian-chart-md mb-4" wire:ignore>
                     <canvas id="chartTitikActivity"></canvas>
                 </div>
@@ -842,6 +1111,7 @@
     </div>
 
     <!-- Chart.js dengan Lazy Initialization per Tab -->
+    <script src="{{ asset('js/historis-export.js') }}?v={{ filemtime(public_path('js/historis-export.js')) }}"></script>
     <script>
         (function() {
             window.loadChartJs && window.loadChartJs();
@@ -1241,6 +1511,17 @@
                     });
                 }
 
+                window.__historisRincianYear = window.__historisRincianYear || 'all';
+                if (window.HistorisExport && typeof window.HistorisExport.setStateGetter === 'function') {
+                    window.HistorisExport.setStateGetter(() => ({
+                        activeTab: window.__historisActiveTab || 'capaian',
+                        capaian: currentCapaian,
+                        operasional: currentOperasional,
+                        momYear: activeMomYear,
+                        rincianYear: window.__historisRincianYear || 'all'
+                    }));
+                }
+
                 const initialTab = window.__historisActiveTab || 'capaian';
                 if (initialTab === 'capaian') {
                     renderCapaian(currentCapaian);
@@ -1279,6 +1560,9 @@
                 }
 
                 window.addEventListener('historis-tab-changed', (e) => {
+                    if (window.HistorisExport && typeof window.HistorisExport.closeMenu === 'function') {
+                        window.HistorisExport.closeMenu();
+                    }
                     activateTab(e.detail);
                 });
 
@@ -1305,6 +1589,7 @@
                 const handleCapaianUpdated = (payload) => {
                     const data = Array.isArray(payload) ? (payload[0] || {}) : payload;
                     if (!data || !data.mom) return;
+                    currentCapaian = data;
                     renderCapaian(data);
                     bindMomYearButtons();
                 };

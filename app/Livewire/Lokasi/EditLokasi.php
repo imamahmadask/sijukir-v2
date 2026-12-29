@@ -2,6 +2,7 @@
 
 namespace App\Livewire\Lokasi;
 
+use App\Jobs\UpdateSummaryArea;
 use App\Models\Area;
 use App\Models\Kelurahan;
 use App\Models\Korlap;
@@ -263,6 +264,9 @@ class EditLokasi extends Component
                     'area_id' => $this->kecamatan,
                 ]);
 
+                $affectedJukirIds = [];
+                $affectedMerchantIds = [];
+
                 foreach ($lokasi->jukir as $jukir) {
                     if ($jukir->status == 'Non-Tunai') {
                         $jukir->merchant?->update([
@@ -276,7 +280,41 @@ class EditLokasi extends Component
                         TransNonTunai::where('merchant_id', $jukir->merchant_id)->update([
                             'area_id' => $this->kecamatan,
                         ]);
+
+                        $affectedJukirIds[] = $jukir->id;
+                        if (! empty($jukir->merchant_id)) {
+                            $affectedMerchantIds[] = $jukir->merchant_id;
+                        }
                     }
+                }
+
+                $affectedPeriods = [];
+                if (! empty($affectedJukirIds)) {
+                    $tunaiPeriods = TransaksiTunai::selectRaw('YEAR(tgl_transaksi) as tahun, MONTH(tgl_transaksi) as bulan')
+                        ->whereIn('jukir_id', $affectedJukirIds)
+                        ->distinct()
+                        ->get();
+
+                    foreach ($tunaiPeriods as $p) {
+                        $key = ((int) $p->tahun).'-'.((int) $p->bulan);
+                        $affectedPeriods[$key] = [(int) $p->tahun, (int) $p->bulan];
+                    }
+                }
+
+                if (! empty($affectedMerchantIds)) {
+                    $nonTunaiPeriods = TransNonTunai::select('tahun', 'bulan')
+                        ->whereIn('merchant_id', $affectedMerchantIds)
+                        ->distinct()
+                        ->get();
+
+                    foreach ($nonTunaiPeriods as $p) {
+                        $key = ((int) $p->tahun).'-'.((int) $p->bulan);
+                        $affectedPeriods[$key] = [(int) $p->tahun, (int) $p->bulan];
+                    }
+                }
+
+                foreach ($affectedPeriods as [$y, $m]) {
+                    UpdateSummaryArea::dispatch($y, $m);
                 }
             }
         }

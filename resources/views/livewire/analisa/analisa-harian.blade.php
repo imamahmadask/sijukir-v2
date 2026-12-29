@@ -452,8 +452,8 @@
                     <thead
                         class="bg-gray-50 dark:bg-gray-700/80 text-gray-500 dark:text-gray-400 font-bold uppercase tracking-wider text-[11px] border-b border-gray-200 dark:border-gray-700">
                         <tr>
-                            <th class="px-4 py-3 whitespace-nowrap sticky left-0 bg-gray-50 dark:bg-gray-700 cursor-pointer select-none hover:text-purple-600 dark:hover:text-purple-400"
-                                wire:click="sortBy('tanggal')" style="z-index:10;">
+                            <th class="px-3 sm:px-4 py-3 whitespace-nowrap sticky left-0 z-20 max-md:max-w-none max-md:overflow-visible bg-gray-50 dark:bg-gray-700 border-r border-gray-200 dark:border-gray-600 cursor-pointer select-none hover:text-purple-600 dark:hover:text-purple-400"
+                                wire:click="sortBy('tanggal')">
                                 <div class="flex items-center gap-1">
                                     <span>Tanggal &amp; Hari</span>
                                     @if ($sortField === 'tanggal')
@@ -506,10 +506,12 @@
                     <tbody class="divide-y divide-gray-200 dark:divide-gray-700/70">
                         @forelse ($dailyRecords as $item)
                             <tr
-                                class="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors {{ !$item['is_active'] ? 'opacity-60 bg-gray-50 dark:bg-gray-800' : '' }}">
-                                <td class="px-4 py-2.5 font-medium whitespace-nowrap sticky left-0 bg-white dark:bg-gray-800"
-                                    style="z-index:10;">
-                                    <div class="font-bold text-gray-700 dark:text-gray-100">{{ $item['label'] }}</div>
+                                class="group hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors {{ !$item['is_active'] ? 'bg-gray-50/70 dark:bg-gray-800/80 text-gray-400 dark:text-gray-500' : '' }}">
+                                <td class="px-3 sm:px-4 py-2.5 font-medium whitespace-nowrap sticky left-0 z-10 max-md:max-w-none max-md:overflow-visible border-r border-gray-200 dark:border-gray-700 {{ !$item['is_active'] ? 'bg-gray-50 dark:bg-gray-800' : 'bg-white dark:bg-gray-800' }} group-hover:bg-gray-50 dark:group-hover:bg-gray-700">
+                                    <div class="font-bold {{ !$item['is_active'] ? 'text-gray-500 dark:text-gray-400' : 'text-gray-700 dark:text-gray-100' }}">
+                                        <span class="sm:hidden">{{ $item['hari'] }}, {{ $item['short_label'] }}</span>
+                                        <span class="hidden sm:inline">{{ $item['label'] }}</span>
+                                    </div>
                                     <div class="text-[11px] text-gray-400 font-mono-num">{{ $item['tanggal'] }}</div>
                                 </td>
                                 <td class="px-4 py-2.5 text-right font-semibold font-mono-num">
@@ -568,9 +570,9 @@
                     <tfoot
                         class="bg-gray-50/90 dark:bg-gray-700 font-bold text-gray-700 dark:text-white border-t-2 border-gray-200 dark:border-gray-600">
                         <tr>
-                            <td class="px-4 py-3 whitespace-nowrap sticky left-0 bg-gray-50 dark:bg-gray-700"
-                                style="z-index:10;">
-                                TOTAL &amp; RATA-RATA
+                            <td class="px-3 sm:px-4 py-3 whitespace-nowrap sticky left-0 z-20 max-md:max-w-none max-md:overflow-visible bg-gray-50 dark:bg-gray-700 border-r border-gray-200 dark:border-gray-600">
+                                <span class="sm:hidden">Total / Rerata</span>
+                                <span class="hidden sm:inline">TOTAL &amp; RATA-RATA</span>
                             </td>
                             <td class="px-4 py-3 text-right font-mono-num">
                                 ~{{ number_format($summary['avgDailyJukir']) }} <span

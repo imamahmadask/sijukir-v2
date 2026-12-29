@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\Models\Jukir;
 use App\Models\SummaryJukirMonth;
+use App\Services\PotensiService;
 use Carbon\Carbon;
 use Illuminate\Console\Command;
 
@@ -31,16 +32,21 @@ class InitSummaryMonth extends Command
         $bulan = (int) ($this->argument('bulan') ?: Carbon::now()->format('m'));
         $tahun = (int) ($this->argument('tahun') ?: Carbon::now()->format('Y'));
 
+        $monthNow = Carbon::createFromDate($tahun, $bulan, 1)->format('Y-m');
+        if ($monthNow < Carbon::now()->format('Y-m')) {
+            $this->warn("Periode {$bulan}/{$tahun} adalah bulan historis. summary:init-month dilewati agar tidak mengubah potensi historis.");
+
+            return self::SUCCESS;
+        }
+
         $this->info("Menginisialisasi baseline SummaryJukirMonth untuk periode {$bulan}/{$tahun}...");
 
         $targetDate = Carbon::createFromDate($tahun, $bulan, 1)->endOfMonth()->toDateString();
 
         // Sinkronkan terlebih dahulu jukir yang sudah Non Active pada bulan ini namun record summary_jukir_month-nya masih 'Active'
         $nonActiveJukirIds = Jukir::where('ket_jukir', 'Non Active')
-            ->where(function ($q) use ($targetDate) {
-                $q->whereNull('tgl_nonactive')
-                    ->orWhere('tgl_nonactive', '<=', $targetDate);
-            })
+            ->whereNotNull('tgl_nonactive')
+            ->where('tgl_nonactive', '<=', $targetDate)
             ->pluck('id')
             ->toArray();
 
@@ -65,7 +71,7 @@ class InitSummaryMonth extends Command
                 $q->whereNull('tgl_terbit_qr')
                     ->orWhere('tgl_terbit_qr', '<=', $targetDate);
             })
-            ->get(['id', 'potensi_bulanan', 'potensi_bulanan_upl', 'ket_jukir']);
+            ->get(['id', 'potensi_harian', 'potensi_bulanan', 'uji_petik', 'potensi_bulanan_upl', 'tgl_pkh_upl', 'hari_kerja_bulan', 'hari_libur', 'ket_jukir']);
 
         if ($activeJukirs->isEmpty()) {
             $this->warn('Tidak ada jukir aktif yang ditemukan.');
@@ -88,9 +94,7 @@ class InitSummaryMonth extends Command
                 continue;
             }
 
-            $potensi = ($jukir->potensi_bulanan_upl > 0)
-                ? $jukir->potensi_bulanan_upl
-                : ($jukir->potensi_bulanan ?? 0);
+            $potensi = PotensiService::resolveMonthlyPotensi($jukir, $tahun, $bulan);
 
             $records[] = [
                 'jukir_id' => $jukir->id,

@@ -9,40 +9,36 @@ use App\Models\SummaryJukir;
 use App\Models\SummaryJukirMonth;
 use App\Models\TransaksiTunai;
 use App\Models\TransNonTunai;
+use App\Services\PotensiService;
 use Carbon\Carbon;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldBeUnique;
+use Illuminate\Contracts\Queue\ShouldBeUniqueUntilProcessing;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 
-class UpdateSummaryJukir implements ShouldBeUnique, ShouldQueue
+class UpdateSummaryJukir implements ShouldBeUniqueUntilProcessing, ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
-    public int $uniqueFor = 1800;
+    public int $uniqueFor = 86400;
 
-    /**
-     * Create a new job instance.
-     *
-     * @return void
-     */
-    public $tries = 25;
+    public int $tries = 3;
 
-    public $timeout = 300;
+    public int $timeout = 300;
 
-    protected $jukirId;
+    protected int $jukirId;
 
-    protected $tahun;
+    protected int $tahun;
 
-    protected $bulan;
+    protected int $bulan;
 
     public function __construct($jukirId, $bulan, $tahun)
     {
-        $this->jukirId = $jukirId;
-        $this->tahun = $tahun;
-        $this->bulan = $bulan;
+        $this->jukirId = (int) $jukirId;
+        $this->tahun = (int) $tahun;
+        $this->bulan = (int) $bulan;
     }
 
     public function uniqueId(): string
@@ -52,97 +48,210 @@ class UpdateSummaryJukir implements ShouldBeUnique, ShouldQueue
 
     /**
      * Execute the job.
-     *
-     * @return void
      */
-    public function handle()
+    public function handle(): void
     {
         $jukir = Jukir::with('merchant')->find($this->jukirId);
+
         if (! $jukir) {
             return;
         }
 
-        // QREN sudah tidak digunakan lagi, hanya jukir dengan merchant BNTBS yang diupdate bulanan
         if (! $jukir->merchant || $jukir->merchant->vendor !== 'BNTBS') {
             return;
         }
 
-        $month_now = Carbon::createFromDate($this->tahun, $this->bulan, 1)->format('Y-m');
-        $month_nonactive = ! empty($jukir->tgl_nonactive) ? Carbon::parse($jukir->tgl_nonactive)->format('Y-m') : null;
-        $isNonActiveInMonth = ($jukir->ket_jukir === 'Non Active') && (! $month_nonactive || $month_now >= $month_nonactive);
+        $monthNow = Carbon::createFromDate($this->tahun, $this->bulan, 1)->format('Y-m');
+        $monthNonactive = $jukir->tgl_nonactive ? Carbon::parse($jukir->tgl_nonactive)->format('Y-m') : null;
+        $isNonActiveInMonth = ($jukir->ket_jukir === 'Non Active') && (! $monthNonactive || $monthNow >= $monthNonactive);
 
-        $month_awal_tap = ! empty($jukir->tgl_terbit_qr) ? Carbon::parse($jukir->tgl_terbit_qr)->format('Y-m') : null;
+        $monthAwalTap = $jukir->tgl_terbit_qr ? Carbon::parse($jukir->tgl_terbit_qr)->format('Y-m') : '1970-01';
 
-        // Cek jika awal tappingnya lebih kecil dari bulan update (atau tgl_terbit_qr null)
-        if (! $month_awal_tap || $month_awal_tap <= $month_now) {
-            $summary_bulan = $this->getSummaryBulan();
+        if ($monthAwalTap <= $monthNow) {
+            $summaryBulan = $this->getSummaryBulan();
 
-            // Jika jukir sudah Non Active pada bulan ini dan belum ada record bulanan, lewati pembuatan record baru
-            if ($isNonActiveInMonth && ! $summary_bulan) {
+            if ($isNonActiveInMonth && ! $summaryBulan) {
                 return;
             }
 
-            $non_tunai_data = $this->getNonTunaiData($jukir);
-            $tunai = $this->getTunaiData();
-            $potensi = $isNonActiveInMonth ? 0 : $this->calculatePotensi($jukir);
-
-            $kompensasiBulan = HistoriJukir::where('jukir_id', $this->jukirId)
+            $nonTunaiData = $this->getNonTunaiData($jukir);
+            $tunai = (int) $this->getTunaiData();
+            $kompensasiBulan = (int) HistoriJukir::where('jukir_id', $this->jukirId)
                 ->where('bulan_libur', $this->bulan)
                 ->where('tahun_libur', $this->tahun)
                 ->sum('kompensasi');
 
-            $summaryData = $this->prepareSummaryData($non_tunai_data, $tunai, $potensi, $kompensasiBulan, $jukir->ket_jukir, $isNonActiveInMonth);
+            $isHistoricalMonth = $this->isHistoricalPeriod();
 
-            if ($summary_bulan) {
-                $summary_bulan->update($summaryData);
+            if ($isHistoricalMonth) {
+                $jmlNonTunai = (int) ($nonTunaiData->jumlah ?? 0);
+                $totNonTunai = (int) ($nonTunaiData->total ?? 0);
+
+                if ($summaryBulan) {
+                    $diffPayload = $this->buildHistoricalSummaryUpdate(
+                        $summaryBulan,
+                        $jmlNonTunai,
+                        $tunai,
+                        $totNonTunai,
+                        $kompensasiBulan
+                    );
+                    if ($diffPayload !== null) {
+                        $summaryBulan->update($diffPayload);
+                    }
+                } elseif ($jmlNonTunai > 0 || $tunai > 0 || $totNonTunai > 0 || $kompensasiBulan > 0) {
+                    SummaryJukirMonth::create([
+                        'jukir_id' => $this->jukirId,
+                        'bulan' => $this->bulan,
+                        'tahun' => $this->tahun,
+                        'potensi' => 0,
+                        'jml_trx' => $jmlNonTunai,
+                        'tunai' => $tunai,
+                        'non_tunai' => $totNonTunai,
+                        'total' => $tunai + $totNonTunai,
+                        'kompensasi' => $kompensasiBulan,
+                        'kurang_setor' => 0,
+                        'ket_jukir' => $isNonActiveInMonth ? 'Non Active' : ($jukir->ket_jukir ?? 'Active'),
+                    ]);
+                } else {
+                    return;
+                }
             } else {
-                SummaryJukirMonth::create($summaryData);
+                $existingPotensi = $summaryBulan ? (int) $summaryBulan->potensi : null;
+                $potensi = $isNonActiveInMonth ? 0 : $this->calculatePotensi($jukir, $existingPotensi);
+                $summaryData = $this->prepareSummaryData($nonTunaiData, $tunai, $potensi, $kompensasiBulan, $jukir, $isNonActiveInMonth);
+
+                if ($summaryBulan) {
+                    $summaryBulan->update($summaryData);
+                } else {
+                    SummaryJukirMonth::create($summaryData);
+                }
             }
 
-            // Update summary jukir per year
             $summaryAll = SummaryJukirMonth::selectRaw('SUM(tunai) as tunai, SUM(non_tunai) as non_tunai, SUM(jml_trx) as jml_trx, SUM(potensi) as potensi, SUM(kurang_setor) as kurang_setor')
-                ->where('jukir_id', $this->jukirId)->where('tahun', $this->tahun)
+                ->where('jukir_id', $this->jukirId)
+                ->where('tahun', $this->tahun)
                 ->first();
 
-            $potensi = $summaryAll->potensi ?? 0;
-            $non_tunai = $summaryAll->non_tunai ?? 0;
-            $bayarKurangSetor = $this->getBayarKurangSetor() ?? 0;
-            $setoranHarian = $non_tunai - $bayarKurangSetor;
-            $kompensasi = $this->getKompensasi($this->jukirId) ?? 0;
-            $kurang_setor = $summaryAll->kurang_setor ?? ($non_tunai - $potensi + $kompensasi);
-            if ($kurang_setor > 0) {
-                $kurang_setor = 0;
+            $potensiYear = (int) ($summaryAll->potensi ?? 0);
+            $nonTunaiYear = (int) ($summaryAll->non_tunai ?? 0);
+            $tunaiYear = (int) ($summaryAll->tunai ?? 0);
+            $jmlTrxYear = (int) ($summaryAll->jml_trx ?? 0);
+            $bayarKurangSetor = (int) ($this->getBayarKurangSetor() ?? 0);
+            $setoranHarian = $nonTunaiYear - $bayarKurangSetor;
+            $kompensasiTotal = (int) ($this->getKompensasi($this->jukirId) ?? 0);
+            $kurangSetorYear = (int) ($summaryAll->kurang_setor ?? ($nonTunaiYear - $potensiYear + $kompensasiTotal));
+            if ($kurangSetorYear > 0) {
+                $kurangSetorYear = 0;
             }
+            $totalYear = $tunaiYear + $nonTunaiYear;
 
-            $persentaseSetoran = ($potensi > 0) ? ($non_tunai / $potensi) * 100 : 0;
+            $existingSummaryJukir = $isHistoricalMonth
+                ? SummaryJukir::where('jukir_id', $this->jukirId)->where('tahun', $this->tahun)->first()
+                : null;
 
-            SummaryJukir::updateOrCreate(
-                [
-                    'jukir_id' => $this->jukirId,
-                    'tahun' => $this->tahun,
-                ],
-                [
-                    'potensi' => $potensi,
-                    'tunai' => $summaryAll->tunai ?? 0,
-                    'non_tunai' => $non_tunai,
-                    'setoran_harian' => $setoranHarian,
-                    'bayar_kurang_setor' => $bayarKurangSetor,
-                    'kompensasi' => $kompensasi,
-                    'jml_transaksi' => $summaryAll->jml_trx ?? 0,
-                    'total' => ($summaryAll->tunai ?? 0) + $non_tunai,
-                    'kurang_setor' => $kurang_setor,
-                    'persentase' => $persentaseSetoran,
-                ]
-            );
+            if ($existingSummaryJukir) {
+                $lockedPotensiYear = (int) $existingSummaryJukir->potensi;
+                $persentaseSetoran = ($lockedPotensiYear > 0) ? round(($nonTunaiYear / $lockedPotensiYear) * 100, 2) : 0;
+
+                if (
+                    (int) $existingSummaryJukir->tunai !== $tunaiYear ||
+                    (int) $existingSummaryJukir->non_tunai !== $nonTunaiYear ||
+                    (int) $existingSummaryJukir->setoran_harian !== $setoranHarian ||
+                    (int) $existingSummaryJukir->bayar_kurang_setor !== $bayarKurangSetor ||
+                    (int) $existingSummaryJukir->kompensasi !== $kompensasiTotal ||
+                    (int) $existingSummaryJukir->jml_transaksi !== $jmlTrxYear ||
+                    (int) $existingSummaryJukir->total !== $totalYear ||
+                    (int) $existingSummaryJukir->kurang_setor !== $kurangSetorYear ||
+                    round((float) $existingSummaryJukir->persentase, 2) !== $persentaseSetoran
+                ) {
+                    $existingSummaryJukir->update([
+                        'tunai' => $tunaiYear,
+                        'non_tunai' => $nonTunaiYear,
+                        'setoran_harian' => $setoranHarian,
+                        'bayar_kurang_setor' => $bayarKurangSetor,
+                        'kompensasi' => $kompensasiTotal,
+                        'jml_transaksi' => $jmlTrxYear,
+                        'total' => $totalYear,
+                        'kurang_setor' => $kurangSetorYear,
+                        'persentase' => $persentaseSetoran,
+                    ]);
+                }
+            } else {
+                $persentaseSetoran = ($potensiYear > 0) ? ($nonTunaiYear / $potensiYear) * 100 : 0;
+
+                SummaryJukir::updateOrCreate(
+                    [
+                        'jukir_id' => $this->jukirId,
+                        'tahun' => $this->tahun,
+                    ],
+                    [
+                        'potensi' => $potensiYear,
+                        'tunai' => $tunaiYear,
+                        'non_tunai' => $nonTunaiYear,
+                        'setoran_harian' => $setoranHarian,
+                        'bayar_kurang_setor' => $bayarKurangSetor,
+                        'kompensasi' => $kompensasiTotal,
+                        'jml_transaksi' => $jmlTrxYear,
+                        'total' => $totalYear,
+                        'kurang_setor' => $kurangSetorYear,
+                        'persentase' => round($persentaseSetoran, 2),
+                    ]
+                );
+            }
         }
     }
 
-    private function getKompensasi($id)
+    public function isHistoricalPeriod(?Carbon $referenceNow = null): bool
+    {
+        $now = $referenceNow ?? Carbon::now();
+
+        return Carbon::createFromDate($this->tahun, $this->bulan, 1)->format('Y-m') < $now->format('Y-m');
+    }
+
+    /**
+     * @return array<string, int>|null
+     */
+    public function buildHistoricalSummaryUpdate(
+        object $existing,
+        int $jumlahNonTunai,
+        int $tunai,
+        int $totalNonTunai,
+        int $kompensasiBulan
+    ): ?array {
+        $potensi = (int) $existing->potensi;
+        $ketJukir = (string) ($existing->ket_jukir ?? 'Active');
+        $total = $tunai + $totalNonTunai;
+        $kurangSetor = ($potensi === 0 && $ketJukir === 'Non Active')
+            ? 0
+            : ($totalNonTunai + $kompensasiBulan - $potensi);
+
+        if (
+            (int) $existing->jml_trx === $jumlahNonTunai &&
+            (int) $existing->tunai === $tunai &&
+            (int) $existing->non_tunai === $totalNonTunai &&
+            (int) $existing->total === $total &&
+            (int) ($existing->kompensasi ?? 0) === $kompensasiBulan &&
+            (int) $existing->kurang_setor === $kurangSetor
+        ) {
+            return null;
+        }
+
+        return [
+            'jml_trx' => $jumlahNonTunai,
+            'tunai' => $tunai,
+            'non_tunai' => $totalNonTunai,
+            'total' => $total,
+            'kompensasi' => $kompensasiBulan,
+            'kurang_setor' => $kurangSetor,
+        ];
+    }
+
+    private function getKompensasi(int $id): int|float|string|null
     {
         return HistoriJukir::where('jukir_id', $id)->sum('kompensasi');
     }
 
-    private function getSummaryBulan()
+    private function getSummaryBulan(): ?SummaryJukirMonth
     {
         return SummaryJukirMonth::where('jukir_id', $this->jukirId)
             ->where('bulan', $this->bulan)
@@ -150,12 +259,14 @@ class UpdateSummaryJukir implements ShouldBeUnique, ShouldQueue
             ->first();
     }
 
-    private function getNonTunaiData($jukir)
+    private function getNonTunaiData(object $jukir): ?object
     {
         return TransNonTunai::selectRaw('SUM(total_nilai) as total, COUNT(total_nilai) as jumlah')
             ->where(function ($query) use ($jukir) {
-                $query->where('merchant_id', $jukir->merchant_id)
-                    ->orWhere('merchant_id', $jukir->old_merchant_id);
+                $query->where('merchant_id', $jukir->merchant_id);
+                if (! empty($jukir->old_merchant_id)) {
+                    $query->orWhere('merchant_id', $jukir->old_merchant_id);
+                }
             })
             ->where('bulan', $this->bulan)
             ->where('tahun', $this->tahun)
@@ -163,42 +274,43 @@ class UpdateSummaryJukir implements ShouldBeUnique, ShouldQueue
             ->first();
     }
 
-    private function getTunaiData()
+    private function getTunaiData(): int|float|string
     {
-        $start = Carbon::createFromDate($this->tahun, $this->bulan, 1)->startOfMonth()->toDateString();
-        $end = Carbon::createFromDate($this->tahun, $this->bulan, 1)->endOfMonth()->toDateString();
-
         return TransaksiTunai::where('jukir_id', $this->jukirId)
-            ->whereBetween('tgl_transaksi', [$start, $end])
+            ->whereYear('tgl_transaksi', $this->tahun)
+            ->whereMonth('tgl_transaksi', $this->bulan)
             ->sum('jumlah_transaksi');
     }
 
-    private function calculatePotensi($jukir)
+    private function calculatePotensi(object $jukir, ?int $existingPotensi = null): int
     {
-        return ($jukir->potensi_bulanan_upl > 0) ? $jukir->potensi_bulanan_upl : $jukir->potensi_bulanan;
+        return PotensiService::resolveMonthlyPotensi($jukir, $this->tahun, $this->bulan, $existingPotensi);
     }
 
-    private function prepareSummaryData($non_tunai_data, $tunai, $potensi, $kompensasiBulan, $ketJukir = 'Active', bool $isNonActiveInMonth = false)
+    /**
+     * @return array<string, int|string|null>
+     */
+    private function prepareSummaryData(?object $nonTunaiData, int $tunai, int $potensi, int $kompensasiBulan, object $jukir, bool $isNonActiveInMonth = false): array
     {
-        $total_non_tunai = $non_tunai_data->total ?? 0;
-        $jumlah_non_tunai = $non_tunai_data->jumlah ?? 0;
+        $totalNonTunai = $nonTunaiData->total ?? 0;
+        $jumlahNonTunai = $nonTunaiData->jumlah ?? 0;
 
         return [
             'jukir_id' => $this->jukirId,
             'bulan' => $this->bulan,
             'tahun' => $this->tahun,
             'potensi' => $isNonActiveInMonth ? 0 : $potensi,
-            'jml_trx' => $jumlah_non_tunai,
+            'jml_trx' => $jumlahNonTunai,
             'tunai' => $tunai,
-            'non_tunai' => $total_non_tunai,
-            'total' => $tunai + $total_non_tunai,
+            'non_tunai' => $totalNonTunai,
+            'total' => $tunai + $totalNonTunai,
             'kompensasi' => $kompensasiBulan,
-            'kurang_setor' => $isNonActiveInMonth ? 0 : ($total_non_tunai + $kompensasiBulan - $potensi),
-            'ket_jukir' => $isNonActiveInMonth ? 'Non Active' : ($ketJukir === 'Non Active' ? 'Active' : ($ketJukir ?? 'Active')),
+            'kurang_setor' => $isNonActiveInMonth ? 0 : ($totalNonTunai + $kompensasiBulan - $potensi),
+            'ket_jukir' => $isNonActiveInMonth ? 'Non Active' : ($jukir->ket_jukir === 'Non Active' ? 'Active' : $jukir->ket_jukir),
         ];
     }
 
-    private function getBayarKurangSetor()
+    private function getBayarKurangSetor(): int|float|string|null
     {
         return KurangSetor::where('jukir_id', $this->jukirId)
             ->where('tahun', $this->tahun)

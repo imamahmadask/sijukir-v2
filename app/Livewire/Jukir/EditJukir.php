@@ -21,6 +21,7 @@ use App\Models\SummaryJukir;
 use App\Models\SummaryJukirMonth;
 use App\Models\TransaksiTunai;
 use App\Models\TransNonTunai;
+use App\Services\PotensiService;
 use Carbon\Carbon;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Collection;
@@ -95,6 +96,10 @@ class EditJukir extends Component
     public ?string $foto_asli = null;
 
     public ?string $tgl_nonactive = null;
+
+    public ?string $old_tgl_nonactive = null;
+
+    public ?string $old_bulan_mulai_nonactive = null;
 
     public $year;
 
@@ -236,6 +241,10 @@ class EditJukir extends Component
         $this->ket_jukir = $jukir['ket_jukir'];
         $this->old_ket_jukir = $jukir['ket_jukir'];
         $this->tgl_nonactive = $jukir['tgl_nonactive'];
+        $this->old_tgl_nonactive = $jukir['tgl_nonactive'];
+        $this->old_bulan_mulai_nonactive = ! empty($jukir['tgl_nonactive'])
+            ? Carbon::parse($jukir['tgl_nonactive'])->format('Y-m')
+            : null;
 
         $this->is_migration = (bool) ($jukir['is_migration'] ?? false);
         $this->migrasi_qr = (bool) ($jukir['is_migration'] ?? false);
@@ -335,7 +344,7 @@ class EditJukir extends Component
             }
 
             if ($this->lokasi_id != $this->lokasi_id_lama) {
-                $this->area_id = Lokasi::find($this->lokasi_id)->value('area_id');
+                $this->area_id = Lokasi::find($this->lokasi_id)?->area_id;
                 // update summary Area
                 $this->updateCountJukirsByArea();
             } else {
@@ -406,7 +415,14 @@ class EditJukir extends Component
                 $this->updateJukirsByArea($jukir->id);
             }
 
-            if ($this->ket_jukir == 'Non Active' || $this->ket_jukir != $this->old_ket_jukir) {
+            $statusChanged = ($this->ket_jukir != $this->old_ket_jukir);
+            $newNonActiveYm = ($this->ket_jukir == 'Non Active')
+                ? ($this->bulan_mulai_nonactive ?: (! empty($this->tgl_nonactive) ? Carbon::parse($this->tgl_nonactive)->format('Y-m') : null))
+                : null;
+            $nonActivePeriodChanged = ($this->ket_jukir == 'Non Active')
+                && ($this->old_bulan_mulai_nonactive !== $newNonActiveYm || $this->old_tgl_nonactive != $this->tgl_nonactive);
+
+            if ($statusChanged || $nonActivePeriodChanged) {
                 $this->syncSummaryAfterStatusChange($jukir);
             }
 
@@ -636,7 +652,7 @@ class EditJukir extends Component
                 $cursor->addMonth();
             }
         } elseif ($this->ket_jukir == 'Active' && $this->old_ket_jukir == 'Non Active') {
-            $potensi = ($jukir->potensi_bulanan_upl > 0) ? $jukir->potensi_bulanan_upl : $jukir->potensi_bulanan;
+            $potensi = PotensiService::resolveMonthlyPotensi($jukir, $nowYear, $nowMonth);
 
             $currentSummary = SummaryJukirMonth::where('jukir_id', $jukir->id)
                 ->where('bulan', $nowMonth)
@@ -743,6 +759,8 @@ class EditJukir extends Component
         $this->ket_jukir = 'Active';
         $this->areas = null;
         $this->tgl_nonactive = null;
+        $this->old_tgl_nonactive = null;
+        $this->old_bulan_mulai_nonactive = null;
         $this->old_ket_jukir = null;
         $this->to_active = false;
         $this->merchant_baru = null;
@@ -795,42 +813,72 @@ class EditJukir extends Component
         }
     }
 
-    public function updateCountJukirsByArea()
+    public function updateCountJukirsByArea(): void
     {
+        $currentYear = (int) date('Y');
+
         $lokasi = Lokasi::selectRaw('COUNT(jukirs.id) as jukir, lokasis.area_id')
             ->join('jukirs', 'lokasis.id', 'jukirs.lokasi_id')
-            ->where(DB::raw('date_format(jukirs.tgl_perjanjian, "%Y")'), '<=', $this->year)
+            ->where(DB::raw('date_format(jukirs.tgl_perjanjian, "%Y")'), '<=', $currentYear)
+            ->where('jukirs.ket_jukir', '!=', 'Non Active')
             ->groupBy('lokasis.area_id')
             ->get();
 
         foreach ($lokasi as $data) {
-            SummaryArea::where('area_id', $data->area_id)->where('Tahun', $this->year)
+            SummaryArea::where('area_id', $data->area_id)->where('tahun', $currentYear)
                 ->update([
                     'jukirs' => $data->jukir,
                 ]);
         }
     }
 
-    public function updateTahunJukir($id)
+    public function updateTahunJukir($id): void
     {
-        SummaryJukir::where('jukir_id', $id)->update([
-            'tahun' => $this->year,
-        ]);
+        // Pastikan baris summary_jukir tahun berjalan tersedia tanpa menimpa baris tahun-tahun sebelumnya
+        SummaryJukir::firstOrCreate(
+            [
+                'jukir_id' => $id,
+                'tahun' => (int) date('Y'),
+            ],
+            [
+                'tunai' => 0,
+                'non_tunai' => 0,
+                'jml_transaksi' => 0,
+                'total' => 0,
+            ]
+        );
     }
 
-    public function updatePotensiJukirMonth($id)
+    public function updatePotensiJukirMonth($id): void
     {
-        $now_month = Carbon::now()->format('m');
-        $now_year = Carbon::now()->format('Y');
+        $nowMonth = (int) Carbon::now()->format('n');
+        $nowYear = (int) Carbon::now()->format('Y');
 
-        $potensi = $this->potensi_bulanan;
+        $jukir = Jukir::find($id);
+        $potensiSource = $jukir ?: (object) [
+            'potensi_bulanan' => 0,
+            'potensi_bulanan_upl' => 0,
+            'tgl_pkh_upl' => null,
+            'potensi_harian' => 0,
+            'uji_petik' => 0,
+            'hari_kerja_bulan' => 0,
+            'hari_libur' => null,
+        ];
 
-        if ($this->potensi_bulanan_upl > 0 && $this->tgl_pkh_upl != null) {
-            $potensi = $this->potensi_bulanan_upl;
-        }
+        $existing = SummaryJukirMonth::where('jukir_id', $id)
+            ->where('bulan', $nowMonth)
+            ->where('tahun', $nowYear)
+            ->first();
 
-        SummaryJukirMonth::where('jukir_id', $id)->where('bulan', $now_month)
-            ->where('tahun', $now_year)->update([
+        $potensi = PotensiService::resolveMonthlyPotensi(
+            $potensiSource,
+            $nowYear,
+            $nowMonth,
+            $existing ? (int) $existing->potensi : null
+        );
+
+        SummaryJukirMonth::where('jukir_id', $id)->where('bulan', $nowMonth)
+            ->where('tahun', $nowYear)->update([
                 'potensi' => $potensi,
             ]);
     }

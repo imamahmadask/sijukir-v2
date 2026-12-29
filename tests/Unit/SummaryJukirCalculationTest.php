@@ -56,7 +56,7 @@ class SummaryJukirCalculationTest extends TestCase
         $affectedProp->setAccessible(true);
         $this->assertEquals($affectedIds, $affectedProp->getValue($job));
 
-        $this->assertEquals(5, $job->tries);
+        $this->assertEquals(3, $job->tries);
         $this->assertEquals(300, $job->timeout);
     }
 
@@ -81,7 +81,7 @@ class SummaryJukirCalculationTest extends TestCase
         $tahunProp->setAccessible(true);
         $this->assertSame(2026, (int) $tahunProp->getValue($job));
 
-        $this->assertEquals(25, $job->tries);
+        $this->assertEquals(3, $job->tries);
         $this->assertEquals(300, $job->timeout);
     }
 
@@ -256,5 +256,21 @@ class SummaryJukirCalculationTest extends TestCase
 
         $this->assertEquals(['BNTBS'], array_values($filtered));
         $this->assertNotContains('QR PTEN', $filtered);
+    }
+
+    /**
+     * Test historical missing row returns null when all amounts are zero to prevent phantom potensi rows.
+     */
+    public function test_build_historical_missing_row_data_prevents_phantom_rows(): void
+    {
+        $job = new UpdatePotensiJukirPerMonth('BNTBS', 10, 2026);
+
+        $this->assertNull($job->buildHistoricalMissingRowData(99, 0, 0, 0, 0, 'Active'));
+
+        $payload = $job->buildHistoricalMissingRowData(99, 2, 0, 4000, 0, 'Active');
+        $this->assertNotNull($payload);
+        $this->assertSame(0, $payload['potensi']);
+        $this->assertSame(0, $payload['kurang_setor']);
+        $this->assertSame(4000, $payload['total']);
     }
 }

@@ -2,14 +2,14 @@
     <div class="w-full min-w-0">
         <div class="p-2 mb-2 rounded-lg shadow-md flex-nowrap bg-gray-50 dark:bg-gray-800">
             <div class="grid grid-cols-1 gap-2 lg:grid-cols-4 lg:gap-4 lg:mx-4">
-                <div class="flex items-center justify-start w-full p-1 rounded-md bg-cyan-400 lg:w-64">
+                <div class="flex items-center justify-start w-full lg:w-64">
                     <!-- Select box untuk tahun -->
                     <select wire:model.live="tahun" name="tahun"
                         class="block w-full text-sm form-control dark:text-gray-200 dark:border-gray-600 dark:bg-gray-700 form-select focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:focus:shadow-outline-gray">
                         <option value="2023">2023</option>
                     </select>
                 </div>
-                <div class="flex items-center w-full p-1 rounded-md bg-cyan-400 lg:w-24">
+                <div class="flex items-center w-full lg:w-24">
                     <!-- Select box untuk bulan -->
                     <select name="bulan" wire:model.live="bulan"
                         class="block w-full text-sm md:w-36 dark:text-gray-300 dark:border-gray-600 dark:bg-gray-700 form-select focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:focus:shadow-outline-gray">

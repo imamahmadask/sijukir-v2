@@ -28,7 +28,7 @@
         <!-- Filter Tahun -->
         <div class="p-2 mb-2 rounded-lg shadow-md flex-nowrap bg-white dark:bg-gray-800">
             <div class="grid grid-cols-1 gap-2 lg:grid-cols-4 lg:gap-4 lg:mx-5">
-                <div class="flex items-center w-full p-1 rounded-md bg-cyan-400 lg:w-40">
+                <div class="flex items-center w-full lg:w-40">
                     <select name="tahun" wire:model.live="tahun"
                         class="block w-full text-sm dark:text-gray-300 dark:border-gray-600 dark:bg-gray-700 form-select focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:focus:shadow-outline-gray">
                         @for ($y = date('Y') + 1; $y >= 2022; $y--)
@@ -94,7 +94,7 @@
         <!-- Filter Bulan -->
         <div class="p-2 mb-2 rounded-lg shadow-md flex-nowrap bg-white dark:bg-gray-800">
             <div class="grid grid-cols-1 gap-2 lg:grid-cols-4 lg:gap-4 lg:mx-5">
-                <div class="flex items-center w-full p-1 rounded-md bg-cyan-400 lg:w-40">
+                <div class="flex items-center w-full lg:w-40">
                     <select name="bulan" wire:model.live="bulan"
                         class="block w-full text-sm dark:text-gray-300 dark:border-gray-600 dark:bg-gray-700 form-select focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:focus:shadow-outline-gray">
                         <option value="">All Bulan</option>

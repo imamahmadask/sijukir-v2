@@ -5,9 +5,10 @@ namespace App\Jobs;
 use App\Models\Jukir;
 use App\Models\Korlap;
 use App\Models\SummaryKorlapWeekly;
+use App\Services\PotensiService;
 use Carbon\Carbon;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldBeUnique;
+use Illuminate\Contracts\Queue\ShouldBeUniqueUntilProcessing;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
@@ -15,23 +16,24 @@ use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
-class UpdateSummaryKorlapWeekly implements ShouldBeUnique, ShouldQueue
+class UpdateSummaryKorlapWeekly implements ShouldBeUniqueUntilProcessing, ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
-    public int $uniqueFor = 1800;
+    public int $uniqueFor = 86400;
 
-    protected $tahun;
+    public int $tries = 3;
 
-    protected $bulan;
+    public int $timeout = 300;
 
-    /**
-     * Create a new job instance.
-     */
+    protected int $tahun;
+
+    protected int $bulan;
+
     public function __construct($bulan, $tahun)
     {
-        $this->bulan = $bulan;
-        $this->tahun = $tahun;
+        $this->bulan = (int) $bulan;
+        $this->tahun = (int) $tahun;
     }
 
     public function uniqueId(): string
@@ -54,13 +56,13 @@ class UpdateSummaryKorlapWeekly implements ShouldBeUnique, ShouldQueue
                 4 => ['start' => 22, 'end' => $lastDay],
             ];
 
-            // 1. Fetch Titik Parkir Count secara massal (groupby korlap)
             $lokasiCounts = DB::table('lokasis')
                 ->select('korlap_id', DB::raw('count(*) as total'))
                 ->groupBy('korlap_id')
                 ->pluck('total', 'korlap_id');
 
-            // 2. Fetch seluruh Jukir beserta relasinya dalam 1 eksekusi
+            $isHistoricalMonth = Carbon::createFromDate($this->tahun, $this->bulan, 1)->format('Y-m') < Carbon::now()->format('Y-m');
+
             $allJukirs = Jukir::select(
                 'jukirs.id',
                 'jukirs.merchant_id',
@@ -69,8 +71,12 @@ class UpdateSummaryKorlapWeekly implements ShouldBeUnique, ShouldQueue
                 'jukirs.uji_petik',
                 'jukirs.potensi_bulanan',
                 'jukirs.potensi_bulanan_upl',
+                'jukirs.tgl_pkh_upl',
+                'jukirs.hari_kerja_bulan',
+                'jukirs.hari_libur',
                 'lokasis.korlap_id',
-                'summary_jukir_month.ket_jukir'
+                'summary_jukir_month.ket_jukir',
+                'summary_jukir_month.potensi as sjm_potensi'
             )
                 ->join('lokasis', 'jukirs.lokasi_id', '=', 'lokasis.id')
                 ->leftJoin('summary_jukir_month', function ($join) {
@@ -81,11 +87,9 @@ class UpdateSummaryKorlapWeekly implements ShouldBeUnique, ShouldQueue
                 ->where('jukirs.status', 'Non-Tunai')
                 ->get();
 
-            // Group Data Jukir berdasarkan Korlap
             $jukirsByKorlap = $allJukirs->groupBy('korlap_id');
             $allJukirIds = $allJukirs->pluck('id')->unique()->toArray();
 
-            // 3. Fetch histori libur/kompensasi secara massal
             $monthStart = Carbon::create($this->tahun, $this->bulan, 1)->startOfDay();
             $monthEnd = Carbon::create($this->tahun, $this->bulan, $lastDay)->endOfDay();
 
@@ -105,7 +109,6 @@ class UpdateSummaryKorlapWeekly implements ShouldBeUnique, ShouldQueue
                 $startDate = Carbon::create($this->tahun, $this->bulan, $range['start'])->startOfDay();
                 $endDate = Carbon::create($this->tahun, $this->bulan, $range['end'])->endOfDay();
 
-                // 4. Fetch Pencapaian Transaksi Mingguan Sekaligus
                 $transaksiMingguan = DB::table('trans_non_tunai')
                     ->where('status', 'SUCCEED')
                     ->whereBetween('tgl_transaksi', [$startDate, $endDate])
@@ -113,13 +116,18 @@ class UpdateSummaryKorlapWeekly implements ShouldBeUnique, ShouldQueue
                     ->groupBy('merchant_id')
                     ->pluck('total', 'merchant_id');
 
-                // 5. Fetch Pencapaian Transaksi Kumulatif s/d Akhir Minggu Ini
                 $transaksiKumulatif = DB::table('trans_non_tunai')
                     ->where('status', 'SUCCEED')
                     ->whereBetween('tgl_transaksi', [$monthStart, $endDate])
                     ->select('merchant_id', DB::raw('SUM(total_nilai) as total'))
                     ->groupBy('merchant_id')
                     ->pluck('total', 'merchant_id');
+
+                $existingWeekly = SummaryKorlapWeekly::where('tahun', $this->tahun)
+                    ->where('bulan', $this->bulan)
+                    ->where('minggu', $weekNum)
+                    ->get()
+                    ->keyBy('korlap_id');
 
                 foreach ($korlaps as $korlap) {
                     $jukirs = $jukirsByKorlap->get($korlap->id, collect());
@@ -132,7 +140,6 @@ class UpdateSummaryKorlapWeekly implements ShouldBeUnique, ShouldQueue
                     $kuning = 0;
                     $merah = 0;
 
-                    // Titik Parkir Count
                     $jmlTitik = $lokasiCounts->get($korlap->id, 0);
 
                     foreach ($jukirs as $jukir) {
@@ -141,14 +148,12 @@ class UpdateSummaryKorlapWeekly implements ShouldBeUnique, ShouldQueue
                             $jmlJukirAktif++;
                         }
 
-                        // MINGGUAN: Achievement & Compensation
                         $pencapaianMingguan1 = $transaksiMingguan->has($jukir->merchant_id) ? $transaksiMingguan->get($jukir->merchant_id) : 0;
                         $pencapaianMingguan2 = $transaksiMingguan->has($jukir->old_merchant_id) ? $transaksiMingguan->get($jukir->old_merchant_id) : 0;
                         $pencapaianJukirMingguan = $pencapaianMingguan1 + $pencapaianMingguan2;
 
                         $kompensasiJukirMingguan = 0;
 
-                        // KUMULATIF: Achievement & Compensation s/d akhir minggu ini
                         $pencapaianKumulatif1 = $transaksiKumulatif->has($jukir->merchant_id) ? $transaksiKumulatif->get($jukir->merchant_id) : 0;
                         $pencapaianKumulatif2 = $transaksiKumulatif->has($jukir->old_merchant_id) ? $transaksiKumulatif->get($jukir->old_merchant_id) : 0;
                         $pencapaianJukirKumulatif = $pencapaianKumulatif1 + $pencapaianKumulatif2;
@@ -160,7 +165,6 @@ class UpdateSummaryKorlapWeekly implements ShouldBeUnique, ShouldQueue
                                 $liburStart = Carbon::parse($histori->tgl_awal_libur);
                                 $liburEnd = Carbon::parse($histori->tgl_akhir_libur);
 
-                                // Hitungan Mingguan
                                 $overlapStartMingguan = $liburStart->max($startDate);
                                 $overlapEndMingguan = $liburEnd->min($endDate);
                                 if ($overlapStartMingguan <= $overlapEndMingguan) {
@@ -168,7 +172,6 @@ class UpdateSummaryKorlapWeekly implements ShouldBeUnique, ShouldQueue
                                     $kompensasiJukirMingguan += $daysMingguan * $histori->potensi_harian;
                                 }
 
-                                // Hitungan Kumulatif
                                 $overlapStartKumulatif = $liburStart->max($monthStart);
                                 $overlapEndKumulatif = $liburEnd->min($endDate);
                                 if ($overlapStartKumulatif <= $overlapEndKumulatif) {
@@ -178,14 +181,21 @@ class UpdateSummaryKorlapWeekly implements ShouldBeUnique, ShouldQueue
                             }
                         }
 
-                        $potensiBulanan = ($jukir->potensi_bulanan_upl > 0) ? $jukir->potensi_bulanan_upl : $jukir->potensi_bulanan;
+                        $existingSjmPotensi = $jukir->sjm_potensi !== null ? (int) $jukir->sjm_potensi : null;
+                        $masterPotensiBulanan = PotensiService::resolveMonthlyPotensi(
+                            $jukir,
+                            $this->tahun,
+                            $this->bulan,
+                            $existingSjmPotensi
+                        );
+                        $potensiBulanan = ($isHistoricalMonth && $jukir->sjm_potensi !== null)
+                            ? (int) $jukir->sjm_potensi
+                            : $masterPotensiBulanan;
                         $potensiMingguan = $isAktif ? ($potensiBulanan / 4) : 0;
 
-                        // Color Status Logic (Total Kumulatif vs Target Bulanan)
                         if ($isAktif) {
                             $totalKumulatif = $pencapaianJukirKumulatif + $kompensasiJukirKumulatif;
 
-                            // Pewarnaan didasarkan pada progres kumulatif terhadap target bulanannya
                             if ($totalKumulatif >= $potensiBulanan && $totalKumulatif > 0) {
                                 $hijau++;
                             } elseif ($totalKumulatif < $potensiBulanan && $totalKumulatif > 0) {
@@ -194,14 +204,44 @@ class UpdateSummaryKorlapWeekly implements ShouldBeUnique, ShouldQueue
                                 $merah++;
                             }
 
-                            // Hanya rekap data keuangan/capaian mingguan untuk dimasukkan ke report
                             $totalPotensi += $potensiMingguan;
                             $totalPencapaian += $pencapaianJukirMingguan;
                             $totalKompensasi += $kompensasiJukirMingguan;
                         }
                     }
 
-                    // Rekap data total tingkat Korlap (bersifat Mingguan)
+                    if ($isHistoricalMonth && isset($existingWeekly[$korlap->id])) {
+                        $existing = $existingWeekly[$korlap->id];
+                        $lockedPotensi = (int) $existing->potensi;
+                        $totalSetoran = $totalPencapaian + $totalKompensasi;
+                        $kurangSetor = $totalSetoran - $lockedPotensi;
+                        if ($kurangSetor > 0) {
+                            $kurangSetor = 0;
+                        }
+                        $ach = $lockedPotensi > 0 ? ($totalSetoran / $lockedPotensi) * 100 : 0;
+
+                        if (
+                            (int) $existing->hijau !== $hijau ||
+                            (int) $existing->kuning !== $kuning ||
+                            (int) $existing->merah !== $merah ||
+                            (int) $existing->pencapaian !== (int) $totalPencapaian ||
+                            (int) $existing->kompensasi !== (int) $totalKompensasi ||
+                            (int) $existing->kurang_setor !== (int) $kurangSetor
+                        ) {
+                            $existing->update([
+                                'hijau' => $hijau,
+                                'kuning' => $kuning,
+                                'merah' => $merah,
+                                'pencapaian' => $totalPencapaian,
+                                'kompensasi' => $totalKompensasi,
+                                'kurang_setor' => $kurangSetor,
+                                'ach' => $ach,
+                            ]);
+                        }
+
+                        continue;
+                    }
+
                     $totalSetoran = $totalPencapaian + $totalKompensasi;
                     $kurangSetor = $totalSetoran - $totalPotensi;
                     if ($kurangSetor > 0) {
@@ -233,9 +273,9 @@ class UpdateSummaryKorlapWeekly implements ShouldBeUnique, ShouldQueue
                 }
             }
 
-            Log::info("Update Summary Korlap Weekly Success for Month: $this->bulan, Year: $this->tahun");
-        } catch (\Exception $e) {
-            Log::error("Update Summary Korlap Weekly Failed for Month: $this->bulan, Year: $this->tahun. Error: ".$e->getMessage().' on line '.$e->getLine());
+            Log::info("Update Summary Korlap Weekly Success for Month: {$this->bulan}, Year: {$this->tahun}");
+        } catch (\Throwable $e) {
+            Log::error("Update Summary Korlap Weekly Failed for Month: {$this->bulan}, Year: {$this->tahun}. Error: {$e->getMessage()} on line {$e->getLine()}");
             throw $e;
         }
     }

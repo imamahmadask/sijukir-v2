@@ -2,8 +2,15 @@
 
 namespace App\Livewire\Jukir\Potensi;
 
+use App\Jobs\UpdateSummaryArea;
+use App\Jobs\UpdateSummaryKorlap;
+use App\Jobs\UpdateSummaryKorlap2;
+use App\Models\HistoriJukir;
 use App\Models\Jukir;
+use App\Models\KurangSetor;
+use App\Models\SummaryJukir;
 use App\Models\SummaryJukirMonth;
+use App\Services\PotensiService;
 use Carbon\Carbon;
 use Livewire\Attributes\On;
 use Livewire\Component;
@@ -40,7 +47,8 @@ class EditPotensi extends Component
 
     public $ket_opsi;
 
-    public $dayList = [
+    /** @var string[] */
+    public array $dayList = [
         'Senin',
         'Selasa',
         'Rabu',
@@ -50,6 +58,7 @@ class EditPotensi extends Component
         'Minggu',
     ];
 
+    /** @var array<string, string> */
     protected $rules = [
         'potensi_harian' => 'required|numeric|min:0',
         'potensi_bulanan' => 'required',
@@ -58,8 +67,12 @@ class EditPotensi extends Component
         'opsi' => 'required',
         'periode_awal' => 'required_if:opsi,periode',
         'periode_akhir' => 'required_if:opsi,periode',
+        'uji_petik' => 'nullable|integer|min:0',
+        'potensi_bulanan_upl' => 'nullable|integer|min:0',
+        'tgl_pkh_upl' => 'nullable|date',
     ];
 
+    /** @var array<string, string> */
     protected $messages = [
         'periode_awal.required_if' => 'Periode Awal harus diisi',
         'periode_akhir.required_if' => 'Periode Akhir harus diisi',
@@ -70,66 +83,83 @@ class EditPotensi extends Component
         return view('livewire.jukir.potensi.edit-potensi');
     }
 
-    public function updated($field)
+    public function updated($field): void
     {
         $this->validateOnly($field);
     }
 
     #[On('getPotensi')]
-    public function showPotensi($jukir)
+    public function showPotensi($jukir): void
     {
         abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
 
-        $this->jukirId = $jukir['id'];
-        $this->potensi_harian = $jukir['potensi_harian'];
-        $this->potensi_bulanan = $jukir['potensi_bulanan'];
-        $this->uji_petik = $jukir['uji_petik'];
-        $this->potensi_bulanan_upl = $jukir['potensi_bulanan_upl'];
-        $this->jml_hari_kerja = $jukir['jml_hari_kerja'];
-        $this->hari_libur = json_decode($jukir['hari_libur']);
-        $this->hari_kerja_bulan = $jukir['hari_kerja_bulan'];
-        $this->tgl_pkh_upl = $jukir['tgl_pkh_upl'];
+        $id = is_array($jukir) ? ($jukir['id'] ?? null) : (is_object($jukir) ? $jukir->id : $jukir);
+        $model = $id ? Jukir::find($id) : null;
+        if (! $model) {
+            return;
+        }
+
+        $this->resetErrorBag();
+
+        $this->jukirId = $model->id;
+        $this->potensi_harian = $model->potensi_harian;
+        $this->potensi_bulanan = $model->potensi_bulanan;
+        $this->uji_petik = $model->uji_petik;
+        $this->potensi_bulanan_upl = $model->potensi_bulanan_upl;
+        $this->jml_hari_kerja = $model->jml_hari_kerja;
+        $this->hari_libur = is_array($model->hari_libur) ? $model->hari_libur : json_decode((string) $model->hari_libur, true);
+        $this->hari_kerja_bulan = $model->hari_kerja_bulan;
+        $this->tgl_pkh_upl = $model->tgl_pkh_upl;
     }
 
-    public function updatedJmlHariKerja($value)
+    public function updatedJmlHariKerja($value): void
     {
-        if ($value) {
-            $this->hari_kerja_bulan = $value * 4;
-            $this->potensi_bulanan = $this->potensi_harian * $this->hari_kerja_bulan;
-            $this->potensi_bulanan_upl = $this->uji_petik * $this->hari_kerja_bulan;
+        if (is_numeric($value) && $value > 0) {
+            $this->hari_kerja_bulan = (int) $value * 4;
+            $this->potensi_bulanan = (int) ($this->potensi_harian ?: 0) * $this->hari_kerja_bulan;
+            $this->potensi_bulanan_upl = (int) ($this->uji_petik ?: 0) * $this->hari_kerja_bulan;
         }
     }
 
-    public function updatedPotensiHarian($value)
+    public function updatedPotensiHarian($value): void
     {
-        if ($value) {
-            $this->potensi_bulanan = $value * $this->hari_kerja_bulan;
+        if (is_numeric($value) && is_numeric($this->hari_kerja_bulan)) {
+            $this->potensi_bulanan = (int) $value * (int) $this->hari_kerja_bulan;
         }
     }
 
-    public function updatedUjiPetik($value)
+    public function updatedUjiPetik($value): void
     {
-        if ($value) {
-            $this->potensi_bulanan_upl = $value * $this->hari_kerja_bulan;
+        if ($value === '' || $value === null) {
+            $this->uji_petik = 0;
+            $this->potensi_bulanan_upl = 0;
+
+            return;
+        }
+        if (is_numeric($value) && is_numeric($this->hari_kerja_bulan)) {
+            $this->potensi_bulanan_upl = (int) $value * (int) $this->hari_kerja_bulan;
         }
     }
 
-    public function updatedHariKerjaBulan($value)
+    public function updatedHariKerjaBulan($value): void
     {
-        if ($value > 0 && $this->potensi_harian > 0) {
-            $this->potensi_bulanan = $value * $this->potensi_harian;
+        if (is_numeric($value) && $value > 0 && is_numeric($this->potensi_harian) && $this->potensi_harian > 0) {
+            $this->potensi_bulanan = (int) $value * (int) $this->potensi_harian;
         }
-        if ($value > 0 && $this->uji_petik > 0) {
-            $this->potensi_bulanan_upl = $value * $this->uji_petik;
+        if (is_numeric($value) && $value > 0 && is_numeric($this->uji_petik) && $this->uji_petik > 0) {
+            $this->potensi_bulanan_upl = (int) $value * (int) $this->uji_petik;
         }
     }
 
-    public function mount()
+    public function mount($jukirId = null): void
     {
         $this->periode_now = Carbon::now()->format('Y-m');
+        if ($jukirId) {
+            $this->showPotensi($jukirId);
+        }
     }
 
-    public function editPotensi()
+    public function editPotensi(): void
     {
         abort_unless(in_array(auth()->user()?->role, ['admin', 'user'], true), 403, 'Akses tidak diizinkan.');
 
@@ -137,79 +167,144 @@ class EditPotensi extends Component
 
         $jukir = Jukir::find($this->jukirId);
 
+        if (! $jukir) {
+            return;
+        }
+
+        $ujiPetik = ($this->uji_petik === '' || $this->uji_petik === null) ? 0 : (int) $this->uji_petik;
+        $potensiBulananUpl = ($this->potensi_bulanan_upl === '' || $this->potensi_bulanan_upl === null) ? 0 : (int) $this->potensi_bulanan_upl;
+        $tglPkhUpl = ($this->tgl_pkh_upl === '' || $this->tgl_pkh_upl === null) ? null : $this->tgl_pkh_upl;
+
         $jukir->update([
             'potensi_harian' => $this->potensi_harian,
             'potensi_bulanan' => $this->potensi_bulanan,
-            'uji_petik' => $this->uji_petik,
-            'potensi_bulanan_upl' => $this->potensi_bulanan_upl,
-            'tgl_pkh_upl' => $this->tgl_pkh_upl,
+            'uji_petik' => $ujiPetik,
+            'potensi_bulanan_upl' => $potensiBulananUpl,
+            'tgl_pkh_upl' => $tglPkhUpl,
             'jml_hari_kerja' => $this->jml_hari_kerja,
             'hari_libur' => json_encode($this->hari_libur),
             'hari_kerja_bulan' => $this->hari_kerja_bulan,
         ]);
 
-        $potensi = $this->potensi_bulanan;
+        $affectedPeriods = [];
+        $affectedYears = [];
 
-        if ($jukir->tgl_pkh_upl) {
-            $bulan_pkh = Carbon::parse($jukir->tgl_pkh_upl)->format('m');
-            $tahun_pkh = Carbon::parse($jukir->tgl_pkh_upl)->format('Y');
-        } else {
-            $bulan_pkh = null;
-            $tahun_pkh = null;
-        }
+        $recordAffected = function (int $tahun, int $bulan) use (&$affectedPeriods, &$affectedYears): void {
+            $affectedPeriods["{$tahun}-{$bulan}"] = [$tahun, $bulan];
+            $affectedYears[$tahun] = $tahun;
+        };
+
+        $recalcKurangSetor = function (object $row, int $potensi): int {
+            if ($potensi === 0 && (string) ($row->ket_jukir ?? 'Active') === 'Non Active') {
+                return 0;
+            }
+            if ((int) $row->tahun < 2025) {
+                return (int) $row->non_tunai - $potensi;
+            }
+
+            return (int) $row->non_tunai + (int) ($row->kompensasi ?? 0) - $potensi;
+        };
 
         if ($this->opsi == 'now') {
-            $summary = SummaryJukirMonth::where('jukir_id', $this->jukirId)->latest()->first();
+            $nowYear = (int) Carbon::now()->format('Y');
+            $nowMonth = (int) Carbon::now()->format('n');
 
-            $potensi = ($this->potensi_bulanan_upl > 0 && $jukir->tgl_pkh_upl !== null) ? $this->potensi_bulanan_upl : $this->potensi_bulanan;
+            // Hanya targetkan periode bulan berjalan, jangan pernah fallback ke bulan historis
+            $summary = SummaryJukirMonth::where('jukir_id', $this->jukirId)
+                ->where('tahun', $nowYear)
+                ->where('bulan', $nowMonth)
+                ->first();
 
-            $summary->update([
-                'potensi' => $potensi,
-                'kurang_setor' => $summary->non_tunai + $summary->kompensasi - $potensi,
-            ]);
+            if ($summary && $summary->ket_jukir !== 'Non Active') {
+                $potensi = PotensiService::resolveMonthlyPotensi(
+                    $jukir,
+                    (int) $summary->tahun,
+                    (int) $summary->bulan
+                );
+
+                $summary->update([
+                    'potensi' => $potensi,
+                    'kurang_setor' => $recalcKurangSetor($summary, $potensi),
+                ]);
+
+                $recordAffected((int) $summary->tahun, (int) $summary->bulan);
+            }
         } elseif ($this->opsi == 'periode') {
-            $periode_awal = $this->periode_awal;
-            $periode_akhir = $this->periode_akhir;
+            $periodeAwal = $this->periode_awal;
+            $periodeAkhir = $this->periode_akhir;
 
-            $filteredData = SummaryJukirMonth::whereRaw('DATE_FORMAT(CONCAT(tahun, "-", LPAD(bulan, 2, "0"), "-01"), "%Y-%m") >= ?', [$periode_awal])
-                ->whereRaw('DATE_FORMAT(CONCAT(tahun, "-", LPAD(bulan, 2, "0"), "-01"), "%Y-%m") <= ?', [$periode_akhir])
+            $filteredData = SummaryJukirMonth::whereRaw('DATE_FORMAT(CONCAT(tahun, "-", LPAD(bulan, 2, "0"), "-01"), "%Y-%m") >= ?', [$periodeAwal])
+                ->whereRaw('DATE_FORMAT(CONCAT(tahun, "-", LPAD(bulan, 2, "0"), "-01"), "%Y-%m") <= ?', [$periodeAkhir])
                 ->where('jukir_id', $this->jukirId)
+                ->orderBy('tahun')
+                ->orderBy('bulan')
                 ->get();
 
             foreach ($filteredData as $data) {
-                if ($bulan_pkh >= $data->bulan && $tahun_pkh <= $data->tahun) {
-                    $potensi = $this->potensi_bulanan_upl;
+                if ($data->ket_jukir === 'Non Active' && (int) $data->potensi === 0) {
+                    continue;
                 }
 
-                if ($this->periode_akhir < $this->periode_now) {
-                    $potensi = $this->potensi_periode;
+                if ($this->periode_akhir < $this->periode_now && $this->potensi_periode !== null && $this->potensi_periode !== '') {
+                    $potensi = (int) $this->potensi_periode;
+                } else {
+                    $potensi = PotensiService::resolveMonthlyPotensi(
+                        $jukir,
+                        (int) $data->tahun,
+                        (int) $data->bulan
+                    );
                 }
 
                 $data->potensi = $potensi;
-                if ($data->tahun < 2025) {
-                    $data->kurang_setor = $data->non_tunai - $potensi;
-                } else {
-                    $data->kurang_setor = $data->non_tunai + $data->kompensasi - $potensi;
-                }
-                $data->save(); // Simpan perubahan pada baris ini
+                $data->kurang_setor = $recalcKurangSetor($data, $potensi);
+                $data->save();
+
+                $recordAffected((int) $data->tahun, (int) $data->bulan);
             }
         } elseif ($this->opsi == 'all') {
-            $summary = SummaryJukirMonth::where('jukir_id', $this->jukirId)->get();
+            $minYm = ((int) $jukir->potensi_bulanan_upl > 0 && ! empty($jukir->tgl_pkh_upl))
+                ? Carbon::parse($jukir->tgl_pkh_upl)->format('Y-m')
+                : Carbon::now()->format('Y-m');
+
+            $summary = SummaryJukirMonth::where('jukir_id', $this->jukirId)
+                ->orderBy('tahun')
+                ->orderBy('bulan')
+                ->get();
 
             foreach ($summary as $data) {
-                if ($data->bulan == $bulan_pkh && $tahun_pkh <= $data->tahun) {
-                    $potensi = $this->potensi_bulanan_upl;
+                if ($data->ket_jukir === 'Non Active' && (int) $data->potensi === 0) {
+                    continue;
                 }
 
-                $data->potensi = $potensi;
-                if ($data->tahun < 2025) {
-                    $data->kurang_setor = $data->non_tunai - $potensi;
-                } else {
-                    $data->kurang_setor = $data->non_tunai + $data->kompensasi - $potensi;
+                $rowYm = sprintf('%04d-%02d', (int) $data->tahun, (int) $data->bulan);
+                if ($rowYm < $minYm) {
+                    continue;
                 }
 
-                $data->save(); // Simpan perubahan pada baris ini
+                $potensi = PotensiService::resolveMonthlyPotensi(
+                    $jukir,
+                    (int) $data->tahun,
+                    (int) $data->bulan
+                );
+
+                if ((int) $data->potensi !== $potensi) {
+                    $data->potensi = $potensi;
+                    $data->kurang_setor = $recalcKurangSetor($data, $potensi);
+                    $data->save();
+
+                    $recordAffected((int) $data->tahun, (int) $data->bulan);
+                }
             }
+        }
+
+        foreach ($affectedYears as $year) {
+            $this->recalculateSummaryJukirYear((int) $jukir->id, (int) $year);
+        }
+
+        foreach ($affectedPeriods as [$y, $m]) {
+            UpdateSummaryArea::dispatch($y, $m);
+            UpdateSummaryKorlap::dispatch($m, $y);
+            UpdateSummaryKorlap2::dispatch($m, $y);
         }
 
         $this->dispatch('potensiEdited');
@@ -221,7 +316,60 @@ class EditPotensi extends Component
         session()->flash('message', 'Potensi Jukir berhasil diperbarui!');
     }
 
-    public function updatedOpsi($value)
+    protected function recalculateSummaryJukirYear(int $jukirId, int $tahun): void
+    {
+        $summaryAll = SummaryJukirMonth::selectRaw('
+                COALESCE(SUM(tunai), 0) as tunai,
+                COALESCE(SUM(non_tunai), 0) as non_tunai,
+                COALESCE(SUM(jml_trx), 0) as jml_trx,
+                COALESCE(SUM(potensi), 0) as potensi,
+                COALESCE(SUM(kurang_setor), 0) as kurang_setor
+            ')
+            ->where('jukir_id', $jukirId)
+            ->where('tahun', $tahun)
+            ->first();
+
+        if (! $summaryAll) {
+            return;
+        }
+
+        $potensiYear = (int) $summaryAll->potensi;
+        $nonTunaiYear = (int) $summaryAll->non_tunai;
+        $tunaiYear = (int) $summaryAll->tunai;
+        $jmlTrxYear = (int) $summaryAll->jml_trx;
+
+        $bayarKurangSetor = (int) KurangSetor::where('jukir_id', $jukirId)->where('tahun', $tahun)->sum('jumlah');
+        $setoranHarian = $nonTunaiYear - $bayarKurangSetor;
+        $kompensasiTotal = (int) HistoriJukir::where('jukir_id', $jukirId)->where('tahun_libur', $tahun)->sum('kompensasi');
+
+        $kurangSetorYear = (int) $summaryAll->kurang_setor;
+        if ($kurangSetorYear > 0) {
+            $kurangSetorYear = 0;
+        }
+
+        $persentase = ($potensiYear > 0) ? round(($nonTunaiYear / $potensiYear) * 100, 2) : 0;
+
+        SummaryJukir::updateOrCreate(
+            [
+                'jukir_id' => $jukirId,
+                'tahun' => $tahun,
+            ],
+            [
+                'potensi' => $potensiYear,
+                'tunai' => $tunaiYear,
+                'non_tunai' => $nonTunaiYear,
+                'setoran_harian' => $setoranHarian,
+                'bayar_kurang_setor' => $bayarKurangSetor,
+                'kompensasi' => $kompensasiTotal,
+                'jml_transaksi' => $jmlTrxYear,
+                'total' => $tunaiYear + $nonTunaiYear,
+                'kurang_setor' => $kurangSetorYear,
+                'persentase' => $persentase,
+            ]
+        );
+    }
+
+    public function updatedOpsi($value): void
     {
         if ($value == 'now') {
             $this->ket_opsi = 'Perubahan akan dilakukan hanya pada periode ini saja, tidak mempengaruhi periode sebelumnya.';
@@ -232,7 +380,7 @@ class EditPotensi extends Component
         }
     }
 
-    public function clearForm()
+    public function clearForm(): void
     {
         $this->potensi_harian = '';
         $this->potensi_bulanan = '';

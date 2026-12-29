@@ -20,9 +20,17 @@ class importTransNonTunai implements ToModel, WithBatchInserts, WithChunkReading
 
     private $merchants;
 
+    /** @var array<string, array{tahun: int, bulan: int}> */
+    private array $affectedPeriods = [];
+
+    /** @var array<string, array<int|string, bool>> */
+    private array $affectedMerchantIdsByPeriod = [];
+
+    private int $processedRows = 0;
+
     public function __construct($filename)
     {
-        $this->filename = $filename;
+        $this->filename = mb_substr((string) $filename, 0, 50);
         $this->merchants = Merchant::with('area')->get()->keyBy('id');
     }
 
@@ -65,9 +73,19 @@ class importTransNonTunai implements ToModel, WithBatchInserts, WithChunkReading
             $parsed = Carbon::parse($dt);
             $bulan = $parsed->format('m');
             $tahun = $parsed->format('Y');
+            $bulanInt = (int) $parsed->format('n');
+            $tahunInt = (int) $parsed->format('Y');
         } catch (\Throwable) {
             return null;
         }
+
+        $periodKey = "{$tahunInt}-{$bulanInt}";
+        $this->affectedPeriods[$periodKey] = [
+            'tahun' => $tahunInt,
+            'bulan' => $bulanInt,
+        ];
+        $this->affectedMerchantIdsByPeriod[$periodKey][$merchantId] = true;
+        $this->processedRows++;
 
         return new TransNonTunai([
             'tgl_transaksi' => $dt,
@@ -105,5 +123,26 @@ class importTransNonTunai implements ToModel, WithBatchInserts, WithChunkReading
     public function upsertColumns(): array
     {
         return ['total_nilai', 'issuer_name'];
+    }
+
+    /**
+     * @return array<int, array{tahun: int, bulan: int}>
+     */
+    public function getAffectedPeriods(): array
+    {
+        return array_values($this->affectedPeriods);
+    }
+
+    /**
+     * @return array<int, int|string>
+     */
+    public function getAffectedMerchantIds(int $tahun, int $bulan): array
+    {
+        return array_keys($this->affectedMerchantIdsByPeriod["{$tahun}-{$bulan}"] ?? []);
+    }
+
+    public function getProcessedRowsCount(): int
+    {
+        return $this->processedRows;
     }
 }

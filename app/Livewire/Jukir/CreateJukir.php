@@ -142,6 +142,9 @@ class CreateJukir extends Component
             'tgl_perjanjian' => 'required|date|before_or_equal:today',
             'potensi_harian' => 'required|numeric|min:0',
             'potensi_bulanan' => 'required|numeric|min:0',
+            'uji_petik' => 'nullable|integer|min:0',
+            'potensi_bulanan_upl' => 'nullable|integer|min:0',
+            'tgl_pkh_upl' => 'nullable|date',
             'foto' => 'required|image|mimes:jpeg,png,jpg|max:2000',
             'document' => 'required|mimes:pdf|max:5000',
             'jml_hari_kerja' => 'required|numeric|min:1|max:7',
@@ -208,9 +211,9 @@ class CreateJukir extends Component
             'tgl_akhir_perjanjian' => $this->tgl_akhir_perjanjian,
             'potensi_harian' => $this->potensi_harian,
             'potensi_bulanan' => $this->potensi_bulanan,
-            'uji_petik' => $this->uji_petik,
-            'tgl_pkh_upl' => $this->tgl_pkh_upl,
-            'potensi_bulanan_upl' => $this->potensi_bulanan_upl,
+            'uji_petik' => ($this->uji_petik === '' || $this->uji_petik === null) ? 0 : (int) $this->uji_petik,
+            'tgl_pkh_upl' => ($this->tgl_pkh_upl === '' || $this->tgl_pkh_upl === null) ? null : $this->tgl_pkh_upl,
+            'potensi_bulanan_upl' => ($this->potensi_bulanan_upl === '' || $this->potensi_bulanan_upl === null) ? 0 : (int) $this->potensi_bulanan_upl,
             'foto' => $this->foto,
             'document' => $this->document,
             'lokasi_id' => $this->lokasi_id,
@@ -219,7 +222,7 @@ class CreateJukir extends Component
             'hari_kerja_bulan' => $this->hari_kerja_bulan,
             'waktu_kerja' => $this->waktu_kerja,
             'hari_libur' => ((int) $this->jml_hari_kerja < 7 && is_array($this->hari_libur)) ? json_encode(array_values($this->hari_libur)) : json_encode([]),
-            'area_id' => Lokasi::find($this->lokasi_id)->value('area_id'),
+            'area_id' => Lokasi::find($this->lokasi_id)?->area_id,
         ]);
 
         // update is Jukir menjadi 1 di tabel lokasi
@@ -276,9 +279,9 @@ class CreateJukir extends Component
         $this->tgl_perjanjian = '';
         $this->potensi_harian = '';
         $this->potensi_bulanan = '';
-        $this->uji_petik = '';
+        $this->uji_petik = 0;
         $this->tgl_pkh_upl = null;
-        $this->potensi_bulanan_upl = '';
+        $this->potensi_bulanan_upl = 0;
         $this->kab_kota_alamat = '';
         $this->jukir_id = '';
         $this->foto = '';
@@ -326,25 +329,32 @@ class CreateJukir extends Component
 
     public function updatedHariKerjaBulan($value)
     {
-        if ($value > 0 && $this->potensi_harian > 0) {
-            $this->potensi_bulanan = $this->hari_kerja_bulan * $this->potensi_harian;
+        if (is_numeric($value) && $value > 0 && is_numeric($this->potensi_harian) && $this->potensi_harian > 0) {
+            $this->potensi_bulanan = (int) $this->hari_kerja_bulan * (int) $this->potensi_harian;
         }
-        if ($value > 0 && $this->uji_petik > 0) {
-            $this->potensi_bulanan_upl = $this->hari_kerja_bulan * $this->uji_petik;
+        if (is_numeric($value) && $value > 0 && is_numeric($this->uji_petik) && $this->uji_petik > 0) {
+            $this->potensi_bulanan_upl = (int) $this->hari_kerja_bulan * (int) $this->uji_petik;
         }
     }
 
     public function updatedPotensiHarian($value)
     {
-        if ($value > 0 && $this->hari_kerja_bulan > 0) {
-            $this->potensi_bulanan = $this->hari_kerja_bulan * $this->potensi_harian;
+        if (is_numeric($value) && $value > 0 && is_numeric($this->hari_kerja_bulan) && $this->hari_kerja_bulan > 0) {
+            $this->potensi_bulanan = (int) $this->hari_kerja_bulan * (int) $this->potensi_harian;
         }
     }
 
     public function updatedUjiPetik($value)
     {
-        if ($value > 0 && $this->hari_kerja_bulan > 0) {
-            $this->potensi_bulanan_upl = $this->hari_kerja_bulan * $this->uji_petik;
+        if ($value === '' || $value === null) {
+            $this->uji_petik = 0;
+            $this->potensi_bulanan_upl = 0;
+
+            return;
+        }
+
+        if (is_numeric($value) && $value > 0 && is_numeric($this->hari_kerja_bulan) && $this->hari_kerja_bulan > 0) {
+            $this->potensi_bulanan_upl = (int) $this->hari_kerja_bulan * (int) $this->uji_petik;
         }
     }
 

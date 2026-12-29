@@ -5,17 +5,21 @@ namespace App\Jobs;
 use App\Models\SummaryMonth;
 use App\Models\Target;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldBeUnique;
+use Illuminate\Contracts\Queue\ShouldBeUniqueUntilProcessing;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 
-class UpdateTarget implements ShouldBeUnique, ShouldQueue
+class UpdateTarget implements ShouldBeUniqueUntilProcessing, ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
-    public int $uniqueFor = 1800;
+    public int $uniqueFor = 86400;
+
+    public int $tries = 3;
+
+    public int $timeout = 300;
 
     /**
      * Create a new job instance.
@@ -24,7 +28,7 @@ class UpdateTarget implements ShouldBeUnique, ShouldQueue
 
     public function __construct($tahun)
     {
-        $this->tahun = $tahun;
+        $this->tahun = (int) $tahun;
     }
 
     public function uniqueId(): string

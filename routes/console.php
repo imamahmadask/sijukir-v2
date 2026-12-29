@@ -9,7 +9,7 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 // Automated background command schedules
-Schedule::command('data:move-notif')->everyFiveMinutes();
+Schedule::command('data:move-notif --today --sync')->hourly();
 Schedule::command('data:jobs-summary')->dailyAt('00:05');
 Schedule::command('data:jobs-summary-2')->dailyAt('00:15');
 Schedule::command('data:jobs-summary-jukir-month')->dailyAt('00:30');

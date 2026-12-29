@@ -25,6 +25,7 @@ use App\Models\Target;
 use App\Models\User;
 use App\Services\DashboardMetricsService;
 use Illuminate\Contracts\Queue\ShouldBeUnique;
+use Illuminate\Contracts\Queue\ShouldBeUniqueUntilProcessing;
 use Illuminate\Support\Facades\Cache;
 use Livewire\Livewire;
 use Tests\TestCase;
@@ -57,7 +58,8 @@ class LegacySyncUpdatesTest extends TestCase
 
         foreach ($jobs as [$job, $expectedUniqueId]) {
             $this->assertInstanceOf(ShouldBeUnique::class, $job);
-            $this->assertSame(1800, $job->uniqueFor);
+            $this->assertInstanceOf(ShouldBeUniqueUntilProcessing::class, $job);
+            $this->assertSame(86400, $job->uniqueFor);
             $this->assertSame($expectedUniqueId, $job->uniqueId());
         }
     }

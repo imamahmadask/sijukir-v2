@@ -2,7 +2,9 @@
 
 namespace App\Livewire\Dashboard;
 
+use App\Models\Pengaduan;
 use App\Services\DashboardMetricsService;
+use Illuminate\Support\Facades\Auth;
 use Livewire\Attributes\Locked;
 use Livewire\Component;
 
@@ -29,9 +31,13 @@ class StripOperasional extends Component
     public function render(DashboardMetricsService $metrics)
     {
         $dashboard = $metrics->getDashboard((int) $this->tahun);
+        $unreadPengaduan = (Auth::check() && Auth::user()->role === 'admin')
+            ? Pengaduan::unread()->count()
+            : 0;
 
         return view('livewire.dashboard.strip-operasional', [
             'dashboard' => $dashboard,
+            'unreadPengaduan' => $unreadPengaduan,
         ]);
     }
 }

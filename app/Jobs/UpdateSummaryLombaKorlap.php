@@ -4,18 +4,22 @@ namespace App\Jobs;
 
 use App\Models\SummaryLombaKorlap;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldBeUnique;
+use Illuminate\Contracts\Queue\ShouldBeUniqueUntilProcessing;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\DB;
 
-class UpdateSummaryLombaKorlap implements ShouldBeUnique, ShouldQueue
+class UpdateSummaryLombaKorlap implements ShouldBeUniqueUntilProcessing, ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
-    public int $uniqueFor = 1800;
+    public int $uniqueFor = 86400;
+
+    public int $tries = 3;
+
+    public int $timeout = 300;
 
     /**
      * Create a new job instance.
@@ -28,8 +32,8 @@ class UpdateSummaryLombaKorlap implements ShouldBeUnique, ShouldQueue
 
     public function __construct($tahun, $bulan)
     {
-        $this->tahun = $tahun;
-        $this->bulan = $bulan;
+        $this->tahun = (int) $tahun;
+        $this->bulan = (int) $bulan;
     }
 
     public function uniqueId(): string
@@ -92,7 +96,7 @@ class UpdateSummaryLombaKorlap implements ShouldBeUnique, ShouldQueue
                 'target_tap' => $item->potensi_tap * 0.7,
                 'perolehan_tap' => $item->perolehan_tap,
                 'perolehan_nominal' => $item->perolehan_nominal,
-                'persentase' => $item->perolehan_tap / ($item->potensi_tap * 0.7) * 100,
+                'persentase' => $item->potensi_tap > 0 ? ($item->perolehan_tap / ($item->potensi_tap * 0.7)) * 100 : 0,
             ];
 
             if ($cek) {
@@ -119,7 +123,7 @@ class UpdateSummaryLombaKorlap implements ShouldBeUnique, ShouldQueue
                     'target_tap' => $data->target,
                     'perolehan_tap' => $data->total_tap,
                     'perolehan_nominal' => $data->total_nominal,
-                    'persentase' => ($data->total_tap / ($data->potensi * 0.7)) * 100,
+                    'persentase' => $data->potensi > 0 ? ($data->total_tap / ($data->potensi * 0.7)) * 100 : 0,
                 ]);
             }
         }

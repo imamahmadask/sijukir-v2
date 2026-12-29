@@ -3,43 +3,81 @@
 namespace App\Livewire\Users;
 
 use App\Models\User;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
+use Livewire\Attributes\On;
 use Livewire\Component;
 
 class EditUsers extends Component
 {
-    public $user_id;
+    public ?int $user_id = null;
 
-    public $name;
+    public ?string $name = null;
 
-    public $email;
+    public ?string $email = null;
 
-    public $email_verified_at;
+    public ?string $email_verified_at = null;
 
-    public $role;
+    public ?string $role = null;
+
+    protected function authorizeAdmin(): void
+    {
+        abort_unless(Auth::check() && Auth::user()->role === 'admin', 403, 'Hanya Administrator yang berhak mengedit user.');
+    }
+
+    public function mount(?int $userId = null): void
+    {
+        $this->authorizeAdmin();
+
+        if ($userId) {
+            $this->loadUser($userId);
+        }
+    }
 
     public function render()
     {
         return view('livewire.users.edit-users');
     }
 
-    protected $listeners = [
-        'getUser' => 'showUser',
-    ];
-
-    public function showUser($user)
+    #[On('getUser')]
+    public function showUser(mixed $user): void
     {
-        $this->user_id = $user['id'];
-        $this->name = $user['name'];
-        $this->email = $user['email'];
-        $this->role = $user['role'];
+        $this->authorizeAdmin();
+
+        if (is_numeric($user)) {
+            $this->loadUser((int) $user);
+
+            return;
+        }
+
+        if (is_array($user)) {
+            $this->user_id = isset($user['id']) ? (int) $user['id'] : null;
+            $this->name = $user['name'] ?? null;
+            $this->email = $user['email'] ?? null;
+            $this->role = $user['role'] ?? null;
+        }
     }
 
-    public function updated($field)
+    protected function loadUser(int $userId): void
+    {
+        $user = User::select('id', 'name', 'email', 'role')->find($userId);
+
+        if ($user) {
+            $this->user_id = $user->id;
+            $this->name = $user->name;
+            $this->email = $user->email;
+            $this->role = $user->role;
+        }
+    }
+
+    public function updated($field): void
     {
         $this->validateOnly($field);
     }
 
+    /**
+     * @return array<string, mixed>
+     */
     protected function rules(): array
     {
         return [
@@ -49,9 +87,9 @@ class EditUsers extends Component
         ];
     }
 
-    public function editUser()
+    public function editUser(): void
     {
-        abort_unless(auth()->user()?->role === 'admin', 403, 'Hanya Administrator yang berhak mengedit user.');
+        $this->authorizeAdmin();
 
         $this->validate();
 
@@ -68,20 +106,18 @@ class EditUsers extends Component
             ]);
 
             $this->dispatch('userEdited');
-
             $this->clearForm();
-
             $this->dispatch('user-edited');
             $this->dispatch('notify', type: 'success', message: 'Data user berhasil diperbarui!');
             session()->flash('message', 'Data user berhasil diperbarui!');
         }
     }
 
-    public function clearForm()
+    public function clearForm(): void
     {
         $this->name = '';
         $this->email = '';
         $this->role = '';
-        $this->user_id = '';
+        $this->user_id = null;
     }
 }

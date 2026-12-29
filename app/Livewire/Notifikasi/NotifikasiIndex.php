@@ -5,7 +5,6 @@ namespace App\Livewire\Notifikasi;
 use App\Models\ReceiveNotifApi;
 use Carbon\Carbon;
 use Livewire\Attributes\Computed;
-use Livewire\Attributes\On;
 use Livewire\Attributes\Title;
 use Livewire\Attributes\Url;
 use Livewire\Component;
@@ -15,12 +14,6 @@ use Livewire\WithPagination;
 class NotifikasiIndex extends Component
 {
     use WithPagination;
-
-    #[On('qris-notif-received')]
-    public function refreshNotif(): void
-    {
-        $this->resetPage();
-    }
 
     #[Url]
     public string $search = '';
@@ -70,6 +63,18 @@ class NotifikasiIndex extends Component
 
     public function updatedPerPage(): void
     {
+        $this->resetPage();
+    }
+
+    public function toggleFilterStatis(int|string $nominal): void
+    {
+        $this->filterStatis = ($this->filterStatis === (string) $nominal) ? '' : (string) $nominal;
+        $this->resetPage();
+    }
+
+    public function clearSearch(): void
+    {
+        $this->search = '';
         $this->resetPage();
     }
 

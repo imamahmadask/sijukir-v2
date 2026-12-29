@@ -36,6 +36,10 @@ class PengaduanDetail extends Component
 
     public $edited_by;
 
+    public $read_at;
+
+    public $read_by;
+
     public function mount(?int $pengaduanId = null): void
     {
         if ($pengaduanId) {
@@ -73,5 +77,7 @@ class PengaduanDetail extends Component
         $this->tgl_diproses = $pengaduan['tgl_diproses'] ?? null;
         $this->tgl_selesai_proses = $pengaduan['tgl_selesai_proses'] ?? null;
         $this->edited_by = $pengaduan['edited_by'] ?? null;
+        $this->read_at = $pengaduan['read_at'] ?? null;
+        $this->read_by = $pengaduan['read_by'] ?? null;
     }
 }
